@@ -1,0 +1,36 @@
+{
+  "parent": "traincraft:assemblytable",
+  "display": {
+    "icon": {
+      "id": "traincraft:freight_flat_car_rails_db_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.traincraft.flatcart"
+    },
+    "description": {
+      "translate": "advancement.traincraft.flatcart.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:cart_flat_car_db_spawn_egg",
+            "traincraft:cart_flat_cart_su_spawn_egg",
+            "traincraft:cart_flat_cart_us_spawn_egg",
+            "traincraft:cart_flat_spawn_egg",
+            "traincraft:freight_flat_car_logs_db_spawn_egg",
+            "traincraft:freight_flat_car_rails_db_spawn_egg",
+            "traincraft:freight_flat_cart_wood_us_spawn_egg"
+          ]
+        }
+      }
+    }
+  }
+}

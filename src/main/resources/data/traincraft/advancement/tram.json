@@ -1,0 +1,30 @@
+{
+  "parent": "traincraft:electmotor",
+  "display": {
+    "icon": {
+      "id": "traincraft:locomotive_electric_tram_wood_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.traincraft.tram"
+    },
+    "description": {
+      "translate": "advancement.traincraft.tram.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:locomotive_electric_tram_wood_spawn_egg"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "traincraft:trainwb",
+  "display": {
+    "icon": {
+      "id": "traincraft:bogie_wood"
+    },
+    "title": {
+      "translate": "advancement.traincraft.woodenparts"
+    },
+    "description": {
+      "translate": "advancement.traincraft.woodenparts.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:bogie_wood",
+            "traincraft:cab_wood",
+            "traincraft:frame_wood",
+            "traincraft:seats"
+          ]
+        }
+      }
+    }
+  }
+}

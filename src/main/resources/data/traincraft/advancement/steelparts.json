@@ -1,0 +1,35 @@
+{
+  "parent": "traincraft:trainwb",
+  "display": {
+    "icon": {
+      "id": "traincraft:steel_bogie"
+    },
+    "title": {
+      "translate": "advancement.traincraft.steelparts"
+    },
+    "description": {
+      "translate": "advancement.traincraft.steelparts.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:boiler_steel",
+            "traincraft:steel_bogie",
+            "traincraft:steel_cabin",
+            "traincraft:steel_chimney",
+            "traincraft:steel_firebox",
+            "traincraft:steel_frame"
+          ]
+        }
+      }
+    }
+  }
+}

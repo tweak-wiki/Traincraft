@@ -1,0 +1,30 @@
+{
+  "parent": "traincraft:finecopperwire",
+  "display": {
+    "icon": {
+      "id": "traincraft:circuit"
+    },
+    "title": {
+      "translate": "advancement.traincraft.electroniccircuit"
+    },
+    "description": {
+      "translate": "advancement.traincraft.electroniccircuit.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:circuit"
+          ]
+        }
+      }
+    }
+  }
+}

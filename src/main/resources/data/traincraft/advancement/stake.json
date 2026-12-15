@@ -1,0 +1,30 @@
+{
+  "parent": "traincraft:steel",
+  "display": {
+    "icon": {
+      "id": "traincraft:wrench"
+    },
+    "title": {
+      "translate": "advancement.traincraft.stake"
+    },
+    "description": {
+      "translate": "advancement.traincraft.stake.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:wrench"
+          ]
+        }
+      }
+    }
+  }
+}

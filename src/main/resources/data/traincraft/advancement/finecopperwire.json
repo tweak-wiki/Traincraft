@@ -1,0 +1,30 @@
+{
+  "parent": "traincraft:plastic",
+  "display": {
+    "icon": {
+      "id": "traincraft:fine_copper_wire"
+    },
+    "title": {
+      "translate": "advancement.traincraft.finecopperwire"
+    },
+    "description": {
+      "translate": "advancement.traincraft.finecopperwire.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:fine_copper_wire"
+          ]
+        }
+      }
+    }
+  }
+}

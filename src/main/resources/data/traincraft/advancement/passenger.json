@@ -1,0 +1,37 @@
+{
+  "parent": "traincraft:assemblytable",
+  "display": {
+    "icon": {
+      "id": "traincraft:passenger_2_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.traincraft.passenger"
+    },
+    "description": {
+      "translate": "advancement.traincraft.passenger.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:cart_caboose_3_spawn_egg",
+            "traincraft:cart_caboose_spawn_egg",
+            "traincraft:passenger_1_class_db_spawn_egg",
+            "traincraft:passenger_2_class_db_spawn_egg",
+            "traincraft:passenger_2_spawn_egg",
+            "traincraft:passenger_5_spawn_egg",
+            "traincraft:passenger_7_spawn_egg",
+            "traincraft:passenger_car_1_spawn_egg"
+          ]
+        }
+      }
+    }
+  }
+}

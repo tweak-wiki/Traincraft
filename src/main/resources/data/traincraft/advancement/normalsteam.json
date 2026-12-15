@@ -1,0 +1,35 @@
+{
+  "parent": "traincraft:firebox",
+  "display": {
+    "icon": {
+      "id": "traincraft:locomotive_steam_4_4_0_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.traincraft.normalsteam"
+    },
+    "description": {
+      "translate": "advancement.traincraft.normalsteam.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:locomotive_steam_4_4_0_spawn_egg",
+            "traincraft:locomotive_steam_br_01_db_spawn_egg",
+            "traincraft:locomotive_steam_br_80_db_spawn_egg",
+            "traincraft:locomotive_steam_er_ussr_spawn_egg",
+            "traincraft:locomotive_steam_forney_red_spawn_egg",
+            "traincraft:locomotive_steam_mogul_blue_spawn_egg"
+          ]
+        }
+      }
+    }
+  }
+}

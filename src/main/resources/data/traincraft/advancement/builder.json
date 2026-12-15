@@ -1,0 +1,30 @@
+{
+  "parent": "traincraft:assemblytable",
+  "display": {
+    "icon": {
+      "id": "traincraft:cart_tracks_builder_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.traincraft.builder"
+    },
+    "description": {
+      "translate": "advancement.traincraft.builder.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:cart_tracks_builder_spawn_egg"
+          ]
+        }
+      }
+    }
+  }
+}

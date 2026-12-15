@@ -1,0 +1,30 @@
+{
+  "parent": "traincraft:distilationtower",
+  "display": {
+    "icon": {
+      "id": "traincraft:plastic"
+    },
+    "title": {
+      "translate": "advancement.traincraft.plastic"
+    },
+    "description": {
+      "translate": "advancement.traincraft.plastic.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:plastic"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "traincraft:overalls"
+    },
+    "title": {
+      "translate": "advancement.traincraft.engineer"
+    },
+    "description": {
+      "translate": "advancement.traincraft.engineer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png"
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:hat",
+            "traincraft:jacket",
+            "traincraft:overalls"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "traincraft:ironparts",
+  "display": {
+    "icon": {
+      "id": "traincraft:steel_firebox"
+    },
+    "title": {
+      "translate": "advancement.traincraft.firebox"
+    },
+    "description": {
+      "translate": "advancement.traincraft.firebox.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:firebox_iron",
+            "traincraft:steel_firebox"
+          ]
+        }
+      }
+    }
+  }
+}

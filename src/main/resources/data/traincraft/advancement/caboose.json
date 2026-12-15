@@ -1,0 +1,32 @@
+{
+  "parent": "traincraft:assemblytable",
+  "display": {
+    "icon": {
+      "id": "traincraft:cart_caboose_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.traincraft.caboose"
+    },
+    "description": {
+      "translate": "advancement.traincraft.caboose.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:cart_caboose_3_spawn_egg",
+            "traincraft:cart_caboose_spawn_egg",
+            "traincraft:cart_caboose_work_spawn_egg"
+          ]
+        }
+      }
+    }
+  }
+}

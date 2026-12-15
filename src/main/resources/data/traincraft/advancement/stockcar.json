@@ -1,0 +1,31 @@
+{
+  "parent": "traincraft:assemblytable",
+  "display": {
+    "icon": {
+      "id": "traincraft:cart_stock_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.traincraft.stockcar"
+    },
+    "description": {
+      "translate": "advancement.traincraft.stockcar.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:cart_stock_car_drwg_spawn_egg",
+            "traincraft:cart_stock_spawn_egg"
+          ]
+        }
+      }
+    }
+  }
+}

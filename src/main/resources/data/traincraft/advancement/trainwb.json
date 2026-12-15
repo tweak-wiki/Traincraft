@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "traincraft:train_workbench"
+    },
+    "title": {
+      "translate": "advancement.traincraft.trainwb"
+    },
+    "description": {
+      "translate": "advancement.traincraft.trainwb.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png"
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:train_workbench"
+          ]
+        }
+      }
+    }
+  }
+}

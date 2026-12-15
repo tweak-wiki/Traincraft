@@ -1,0 +1,30 @@
+{
+  "parent": "traincraft:assemblytable",
+  "display": {
+    "icon": {
+      "id": "traincraft:cart_juke_box_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.traincraft.jukebox"
+    },
+    "description": {
+      "translate": "advancement.traincraft.jukebox.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:cart_juke_box_spawn_egg"
+          ]
+        }
+      }
+    }
+  }
+}

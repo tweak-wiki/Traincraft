@@ -1,0 +1,48 @@
+{
+  "parent": "traincraft:assemblytable",
+  "display": {
+    "icon": {
+      "id": "traincraft:freight_cart_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.traincraft.freight"
+    },
+    "description": {
+      "translate": "advancement.traincraft.freight.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:freight_box_cart_us_spawn_egg",
+            "traincraft:freight_cart_2_spawn_egg",
+            "traincraft:freight_cart_small_spawn_egg",
+            "traincraft:freight_cart_spawn_egg",
+            "traincraft:freight_cart_us_spawn_egg",
+            "traincraft:freight_centerbeam_empty_spawn_egg",
+            "traincraft:freight_centerbeam_wood_1_spawn_egg",
+            "traincraft:freight_centerbeam_wood_2_spawn_egg",
+            "traincraft:freight_closed_spawn_egg",
+            "traincraft:freight_gondola_db_spawn_egg",
+            "traincraft:freight_grain_spawn_egg",
+            "traincraft:freight_hopper_us_spawn_egg",
+            "traincraft:freight_open_2_spawn_egg",
+            "traincraft:freight_open_wagon_spawn_egg",
+            "traincraft:freight_trailer_spawn_egg",
+            "traincraft:freight_wagen_db_spawn_egg",
+            "traincraft:freight_wellcar_spawn_egg",
+            "traincraft:freight_wood_2_spawn_egg",
+            "traincraft:freight_wood_spawn_egg"
+          ]
+        }
+      }
+    }
+  }
+}

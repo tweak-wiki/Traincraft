@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "traincraft:assembly_table_i"
+    },
+    "title": {
+      "translate": "advancement.traincraft.assemblytable"
+    },
+    "description": {
+      "translate": "advancement.traincraft.assemblytable.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png"
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:assembly_table_i",
+            "traincraft:assembly_table_ii",
+            "traincraft:assembly_table_iii"
+          ]
+        }
+      }
+    }
+  }
+}

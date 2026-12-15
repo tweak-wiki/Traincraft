@@ -1,0 +1,30 @@
+{
+  "parent": "traincraft:electroniccircuit",
+  "display": {
+    "icon": {
+      "id": "traincraft:generator"
+    },
+    "title": {
+      "translate": "advancement.traincraft.generator"
+    },
+    "description": {
+      "translate": "advancement.traincraft.generator.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:generator"
+          ]
+        }
+      }
+    }
+  }
+}

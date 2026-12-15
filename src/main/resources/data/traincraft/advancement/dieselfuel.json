@@ -1,0 +1,31 @@
+{
+  "parent": "traincraft:distilationtower",
+  "display": {
+    "icon": {
+      "id": "traincraft:canister"
+    },
+    "title": {
+      "translate": "advancement.traincraft.dieselfuel"
+    },
+    "description": {
+      "translate": "advancement.traincraft.dieselfuel.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:canister"
+          ]
+        },
+        "fluid": "traincraft:diesel"
+      }
+    }
+  }
+}

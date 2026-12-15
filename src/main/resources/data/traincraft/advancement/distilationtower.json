@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "traincraft:distillery"
+    },
+    "title": {
+      "translate": "advancement.traincraft.distilationtower"
+    },
+    "description": {
+      "translate": "advancement.traincraft.distilationtower.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png"
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:distillery"
+          ]
+        }
+      }
+    }
+  }
+}

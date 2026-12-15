@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "traincraft:open_hearth_furnace"
+    },
+    "title": {
+      "translate": "advancement.traincraft.openhearth"
+    },
+    "description": {
+      "translate": "advancement.traincraft.openhearth.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png"
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "traincraft:obtain",
+      "conditions": {
+        "item": {
+          "items": [
+            "traincraft:open_hearth_furnace"
+          ]
+        }
+      }
+    }
+  }
+}
