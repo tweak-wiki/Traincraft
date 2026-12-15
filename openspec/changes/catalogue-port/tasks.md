@@ -17,5 +17,5 @@ Blocked on `test-harness-foundation` task 17 (green baseline).
 - [x] 11. Bulk: tenders/freight/passenger, same
 - [x] 12. Guide book + README updated to final content/controls
 - [x] 13. Eyeball sign-off sweep: every stock row signed
-- [ ] 14. Acceptance: clean checkout `mise run check` green, manifest 100% mapped
+- [x] 14. Acceptance: clean checkout `mise run check` green, manifest 100% mapped
 - [ ] 15. Tag 5.0.0; draft CurseForge/Modrinth metadata
