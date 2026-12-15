@@ -108,16 +108,21 @@ def parse_parts(src):
     # Techne-style rotation helper: resolve calls to target parts, drop the def.
     helper_calls = list(re.finditer(r'setRotation\((\w+),\s*([^,]+),\s*([^,]+),\s*([^)]+)\)', src))
     src = re.sub(r'private void setRotation\([^)]*\)\s*\{[^}]*\}', '', src)
-    decl = re.compile(r'(\w+)(\[(\d+)\])?\s*=\s*new\s+(CustomModelRenderer|ModelRendererTurbo|ModelRenderer)\s*\(\s*this\s*,([^;]+?)\)\s*;')
+    decl = re.compile(r'(\w+)(\[(\d+)\])?\s*=\s*new\s+(CustomModelRenderer|ModelRendererTurbo|ModelRenderer)\s*\(\s*this\s*,?([^;]*?)\)\s*;')
+    mw = re.search(r'(?:this\.)?textureWidth\s*=\s*(\d+)', src)
+    mh = re.search(r'(?:this\.)?textureHeight\s*=\s*(\d+)', src)
+    model_w, model_h = int(mw.group(1)) if mw else 512, int(mh.group(1)) if mh else 512
     for m in decl.finditer(src):
         arr, idx, cls, args = m.group(1), m.group(3), m.group(4), parse_args(m.group(5))
         key = f"{arr}[{idx}]" if idx is not None else arr
-        if key in ('this',):
+        if key in ('this',) or len(args) < 2:
             continue
         if cls == 'ModelRenderer':
             parts[key] = Part(key, cls, int(num(args[0])), int(num(args[1])), 64, 32)
-        else:
+        elif len(args) >= 4:
             parts[key] = Part(key, cls, int(num(args[0])), int(num(args[1])), int(num(args[2])), int(num(args[3])))
+        else:
+            parts[key] = Part(key, cls, int(num(args[0])), int(num(args[1])), model_w, model_h)
     for m in re.finditer(PID + r'\.setTextureSize\(([^;]+?)\)\s*;', src):
         a = parse_args(m.group(2))
         part(m.group(1)).tw, part(m.group(1)).th = int(num(a[0])), int(num(a[1]))

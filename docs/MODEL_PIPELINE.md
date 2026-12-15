@@ -47,6 +47,14 @@ Why not the alternatives:
 - `cd151_rear_bogie.png` is referenced but exists nowhere (dangling in 1.7.10
   too); it is a copy of the front-truck art.
 - Bogies are baked into stock visuals; `EntityBogie` is not spawned per car.
+- 14 `models/` files were 1.12 geometry (BP4×2, DRWG stock car, Heavy steam,
+  IC4×3, Adler×3, rotary wheel, SD40, Er_Ussr/TenderHeavy tenders); swapped to
+  the 1.7.10 sources with 1.7.10 textures so UVs match.
+- BR185 has no 1.7.10 geometry (fvtm proxy, invisible there); uses the 1.12
+  `BR185_EngineModel` with 1.7.10 skins — recorded deviation, invisible
+  stock is not shippable.
+- IC4 DSB MG 1.7.10 geometry is unfinished (parts stacked 8 blocks tall);
+  uses the 1.12 model, verified coherent with 1.7.10 skins.
 - Some originals map panels to empty texture space (e.g. Heavy Steam);
   the converter reproduces those holes exactly (verified byte-identical
   textures) — 1.7.10 cutout-culled the same faces.
