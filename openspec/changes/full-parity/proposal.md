@@ -16,10 +16,13 @@ separate `legacy-additions` endpoint on top of parity.
    manifest → the parity row set
 3. Extend `docs/COMPLETION.md` with `release=parity` rows; same strict rule:
    every row links an automated test, renderer visuals eyeballed
-4. Port in dependency order: config → recipe book → functional
-   signal/switch-stand logic → overhead lines + wire-powered electric stock →
-   chunk loading/ATO/wireless completion → advancements → MTC → PDM →
-   zeppelins → rotative digger → sound reintroduction (real `.ogg`s)
+4. Port in dependency order: config → recipe book + admin book → functional
+   signal/switch-stand/lantern logic → tcRail switchable rail system (21 shapes)
+   + special tracks (energy/detector/boarding/speed/station) → overhead lines +
+   wire-powered electric stock → fuel-chain reorder (diesel-first) → chunk
+   loading/ATO/wireless/remote completion → vehicle menus + driver HUD →
+   advancements → MTC → PDM → zeppelins → rotative digger → village + retrogen
+   → sound reintroduction (real `.ogg`s)
 5. Full-completion acceptance: every manifest row (5.0.0 + parity) green,
    `mise run check` green on clean checkout, release tagged per VERSIONING.md
 

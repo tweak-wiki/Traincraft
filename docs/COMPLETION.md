@@ -281,3 +281,63 @@ test: AssetValidationTest#itemModelsExist
 - [x] `behavior:passenger-dismount` dismount frees the seat — test: PassengerGameTests#dismountFreesSeat
 - [x] `behavior:bogie-leash` flung bogie stays put — test: BogieGameTests#leashHolds
 - [x] `behavior:menu-null-safe` client menus build without a tile — test: MenuGameTests#nullTileSafe
+
+## Parity (release=parity) — 1.7.10 gaps from `docs/PARITY_INVENTORY.md`
+
+- [ ] `parity:block:tc_rail` switchable rail master — test: TcRailGameTests#placesStraight
+- [ ] `parity:block:tc_rail_gag` rail dummy block — test: TcRailGameTests#gagFollowsMaster
+- [ ] `parity:block:mtc_transmitter_speed` MTC speed transmitter — test: MtcGameTests#speedTransmits
+- [ ] `parity:block:mtc_transmitter_mtc` MTC status transmitter — test: MtcGameTests#statusTransmits
+- [ ] `parity:block:ato_stop_transmitter` ATO stop-point transmitter — test: MtcGameTests#atoStops
+- [ ] `parity:block:mtc_receiver` MTC status receiver — test: MtcGameTests#receiverReads
+- [ ] `parity:block:mtc_destination` destination receiver — test: MtcGameTests#destinationReads
+- [ ] `parity:block:pdm_radio` PDM instruction radio — test: PdmGameTests#dispatches
+- [ ] `parity:block:overhead_lines` catenary wire block — test: CatenaryGameTests#placesWire
+- [ ] `parity:item:recipe_book` recipe book item — test: RecipeBookGameTests#showsRecipe
+- [ ] `parity:item:admin_book` admin book + transport log — test: AdminGameTests#logsTransport
+- [ ] `parity:item:zeppelin` zeppelin item — test: ZeppelinGameTests#spawns
+- [ ] `parity:item:airship` airship item — test: ZeppelinGameTests#spawnsAirship
+- [ ] `parity:item:tc_rail_straights` small/medium/long straight + road crossings — test: TcRailGameTests#allStraightsPlace
+- [ ] `parity:item:tc_rail_turns` medium/large/very-large turns — test: TcRailGameTests#allTurnsPlace
+- [ ] `parity:item:tc_rail_switches` switches + two-ways crossing — test: TcRailGameTests#allSwitchesPlace
+- [ ] `parity:item:tc_rail_slopes` wood/gravel/ballast slopes ×3 sizes — test: TcRailGameTests#allSlopesPlace
+- [ ] `parity:item:composite_wrench` composite wrench — test: WrenchGameTests#compositeRotates
+- [ ] `parity:item:signal_item` placeable signal — test: SignalGameTests#placesFromItem
+- [ ] `parity:item:overhead_lines` catenary item — test: CatenaryGameTests#placesWire
+- [ ] `parity:item:rotative_digger` digger item — test: DiggerGameTests#spawns
+- [ ] `parity:item:remote_controller` remote throttle/brake — test: RemoteGameTests#throttles
+- [ ] `parity:item:water_tank_buckets` tender-filling buckets — test: WaterTankGameTests#fillsTender
+- [ ] `parity:entity:zeppelin_one_balloon` flyable airship — test: ZeppelinGameTests#flies
+- [ ] `parity:entity:zeppelin_two_balloons` heavy airship — test: ZeppelinGameTests#fliesHeavy
+- [ ] `parity:entity:rotative_digger` tunnel borer — test: DiggerGameTests#bores
+- [ ] `parity:behavior:config` 25 keys load with 1.7.10 defaults — test: ConfigGameTests#defaultsLoad
+- [ ] `parity:behavior:advancements` 37 advancements trigger — test: AdvancementGameTests#steelTriggers
+- [ ] `parity:behavior:audio` 34 events resolve to ogg + play — test: AudioGameTests#steamHornPlays
+- [ ] `parity:behavior:fuel_chain` distillery diesel-first, refined-from-diesel — test: DistilleryGameTests#dieselFirst
+- [ ] `parity:behavior:lantern_switch` lantern toggles — test: LanternGameTests#toggles
+- [ ] `parity:behavior:switch_throw` switch stand throws adjacent rail — test: SwitchGameTests#throwsRail
+- [ ] `parity:behavior:signal_scan` signal aspect follows track state — test: SignalGameTests#aspectChanges
+- [ ] `parity:behavior:windmill_sky` windmill needs sky (radius cfg) — test: EnergyGameTests#windmillNeedsSky
+- [ ] `parity:behavior:waterwheel_flow` water wheel needs flow — test: EnergyGameTests#wheelNeedsFlow
+- [ ] `parity:behavior:menu_loco` locomotive containers — test: VehicleMenuGameTests#locoMenu
+- [ ] `parity:behavior:menu_freight` freight/tender/liquid containers — test: VehicleMenuGameTests#freightMenu
+- [ ] `parity:behavior:menu_builder` builder + work-cart containers — test: VehicleMenuGameTests#builderMenu
+- [ ] `parity:behavior:menu_special` jukebox/zeppelin/digger/forney containers — test: VehicleMenuGameTests#specialMenu
+- [ ] `parity:behavior:hud_loco` driver speed/fuel overlay — test: HudGameTests#locoHudRenders
+- [ ] `parity:behavior:chunk_loading` activator keeps chunks loaded — test: ChunkGameTests#loadsChunks
+- [ ] `parity:behavior:remote_wireless` remote + transmitter throttle/brake — test: RemoteGameTests#wirelessBrakes
+- [ ] `parity:behavior:ato_card` ATO card stop programming — test: MtcGameTests#atoCardPrograms
+- [ ] `parity:behavior:mtc_speed` MTC speed limits enforced on trains — test: MtcGameTests#speedEnforced
+- [ ] `parity:behavior:pdm_display` PDM destination dispatch — test: PdmGameTests#destinationShows
+- [ ] `parity:behavior:catenary_power` electrics draw from wire, pantograph-gated — test: CatenaryGameTests#powersLoco
+- [ ] `parity:behavior:track_energy` energy track powers electrics — test: TrackGameTests#energyPowers
+- [ ] `parity:behavior:track_detector` detector tracks sense stock class — test: TrackGameTests#detectorSenses
+- [ ] `parity:behavior:track_boarding` boarding/disembark tracks — test: TrackGameTests#boardsMobs
+- [ ] `parity:behavior:track_speed` speed-controller + station + holding + coupler tracks — test: TrackGameTests#controlsSpeed
+- [ ] `parity:behavior:jukebox_stream` jukebox cart streams URL — test: JukeboxGameTests#streamsUrl
+- [ ] `parity:behavior:village_station` village train station + villager — test: WorldgenGameTests#stationGenerates
+- [ ] `parity:behavior:retrogen` retrogen for pre-existing chunks — test: WorldgenGameTests#retrogenerates
+- [ ] `parity:behavior:removal_notices` OP removal broadcast — test: AdminGameTests#broadcastsRemoval
+- [ ] `parity:behavior:real_speed` km/h display mode — test: ConfigGameTests#realSpeedDisplays
+- [ ] `parity:behavior:modpack_recipes` harder recipe set behind flag — test: ConfigGameTests#modpackDisablesEasy
+- [ ] `parity:behavior:family_toggles` ENABLE_* gates registration — test: ConfigGameTests#familyToggleGates

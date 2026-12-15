@@ -2,23 +2,29 @@
 
 Blocked on `catalogue-port` task 14 (5.0.0 accepted).
 
-- [ ] 1. Pin original source + exact version → `docs/PARITY_SOURCE.md`
-- [ ] 2. Enumerate original content from source → `docs/PARITY_INVENTORY.md`
-- [ ] 3. Diff vs 5.0.0 manifest → parity row set; extend `docs/COMPLETION.md`
+- [x] 1. Pin original source + exact version → `docs/PARITY_SOURCE.md`
+- [x] 2. Enumerate original content from source → `docs/PARITY_INVENTORY.md`
+- [x] 3. Diff vs 5.0.0 manifest → parity row set; extend `docs/COMPLETION.md`
   with `release=parity` rows (each deviation from exactness recorded + reasoned)
 - [ ] 4. Config system (modern equivalent of original config)
-- [ ] 5. Recipe book item, full behavior + tests
-- [ ] 6. Functional signal/switch-stand train logic + tests
-- [ ] 7. Overhead catenary lines; electric stock wire-powered (replacing the
+- [ ] 5. Recipe book + admin book items, full behavior + tests
+- [ ] 6. Functional signal/switch-stand/lantern train logic + tests
+- [ ] 7. tcRail switchable rail system (21 shapes) + special tracks
+  (energy/detector/boarding/speed/station/holding/coupler) + tests
+- [ ] 8. Overhead catenary lines; electric stock wire-powered (replacing the
   5.0.0 internal-storage interim) + tests
-- [ ] 8. Chunk loading / ATO / wireless full behavior + tests
-- [ ] 9. Advancements mirroring original achievements + tests
-- [ ] 10. Spike: MTC networking on 1.21 APIs → task breakdown → implement + tests
-- [ ] 11. PDM (Passenger Display Module) + tests
-- [ ] 12. Spike: zeppelins → task breakdown → implement + tests
-- [ ] 13. Rotative digger + tests
-- [ ] 14. Sound reintroduction: real `.ogg`s, `sounds.json`, registry,
+- [ ] 9. Fuel-chain reorder: distillery diesel-first, refined-from-diesel + tests
+- [ ] 10. Chunk loading / ATO / wireless / remote full behavior + tests
+- [ ] 11. Vehicle menus (loco/freight/tender/liquid/builder/jukebox/special) +
+  driver HUD overlay + tests
+- [ ] 12. Advancements mirroring original achievements + tests
+- [ ] 13. Spike: MTC networking on 1.21 APIs → task breakdown → implement + tests
+- [ ] 14. PDM (Passenger Display Module) + tests
+- [ ] 15. Spike: zeppelins → task breakdown → implement + tests
+- [ ] 16. Rotative digger + tests
+- [ ] 17. Village train station + villager + retrogen + tests
+- [ ] 18. Sound reintroduction: real `.ogg`s, `sounds.json`, registry,
   dispatch; Layer 0 asserts every event resolves to a file
-- [ ] 15. Eyeball sweep for all parity visuals
-- [ ] 16. Acceptance: full manifest (5.0.0 + parity) green, clean-checkout
+- [ ] 19. Eyeball sweep for all parity visuals
+- [ ] 20. Acceptance: full manifest (5.0.0 + parity) green, clean-checkout
   `mise run check` green → tag fully-complete release

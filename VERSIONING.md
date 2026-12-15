@@ -7,8 +7,8 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 | Version | Minecraft | NeoForge | Status | Notes |
 |---------|-----------|----------|--------|-------|
-| 4.4.1 | 1.7.10 | Forge | Legacy | Last 1.7.10 release — parity target |
-| 4.4.1_022 | 1.12.2 | Forge | Legacy | Incomplete — unique additions are the `extended` endpoint |
+| 4.4.1_022 | 1.7.10 | Forge | Legacy | Branch `1.7` @ `5ad5b98` — parity target (see `docs/PARITY_SOURCE.md`) |
+| 4.4.1_022 | 1.12.2 | Forge | Legacy | Incomplete rewrite — unique additions are the `extended` endpoint |
 | **5.0.0** | **1.21.1** | **21.1.2** | **Stable** | Full 1.7.10 stock catalogue on NeoForge |
 
 ## Release Plan (see `openspec/`)

@@ -246,7 +246,7 @@ public class AssetValidationTest {
 
     @Test
     void manifestMapped() throws IOException {
-        Pattern row = Pattern.compile("`(block|item|entity|fluid|behavior):[^`]+`");
+        Pattern row = Pattern.compile("`(block|item|entity|fluid|behavior|parity):[^`]+`");
         List<String> unmapped = new ArrayList<>();
         for (String line : Files.readAllLines(ROOT.resolve("docs/COMPLETION.md"))) {
             if (row.matcher(line).find() && !line.contains("test:")) {
