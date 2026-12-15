@@ -553,5 +553,7 @@
   "advancement.traincraft.distilationtower.desc": "Refining!",
   "item.traincraft.recipe_book": "Traincraft guide",
   "item.traincraft.admin_book": "Traincraft Admin Book",
-  "screen.traincraft.recipe_book": "Traincraft Recipes"
+  "screen.traincraft.recipe_book": "Traincraft Recipes",
+  "screen.traincraft.lantern": "Signal Lamp",
+  "screen.traincraft.lantern.color": "Color (hex)"
 }
