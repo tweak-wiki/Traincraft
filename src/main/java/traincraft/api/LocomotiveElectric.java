@@ -110,6 +110,11 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
     }
 
     @Override
+    public boolean isMtcCapable() {
+        return true;
+    }
+
+    @Override
     protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
         openStockMenu(player, traincraft.network.TCMenus.LOCO_MENU.get(),
                 (type, id, inv, stock) -> new traincraft.gui.ContainerLocoMenu(

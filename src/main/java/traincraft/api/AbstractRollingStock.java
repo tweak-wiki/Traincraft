@@ -38,6 +38,25 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
 
     private static final EntityDataAccessor<Integer> DATA_SKIN_ID = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_RESTRICTION = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_MTC_STATUS = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_MTC_TYPE = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_SPEED_LIMIT = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_NEXT_SPEED = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_ATO_STATUS = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_MTC_OVERRIDE = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_OVER_OVERRIDE = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<String> DATA_DESTINATION = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> DATA_TRAIN_LEVEL = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> DATA_TRAIN_ID = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Float> DATA_STOP_X = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_STOP_Y = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_STOP_Z = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_STATION_X = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_STATION_Y = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_STATION_Z = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_CHANGE_X = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_CHANGE_Y = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_CHANGE_Z = SynchedEntityData.defineId(AbstractRollingStock.class, EntityDataSerializers.FLOAT);
 
     @Nullable
     private UUID owner;
@@ -60,6 +79,14 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     private int soundPosition = 0;
     private final List<Vec3> axes = new ArrayList<>();
     private final List<PassengerSeat> seats = new ArrayList<>();
+    // MTC server-only state (never synced; HUD reads the synced items above).
+    private String serverUUID = "";
+    private String currentSignalBlock = "";
+    private boolean enforceSpeedLimits = false;
+    private boolean parkingBrake = false;
+    private boolean stationStop = false;
+    private boolean overspeedBraking = false;
+    private int overspeedTicks = 0;
 
     protected AbstractRollingStock(EntityType<?> type, Level level) {
         super(type, level);
@@ -70,6 +97,25 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         super.defineSynchedData(builder);
         builder.define(DATA_SKIN_ID, 0);
         builder.define(DATA_RESTRICTION, 0);
+        builder.define(DATA_MTC_STATUS, 0);
+        builder.define(DATA_MTC_TYPE, 0);
+        builder.define(DATA_SPEED_LIMIT, 0);
+        builder.define(DATA_NEXT_SPEED, 0);
+        builder.define(DATA_ATO_STATUS, 0);
+        builder.define(DATA_MTC_OVERRIDE, false);
+        builder.define(DATA_OVER_OVERRIDE, false);
+        builder.define(DATA_DESTINATION, "");
+        builder.define(DATA_TRAIN_LEVEL, "0");
+        builder.define(DATA_TRAIN_ID, "");
+        builder.define(DATA_STOP_X, 0f);
+        builder.define(DATA_STOP_Y, 0f);
+        builder.define(DATA_STOP_Z, 0f);
+        builder.define(DATA_STATION_X, 0f);
+        builder.define(DATA_STATION_Y, 0f);
+        builder.define(DATA_STATION_Z, 0f);
+        builder.define(DATA_CHANGE_X, 0f);
+        builder.define(DATA_CHANGE_Y, 0f);
+        builder.define(DATA_CHANGE_Z, 0f);
     }
 
     /**
@@ -211,6 +257,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         resolvePendingLinks();
         applyCouplingPhysics();
         tickSounds();
+        tickMtc();
     }
 
     /** Fuel gate for run/idle sounds; locomotives override. */
@@ -441,6 +488,23 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         this.travelDistance = nbt.getDouble("travel_distance");
         this.atoInstalled = nbt.getBoolean("atoInstalled");
         this.wmtcInstalled = nbt.getBoolean("wmtcInstalled");
+        setMtcStatus(nbt.getInt("mtcStatus"));
+        setMtcType(nbt.getInt("mtcType"));
+        setSpeedLimit(nbt.getInt("speedLimit"));
+        setNextSpeedLimit(nbt.getInt("nextSpeedLimit"));
+        setAtoStatus(nbt.getInt("atoStatus"));
+        setMtcOverride(nbt.getBoolean("mtcOverride"));
+        setOverspeedOverride(nbt.getBoolean("overOverride"));
+        if (nbt.contains("destination", 8)) setDestination(nbt.getString("destination"));
+        if (nbt.contains("trainLevel", 8)) setTrainLevel(nbt.getString("trainLevel"));
+        if (nbt.contains("trainID", 8)) setTrainID(nbt.getString("trainID"));
+        setStopPoint(nbt.getDouble("stopX"), nbt.getDouble("stopY"), nbt.getDouble("stopZ"));
+        setStationStop(nbt.getDouble("stationX"), nbt.getDouble("stationY"), nbt.getDouble("stationZ"));
+        setSpeedChange(nbt.getDouble("changeX"), nbt.getDouble("changeY"), nbt.getDouble("changeZ"));
+        if (nbt.contains("serverUUID", 8)) this.serverUUID = nbt.getString("serverUUID");
+        if (nbt.contains("signalBlock", 8)) this.currentSignalBlock = nbt.getString("signalBlock");
+        this.enforceSpeedLimits = nbt.getBoolean("enforceSpeedLimits");
+        this.parkingBrake = nbt.getBoolean("parkingBrake");
 
         IItemHandler inventory = getInventory(null);
         if (inventory instanceof INBTSerializable<?> serializable) {
@@ -469,6 +533,29 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         nbt.putDouble("travel_distance", this.travelDistance);
         nbt.putBoolean("atoInstalled", this.atoInstalled);
         nbt.putBoolean("wmtcInstalled", this.wmtcInstalled);
+        nbt.putInt("mtcStatus", getMtcStatus());
+        nbt.putInt("mtcType", getMtcType());
+        nbt.putInt("speedLimit", getSpeedLimit());
+        nbt.putInt("nextSpeedLimit", getNextSpeedLimit());
+        nbt.putInt("atoStatus", getAtoStatus());
+        nbt.putBoolean("mtcOverride", isMtcOverride());
+        nbt.putBoolean("overOverride", isOverspeedOverride());
+        nbt.putString("destination", getDestination());
+        nbt.putString("trainLevel", getTrainLevel());
+        nbt.putString("trainID", getTrainID());
+        nbt.putDouble("stopX", getStopX());
+        nbt.putDouble("stopY", getStopY());
+        nbt.putDouble("stopZ", getStopZ());
+        nbt.putDouble("stationX", getStationX());
+        nbt.putDouble("stationY", getStationY());
+        nbt.putDouble("stationZ", getStationZ());
+        nbt.putDouble("changeX", getChangeX());
+        nbt.putDouble("changeY", getChangeY());
+        nbt.putDouble("changeZ", getChangeZ());
+        nbt.putString("serverUUID", this.serverUUID);
+        nbt.putString("signalBlock", this.currentSignalBlock);
+        nbt.putBoolean("enforceSpeedLimits", this.enforceSpeedLimits);
+        nbt.putBoolean("parkingBrake", this.parkingBrake);
 
         IItemHandler inventory = getInventory(null);
         if (inventory instanceof INBTSerializable<?> serializable) {
@@ -649,6 +736,189 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     public boolean trainIsATOSupported() {
         return this.atoInstalled || ATO_BUILTIN.contains(entityId());
     }
+
+    /** Only locomotives run MTC/ATO; wagons carry the fields inertly. */
+    public boolean isMtcCapable() {
+        return false;
+    }
+
+    public int getMtcStatus() {
+        return this.entityData.get(DATA_MTC_STATUS);
+    }
+
+    public void setMtcStatus(int status) {
+        this.entityData.set(DATA_MTC_STATUS, status);
+    }
+
+    public int getMtcType() {
+        return this.entityData.get(DATA_MTC_TYPE);
+    }
+
+    public void setMtcType(int type) {
+        this.entityData.set(DATA_MTC_TYPE, type);
+    }
+
+    /** Speed limit in km/h, 0 = none. */
+    public int getSpeedLimit() {
+        return this.entityData.get(DATA_SPEED_LIMIT);
+    }
+
+    public void setSpeedLimit(int limit) {
+        this.entityData.set(DATA_SPEED_LIMIT, Math.max(0, limit));
+    }
+
+    public int getNextSpeedLimit() {
+        return this.entityData.get(DATA_NEXT_SPEED);
+    }
+
+    public void setNextSpeedLimit(int limit) {
+        this.entityData.set(DATA_NEXT_SPEED, Math.max(0, limit));
+    }
+
+    public int getAtoStatus() {
+        return this.entityData.get(DATA_ATO_STATUS);
+    }
+
+    public void setAtoStatus(int status) {
+        this.entityData.set(DATA_ATO_STATUS, status);
+    }
+
+    public boolean isMtcOverride() {
+        return this.entityData.get(DATA_MTC_OVERRIDE);
+    }
+
+    public void setMtcOverride(boolean override) {
+        this.entityData.set(DATA_MTC_OVERRIDE, override);
+    }
+
+    public boolean isOverspeedOverride() {
+        return this.entityData.get(DATA_OVER_OVERRIDE);
+    }
+
+    public void setOverspeedOverride(boolean override) {
+        this.entityData.set(DATA_OVER_OVERRIDE, override);
+    }
+
+    public String getDestination() {
+        return this.entityData.get(DATA_DESTINATION);
+    }
+
+    public void setDestination(String destination) {
+        this.entityData.set(DATA_DESTINATION, destination == null ? "" : destination);
+    }
+
+    public String getTrainLevel() {
+        return this.entityData.get(DATA_TRAIN_LEVEL);
+    }
+
+    public void setTrainLevel(String level) {
+        this.entityData.set(DATA_TRAIN_LEVEL, level == null ? "0" : level);
+    }
+
+    public String getTrainID() {
+        return this.entityData.get(DATA_TRAIN_ID);
+    }
+
+    public void setTrainID(String id) {
+        this.entityData.set(DATA_TRAIN_ID, id == null ? "" : id);
+    }
+
+    public double getStopX() {
+        return this.entityData.get(DATA_STOP_X);
+    }
+
+    public double getStopY() {
+        return this.entityData.get(DATA_STOP_Y);
+    }
+
+    public double getStopZ() {
+        return this.entityData.get(DATA_STOP_Z);
+    }
+
+    public void setStopPoint(double x, double y, double z) {
+        this.entityData.set(DATA_STOP_X, (float) x);
+        this.entityData.set(DATA_STOP_Y, (float) y);
+        this.entityData.set(DATA_STOP_Z, (float) z);
+    }
+
+    public boolean hasStopPoint() {
+        return getStopX() != 0.0;
+    }
+
+    public double getStationX() {
+        return this.entityData.get(DATA_STATION_X);
+    }
+
+    public double getStationY() {
+        return this.entityData.get(DATA_STATION_Y);
+    }
+
+    public double getStationZ() {
+        return this.entityData.get(DATA_STATION_Z);
+    }
+
+    public void setStationStop(double x, double y, double z) {
+        this.entityData.set(DATA_STATION_X, (float) x);
+        this.entityData.set(DATA_STATION_Y, (float) y);
+        this.entityData.set(DATA_STATION_Z, (float) z);
+        this.stationStop = false;
+    }
+
+    public boolean hasStationStop() {
+        return getStationX() != 0.0;
+    }
+
+    public double getChangeX() {
+        return this.entityData.get(DATA_CHANGE_X);
+    }
+
+    public double getChangeY() {
+        return this.entityData.get(DATA_CHANGE_Y);
+    }
+
+    public double getChangeZ() {
+        return this.entityData.get(DATA_CHANGE_Z);
+    }
+
+    public void setSpeedChange(double x, double y, double z) {
+        this.entityData.set(DATA_CHANGE_X, (float) x);
+        this.entityData.set(DATA_CHANGE_Y, (float) y);
+        this.entityData.set(DATA_CHANGE_Z, (float) z);
+    }
+
+    public boolean hasSpeedChange() {
+        return getChangeX() != 0.0;
+    }
+
+    public String getServerUUID() {
+        return this.serverUUID;
+    }
+
+    public String getSignalBlock() {
+        return this.currentSignalBlock;
+    }
+
+    public void setSignalBlock(String block) {
+        this.currentSignalBlock = block == null ? "" : block;
+    }
+
+    public boolean enforcesSpeedLimits() {
+        return this.enforceSpeedLimits;
+    }
+
+    public void setEnforceSpeedLimits(boolean enforce) {
+        this.enforceSpeedLimits = enforce;
+    }
+
+    public boolean isParkingBrake() {
+        return this.parkingBrake;
+    }
+
+    /** Current speed in km/h, derived from motion (upstream DataWatcher 25). */
+    public double getSpeedKmh() {
+        return this.getDeltaMovement().horizontalDistance() * 20.0 * 3.6;
+    }
+
     private String entityId() {
         return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType())
                 .getPath();
@@ -656,7 +926,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
 
     /**
      * Driver key pressed while riding (1.7.10 codes): 7 = vehicle GUI (R),
-     * 8 = horn (H), 9 = work GUI (F). Subclasses open their own menus.
+     * 8 = horn (H), 9 = work GUI (F), 16 = ATO toggle (O), 17 = MTC override
+     * (T), 18 = overspeed override (L). Subclasses open their own menus.
      */
     public void pressKey(int key, net.minecraft.server.level.ServerPlayer player) {
         if (key == 8) {
@@ -665,9 +936,364 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
             openVehicleMenu(player);
         } else if (key == 9) {
             openWorkMenu(player);
+        } else if (key == 16) {
+            toggleAto(player);
+        } else if (key == 17) {
+            toggleMtcOverride(player);
+        } else if (key == 18) {
+            toggleOverspeedOverride(player);
         }
     }
 
+    private void toggleAto(net.minecraft.server.level.ServerPlayer player) {
+        if (!isMtcCapable()) {
+            return;
+        }
+        if (getMtcStatus() != 0 && getMtcType() == 2 && trainIsATOSupported()) {
+            setAtoStatus(getAtoStatus() == 1 ? 0 : 1);
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    getAtoStatus() == 1 ? "ATO on" : "ATO off"), true);
+        } else {
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "ATO unavailable (needs W-MTC + ATO card)"), true);
+        }
+    }
+
+    private void toggleMtcOverride(net.minecraft.server.level.ServerPlayer player) {
+        if (!isMtcCapable()) {
+            return;
+        }
+        boolean on = !isMtcOverride();
+        setMtcOverride(on);
+        if (on) {
+            setMtcStatus(0);
+            setSpeedLimit(0);
+            setNextSpeedLimit(0);
+            setStopPoint(0, 0, 0);
+            setStationStop(0, 0, 0);
+            setSpeedChange(0, 0, 0);
+            setTrainLevel("0");
+            disconnectMtc();
+        }
+        player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                on ? "MTC override on" : "MTC override off"), true);
+    }
+
+    private void toggleOverspeedOverride(net.minecraft.server.level.ServerPlayer player) {
+        if (!isMtcCapable() || getMtcStatus() == 0) {
+            return;
+        }
+        setOverspeedOverride(!isOverspeedOverride());
+        player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                isOverspeedOverride() ? "Overspeed override on" : "Overspeed override off"), true);
+    }
+
+    /** W-MTC server link attempt; delivery rides the heartbeat. */
+    public void attemptConnection(String uuid) {
+        this.serverUUID = uuid == null ? "" : uuid;
+    }
+
+    public void disconnectMtc() {
+        this.serverUUID = "";
+        setMtcStatus(0);
+    }
+
+    public boolean isMtcConnected() {
+        return !this.serverUUID.isEmpty() && traincraft.tile.TilePDMInstructionRadio
+                .lookup(this.level(), this.serverUUID) != null;
+    }
+
+    /**
+     * MTC/ATO enforcement, ported from {@code Locomotive.onUpdate}: overspeed
+     * alarm + auto-brake, speed→distance braking, ATO auto-drive with stop
+     * braking. Runs for ridden and unridden locomotives alike.
+     */
+    protected void tickMtc() {
+        if (!isMtcCapable() || this.level().isClientSide) {
+            return;
+        }
+        if (getMtcType() == 2 && !this.serverUUID.isEmpty() && !trainIsWMTCSupported()) {
+            disconnectMtc();
+        }
+        if (getMtcType() == 2 && trainIsWMTCSupported() && !this.serverUUID.isEmpty()
+                && this.tickCount % 20 == 0) {
+            sendHeartbeat("update");
+        }
+        LivingEntity controller = getControllingPassenger();
+        if (controller != null && controller.zza != 0f) {
+            this.parkingBrake = false;
+        }
+        if (this.parkingBrake) {
+            Vec3 motion = getDeltaMovement();
+            setDeltaMovement(0, motion.y, 0);
+            return;
+        }
+        double kmh = getSpeedKmh();
+        int limit = getSpeedLimit();
+        boolean overspeed = limit > 0 && kmh > limit && this.enforceSpeedLimits && !isMtcOverride();
+        if (overspeed) {
+            this.overspeedTicks++;
+            if (this.overspeedTicks % 40 == 0) {
+                playMtcSound(traincraft.sound.TCSounds.MTC_OVERSPEED.get());
+            }
+            if (getAtoStatus() == 1 && trainIsATOSupported()) {
+                mtcBrake(limit);
+            } else if (!isOverspeedOverride() && this.overspeedTicks > 120) {
+                this.overspeedBraking = true;
+            }
+        } else {
+            this.overspeedTicks = 0;
+        }
+        if (this.overspeedBraking) {
+            if (!overspeed) {
+                this.overspeedBraking = false;
+            } else if (getAtoStatus() != 1) {
+                mtcBrake(limit);
+            }
+        }
+        double distStop = hasStopPoint() ? distanceTo(getStopX(), getStopY(), getStopZ()) : -1;
+        double distStation = hasStationStop() ? distanceTo(getStationX(), getStationY(), getStationZ()) : -1;
+        double distChange = hasSpeedChange() ? distanceTo(getChangeX(), getChangeY(), getChangeZ()) : -1;
+        if (hasSpeedChange()) {
+            if (distChange <= 6) {
+                setSpeedLimit(getNextSpeedLimit());
+                setSpeedChange(0, 0, 0);
+            } else if (distChange < limit && !(distChange < getNextSpeedLimit())) {
+                setSpeedLimit((int) Math.round(distChange));
+            }
+        }
+        double stopFloor = getMtcType() == 2 ? 15 : 40;
+        if (hasStopPoint() && distStop >= stopFloor && distStop < limit) {
+            setSpeedLimit((int) Math.round(distStop));
+        }
+        if (getAtoStatus() == 1 && trainIsATOSupported() && !isMtcOverride()) {
+            driveAto(kmh, distStop, distStation, distChange);
+        }
+    }
+
+    private void driveAto(double kmh, double distStop, double distStation, double distChange) {
+        this.parkingBrake = false;
+        boolean nearStop = hasStopPoint() && distStop < kmh;
+        boolean nearStation = hasStationStop() && distStation < kmh;
+        boolean nearChange = hasSpeedChange() && distChange < kmh;
+        if (!nearStop && !nearStation && !nearChange && getSpeedLimit() > 0) {
+            mtcAccel(getSpeedLimit());
+        }
+        if (nearStop) {
+            mtcStop(distStop, kmh);
+        }
+        if (nearStation) {
+            mtcStop(distStation, kmh);
+        }
+        if (nearChange) {
+            mtcBrake(getNextSpeedLimit());
+        }
+        if (hasStopPoint() && distStop < 2
+                || hasStationStop() && distStation < 2 && !this.stationStop) {
+            Vec3 motion = getDeltaMovement();
+            setDeltaMovement(0, motion.y, 0);
+            this.parkingBrake = true;
+            setStopPoint(0, 0, 0);
+            setStationStop(0, 0, 0);
+            setAtoStatus(0);
+            this.stationStop = true;
+            sendHeartbeat("stationstopcomplete");
+        }
+    }
+
+    private double distanceTo(double x, double y, double z) {
+        double dx = x - getX();
+        double dy = y - getY();
+        double dz = z - getZ();
+        return Math.sqrt(dx * dx + dy * dy + dz * dz);
+    }
+
+    /** Accelerate along the heading toward a km/h target (upstream accel). */
+    private void mtcAccel(int targetKmh) {
+        double target = targetKmh / 72.0;
+        Vec3 motion = getDeltaMovement();
+        double speed = motion.horizontalDistance();
+        if (speed >= target) {
+            return;
+        }
+        double step = getAcceleration() / 400.0;
+        double next = Math.min(speed + step, target);
+        Vec3 heading = speed > 0.001 ? new Vec3(motion.x / speed, 0, motion.z / speed)
+                : new Vec3(-Math.sin(Math.toRadians(getYRot())), 0, Math.cos(Math.toRadians(getYRot())));
+        setDeltaMovement(heading.x * next, motion.y, heading.z * next);
+    }
+
+    /** Brake toward a km/h target (upstream slow). */
+    private void mtcBrake(int targetKmh) {
+        double target = Math.max(0, targetKmh) / 72.0;
+        Vec3 motion = getDeltaMovement();
+        double speed = motion.horizontalDistance();
+        if (speed <= target) {
+            return;
+        }
+        double step = getBreakPower() / 400.0;
+        double next = Math.max(speed - step, target);
+        double factor = speed > 0.001 ? next / speed : 0;
+        setDeltaMovement(motion.x * factor, motion.y, motion.z * factor);
+    }
+
+    /** Proportional stop braking (upstream stop). */
+    private void mtcStop(double distance, double kmh) {
+        double factor = Math.min(1.0, Math.max(0.0, distance / Math.max(kmh, 1.0)));
+        Vec3 motion = getDeltaMovement();
+        setDeltaMovement(motion.x * factor, motion.y, motion.z * factor);
+    }
+
+    /** MTC alarm at the train's position (upstream: rider-only packet). */
+    private void playMtcSound(net.minecraft.sounds.SoundEvent event) {
+        this.level().playSound(null, this.blockPosition(), event,
+                net.minecraft.sounds.SoundSource.NEUTRAL, 1.0f, 1.0f);
+    }
+
+    /** Speed-transmitter chime for the driver. */
+    public void mtcNotifySpeedChange() {
+        playMtcSound(traincraft.sound.TCSounds.MTC_SPEEDCHANGE.get());
+    }
+
+    /** W-MTC heartbeat to the linked radio (upstream sends PDM every 20t). */
+    private void sendHeartbeat(String funct) {
+        if (this.level().isClientSide || this.serverUUID.isEmpty()) {
+            return;
+        }
+        traincraft.tile.TilePDMInstructionRadio radio =
+                traincraft.tile.TilePDMInstructionRadio.lookup(this.level(), this.serverUUID);
+        if (radio == null) {
+            return;
+        }
+        com.google.gson.JsonObject payload = new com.google.gson.JsonObject();
+        payload.addProperty("funct", funct);
+        payload.addProperty("signalBlock", this.currentSignalBlock);
+        payload.addProperty("trainLevel", getTrainLevel());
+        payload.addProperty("trainName", getDisplayName().getString());
+        payload.addProperty("destination", getDestination());
+        payload.addProperty("x", getX());
+        payload.addProperty("y", getY());
+        payload.addProperty("z", getZ());
+        payload.addProperty("currentSpeed", getSpeedKmh());
+        payload.addProperty("speedOverrideActivated", isOverspeedOverride());
+        String id = getTrainID().isEmpty() ? getUUID().toString() : getTrainID();
+        radio.onTrainMessage(id, payload.toString());
+    }
+
+    /**
+     * Inbound PDM dispatch from a radio (upstream {@code receiveMessage}).
+     * Functs: destination, message, startrun, response, startlevel2,
+     * switchover. Unknown functs are ignored.
+     */
+    public void receivePdm(String fromUuid, String json) {
+        if (this.level().isClientSide) {
+            return;
+        }
+        com.google.gson.JsonObject root;
+        try {
+            root = com.google.gson.JsonParser.parseString(json).getAsJsonObject();
+        } catch (RuntimeException e) {
+            return;
+        }
+        if (!root.has("funct")) {
+            return;
+        }
+        String funct = root.get("funct").getAsString();
+        switch (funct) {
+            case "destination" -> {
+                if (root.has("destination")) {
+                    setDestination(root.get("destination").getAsString());
+                }
+            }
+            case "message" -> {
+                if (root.has("message")) {
+                    String text = "Message from W-MTC Server: " + root.get("message").getAsString();
+                    for (net.minecraft.world.entity.Entity passenger : getPassengers()) {
+                        if (passenger instanceof net.minecraft.server.level.ServerPlayer player) {
+                            player.displayClientMessage(
+                                    net.minecraft.network.chat.Component.literal(text), false);
+                        }
+                    }
+                }
+            }
+            case "startrun" -> {
+                tellRiders("W-MTC: starting run");
+                if (trainIsATOSupported()) {
+                    setAtoStatus(1);
+                }
+            }
+            case "response" -> {
+                if (root.has("destination")) setDestination(root.get("destination").getAsString());
+                if (root.has("speedLimit")) setSpeedLimit(root.get("speedLimit").getAsInt());
+                if (root.has("nextSpeedLimit")) setNextSpeedLimit(root.get("nextSpeedLimit").getAsInt());
+                if (root.has("changeX")) {
+                    setSpeedChange(root.get("changeX").getAsDouble(),
+                            root.get("changeY").getAsDouble(), root.get("changeZ").getAsDouble());
+                }
+                if (root.has("endX")) {
+                    setStopPoint(root.get("endX").getAsDouble(),
+                            root.get("endY").getAsDouble(), root.get("endZ").getAsDouble());
+                }
+                if (root.has("stationX")) {
+                    setStationStop(root.get("stationX").getAsDouble(),
+                            root.get("stationY").getAsDouble(), root.get("stationZ").getAsDouble());
+                }
+                if (root.has("atoStatus")) setAtoStatus(root.get("atoStatus").getAsInt());
+                if (root.has("enforceSpeedLimits")) {
+                    setEnforceSpeedLimits(root.get("enforceSpeedLimits").getAsBoolean());
+                }
+            }
+            case "startlevel2" -> {
+                this.serverUUID = fromUuid == null ? "" : fromUuid;
+                setMtcType(2);
+                if (root.has("mtcStatus")) setMtcStatus(root.get("mtcStatus").getAsInt());
+                if (root.has("speedLimit")) setSpeedLimit(root.get("speedLimit").getAsInt());
+                if (root.has("nextSpeedLimit")) {
+                    setNextSpeedLimit(root.get("nextSpeedLimit").getAsInt());
+                }
+                if (root.has("changeX")) {
+                    setSpeedChange(root.get("changeX").getAsDouble(),
+                            root.get("changeY").getAsDouble(), root.get("changeZ").getAsDouble());
+                }
+                playMtcSound(traincraft.sound.TCSounds.MTC_SPEEDCHANGE.get());
+            }
+            case "switchover" -> switchoverToTram(fromUuid);
+            default -> {
+            }
+        }
+    }
+
+    /** Yield control to a coupled Tram NY (upstream W-MTC cab switch). */
+    private void switchoverToTram(String fromUuid) {
+        AbstractRollingStock<?> tram = null;
+        if (this.next != null && "locomotive_electric_tram_ny".equals(
+                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(
+                        this.next.getType()).getPath())) {
+            tram = this.next;
+        } else if (this.previous != null && "locomotive_electric_tram_ny".equals(
+                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(
+                        this.previous.getType()).getPath())) {
+            tram = this.previous;
+        }
+        if (tram == null) {
+            return;
+        }
+        setMtcStatus(0);
+        setAtoStatus(0);
+        setMtcOverride(true);
+        tram.setMtcStatus(1);
+        tram.setMtcOverride(false);
+        tram.attemptConnection(fromUuid);
+    }
+
+    private void tellRiders(String text) {
+        for (net.minecraft.world.entity.Entity passenger : getPassengers()) {
+            if (passenger instanceof net.minecraft.server.level.ServerPlayer player) {
+                player.displayClientMessage(
+                        net.minecraft.network.chat.Component.literal(text), true);
+            }
+        }
+    }
     /** Per-type inventory screen; base stock has none. */
     protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
     }

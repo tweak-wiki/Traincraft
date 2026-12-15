@@ -560,5 +560,18 @@
   "key.categories.traincraft": "Traincraft",
   "key.traincraft.horn": "Sound horn/whistle",
   "key.traincraft.inventory": "Open vehicle inventory",
-  "key.traincraft.furnace": "Open work cart"
+  "key.traincraft.furnace": "Open work cart",
+  "key.traincraft.toggleATO": "Toggle ATO",
+  "key.traincraft.mtcOverride": "MTC override",
+  "key.traincraft.overspeedOverride": "Overspeed override",
+  "key.traincraft.showMTCScreen": "MTC train setup",
+  "block.traincraft.mtc_transmitter_speed": "MTC Speed Transmitter",
+  "block.traincraft.mtc_transmitter_mtc": "MTC Status Transmitter",
+  "block.traincraft.ato_stop_transmitter": "ATO Stop Transmitter",
+  "block.traincraft.mtc_receiver": "MTC Receiver",
+  "block.traincraft.mtc_destination": "MTC Destination Receiver",
+  "block.traincraft.pdm_radio": "PDM Instruction Radio",
+  "screen.traincraft.mtc.id": "Train ID",
+  "screen.traincraft.mtc.level": "Train Level",
+  "screen.traincraft.mtc.destination": "Destination"
 }

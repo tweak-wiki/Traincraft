@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "TRT",
+    "GSG"
+  ],
+  "key": {
+    "G": { "item": "minecraft:gold_ingot" },
+    "S": { "item": "minecraft:stone" },
+    "T": { "item": "minecraft:redstone_torch" },
+    "R": { "item": "minecraft:repeater" }
+  },
+  "result": { "id": "traincraft:mtc_transmitter_mtc", "count": 1 }
+}

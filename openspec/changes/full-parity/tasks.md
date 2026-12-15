@@ -15,11 +15,11 @@ Blocked on `catalogue-port` task 14 (5.0.0 accepted).
   trickle (upstream overhead wires were dead code — cut, see inventory)
 - [x] 9. Fuel-chain reorder: distillery diesel-first, refined-from-diesel + tests
 - [x] 10. Chunk loading / ATO / wireless full behavior + tests
-- [ ] 11. Vehicle menus (loco/freight/tender/liquid/builder/jukebox/special) +
+- [x] 11. Vehicle menus (loco/freight/tender/liquid/builder/jukebox/special) +
   driver HUD overlay + loco keybind packets + tests
-- [ ] 12. Advancements mirroring original achievements + tests
-- [ ] 13. Spike: MTC networking on 1.21 APIs → task breakdown → implement + tests
-- [ ] 14. PDM (Passenger Display Module) + tests
+- [x] 12. Advancements mirroring original achievements + tests
+- [x] 13. Spike: MTC networking on 1.21 APIs → task breakdown → implement + tests
+- [x] 14. PDM (Passenger Display Module) + tests
 - [ ] 15. Spike: zeppelins → task breakdown → implement + tests (incl. flip `zeppelin` advancement to the obtain trigger)
 - [ ] 16. Rotative digger + tests
 - [ ] 17. Village train station + villager + retrogen + tests

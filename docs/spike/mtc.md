@@ -67,3 +67,26 @@ lua-only upstream.
 - 1.7.10 recipes for the six blocks (extract from `RecipeHandler`).
 - `mtcStatus` value semantics (0/1/2 seen; MTCType/signal-block meaning).
 - Grabber redstone output? (TileInfoGrabberMTC reads only? verify.)
+
+## Implementation outcomes
+
+- Transport: loco state syncs via `SynchedEntityData`, not custom S→C
+  payloads (equivalent coverage, no packet classes; tiles write fields,
+  entity-data syncs them). Only C→S GUI writes use payloads
+  (`MtcTilePayload` generic tile write, `MtcInfoPayload` train setup).
+- ATO: `tickMtc()` on `AbstractRollingStock`, gated by `isMtcCapable()`
+  (the three loco classes). Ridden and unridden. Overspeed alarm every
+  40t + auto-brake after 120t; ATO accel/brake reuse per-stock
+  accel/brake magnitudes; arrival sets the parking brake + clears ATO.
+- Recipes: five blocks have upstream recipes (ported verbatim); the PDM
+  radio has none upstream (creative/CC-only) and keeps none.
+- `mtcStatus`: 0 = off, 1 = MTC, 2 = alert (HUD icon blinks). Passed
+  through from tiles/PDM; the override key zeroes it.
+- Grabbers: upstream read-only. Un-gated they also emit redstone 15
+  while a train sits in the box (deviation, detector-rail-like).
+- Cut: `stationName` (no upstream consumers), `LineWaypoint` (unused),
+  `PacketThingFromServer` round-trip (dead upstream), CC/OC glue.
+- PDM radio keeps the JSON funct contract (destination/message/
+  startrun/response/startlevel2/switchover); the dispatcher GUI sends
+  response/message/startrun. Heartbeat routing is O(1) via a radio
+  registry instead of the upstream loaded-tile sweep.

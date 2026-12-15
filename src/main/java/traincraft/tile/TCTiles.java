@@ -74,4 +74,17 @@ public class TCTiles {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileLantern>> LANTERN = TILES.register("lantern",
         () -> BlockEntityType.Builder.of(TileLantern::new, TCBlocks.LANTERN.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileInfoTransmitterSpeed>> MTC_TRANSMITTER_SPEED = TILES.register("mtc_transmitter_speed",
+        () -> BlockEntityType.Builder.of(TileInfoTransmitterSpeed::new, TCBlocks.MTC_TRANSMITTER_SPEED.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileInfoTransmitterMTC>> MTC_TRANSMITTER_MTC = TILES.register("mtc_transmitter_mtc",
+        () -> BlockEntityType.Builder.of(TileInfoTransmitterMTC::new, TCBlocks.MTC_TRANSMITTER_MTC.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileATOTransmitterStopPoint>> ATO_STOP_TRANSMITTER = TILES.register("ato_stop_transmitter",
+        () -> BlockEntityType.Builder.of(TileATOTransmitterStopPoint::new, TCBlocks.ATO_STOP_TRANSMITTER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileInfoGrabberMTC>> MTC_RECEIVER = TILES.register("mtc_receiver",
+        () -> BlockEntityType.Builder.of(TileInfoGrabberMTC::new, TCBlocks.MTC_RECEIVER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileInfoGrabberDestination>> MTC_DESTINATION = TILES.register("mtc_destination",
+        () -> BlockEntityType.Builder.of(TileInfoGrabberDestination::new, TCBlocks.MTC_DESTINATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TilePDMInstructionRadio>> PDM_RADIO = TILES.register("pdm_radio",
+        () -> BlockEntityType.Builder.of(TilePDMInstructionRadio::new, TCBlocks.PDM_RADIO.get()).build(null));
 }

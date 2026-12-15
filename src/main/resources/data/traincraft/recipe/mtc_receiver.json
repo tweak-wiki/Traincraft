@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    " R ",
+    "SPS"
+  ],
+  "key": {
+    "S": { "item": "minecraft:iron_ingot" },
+    "T": { "item": "minecraft:torch" },
+    "R": { "item": "minecraft:redstone" },
+    "P": { "item": "minecraft:repeater" }
+  },
+  "result": { "id": "traincraft:mtc_receiver", "count": 1 }
+}

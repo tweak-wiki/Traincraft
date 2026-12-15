@@ -95,4 +95,22 @@ public class TCBlocks {
     /** Curved rail block; one per cell along a Bezier track segment. */
     public static final DeferredHolder<Block, traincraft.blocks.rail.BlockTCCurvedRail> CURVED_RAIL = BLOCKS.register("curved_rail",
         () -> new traincraft.blocks.rail.BlockTCCurvedRail(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), 1.5));
+
+    // MTC/PDM control blocks (upstream: rock, hardness 3.5, metal sound).
+    public static final DeferredHolder<Block, traincraft.blocks.mtc.BlockMtc> MTC_TRANSMITTER_SPEED = BLOCKS.register("mtc_transmitter_speed",
+        () -> new traincraft.blocks.mtc.BlockMtc(mtcProps(), traincraft.blocks.mtc.BlockMtc.Kind.SPEED));
+    public static final DeferredHolder<Block, traincraft.blocks.mtc.BlockMtc> MTC_TRANSMITTER_MTC = BLOCKS.register("mtc_transmitter_mtc",
+        () -> new traincraft.blocks.mtc.BlockMtc(mtcProps(), traincraft.blocks.mtc.BlockMtc.Kind.MTC));
+    public static final DeferredHolder<Block, traincraft.blocks.mtc.BlockMtc> ATO_STOP_TRANSMITTER = BLOCKS.register("ato_stop_transmitter",
+        () -> new traincraft.blocks.mtc.BlockMtc(mtcProps(), traincraft.blocks.mtc.BlockMtc.Kind.ATO));
+    public static final DeferredHolder<Block, traincraft.blocks.mtc.BlockMtc> MTC_RECEIVER = BLOCKS.register("mtc_receiver",
+        () -> new traincraft.blocks.mtc.BlockMtc(mtcProps(), traincraft.blocks.mtc.BlockMtc.Kind.RECEIVER));
+    public static final DeferredHolder<Block, traincraft.blocks.mtc.BlockMtc> MTC_DESTINATION = BLOCKS.register("mtc_destination",
+        () -> new traincraft.blocks.mtc.BlockMtc(mtcProps(), traincraft.blocks.mtc.BlockMtc.Kind.DESTINATION));
+    public static final DeferredHolder<Block, traincraft.blocks.mtc.BlockMtc> PDM_RADIO = BLOCKS.register("pdm_radio",
+        () -> new traincraft.blocks.mtc.BlockMtc(mtcProps(), traincraft.blocks.mtc.BlockMtc.Kind.RADIO));
+
+    private static BlockBehaviour.Properties mtcProps() {
+        return BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5f, 6.0f);
+    }
 }

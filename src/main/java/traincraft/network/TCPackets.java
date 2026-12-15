@@ -27,6 +27,60 @@ public class TCPackets {
                 TCPackets::handleKeyPress);
         registrar.playToServer(JukeboxUrlPayload.TYPE, JukeboxUrlPayload.STREAM_CODEC,
                 TCPackets::handleJukeboxUrl);
+        registrar.playToServer(MtcTilePayload.TYPE, MtcTilePayload.STREAM_CODEC,
+                TCPackets::handleMtcTile);
+        registrar.playToServer(MtcInfoPayload.TYPE, MtcInfoPayload.STREAM_CODEC,
+                TCPackets::handleMtcInfo);
+    }
+
+    private static void handleMtcTile(MtcTilePayload payload, IPayloadContext context) {
+        if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
+            setMtcTile(player.serverLevel(), payload.pos(), payload.tag(), player);
+        }
+    }
+
+    /** Validate range + tile, then apply. Returns false when rejected. */
+    public static boolean setMtcTile(net.minecraft.server.level.ServerLevel level,
+                                     net.minecraft.core.BlockPos pos, net.minecraft.nbt.CompoundTag tag,
+                                     net.minecraft.server.level.ServerPlayer player) {
+        if (player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > 64.0) {
+            return false;
+        }
+        if (level.getBlockEntity(pos) instanceof traincraft.tile.MtcTile tile) {
+            return tile.applyConfig(tag);
+        }
+        return false;
+    }
+
+    private static void handleMtcInfo(MtcInfoPayload payload, IPayloadContext context) {
+        if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
+            setMtcInfo(player.serverLevel(), payload.entityId(), payload.destination(),
+                    payload.level(), payload.trainId(), player);
+        }
+    }
+
+    /** The writer must ride the train. Returns false when rejected. */
+    public static boolean setMtcInfo(net.minecraft.server.level.ServerLevel level, int entityId,
+                                     String destination, String trainLevel, String trainId,
+                                     net.minecraft.server.level.ServerPlayer player) {
+        if (player.getVehicle() == null || player.getVehicle().getId() != entityId) {
+            return false;
+        }
+        if (level.getEntity(entityId) instanceof traincraft.api.AbstractRollingStock<?> stock
+                && stock.isMtcCapable()) {
+            stock.setDestination(cap(destination, 64));
+            stock.setTrainLevel(cap(trainLevel, 8));
+            stock.setTrainID(cap(trainId, 64));
+            return true;
+        }
+        return false;
+    }
+
+    private static String cap(String value, int max) {
+        if (value == null) {
+            return "";
+        }
+        return value.length() <= max ? value : value.substring(0, max);
     }
 
     private static void handleJukeboxUrl(JukeboxUrlPayload payload, IPayloadContext context) {

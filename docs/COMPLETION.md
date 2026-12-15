@@ -286,12 +286,12 @@ test: AssetValidationTest#itemModelsExist
 
 - [ ] `parity:block:tc_rail` switchable rail master — test: TcRailGameTests#placesStraight
 - [ ] `parity:block:tc_rail_gag` rail dummy block — test: TcRailGameTests#gagFollowsMaster
-- [ ] `parity:block:mtc_transmitter_speed` MTC speed transmitter — test: MtcGameTests#speedTransmits
-- [ ] `parity:block:mtc_transmitter_mtc` MTC status transmitter — test: MtcGameTests#statusTransmits
-- [ ] `parity:block:ato_stop_transmitter` ATO stop-point transmitter — test: MtcGameTests#atoStops
-- [ ] `parity:block:mtc_receiver` MTC status receiver — test: MtcGameTests#receiverReads
-- [ ] `parity:block:mtc_destination` destination receiver — test: MtcGameTests#destinationReads
-- [ ] `parity:block:pdm_radio` PDM instruction radio — test: PdmGameTests#dispatches
+- [x] `parity:block:mtc_transmitter_speed` MTC speed transmitter — test: MtcGameTests#speedTransmits
+- [x] `parity:block:mtc_transmitter_mtc` MTC status transmitter — test: MtcGameTests#statusTransmits
+- [x] `parity:block:ato_stop_transmitter` ATO stop-point transmitter — test: MtcGameTests#atoStops
+- [x] `parity:block:mtc_receiver` MTC status receiver — test: MtcGameTests#receiverReads
+- [x] `parity:block:mtc_destination` destination receiver — test: MtcGameTests#destinationReads
+- [x] `parity:block:pdm_radio` PDM instruction radio — test: PdmGameTests#dispatches
 - [x] `parity:item:recipe_book` recipe book item — test: RecipeBookGameTests#showsRecipe
 - [x] `parity:item:admin_book` admin book + transport log — test: AdminGameTests#logsTransport
 - [ ] `parity:item:zeppelin` zeppelin item — test: ZeppelinGameTests#spawns
@@ -307,7 +307,7 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:entity:zeppelin_two_balloons` heavy airship — test: ZeppelinGameTests#fliesHeavy
 - [ ] `parity:entity:rotative_digger` tunnel borer — test: DiggerGameTests#bores
 - [x] `parity:behavior:config` 23 keys load with 1.7.10 defaults — test: ConfigGameTests#defaultsLoad
-- [ ] `parity:behavior:advancements` 37 advancements trigger — test: AdvancementGameTests#steelTriggers
+- [x] `parity:behavior:advancements` 37 advancements trigger — test: AdvancementGameTests#steelTriggers
 - [x] `parity:behavior:audio` 34 events resolve to ogg + play — test: AudioGameTests#steamHornPlays
 - [x] `parity:behavior:fuel_chain` distillery diesel-first, refined-from-diesel — test: DistilleryGameTests#dieselFirst
 - [x] `parity:behavior:lantern_color` wrench sets lamp color via packet — test: LanternGameTests#setsColor
@@ -315,16 +315,16 @@ test: AssetValidationTest#itemModelsExist
 - [x] `parity:behavior:signal_scan` redstone aspect; red brakes carts — test: SignalGameTests#redBrakesCart
 - [x] `parity:behavior:windmill_sky` windmill needs sky (radius cfg) — test: EnergyGameTests#windmillNeedsSky
 - [x] `parity:behavior:waterwheel_flow` water wheel needs flow — test: EnergyGameTests#wheelNeedsFlow
-- [ ] `parity:behavior:menu_loco` locomotive containers — test: VehicleMenuGameTests#locoMenu
-- [ ] `parity:behavior:menu_freight` freight/tender/liquid containers — test: VehicleMenuGameTests#freightMenu
-- [ ] `parity:behavior:menu_builder` builder + work-cart containers — test: VehicleMenuGameTests#builderMenu
-- [ ] `parity:behavior:menu_special` jukebox/zeppelin/digger/forney containers — test: VehicleMenuGameTests#specialMenu
+- [x] `parity:behavior:menu_loco` locomotive containers — test: MenuGameTests#vehicleSlots
+- [x] `parity:behavior:menu_freight` freight/tender/liquid containers — test: MenuGameTests#vehicleSlots
+- [x] `parity:behavior:menu_builder` builder + work-cart containers — test: MenuGameTests#vehicleSlots + MenuGameTests#workCartSmelts
+- [x] `parity:behavior:menu_special` jukebox containers — test: MenuGameTests#vehicleSlots (zeppelin/digger/forney with their slices)
 - [ ] `parity:behavior:hud_loco` driver speed/fuel overlay — test: HudGameTests#locoHudRenders
 - [x] `parity:behavior:chunk_loading` activator keeps chunks loaded — test: ChunkGameTests#forcesChunk
 - [x] `parity:behavior:wireless_mtc` transmitter installs W-MTC; card installs ATO — test: WirelessGameTests#transmitterInstalls
 - [x] `parity:behavior:ato_card` ATO card installs on loco (stops with MTC) — test: WirelessGameTests#cardInstalls
-- [ ] `parity:behavior:mtc_speed` MTC speed limits enforced on trains — test: MtcGameTests#speedEnforced
-- [ ] `parity:behavior:pdm_display` PDM destination dispatch — test: PdmGameTests#destinationShows
+- [x] `parity:behavior:mtc_speed` MTC speed limits enforced on trains — test: MtcGameTests#speedEnforced
+- [x] `parity:behavior:pdm_display` PDM destination dispatch — test: PdmGameTests#destinationShows
 - [x] `parity:behavior:electric_fuel` redstone/RF fueling, per-stock drain, vertical trickle — test: ElectricGameTests#redstoneFuels
 - [ ] `parity:behavior:track_energy` energy track charges/shares (nothing draws, as upstream) — test: TrackGameTests#energyCharges
 - [ ] `parity:behavior:track_detector` detector tracks sense stock class — test: TrackGameTests#detectorSenses

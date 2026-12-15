@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "traincraft:block/mtc_transmitter_speed" }
+  }
+}

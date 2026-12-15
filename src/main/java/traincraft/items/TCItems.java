@@ -48,6 +48,12 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> BATTERY = registerBlockItem(TCBlocks.BATTERY);
     public static final DeferredHolder<Item, Item> SIGNAL = registerBlockItem(TCBlocks.SIGNAL);
     public static final DeferredHolder<Item, Item> SWITCH_STAND = registerBlockItem(TCBlocks.SWITCH_STAND);
+    public static final DeferredHolder<Item, Item> MTC_TRANSMITTER_SPEED = registerBlockItem(TCBlocks.MTC_TRANSMITTER_SPEED);
+    public static final DeferredHolder<Item, Item> MTC_TRANSMITTER_MTC = registerBlockItem(TCBlocks.MTC_TRANSMITTER_MTC);
+    public static final DeferredHolder<Item, Item> ATO_STOP_TRANSMITTER = registerBlockItem(TCBlocks.ATO_STOP_TRANSMITTER);
+    public static final DeferredHolder<Item, Item> MTC_RECEIVER = registerBlockItem(TCBlocks.MTC_RECEIVER);
+    public static final DeferredHolder<Item, Item> MTC_DESTINATION = registerBlockItem(TCBlocks.MTC_DESTINATION);
+    public static final DeferredHolder<Item, Item> PDM_RADIO = registerBlockItem(TCBlocks.PDM_RADIO);
 
     public static final DeferredHolder<Item, Item> STEEL_INGOT = registerSimpleItem("steel_ingot");
     public static final DeferredHolder<Item, Item> STEEL_DUST = registerSimpleItem("steel_dust");
