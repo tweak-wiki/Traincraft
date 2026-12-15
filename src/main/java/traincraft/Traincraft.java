@@ -54,6 +54,7 @@ public class Traincraft {
         TCRecipes.RECIPE_SERIALIZERS.register(modEventBus);
         TCRecipes.RECIPE_TYPES.register(modEventBus);
         TCDataComponents.TYPES.register(modEventBus);
+        traincraft.sound.TCSounds.register(modEventBus);
         net.neoforged.fml.ModLoadingContext.get().getActiveContainer().registerConfig(
             net.neoforged.fml.config.ModConfig.Type.COMMON, traincraft.config.TCConfig.SPEC);
         modEventBus.addListener(TCGameTests::registerTests);

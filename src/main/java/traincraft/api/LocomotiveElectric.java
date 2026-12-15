@@ -46,6 +46,24 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
     }
 
     @Override
+    protected boolean hasSoundFuel() {
+        return canApplyThrottle();
+    }
+
+    @Override
+    public boolean handlePlayerClickWithItem(net.minecraft.world.entity.player.Player player,
+                                             net.minecraft.world.InteractionHand hand,
+                                             net.minecraft.world.item.ItemStack stack,
+                                             net.minecraft.world.phys.Vec3 hitVector) {
+        // Sneak + click sounds the horn (1.7.10 used the H key; keybinds unported).
+        if (player.isShiftKeyDown()) {
+            playHorn();
+            return true;
+        }
+        return super.handlePlayerClickWithItem(player, hand, stack, hitVector);
+    }
+
+    @Override
     public net.minecraft.network.chat.Component statusForDriver() {
         int pct = (int) (100.0 * this.energy.getEnergyStored() / this.energy.getMaxEnergyStored());
         return net.minecraft.network.chat.Component.literal(

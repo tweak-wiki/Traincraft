@@ -19,6 +19,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -54,6 +56,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     protected AbstractRollingStock<?> next;
     @Nullable
     protected AbstractRollingStock<?> previous;
+    private int whistleDelay = 0;
+    private int soundPosition = 0;
     private final List<Vec3> axes = new ArrayList<>();
     private final List<PassengerSeat> seats = new ArrayList<>();
 
@@ -206,6 +210,91 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
 
         resolvePendingLinks();
         applyCouplingPhysics();
+        tickSounds();
+    }
+
+    /** Fuel gate for run/idle sounds; locomotives override. */
+    protected boolean hasSoundFuel() {
+        return false;
+    }
+
+    /**
+     * 1.7.10 {@code soundHorn}: horn blast + nearby animals scatter + 65-tick
+     * cooldown. Returns the event played, or null when silent (config, cooldown,
+     * unmapped stock). Deviation: upstream set the train as the animals' attack
+     * target; modern AI has no meaning for that, so paths are just cleared.
+     */
+    @Nullable
+    public SoundEvent playHorn() {
+        if (this.level().isClientSide || !traincraft.config.TCConfig.ENABLE_SOUNDS.get()
+                || this.whistleDelay > 0) {
+            return null;
+        }
+        traincraft.sound.TCSoundTable.SoundSet set = soundSet();
+        if (set == null) {
+            return null;
+        }
+        // Upstream routed everything to master; neutral keeps the volume sliders working.
+        this.level().playSound(null, this.blockPosition(), set.horn(), SoundSource.NEUTRAL,
+                set.hornVolume(), 1.0F);
+        this.whistleDelay = 65;
+        for (net.minecraft.world.entity.animal.Animal animal : this.level().getEntitiesOfClass(
+                net.minecraft.world.entity.animal.Animal.class,
+                this.getBoundingBox().inflate(20, 5, 20))) {
+            animal.getNavigation().stop();
+        }
+        return set.horn();
+    }
+
+    /** 1.7.10 run/idle dispatch: countdown-driven, speed-tiered pitch. */
+    private void tickSounds() {
+        if (this.whistleDelay > 0) {
+            this.whistleDelay--;
+        }
+        if (!traincraft.config.TCConfig.ENABLE_SOUNDS.get() || this.whistleDelay > 0
+                || !hasSoundFuel()) {
+            return;
+        }
+        traincraft.sound.TCSoundTable.SoundSet set = soundSet();
+        if (set == null) {
+            return;
+        }
+        net.minecraft.world.phys.Vec3 motion = this.getDeltaMovement();
+        double speed = Math.sqrt(motion.x * motion.x + motion.z * motion.z);
+        if (speed > -0.001D && speed < 0.01D && this.soundPosition == 0) {
+            this.level().playSound(null, this.blockPosition(), set.idle(), SoundSource.NEUTRAL,
+                    set.idleVolume(), 0.001F);
+            this.soundPosition = set.idleLength();
+        }
+        if (set.speedTiers()) {
+            if (speed > 0.01D && speed < 0.06D && this.soundPosition == 0) {
+                this.level().playSound(null, this.blockPosition(), set.run(), SoundSource.NEUTRAL,
+                        set.runVolume(), 0.1F);
+                this.soundPosition = set.runLength();
+            } else if (speed > 0.06D && speed < 0.2D && this.soundPosition == 0) {
+                this.level().playSound(null, this.blockPosition(), set.run(), SoundSource.NEUTRAL,
+                        set.runVolume(), 0.4F);
+                this.soundPosition = set.runLength() / 2;
+            } else if (speed > 0.2D && this.soundPosition == 0) {
+                this.level().playSound(null, this.blockPosition(), set.run(), SoundSource.NEUTRAL,
+                        set.runVolume(), 0.5F);
+                this.soundPosition = set.runLength() / 3;
+            }
+        } else if (speed > 0.01D && this.soundPosition == 0) {
+            this.level().playSound(null, this.blockPosition(), set.run(), SoundSource.NEUTRAL,
+                    set.runVolume(), 0.4F);
+            this.soundPosition = set.runLength();
+        }
+        if (this.soundPosition > 0) {
+            this.soundPosition--;
+        }
+    }
+
+    @Nullable
+    private traincraft.sound.TCSoundTable.SoundSet soundSet() {
+        return traincraft.sound.TCSoundTable.forEntity(
+                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType())
+                        .getPath());
     }
 
     /**

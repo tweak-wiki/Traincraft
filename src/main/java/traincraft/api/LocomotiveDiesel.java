@@ -70,6 +70,11 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
     }
 
     @Override
+    protected boolean hasSoundFuel() {
+        return canApplyThrottle();
+    }
+
+    @Override
     public net.minecraft.network.chat.Component statusForDriver() {
         int fuelPct = (int) (100.0 * this.fuelTank.getFluidAmount() / this.fuelTank.getCapacity());
         return net.minecraft.network.chat.Component.literal(
@@ -126,6 +131,11 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
                     return true;
                 }
             }
+        }
+        // Sneak + click sounds the horn (1.7.10 used the H key; keybinds unported).
+        if (player.isShiftKeyDown()) {
+            playHorn();
+            return true;
         }
         return super.handlePlayerClickWithItem(player, hand, stack, hitVector);
     }

@@ -189,20 +189,6 @@ public class AssetValidationTest {
     }
 
     @Test
-    void soundsAbsent() throws IOException {
-        assertTrue(!Files.exists(ASSETS.resolve("sounds.json")), "sounds.json must not exist (audio deferred)");
-        List<String> refs = new ArrayList<>();
-        try (Stream<Path> java = Files.walk(JAVA)) {
-            for (Path file : java.filter(p -> p.toString().endsWith(".java")).toList()) {
-                if (Files.readString(file).contains("TCSounds")) {
-                    refs.add(ROOT.relativize(file).toString());
-                }
-            }
-        }
-        assertTrue(refs.isEmpty(), "TCSounds references remain: " + refs);
-    }
-
-    @Test
     void modsTomlValid() throws IOException {
         String toml = Files.readString(RES.resolve("META-INF/neoforge.mods.toml"));
         assertTrue(!toml.contains("mandatory"), "legacy mandatory= syntax");
@@ -385,5 +371,40 @@ public class AssetValidationTest {
             }
         }
         return ids;
+    }
+
+    @Test
+    void soundsValid() throws IOException {
+        // 34 events, every file exists, every event registered, table refs resolve.
+        var sounds = JsonParser.parseString(Files.readString(ASSETS.resolve("sounds.json")))
+                .getAsJsonObject();
+        assertTrue(sounds.size() == 34, "expected 34 sound events, found " + sounds.size());
+        String reg = Files.readString(JAVA.resolve("sound/TCSounds.java"));
+        List<String> bad = new ArrayList<>();
+        for (String event : sounds.keySet()) {
+            var spec = sounds.getAsJsonObject(event).getAsJsonArray("sounds")
+                    .get(0).getAsJsonObject();
+            String name = spec.get("name").getAsString();
+            if (!name.startsWith("traincraft:")) {
+                bad.add(event + ": bad name " + name);
+                continue;
+            }
+            if (!Files.exists(ASSETS.resolve("sounds/" + name.substring(11) + ".ogg"))) {
+                bad.add(event + ": missing ogg");
+            }
+            if (!reg.contains("SOUNDS.register(\"" + event + "\"")) {
+                bad.add(event + ": unregistered");
+            }
+        }
+        Set<String> consts = new LinkedHashSet<>();
+        Matcher cm = Pattern.compile("public static final DeferredHolder<SoundEvent, SoundEvent> (\\w+)")
+                .matcher(reg);
+        while (cm.find()) consts.add(cm.group(1));
+        String table = Files.readString(JAVA.resolve("sound/TCSoundTable.java"));
+        Matcher tm = Pattern.compile("(\\w+)\\.get\\(\\)").matcher(table);
+        while (tm.find()) {
+            if (!consts.contains(tm.group(1))) bad.add("table: unknown " + tm.group(1));
+        }
+        assertTrue(bad.isEmpty(), "sound problems: " + bad);
     }
 }

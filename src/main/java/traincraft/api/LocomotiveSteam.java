@@ -149,13 +149,17 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
 
     
     /**
-     * Whistle blast hook. Silent until audio returns post-5.0.0; the counter keeps it observable.
+     * Whistle blast hook. Sounds the horn; the counter keeps it observable.
      */
     public void playWhistleSound() {
-        if (!this.level().isClientSide) {
-            // shortcut: counter instead of audio, restore sound dispatch at audio reintroduction.
+        if (playHorn() != null) {
             this.whistleBlasts++;
         }
+    }
+
+    @Override
+    protected boolean hasSoundFuel() {
+        return this.burnTime > 0;
     }
 
     public int whistleBlasts() {

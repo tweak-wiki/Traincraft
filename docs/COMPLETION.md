@@ -312,7 +312,7 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:entity:rotative_digger` tunnel borer — test: DiggerGameTests#bores
 - [x] `parity:behavior:config` 23 keys load with 1.7.10 defaults — test: ConfigGameTests#defaultsLoad
 - [ ] `parity:behavior:advancements` 37 advancements trigger — test: AdvancementGameTests#steelTriggers
-- [ ] `parity:behavior:audio` 34 events resolve to ogg + play — test: AudioGameTests#steamHornPlays
+- [x] `parity:behavior:audio` 34 events resolve to ogg + play — test: AudioGameTests#steamHornPlays
 - [ ] `parity:behavior:fuel_chain` distillery diesel-first, refined-from-diesel — test: DistilleryGameTests#dieselFirst
 - [ ] `parity:behavior:lantern_switch` lantern toggles — test: LanternGameTests#toggles
 - [ ] `parity:behavior:switch_throw` switch stand throws adjacent rail — test: SwitchGameTests#throwsRail

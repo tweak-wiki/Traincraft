@@ -23,7 +23,7 @@ Blocked on `catalogue-port` task 14 (5.0.0 accepted).
 - [ ] 15. Spike: zeppelins → task breakdown → implement + tests (incl. flip `zeppelin` advancement to the obtain trigger)
 - [ ] 16. Rotative digger + tests
 - [ ] 17. Village train station + villager + retrogen + tests
-- [ ] 18. Sound reintroduction: real `.ogg`s, `sounds.json`, registry,
+- [x] 18. Sound reintroduction: real `.ogg`s, `sounds.json`, registry,
   dispatch; Layer 0 asserts every event resolves to a file
 - [ ] 19. Eyeball sweep for all parity visuals
 - [ ] 20. Acceptance: full manifest (5.0.0 + parity) green, clean-checkout
