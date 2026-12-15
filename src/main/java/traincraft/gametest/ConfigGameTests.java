@@ -51,6 +51,73 @@ public class ConfigGameTests {
         helper.succeed();
     }
 
+    @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 200, required = true)
+    public static void realSpeedDisplays(GameTestHelper helper) {
+        TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
+        var loco = (traincraft.api.AbstractRollingStock<?>) helper.spawn(
+                traincraft.entity.TCEntities.LOCOMOTIVE_STEAM_SMALL.get(),
+                new net.minecraft.core.BlockPos(8, 2, 8));
+        TCGameTests.fuelSteam((traincraft.api.LocomotiveSteam<?>) loco);
+        TCGameTests.seatDriver(loco, TCGameTests.fakePlayer(helper, "tc-driver"), 0f);
+        loco.setDeltaMovement(new net.minecraft.world.phys.Vec3(0, 0, 5));
+        double[] caps = new double[2];
+        int[] tick = new int[1];
+        helper.succeedWhen(() -> {
+            tick[0]++;
+            if (tick[0] == 3) {
+                caps[0] = loco.getDeltaMovement().horizontalDistance();
+                TCConfig.REAL_TRAIN_SPEED.set(true);
+                loco.setDeltaMovement(new net.minecraft.world.phys.Vec3(0, 0, 5));
+                helper.fail("warming up");
+            } else if (tick[0] < 6) {
+                helper.fail("warming up");
+            } else if (tick[0] == 6) {
+                caps[1] = loco.getDeltaMovement().horizontalDistance();
+                TCConfig.REAL_TRAIN_SPEED.set(false);
+                if (caps[0] <= 0.01 || caps[1] / caps[0] < 2.5 || caps[1] / caps[0] > 3.5) {
+                    helper.fail("speed cap ratio off: arcade " + caps[0] + " real " + caps[1]);
+                }
+            }
+        });
+    }
+
+    @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 100, required = true)
+    public static void familyToggleGates(GameTestHelper helper) {
+        TCConfig.ENABLE_STEAM_TRAINS.set(false);
+        boolean gated;
+        try {
+            gated = !traincraft.items.RollingStockSpawnEggItem.isFamilyEnabled(
+                    traincraft.entity.TCEntities.LOCOMOTIVE_STEAM_SMALL.get())
+                && traincraft.items.RollingStockSpawnEggItem.isFamilyEnabled(
+                    traincraft.entity.TCEntities.LOCOMOTIVE_DIESEL_44TON.get());
+        } finally {
+            TCConfig.ENABLE_STEAM_TRAINS.set(true);
+        }
+        if (!gated) {
+            helper.fail("steam family not gated");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 100, required = true)
+    public static void modpackDisablesEasy(GameTestHelper helper) {
+        var condition = new traincraft.recipe.ModpackCondition();
+        TCConfig.MAKE_MODPACKS_GREAT_AGAIN.set(true);
+        boolean on;
+        try {
+            on = condition.test(net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY);
+        } finally {
+            TCConfig.MAKE_MODPACKS_GREAT_AGAIN.set(false);
+        }
+        boolean off = condition.test(
+                net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY);
+        if (!on || off) {
+            helper.fail("modpack condition does not follow flag");
+            return;
+        }
+        helper.succeed();
+    }
     private static void assertTrue(GameTestHelper helper, boolean value, String key) {
         if (!value) {
             helper.fail(key + " should default true");

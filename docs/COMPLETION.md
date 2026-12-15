@@ -334,7 +334,7 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:behavior:village_station` village train station + villager — test: WorldgenGameTests#stationGenerates
 - [ ] `parity:behavior:retrogen` retrogen for pre-existing chunks — test: WorldgenGameTests#retrogenerates
 - [x] `parity:behavior:removal_notices` OP removal notice + log delete — test: AdminGameTests#broadcastsRemoval
-- [ ] `parity:behavior:real_speed` km/h display mode — test: ConfigGameTests#realSpeedDisplays
-- [ ] `parity:behavior:modpack_recipes` harder recipe set behind flag — test: ConfigGameTests#modpackDisablesEasy
-- [ ] `parity:behavior:family_toggles` ENABLE_* gates registration — test: ConfigGameTests#familyToggleGates
+- [x] `parity:behavior:real_speed` km/h display mode — test: ConfigGameTests#realSpeedDisplays
+- [x] `parity:behavior:modpack_recipes` harder recipe set behind flag — test: ConfigGameTests#modpackDisablesEasy
+- [x] `parity:behavior:family_toggles` ENABLE_* gates registration — test: ConfigGameTests#familyToggleGates
 - [x] `parity:behavior:loco_keys` horn/brake/ignition keybind packets — test: KeyGameTests#hornPacketSounds

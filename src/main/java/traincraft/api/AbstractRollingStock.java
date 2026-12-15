@@ -399,9 +399,11 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     private void applyCustomPhysics(LivingEntity controller) {
         // Stock speed is in blocks/sec; convert to per-tick. Apply a rail-based bonus when the
         // train is currently riding on one of our custom rail blocks.
+        // Upstream REAL_TRAIN_SPEED divides by 2, arcade by 6: real runs 3x arcade.
         double railBonus = getCurrentRailSpeedMultiplier();
-        double maxSpeed = getMaxSpeed() / 20.0 * railBonus;
-        double maxReverse = getMaxReverseSpeed() / 20.0 * railBonus;
+        double speedRatio = traincraft.config.TCConfig.REAL_TRAIN_SPEED.get() ? 1.0 : 1.0 / 3.0;
+        double maxSpeed = getMaxSpeed() / 20.0 * railBonus * speedRatio;
+        double maxReverse = getMaxReverseSpeed() / 20.0 * railBonus * speedRatio;
         double accel = getAcceleration() / 400.0 * railBonus;   // gentler than per-tick raw acceleration
         double brake = getBreakPower() / 20.0;
 

@@ -40,6 +40,14 @@ public class RollingStockSpawnEggItem extends Item {
         ItemStack itemstack = context.getItemInHand();
         BlockPos blockpos = context.getClickedPos();
         EntityType<?> entitytype = this.typeSupplier.get();
+        if (!isFamilyEnabled(entitytype)) {
+            if (context.getPlayer() != null) {
+                context.getPlayer().displayClientMessage(
+                        Component.literal("That locomotive family is disabled in the Traincraft config."),
+                        true);
+            }
+            return InteractionResult.PASS;
+        }
 
         Entity entity = entitytype.create(level);
 
@@ -57,6 +65,21 @@ public class RollingStockSpawnEggItem extends Item {
         }
 
         return InteractionResult.CONSUME;
+    }
+
+    /** Dead upstream; the egg (the only player spawn path besides /summon) honors it. */
+    public static boolean isFamilyEnabled(EntityType<?> type) {
+        String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
+        if (id.startsWith("locomotive_steam_")) {
+            return traincraft.config.TCConfig.ENABLE_STEAM_TRAINS.get();
+        }
+        if (id.startsWith("locomotive_diesel_")) {
+            return traincraft.config.TCConfig.ENABLE_DIESEL_TRAINS.get();
+        }
+        if (id.startsWith("locomotive_electric_")) {
+            return traincraft.config.TCConfig.ENABLE_ELECTRIC_TRAINS.get();
+        }
+        return true;
     }
 
     @Override

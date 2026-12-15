@@ -66,7 +66,7 @@ public class TCConfig {
         SHOW_POSSIBLE_TRAINS_COLORS_IN_CHAT = b.comment(
                         "Chat messages listing possible colors when spawning or dyeing trains.")
                 .define("SHOW_POSSIBLE_TRAINS_COLORS_IN_CHAT", true);
-        REAL_TRAIN_SPEED = b.comment("Display real km/h speeds instead of m/s.")
+        REAL_TRAIN_SPEED = b.comment("Real km/h physics (3x arcade speed). Display follows motion.")
                 .define("REAL_TRAIN_SPEED", false);
         ENERGYTRACK_USES_RF = b.comment(
                         "Electric tracks powered by real RF (true) or redstone (false).")

@@ -53,6 +53,7 @@ public class Traincraft {
         TCMenus.MENUS.register(modEventBus);
         TCRecipes.RECIPE_SERIALIZERS.register(modEventBus);
         TCRecipes.RECIPE_TYPES.register(modEventBus);
+        traincraft.recipe.ModpackCondition.CONDITIONS.register(modEventBus);
         TCDataComponents.TYPES.register(modEventBus);
         traincraft.sound.TCSounds.register(modEventBus);
         traincraft.network.TCPackets.register(modEventBus);

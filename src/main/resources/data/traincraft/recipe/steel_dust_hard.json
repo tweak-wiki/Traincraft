@@ -1,0 +1,27 @@
+{
+  "type": "traincraft:assembly_table",
+  "tier": 2,
+  "neoforge:conditions": [
+    {
+      "type": "traincraft:modpack"
+    }
+  ],
+  "result": {
+    "id": "traincraft:steel_dust",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "traincraft:coal_dust"
+      },
+      "count": 4
+    }
+  ]
+}

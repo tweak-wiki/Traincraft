@@ -16,5 +16,13 @@
   "result": {
     "id": "traincraft:steel_dust",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "traincraft:modpack"
+      }
+    }
+  ]
 }
