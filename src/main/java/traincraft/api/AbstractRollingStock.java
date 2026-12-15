@@ -439,6 +439,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         }
         this.activeSkin = nbt.getInt("active_skin");
         this.travelDistance = nbt.getDouble("travel_distance");
+        this.atoInstalled = nbt.getBoolean("atoInstalled");
+        this.wmtcInstalled = nbt.getBoolean("wmtcInstalled");
 
         IItemHandler inventory = getInventory(null);
         if (inventory instanceof INBTSerializable<?> serializable) {
@@ -465,6 +467,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         nbt.putInt("restriction", this.restriction.ordinal());
         nbt.putInt("active_skin", this.activeSkin);
         nbt.putDouble("travel_distance", this.travelDistance);
+        nbt.putBoolean("atoInstalled", this.atoInstalled);
+        nbt.putBoolean("wmtcInstalled", this.wmtcInstalled);
 
         IItemHandler inventory = getInventory(null);
         if (inventory instanceof INBTSerializable<?> serializable) {
@@ -604,7 +608,51 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
             traincraft.items.ItemConnector.handleEntityClick(this, player, hand, stack);
             return true;
         }
+        // ATO card / wireless transmitter install (upstream: loco inventory slots;
+        // no loco GUI yet, so click-to-install with the same flags).
+        if (stack.getItem() instanceof traincraft.items.ItemATOCard && !trainIsATOSupported()) {
+            this.atoInstalled = true;
+            if (!player.getAbilities().instabuild) stack.shrink(1);
+            return true;
+        }
+        if (stack.getItem() instanceof traincraft.items.ItemWirelessTransmitter
+                && !trainIsWMTCSupported()) {
+            this.wmtcInstalled = true;
+            if (!player.getAbilities().instabuild) stack.shrink(1);
+            return true;
+        }
         return false;
+    }
+
+    /** Stock with factory W-MTC (upstream hardcoded list). */
+    private static final java.util.Set<String> WMT_BUILTIN = java.util.Set.of(
+            "locomotive_diesel_sd_40", "locomotive_electric_bp_4", "locomotive_diesel_class_66",
+            "locomotive_electric_br_185", "locomotive_electric_cd_151",
+            "locomotive_diesel_dd_35_a", "locomotive_electric_ice_1",
+            "locomotive_electric_high_speed_zero_ed", "locomotive_electric_e_103",
+            "locomotive_diesel_v_60_db", "locomotive_diesel_cd_742",
+            "locomotive_electric_vl_10", "locomotive_electric_tram_ny",
+            "locomotive_diesel_ic_4_dsb_mg", "locomotive_diesel_sd_70");
+
+    /** Stock with factory ATO (upstream hardcoded list). */
+    private static final java.util.Set<String> ATO_BUILTIN = java.util.Set.of(
+            "locomotive_electric_high_speed_zero_ed", "locomotive_electric_tram_ny",
+            "locomotive_electric_ice_1", "locomotive_diesel_ic_4_dsb_mg");
+
+    private boolean atoInstalled = false;
+    private boolean wmtcInstalled = false;
+
+    public boolean trainIsWMTCSupported() {
+        return this.wmtcInstalled || WMT_BUILTIN.contains(entityId());
+    }
+
+    public boolean trainIsATOSupported() {
+        return this.atoInstalled || ATO_BUILTIN.contains(entityId());
+    }
+
+    private String entityId() {
+        return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType())
+                .getPath();
     }
 
     public void registerSkins(Map<String, net.minecraft.resources.ResourceLocation> skinMap) {

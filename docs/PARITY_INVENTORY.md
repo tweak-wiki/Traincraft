@@ -32,7 +32,7 @@ rail items, all armor incl. paintables, `fiberglass_plate` (= 1.7.10
 | `ItemSignal` (placeable) | verify during signal slice; `signal_part` may already cover it |
 | `ItemOverheadLines` | CUT — dead upstream (never instantiated), see cut section |
 | `ItemRotativeDigger` | digger slice |
-| `ItemRemoteController` | remote-control slice (throttle/brake packets) |
+| `ItemRemoteController` | CUT — empty class upstream (no item, no behavior) |
 | `ItemWaterTankBuckets` | water-tender filling item |
 | diesel/refinedFuel canister states | covered by canister fluid component — no row |
 
@@ -99,7 +99,7 @@ overlay layer; `HUDMTC` with MTC.
 | Electric fueling | redstone/RF slot fueling, per-stock drain, vertical trickle | ported (interim removed) | done |
 | Track family | energy/detector/boarding/speed/station/holding/coupler/snowy | steel/copper/curved only | tcRail slice |
 | Chunk loading | `ItemChunkLoaderActivator` + handlers | item only | chunk loading |
-| Remote/wireless | remote controller + transmitter behavior | items only | remote slice |
+| ATO/W-MTC install | card/transmitter click-install + factory lists | ported (slots with menus) | done |
 | Jukebox streaming URL | `PacketSetJukeboxStreamingUrl` | entity only | jukebox behavior |
 | Village station + villager | `ComponentVillageTrainstation` | — | worldgen slice |
 | Retrogen ores | `ENABLE_RETROGEN` | — (verify) | worldgen slice |
@@ -128,3 +128,7 @@ overlay layer; `HUDMTC` with MTC.
   signal lamp, not a light source).
 - Horn animal-fear uses path-clearing; upstream's flee AI (`EntityAIFearHorn`,
   driven by attack-target) needs a modern Goal port — deferred, tracked here.
+- `ItemRemoteController` is an empty class upstream: no item, no behavior —
+  cut. ATO card / wireless transmitter are passive slot items; without loco
+  GUIs they click-to-install the same support flags (15 W-MTC + 4 ATO factory
+  stock hardcoded, as upstream).

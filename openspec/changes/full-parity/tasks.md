@@ -14,7 +14,7 @@ Blocked on `catalogue-port` task 14 (5.0.0 accepted).
 - [x] 8. Electric behavior: redstone/RF fueling, per-stock drain, vertical RF
   trickle (upstream overhead wires were dead code — cut, see inventory)
 - [x] 9. Fuel-chain reorder: distillery diesel-first, refined-from-diesel + tests
-- [ ] 10. Chunk loading / ATO / wireless / remote full behavior + tests
+- [x] 10. Chunk loading / ATO / wireless full behavior + tests
 - [ ] 11. Vehicle menus (loco/freight/tender/liquid/builder/jukebox/special) +
   driver HUD overlay + loco keybind packets + tests
 - [ ] 12. Advancements mirroring original achievements + tests

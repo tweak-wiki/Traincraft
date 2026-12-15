@@ -302,7 +302,6 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:item:tc_rail_slopes` wood/gravel/ballast slopes ×3 sizes — test: TcRailGameTests#allSlopesPlace
 - [ ] `parity:item:composite_wrench` composite wrench — test: WrenchGameTests#compositeRotates
 - [ ] `parity:item:rotative_digger` digger item — test: DiggerGameTests#spawns
-- [ ] `parity:item:remote_controller` remote throttle/brake — test: RemoteGameTests#throttles
 - [ ] `parity:item:water_tank_buckets` tender-filling buckets — test: WaterTankGameTests#fillsTender
 - [ ] `parity:entity:zeppelin_one_balloon` flyable airship — test: ZeppelinGameTests#flies
 - [ ] `parity:entity:zeppelin_two_balloons` heavy airship — test: ZeppelinGameTests#fliesHeavy
@@ -321,9 +320,9 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:behavior:menu_builder` builder + work-cart containers — test: VehicleMenuGameTests#builderMenu
 - [ ] `parity:behavior:menu_special` jukebox/zeppelin/digger/forney containers — test: VehicleMenuGameTests#specialMenu
 - [ ] `parity:behavior:hud_loco` driver speed/fuel overlay — test: HudGameTests#locoHudRenders
-- [ ] `parity:behavior:chunk_loading` activator keeps chunks loaded — test: ChunkGameTests#loadsChunks
-- [ ] `parity:behavior:remote_wireless` remote + transmitter throttle/brake — test: RemoteGameTests#wirelessBrakes
-- [ ] `parity:behavior:ato_card` ATO card stop programming — test: MtcGameTests#atoCardPrograms
+- [x] `parity:behavior:chunk_loading` activator keeps chunks loaded — test: ChunkGameTests#forcesChunk
+- [x] `parity:behavior:wireless_mtc` transmitter installs W-MTC; card installs ATO — test: WirelessGameTests#transmitterInstalls
+- [x] `parity:behavior:ato_card` ATO card installs on loco (stops with MTC) — test: WirelessGameTests#cardInstalls
 - [ ] `parity:behavior:mtc_speed` MTC speed limits enforced on trains — test: MtcGameTests#speedEnforced
 - [ ] `parity:behavior:pdm_display` PDM destination dispatch — test: PdmGameTests#destinationShows
 - [x] `parity:behavior:electric_fuel` redstone/RF fueling, per-stock drain, vertical trickle — test: ElectricGameTests#redstoneFuels
