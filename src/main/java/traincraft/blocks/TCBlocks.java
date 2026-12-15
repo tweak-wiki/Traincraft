@@ -39,8 +39,8 @@ public class TCBlocks {
     public static final DeferredHolder<Block, Block> BALLAST = BLOCKS.register("ballast",
         () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL)));
 
-    public static final DeferredHolder<Block, Block> LANTERN = BLOCKS.register("lantern",
-        () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)));
+    public static final DeferredHolder<Block, traincraft.blocks.lantern.BlockLantern> LANTERN = BLOCKS.register("lantern",
+        () -> new traincraft.blocks.lantern.BlockLantern(BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).lightLevel(state -> 0)));
 
     public static final DeferredHolder<Block, Block> BRIDGE_PILLAR = BLOCKS.register("bridge_pillar",
         () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).strength(2.0f, 6.0f)));

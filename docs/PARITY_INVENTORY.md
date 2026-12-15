@@ -121,3 +121,10 @@ overlay layer; `HUDMTC` with MTC.
 - Signal block was dead upstream; our signal block is new content kept.
 - Oil fluid + oil sand + battery + steel/copper/curved rails: 5.0.0 extras,
   kept (shipped); fuel chain still reordered to diesel-first.
+- Signals implement upstream's `TileSignal` brake logic (redstone aspect, red
+  brakes carts in the facing box, speed restored on green) but NOT our
+  5.0.0-invented detector behavior (cut; detector tracks cover it in tcRail).
+- Lanterns emit no light and tint via block color, as upstream (a colored
+  signal lamp, not a light source).
+- Horn animal-fear uses path-clearing; upstream's flee AI (`EntityAIFearHorn`,
+  driven by attack-target) needs a modern Goal port — deferred, tracked here.

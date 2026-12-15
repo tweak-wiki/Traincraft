@@ -55,6 +55,7 @@ public class Traincraft {
         TCRecipes.RECIPE_TYPES.register(modEventBus);
         TCDataComponents.TYPES.register(modEventBus);
         traincraft.sound.TCSounds.register(modEventBus);
+        traincraft.network.TCPackets.register(modEventBus);
         net.neoforged.fml.ModLoadingContext.get().getActiveContainer().registerConfig(
             net.neoforged.fml.config.ModConfig.Type.COMMON, traincraft.config.TCConfig.SPEC);
         modEventBus.addListener(TCGameTests::registerTests);
@@ -73,6 +74,7 @@ public class Traincraft {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::addCreativeTabContents);
         modEventBus.addListener(this::registerScreens);
+        modEventBus.addListener(this::registerColors);
         modEventBus.addListener(this::registerEntityRenderers);
 
         LOGGER.info("Traincraft {} loaded!", MOD_VERSION);
@@ -96,6 +98,16 @@ public class Traincraft {
         event.register(TCMenus.OPEN_HEARTH_FURNACE.get(), ScreenOpenHearthFurnace::new);
         event.register(TCMenus.GUIDE_BOOK.get(), GuideBookScreen::new);
         event.register(TCMenus.RECIPE_BOOK.get(), traincraft.gui.RecipeBookScreen::new);
+    }
+
+    private void registerColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tint) -> {
+            if (level != null && pos != null
+                    && level.getBlockEntity(pos) instanceof traincraft.tile.TileLantern lantern) {
+                return lantern.getColor();
+            }
+            return 0xFFFFFF;
+        }, TCBlocks.LANTERN.get());
     }
 
     private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {

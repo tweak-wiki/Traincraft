@@ -71,4 +71,7 @@ public class TCTiles {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<traincraft.blocks.rail.TileTCCurvedRail>> CURVED_RAIL = TILES.register("curved_rail",
         () -> BlockEntityType.Builder.of(traincraft.blocks.rail.TileTCCurvedRail::new, TCBlocks.CURVED_RAIL.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileLantern>> LANTERN = TILES.register("lantern",
+        () -> BlockEntityType.Builder.of(TileLantern::new, TCBlocks.LANTERN.get()).build(null));
 }

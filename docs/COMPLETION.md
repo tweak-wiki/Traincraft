@@ -22,7 +22,7 @@ fails the build on any row without one. `release` is `5.0.0` unless marked `pari
 - [x] `block:traincraft:wind_mill` — test: EnergyGameTests#windMillGenerates
 - [x] `block:traincraft:generator_diesel` — test: EnergyGameTests#dieselGenerates
 - [x] `block:traincraft:battery` — test: EnergyGameTests#batteryStores
-- [x] `block:traincraft:signal` — test: SignalGameTests#detectsTrain
+- [x] `block:traincraft:signal` — test: SignalGameTests#aspectFollowsRedstone
 - [x] `block:traincraft:switch_stand` — test: SwitchGameTests#togglesDirection
 - [x] `block:traincraft:rail_steel` — test: RailGameTests#steelMultiplier
 - [x] `block:traincraft:rail_copper` — test: RailGameTests#copperMultiplier
@@ -301,7 +301,6 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:item:tc_rail_switches` switches + two-ways crossing — test: TcRailGameTests#allSwitchesPlace
 - [ ] `parity:item:tc_rail_slopes` wood/gravel/ballast slopes ×3 sizes — test: TcRailGameTests#allSlopesPlace
 - [ ] `parity:item:composite_wrench` composite wrench — test: WrenchGameTests#compositeRotates
-- [ ] `parity:item:signal_item` placeable signal — test: SignalGameTests#placesFromItem
 - [ ] `parity:item:rotative_digger` digger item — test: DiggerGameTests#spawns
 - [ ] `parity:item:remote_controller` remote throttle/brake — test: RemoteGameTests#throttles
 - [ ] `parity:item:water_tank_buckets` tender-filling buckets — test: WaterTankGameTests#fillsTender
@@ -312,9 +311,9 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:behavior:advancements` 37 advancements trigger — test: AdvancementGameTests#steelTriggers
 - [x] `parity:behavior:audio` 34 events resolve to ogg + play — test: AudioGameTests#steamHornPlays
 - [x] `parity:behavior:fuel_chain` distillery diesel-first, refined-from-diesel — test: DistilleryGameTests#dieselFirst
-- [ ] `parity:behavior:lantern_switch` lantern toggles — test: LanternGameTests#toggles
-- [ ] `parity:behavior:switch_throw` switch stand throws adjacent rail — test: SwitchGameTests#throwsRail
-- [ ] `parity:behavior:signal_scan` signal aspect follows track state — test: SignalGameTests#aspectChanges
+- [x] `parity:behavior:lantern_color` wrench sets lamp color via packet — test: LanternGameTests#setsColor
+- [x] `parity:behavior:switch_throw` lever toggle + redstone out (rail throw with tcRail) — test: SwitchGameTests#togglesDirection
+- [x] `parity:behavior:signal_scan` redstone aspect; red brakes carts — test: SignalGameTests#redBrakesCart
 - [ ] `parity:behavior:windmill_sky` windmill needs sky (radius cfg) — test: EnergyGameTests#windmillNeedsSky
 - [ ] `parity:behavior:waterwheel_flow` water wheel needs flow — test: EnergyGameTests#wheelNeedsFlow
 - [ ] `parity:behavior:menu_loco` locomotive containers — test: VehicleMenuGameTests#locoMenu

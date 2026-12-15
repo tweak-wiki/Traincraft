@@ -85,8 +85,9 @@ public class BlockSwitchStand extends Block implements EntityBlock {
         if (!level.isClientSide) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof TileSwitchStand tile) {
-                // Toggle the switch state
-                tile.toggleSwitchState();
+                boolean on = tile.toggleSwitchState();
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.LEVER_CLICK,
+                        net.minecraft.sounds.SoundSource.BLOCKS, 0.3F, on ? 0.6F : 0.5F);
             }
         }
         return InteractionResult.SUCCESS;

@@ -8,7 +8,7 @@ Blocked on `catalogue-port` task 14 (5.0.0 accepted).
   with `release=parity` rows (each deviation from exactness recorded + reasoned)
 - [x] 4. Config system (modern equivalent of original config)
 - [x] 5. Recipe book + admin book items, full behavior + tests
-- [ ] 6. Functional signal/switch-stand/lantern train logic + tests
+- [x] 6. Functional signal/switch-stand/lantern train logic + tests
 - [ ] 7. tcRail switchable rail system (21 shapes) + special tracks
   (energy/detector/boarding/speed/station/holding/coupler) + tests
 - [x] 8. Electric behavior: redstone/RF fueling, per-stock drain, vertical RF

@@ -19,68 +19,76 @@ import traincraft.tile.TCTiles;
 
 public class TileSignal extends BaseTile {
     
-    // Radius within which to detect trains
-    private static final int DETECTION_RADIUS = 10;
-    
-    // Track the previous powered state to avoid unnecessary updates
-    private boolean previousPoweredState = false;
-    private AABB detectionBox = null;
-    
+    /** Aspect: 0 = red (brake), 1 = green (restore). Mirrors POWERED. */
+    private int state = 0;
+    private double tempSpeedX = 0;
+    private double tempSpeedZ = 0;
+    private int fu = 0;
+
     public TileSignal(BlockPos pos, BlockState state) {
         super(TCTiles.SIGNAL.get(), pos, state);
     }
-    
-        public static void serverTick(Level level, BlockPos pos, BlockState state, TileSignal tile) {
+
+    public void setAspect(int state) {
+        this.state = state;
+        setChanged();
+    }
+
+    public int getAspect() {
+        return this.state;
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, TileSignal tile) {
         if (level.isClientSide) {
             return;
         }
-        // Scan every 16 ticks, staggered by position hash so signal yards don't scan all at once.
-        if (((level.getGameTime() + (long) pos.hashCode()) & 15) != 0) {
-            return;
-        }
-
-        // Detect trains in the area
-        boolean trainDetected = tile.detectTrains(level, pos);
-        
-        // Update the block state if needed
-        if (trainDetected != tile.previousPoweredState) {
-            tile.previousPoweredState = trainDetected;
-            level.setBlockAndUpdate(pos, state.setValue(BlockSignal.POWERED, trainDetected));
-            
+        // Upstream scans every tick; the remembered speed is a single tile-wide
+        // slot (a second cart in the box shares the first cart's snapshot).
+        for (AbstractRollingStock<?> cart : level.getEntitiesOfClass(AbstractRollingStock.class,
+                brakeBox(pos, state))) {
+            if (tile.state == 0) {
+                if (tile.fu == 0) {
+                    tile.tempSpeedX = cart.getDeltaMovement().x;
+                    tile.tempSpeedZ = cart.getDeltaMovement().z;
+                }
+                cart.setDeltaMovement(cart.getDeltaMovement().multiply(0.85D, 1.0D, 0.85D));
+                tile.fu++;
+            } else if (tile.fu > 0) {
+                cart.setDeltaMovement(tile.tempSpeedX, cart.getDeltaMovement().y, tile.tempSpeedZ);
+                tile.fu = 0;
+            }
         }
     }
-    
-    /**
-     * Detect trains within the detection radius
-     * @param level The world level
-     * @param pos The position of this tile entity
-     * @return true if a train is detected, false otherwise
-     */
-    private boolean detectTrains(Level level, BlockPos pos) {
-        if (this.detectionBox == null) {
-            this.detectionBox = new AABB(
-                pos.getX() - DETECTION_RADIUS,
-                pos.getY() - DETECTION_RADIUS,
-                pos.getZ() - DETECTION_RADIUS,
-                pos.getX() + DETECTION_RADIUS,
-                pos.getY() + DETECTION_RADIUS,
-                pos.getZ() + DETECTION_RADIUS);
+
+    /** Upstream facing-dependent brake box (rot 2/3/4/5 = N/S/W/E), expanded by 1. */
+    static AABB brakeBox(BlockPos pos, BlockState state) {
+        int x = pos.getX();
+        int y = pos.getY();
+        int z = pos.getZ();
+        int x1 = 1;
+        int x3 = 1;
+        int x4 = 1;
+        int x5 = 1;
+        switch (state.getValue(BlockSignal.FACING)) {
+            case NORTH -> { x4 = -1; x5 = -9; }
+            case SOUTH -> { x3 = 9; x4 = -1; }
+            case WEST -> { x4 = -9; x5 = -1; }
+            case EAST -> { x1 = 9; x5 = -1; }
+            default -> { }
         }
-        return !level.getEntitiesOfClass(AbstractRollingStock.class, this.detectionBox).isEmpty();
+        return new AABB(x + x4, y, z + x5, x + x1, y + 1, z + x3).inflate(1.0D);
     }
     
     @Override
     protected void save(net.minecraft.nbt.CompoundTag tag) {
         super.save(tag);
-        tag.putBoolean("powered", this.previousPoweredState);
+        tag.putInt("state", this.state);
     }
-    
+
     @Override
     protected void load(net.minecraft.nbt.CompoundTag tag) {
         super.load(tag);
-        if (tag.contains("powered")) {
-            this.previousPoweredState = tag.getBoolean("powered");
-        }
+        this.state = tag.contains("state") ? tag.getInt("state") : 0;
     }
 
     @Nullable

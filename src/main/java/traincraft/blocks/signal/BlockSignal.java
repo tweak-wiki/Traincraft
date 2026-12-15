@@ -8,6 +8,9 @@ package traincraft.blocks.signal;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -80,23 +83,33 @@ public class BlockSignal extends Block implements SimpleWaterloggedBlock, Entity
     }
 
     @Override
-    protected boolean isSignalSource(BlockState state) {
-        return true;
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
+                                   BlockPos fromPos, boolean isMoving) {
+        if (!level.isClientSide) {
+            syncAspect(level, pos, state);
+        }
+        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
     }
 
     @Override
-    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return state.getValue(POWERED) && state.getValue(FACING) == direction ? 15 : 0;
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                               Player player, BlockHitResult hitResult) {
+        // Click re-syncs the aspect from redstone, as upstream's updateTick call.
+        if (!level.isClientSide) {
+            syncAspect(level, pos, state);
+        }
+        return InteractionResult.SUCCESS;
     }
 
-    @Override
-    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return state.getValue(POWERED) ? 15 : 0;
-    }
-
-    @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+    /** Powered input means green; unpowered means red. */
+    public static void syncAspect(Level level, BlockPos pos, BlockState state) {
+        boolean green = level.hasNeighborSignal(pos);
+        if (state.getValue(POWERED) != green) {
+            level.setBlockAndUpdate(pos, state.setValue(POWERED, green));
+        }
+        if (level.getBlockEntity(pos) instanceof TileSignal signal) {
+            signal.setAspect(green ? 1 : 0);
+        }
     }
 
     @Override
