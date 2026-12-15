@@ -292,7 +292,6 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:block:mtc_receiver` MTC status receiver — test: MtcGameTests#receiverReads
 - [ ] `parity:block:mtc_destination` destination receiver — test: MtcGameTests#destinationReads
 - [ ] `parity:block:pdm_radio` PDM instruction radio — test: PdmGameTests#dispatches
-- [ ] `parity:block:overhead_lines` catenary wire block — test: CatenaryGameTests#placesWire
 - [ ] `parity:item:recipe_book` recipe book item — test: RecipeBookGameTests#showsRecipe
 - [ ] `parity:item:admin_book` admin book + transport log — test: AdminGameTests#logsTransport
 - [ ] `parity:item:zeppelin` zeppelin item — test: ZeppelinGameTests#spawns
@@ -303,7 +302,6 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:item:tc_rail_slopes` wood/gravel/ballast slopes ×3 sizes — test: TcRailGameTests#allSlopesPlace
 - [ ] `parity:item:composite_wrench` composite wrench — test: WrenchGameTests#compositeRotates
 - [ ] `parity:item:signal_item` placeable signal — test: SignalGameTests#placesFromItem
-- [ ] `parity:item:overhead_lines` catenary item — test: CatenaryGameTests#placesWire
 - [ ] `parity:item:rotative_digger` digger item — test: DiggerGameTests#spawns
 - [ ] `parity:item:remote_controller` remote throttle/brake — test: RemoteGameTests#throttles
 - [ ] `parity:item:water_tank_buckets` tender-filling buckets — test: WaterTankGameTests#fillsTender
@@ -329,8 +327,8 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:behavior:ato_card` ATO card stop programming — test: MtcGameTests#atoCardPrograms
 - [ ] `parity:behavior:mtc_speed` MTC speed limits enforced on trains — test: MtcGameTests#speedEnforced
 - [ ] `parity:behavior:pdm_display` PDM destination dispatch — test: PdmGameTests#destinationShows
-- [ ] `parity:behavior:catenary_power` electrics draw from wire, pantograph-gated — test: CatenaryGameTests#powersLoco
-- [ ] `parity:behavior:track_energy` energy track powers electrics — test: TrackGameTests#energyPowers
+- [x] `parity:behavior:electric_fuel` redstone/RF fueling, per-stock drain, vertical trickle — test: ElectricGameTests#redstoneFuels
+- [ ] `parity:behavior:track_energy` energy track charges/shares (nothing draws, as upstream) — test: TrackGameTests#energyCharges
 - [ ] `parity:behavior:track_detector` detector tracks sense stock class — test: TrackGameTests#detectorSenses
 - [ ] `parity:behavior:track_boarding` boarding/disembark tracks — test: TrackGameTests#boardsMobs
 - [ ] `parity:behavior:track_speed` speed-controller + station + holding + coupler tracks — test: TrackGameTests#controlsSpeed
@@ -341,3 +339,4 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:behavior:real_speed` km/h display mode — test: ConfigGameTests#realSpeedDisplays
 - [ ] `parity:behavior:modpack_recipes` harder recipe set behind flag — test: ConfigGameTests#modpackDisablesEasy
 - [ ] `parity:behavior:family_toggles` ENABLE_* gates registration — test: ConfigGameTests#familyToggleGates
+- [ ] `parity:behavior:loco_keys` horn/brake/ignition keybind packets — test: KeyGameTests#hornPacketSounds

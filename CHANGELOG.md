@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased (full parity with 1.7.10)
+
+### Added
+- Config system: 23 keys with verbatim 1.7.10 names/defaults (`TCConfig`).
+- Advancements: all 37 1.7.10 achievements as advancements on a custom
+  craft/smelt/machine-take trigger (zeppelin unlocks with its slice).
+- Audio: all 34 1.7.10 sounds reintroduced with per-stock horn/run/idle
+  dispatch, speed-tiered pitch, horn cooldown, animal startle.
+- Missing `generator` part item + its 1.7.10 crafting recipe.
+
+### Changed
+- Electric fueling is now 1.7.10-exact: redstone/redstone-block/FE-item
+  charging, 20000 cap, per-stock drain (3-80/tick), RF trickle from blocks
+  two below / two-to-four above. The 5.0.0 adjacent-trickle interim is gone.
+- Overhead catenary cut: verified dead in 1.7.10 (never instantiated,
+  charging commented out) — see `docs/PARITY_INVENTORY.md`.
+
 ## 5.0.0
 
 ### Added

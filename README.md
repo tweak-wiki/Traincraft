@@ -46,7 +46,7 @@ A Minecraft mod that adds trains, wagons, and industrial machinery to your world
 #### Entities
 - **AbstractRollingStock**: base entity for all trains with player-input throttle, fuel-gated acceleration, coupling physics, persistent links, and per-rail speed multipliers
 - **185 catalogue stock** converted from the 1.7.10 originals: exact TMT geometry, original skins (skinnable via Skin Changer), 1.7.10 speeds/fuel/water/seats, converted workbench recipes
-- **Locomotives**: steam (coal + water + heat), diesel (diesel/refined-fuel tank), electric (internal FE battery, charges from adjacent FE blocks)
+- **Locomotives**: steam (coal + water + heat), diesel (diesel/refined-fuel tank), electric (redstone/RF charging, per-stock drain)
 - **EntityBogie**: standalone wheel-frame truck (Bettendorf look); catalogue stock bake their bogies into the model
 - **EntityFreightCart**: freight wagon with rows-driven cargo inventory, sneak + empty-hand right-click to open, drops on death
 
@@ -101,7 +101,7 @@ The port has achieved approximately **95% feature parity** with the original 1.1
 ### 5.0.0
 - **Full stock catalogue**: all 185 ridable 1.7.10 stock as entities with converted models, original skins, parity stats, and converted recipes (steam/diesel/electric/tender/freight/tank/passenger/cart families).
 - **Selection workbench**: 1.7.10-faithful crafting — select stock from the list; many stock share materials, so the selection (not the grid) picks the output. Recipes carry per-slot counts.
-- **Electric traction**: electrics run on an internal FE battery that charges from adjacent FE blocks (no catenary in 5.0.0).
+- **Electric traction**: electrics fuel from redstone, redstone blocks, or FE items (click), plus a trickle from FE blocks below/above — 1.7.10-exact.
 - **Drivable trains**: W/S throttle on rolling stock with fuel-gated acceleration; sneak+click for steam whistle.
 - **GE 44 Ton Switcher**: diesel loco with fuel tank, converted model/skins, parity stats; 19 more diesels in the catalogue batch above.
 - **Working canister**: Real handheld fluid container (typed fluid component); right-click fluid sources to fill, sneak+click to empty.
@@ -131,7 +131,7 @@ The port has achieved approximately **95% feature parity** with the original 1.1
 | Refill steam water | Right-click loco with water bucket *or* canister of water |
 | Add coal | Right-click loco with coal/charcoal |
 | Refill diesel fuel | Right-click loco with canister of diesel/refined fuel |
-| Charge an electric | Park next to a battery (or any FE block); it trickle-charges |
+| Charge an electric | Click with redstone / redstone block / FE item; or park over/under an FE block |
 | Cycle a paint scheme | Right-click in air near stock with the Skin Changer |
 | Build stock | Open the Train Workbench, pick stock from the list, fill the grid |
 | Open freight cart inventory | Sneak + empty-hand right-click |

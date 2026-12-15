@@ -30,7 +30,7 @@ rail items, all armor incl. paintables, `fiberglass_plate` (= 1.7.10
 | 21 `tcRail*` shape items + slopes | tcRail slice (with blocks above) |
 | `composite_wrench` | separate wrench tier — port |
 | `ItemSignal` (placeable) | verify during signal slice; `signal_part` may already cover it |
-| `ItemOverheadLines` | catenary slice |
+| `ItemOverheadLines` | CUT — dead upstream (never instantiated), see cut section |
 | `ItemRotativeDigger` | digger slice |
 | `ItemRemoteController` | remote-control slice (throttle/brake packets) |
 | `ItemWaterTankBuckets` | water-tender filling item |
@@ -58,13 +58,28 @@ wheat → **diesel** (+ raw plastic); diesel → **refinedFuel** (+ raw plastic)
 
 Have: workbench, assembly ×3(?), distillery, furnace, wheels, generator,
 battery, signal, switch stand, curved rail.
-Missing: detector logic, overhead lines, stopper?, lantern?, book?,
+Missing: detector logic, stopper?, lantern?, book?,
 bridge pillar?, all 6 MTC/PDM tiles. (Verify `?` against `TCTiles` at port time.)
 
 ## GUIs (22 `GuiIDs`) + HUD
 
 Have: guide book, machine screens (assembly/distillery/workbench/furnace/
 generator?).
+## Cut with reason: overhead catenary (verified dead upstream)
+
+- `ItemOverheadLines` is never instantiated anywhere in 1.7.10; there is no
+  overhead block, item, recipe, or texture binding. The tile's train-charging
+  block is commented out, and nothing in `api/` or `entity/` reads energy
+  tracks or wires. Shipping the scaffolding would add content players could
+  never legitimately obtain or use.
+- Real electric behavior (ported): redstone (+2000) / redstone block (+18000) /
+  RF items (x10) into slot 0, 20000 fuel cap, per-stock drain (3-80/tick),
+  trickle from RF tiles at y-2/y+2/y+3/y+4. Slot 0 is click-to-fuel until loco
+  GUIs land; the 5.0.0 3x3x3 adjacent trickle + 100k cap were interim and are
+  removed.
+- Energy tracks ARE live upstream (charge + share with each other, RF or
+  redstone mode) but no train ever draws from them — ported as such in the
+  tcRail slice (behavior row corrected).
 Missing: loco, freight, tender, liquid, builder, crafting cart, furnace cart,
 zeppelin, digger, jukebox, MTC info, speed transmitter, recipe book, lantern,
 forney. `HUDloco` (speed/fuel overlay) vs our action bar — port as GUI
@@ -81,7 +96,7 @@ overlay layer; `HUDMTC` with MTC.
 | MTC + ATO + speed control | 6 blocks, ~10 packets, CC/OC-gated | ATO card item only | MTC spike → implement |
 | PDM | instruction radio + `PDMMessage` | — | PDM |
 | Signals + switch stands | `TrainsSignal` scanner, rail throwing | blocks only | signal logic |
-| Overhead catenary | `TileEntityOverheadLines`, energy tracks (RF/redstone) | — (electrics on internal FE interim) | catenary |
+| Electric fueling | redstone/RF slot fueling, per-stock drain, vertical trickle | ported (interim removed) | done |
 | Track family | energy/detector/boarding/speed/station/holding/coupler/snowy | steel/copper/curved only | tcRail slice |
 | Chunk loading | `ItemChunkLoaderActivator` + handlers | item only | chunk loading |
 | Remote/wireless | remote controller + transmitter behavior | items only | remote slice |

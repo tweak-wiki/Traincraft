@@ -13,27 +13,50 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.EnergyStorage;
 
 /**
- * Base class for electric locomotives. 5.0.0 has no catenary, so electrics run
- * on an internal FE battery that trickle-charges from any adjacent FE block
- * (e.g. the battery block). Mirrors {@link LocomotiveDiesel} energetics: a full
- * charge lasts about as long as a full diesel tank.
+ * Base class for electric locomotives. 1.7.10 fueling, ported: redstone,
+ * redstone blocks, or FE items in hand charge the internal battery (slot 0
+ * upstream; no loco GUI yet, so click-to-fuel), plus a trickle from FE blocks
+ * two below / two-to-four above. Upstream overhead wires were dead code —
+ * never instantiated, charging commented out — so there is no catenary here.
  */
 public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extends AbstractRollingStock<A> {
 
-    /** FE drained per tick while moving. */
-    public static final int DRAIN_PER_TICK = 8;
-    /** FE pulled per tick from each adjacent FE block. */
-    public static final int CHARGE_PER_TICK = 50;
+    /** 1.7.10 fuelTrain cap. */
+    public static final int MAX_ENERGY = 20000;
+    /** Charge per redstone dust / redstone block, as upstream. */
+    public static final int REDSTONE_CHARGE = 2000;
+    public static final int REDSTONE_BLOCK_CHARGE = 18000;
+    /** FE granted per RF drawn from an FE item (upstream x10 rate). */
+    public static final int RF_TO_FE = 10;
 
-    private final EnergyStorage energy = new EnergyStorage(getEnergyCapacity(), CHARGE_PER_TICK * 4, DRAIN_PER_TICK * 4);
+    /** 1.7.10 EnumTrains fuelConsumption per stock (fuel/tick while moving). */
+    private static final java.util.Map<String, Integer> DRAIN = java.util.Map.ofEntries(
+            java.util.Map.entry("locomotive_electric_vl_10", 8),
+            java.util.Map.entry("locomotive_electric_br_e_69", 5),
+            java.util.Map.entry("locomotive_electric_minetrain", 80),
+            java.util.Map.entry("locomotive_electric_high_speed_zero_ed", 3),
+            java.util.Map.entry("locomotive_electric_ice_1", 4),
+            java.util.Map.entry("locomotive_electric_tram_wood", 10),
+            java.util.Map.entry("locomotive_electric_tram_ny", 10),
+            java.util.Map.entry("locomotive_electric_br_185", 6),
+            java.util.Map.entry("locomotive_electric_e_10_db", 8),
+            java.util.Map.entry("locomotive_electric_e_103", 8),
+            java.util.Map.entry("locomotive_electric_class_85", 10),
+            java.util.Map.entry("locomotive_electric_cd_151", 10),
+            java.util.Map.entry("locomotive_electric_bp_4", 60));
+
+    private final EnergyStorage energy = new EnergyStorage(MAX_ENERGY, MAX_ENERGY, 80);
 
     protected LocomotiveElectric(EntityType<?> type, Level level) {
         super(type, level);
     }
 
-    /** Internal battery capacity in FE. Subclasses may override. */
-    public int getEnergyCapacity() {
-        return 100000;
+    /** Fuel drained per tick while moving; per-stock upstream values. */
+    public int getDrainPerTick() {
+        return DRAIN.getOrDefault(
+                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType())
+                        .getPath(),
+                8);
     }
 
     public EnergyStorage getEnergyStorage() {
@@ -55,12 +78,40 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
                                              net.minecraft.world.InteractionHand hand,
                                              net.minecraft.world.item.ItemStack stack,
                                              net.minecraft.world.phys.Vec3 hitVector) {
+        // Slot-0 fueling without the GUI: redstone, redstone blocks, FE items.
+        if (!this.level().isClientSide && fuelFromHand(player, stack)) {
+            return true;
+        }
         // Sneak + click sounds the horn (1.7.10 used the H key; keybinds unported).
         if (player.isShiftKeyDown()) {
             playHorn();
             return true;
         }
         return super.handlePlayerClickWithItem(player, hand, stack, hitVector);
+    }
+
+    private boolean fuelFromHand(net.minecraft.world.entity.player.Player player,
+                                 net.minecraft.world.item.ItemStack stack) {
+        int space = this.energy.getMaxEnergyStored() - this.energy.getEnergyStored();
+        if (stack.is(net.minecraft.world.item.Items.REDSTONE) && space >= REDSTONE_CHARGE) {
+            this.energy.receiveEnergy(REDSTONE_CHARGE, false);
+            if (!player.getAbilities().instabuild) stack.shrink(1);
+            return true;
+        }
+        if (stack.is(net.minecraft.world.item.Items.REDSTONE_BLOCK) && space >= REDSTONE_BLOCK_CHARGE) {
+            this.energy.receiveEnergy(REDSTONE_BLOCK_CHARGE, false);
+            if (!player.getAbilities().instabuild) stack.shrink(1);
+            return true;
+        }
+        var fe = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        if (fe != null && fe.canExtract() && space > 0) {
+            int got = fe.extractEnergy(Math.min(space / RF_TO_FE, fe.getEnergyStored()), false);
+            if (got > 0) {
+                this.energy.receiveEnergy(got * RF_TO_FE, false);
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -77,18 +128,34 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
         if (this.level().isClientSide) return;
 
         if (this.getDeltaMovement().horizontalDistance() > 0.01) {
-            this.energy.extractEnergy(DRAIN_PER_TICK, false);
+            this.energy.extractEnergy(getDrainPerTick(), false);
         }
-        if (this.energy.getEnergyStored() < this.energy.getMaxEnergyStored()) {
-            BlockPos here = this.blockPosition();
-            for (BlockPos target : BlockPos.betweenClosed(here.offset(-1, -1, -1), here.offset(1, 1, 1))) {
-                if (target.equals(here)) continue;
-                var provider = this.level().getCapability(Capabilities.EnergyStorage.BLOCK, target, null);
-                if (provider != null && provider.canExtract()) {
-                    int pulled = provider.extractEnergy(Math.min(CHARGE_PER_TICK,
-                        this.energy.getMaxEnergyStored() - this.energy.getEnergyStored()), false);
-                    this.energy.receiveEnergy(pulled, false);
-                    if (pulled > 0) break;
+        tickVerticalCharge();
+    }
+
+    /**
+     * Upstream RF-tile trickle: first FE block at two below / two-to-four above
+     * feeds the battery at {@code floor(min(200, space) * 0.2)} per tick.
+     */
+    private void tickVerticalCharge() {
+        int space = this.energy.getMaxEnergyStored() - this.energy.getEnergyStored();
+        if (space <= 0) {
+            return;
+        }
+        int want = Math.min(200, space) * 2 / 10;
+        if (want <= 0) {
+            return;
+        }
+        BlockPos here = this.blockPosition();
+        for (int dy : new int[]{-2, 2, 3, 4}) {
+            var provider = this.level().getCapability(Capabilities.EnergyStorage.BLOCK,
+                    here.offset(0, dy, 0), null);
+            if (provider != null && provider.canExtract()) {
+                int pulled = provider.extractEnergy(Math.min(want, provider.getEnergyStored()),
+                        false);
+                this.energy.receiveEnergy(pulled, false);
+                if (pulled > 0) {
+                    break;
                 }
             }
         }

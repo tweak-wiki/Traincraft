@@ -184,8 +184,9 @@ public class CatalogueGameTests {
             helper.succeed(); // electric batch not merged yet
             return;
         }
-        helper.setBlock(new BlockPos(3, 2, 2), TCBlocks.BATTERY.get());
-        if (!(helper.getBlockEntity(new BlockPos(3, 2, 2)) instanceof TileBattery battery)) {
+        // Upstream trickle positions: FE blocks two below / two-to-four above.
+        helper.setBlock(new BlockPos(2, 4, 2), TCBlocks.BATTERY.get());
+        if (!(helper.getBlockEntity(new BlockPos(2, 4, 2)) instanceof TileBattery battery)) {
             helper.fail("battery block entity missing");
             return;
         }
@@ -193,7 +194,7 @@ public class CatalogueGameTests {
         LocomotiveElectric<?> loco = (LocomotiveElectric<?>) helper.spawn(electrics.get(0).type(), new BlockPos(2, 2, 2));
         helper.runAtTickTime(100, () -> {
             if (loco.getEnergyStorage().getEnergyStored() <= 0) {
-                helper.fail(electrics.get(0).id() + " did not charge from adjacent battery");
+                helper.fail(electrics.get(0).id() + " did not charge from overhead battery");
             } else {
                 helper.succeed();
             }

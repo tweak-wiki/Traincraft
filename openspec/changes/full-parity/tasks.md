@@ -11,12 +11,12 @@ Blocked on `catalogue-port` task 14 (5.0.0 accepted).
 - [ ] 6. Functional signal/switch-stand/lantern train logic + tests
 - [ ] 7. tcRail switchable rail system (21 shapes) + special tracks
   (energy/detector/boarding/speed/station/holding/coupler) + tests
-- [ ] 8. Overhead catenary lines; electric stock wire-powered (replacing the
-  5.0.0 internal-storage interim) + tests
+- [x] 8. Electric behavior: redstone/RF fueling, per-stock drain, vertical RF
+  trickle (upstream overhead wires were dead code — cut, see inventory)
 - [ ] 9. Fuel-chain reorder: distillery diesel-first, refined-from-diesel + tests
 - [ ] 10. Chunk loading / ATO / wireless / remote full behavior + tests
 - [ ] 11. Vehicle menus (loco/freight/tender/liquid/builder/jukebox/special) +
-  driver HUD overlay + tests
+  driver HUD overlay + loco keybind packets + tests
 - [ ] 12. Advancements mirroring original achievements + tests
 - [ ] 13. Spike: MTC networking on 1.21 APIs → task breakdown → implement + tests
 - [ ] 14. PDM (Passenger Display Module) + tests
