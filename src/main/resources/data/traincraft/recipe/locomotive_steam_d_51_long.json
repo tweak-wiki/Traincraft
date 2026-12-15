@@ -2,32 +2,41 @@
   "type": "traincraft:train_workbench",
   "slots": [
     {
-      "item": "traincraft:chimney_iron"
+      "item": "minecraft:iron_ingot"
     },
     {
-      "item": "traincraft:boiler_iron"
+      "item": "traincraft:steel_bogie"
     },
     {
-      "item": "traincraft:cab_iron"
+      "item": "traincraft:steel_frame"
     },
     {
-      "item": "traincraft:firebox_iron"
+      "item": "minecraft:iron_ingot"
     },
     {
-      "item": "traincraft:engine_steam"
+      "item": "traincraft:steel_chimney"
     },
     {
-      "item": "traincraft:controls"
+      "item": "traincraft:steel_cabin"
     },
     {
-      "item": "traincraft:bogie_iron"
+      "item": "traincraft:boiler_steel"
     },
     {
-      "item": "traincraft:frame_iron"
+      "item": "traincraft:steel_firebox"
     },
-    {
-      "item": "traincraft:bogie_iron"
-    }
+    []
+  ],
+  "counts": [
+    2,
+    5,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
   ],
   "result": {
     "id": "traincraft:locomotive_steam_d_51_long_spawn_egg",

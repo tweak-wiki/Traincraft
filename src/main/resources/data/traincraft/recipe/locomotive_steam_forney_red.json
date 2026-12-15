@@ -1,24 +1,7 @@
 {
   "type": "traincraft:train_workbench",
   "slots": [
-    {
-      "item": "traincraft:chimney_iron"
-    },
-    {
-      "item": "traincraft:boiler_iron"
-    },
-    {
-      "item": "traincraft:cab_iron"
-    },
-    {
-      "item": "traincraft:firebox_iron"
-    },
-    {
-      "item": "traincraft:engine_steam"
-    },
-    {
-      "item": "traincraft:controls"
-    },
+    [],
     {
       "item": "traincraft:bogie_iron"
     },
@@ -26,8 +9,34 @@
       "item": "traincraft:frame_iron"
     },
     {
-      "item": "traincraft:bogie_iron"
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "traincraft:chimney_iron"
+    },
+    {
+      "item": "traincraft:cab_iron"
+    },
+    {
+      "item": "traincraft:boiler_iron"
+    },
+    {
+      "item": "traincraft:firebox_iron"
+    },
+    {
+      "item": "minecraft:coal"
     }
+  ],
+  "counts": [
+    1,
+    3,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
   ],
   "result": {
     "id": "traincraft:locomotive_steam_forney_red_spawn_egg",

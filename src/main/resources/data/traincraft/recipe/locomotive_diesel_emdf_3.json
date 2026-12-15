@@ -2,21 +2,6 @@
   "type": "traincraft:train_workbench",
   "slots": [
     {
-      "item": "traincraft:steel_chimney"
-    },
-    {
-      "item": "traincraft:boiler_steel"
-    },
-    {
-      "item": "traincraft:steel_cabin"
-    },
-    {
-      "item": "traincraft:engine_diesel"
-    },
-    {
-      "item": "traincraft:transmission"
-    },
-    {
       "item": "traincraft:controls"
     },
     {
@@ -25,9 +10,31 @@
     {
       "item": "traincraft:steel_frame"
     },
+    [],
+    [],
     {
-      "item": "traincraft:steel_bogie"
+      "item": "traincraft:steel_cabin"
+    },
+    {
+      "item": "traincraft:engine_electric"
+    },
+    {
+      "item": "traincraft:engine_diesel"
+    },
+    {
+      "item": "traincraft:engine_electric"
     }
+  ],
+  "counts": [
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    4,
+    6,
+    4
   ],
   "result": {
     "id": "traincraft:locomotive_diesel_emdf_3_spawn_egg",

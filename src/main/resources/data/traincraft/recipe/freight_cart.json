@@ -1,11 +1,9 @@
 {
   "type": "traincraft:train_workbench",
   "slots": [
-    [],
     {
-      "item": "minecraft:chest"
+      "item": "minecraft:oak_planks"
     },
-    [],
     {
       "item": "traincraft:bogie_iron"
     },
@@ -13,13 +11,26 @@
       "item": "traincraft:frame_iron"
     },
     {
-      "item": "traincraft:bogie_iron"
+      "item": "minecraft:iron_ingot"
     },
     [],
+    [],
+    [],
+    [],
     {
-      "item": "traincraft:steel_ingot"
-    },
-    []
+      "item": "minecraft:chest"
+    }
+  ],
+  "counts": [
+    6,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
   ],
   "result": {
     "id": "traincraft:freight_cart_spawn_egg",

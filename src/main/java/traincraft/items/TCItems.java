@@ -333,4 +333,55 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> LOCOMOTIVE_ELECTRIC_VL_10_SPAWN_EGG = ITEMS.register("locomotive_electric_vl_10_spawn_egg",
         () -> new RollingStockSpawnEggItem(
             TCEntities.LOCOMOTIVE_ELECTRIC_VL_10, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_4000_SPAWN_EGG = ITEMS.register("tender_4000_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_4000, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_4_4_0_SPAWN_EGG = ITEMS.register("tender_4_4_0_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_4_4_0, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_A_4_SPAWN_EGG = ITEMS.register("tender_a_4_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_A_4, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_ADLER_SPAWN_EGG = ITEMS.register("tender_adler_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_ADLER, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_BR_01_DB_SPAWN_EGG = ITEMS.register("tender_br_01_db_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_BR_01_DB, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_BERK_1225_SPAWN_EGG = ITEMS.register("tender_berk_1225_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_BERK_1225, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_C_62_CLASS_SPAWN_EGG = ITEMS.register("tender_c_62_class_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_C_62_CLASS, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_CORANATION_CLASS_SPAWN_EGG = ITEMS.register("tender_coranation_class_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_CORANATION_CLASS, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_D_51_SPAWN_EGG = ITEMS.register("tender_d_51_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_D_51, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_ER_USSR_SPAWN_EGG = ITEMS.register("tender_er_ussr_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_ER_USSR, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_FOWLER_4_F_SPAWN_EGG = ITEMS.register("tender_fowler_4_f_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_FOWLER_4_F, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_GS_4_SPAWN_EGG = ITEMS.register("tender_gs_4_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_GS_4, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_HEAVY_SPAWN_EGG = ITEMS.register("tender_heavy_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_HEAVY, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_MILW_SPAWN_EGG = ITEMS.register("tender_milw_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_MILW, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_SMALL_SPAWN_EGG = ITEMS.register("tender_small_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_SMALL, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_C_41_SPAWN_EGG = ITEMS.register("tender_c_41_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_C_41, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TENDER_SOUTHERN_1102_SPAWN_EGG = ITEMS.register("tender_southern_1102_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.TENDER_SOUTHERN_1102, new Item.Properties()));
 }

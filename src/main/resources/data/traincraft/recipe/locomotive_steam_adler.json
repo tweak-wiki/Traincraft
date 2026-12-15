@@ -2,32 +2,41 @@
   "type": "traincraft:train_workbench",
   "slots": [
     {
+      "item": "minecraft:oak_planks"
+    },
+    {
+      "item": "traincraft:bogie_wood"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
       "item": "traincraft:chimney_iron"
     },
+    [],
     {
       "item": "traincraft:boiler_iron"
-    },
-    {
-      "item": "traincraft:cab_iron"
     },
     {
       "item": "traincraft:firebox_iron"
     },
     {
-      "item": "traincraft:engine_steam"
-    },
-    {
-      "item": "traincraft:controls"
-    },
-    {
-      "item": "traincraft:bogie_iron"
-    },
-    {
-      "item": "traincraft:frame_iron"
-    },
-    {
-      "item": "traincraft:bogie_iron"
+      "item": "minecraft:gold_ingot"
     }
+  ],
+  "counts": [
+    8,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
   ],
   "result": {
     "id": "traincraft:locomotive_steam_adler_spawn_egg",

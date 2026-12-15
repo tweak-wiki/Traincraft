@@ -1,0 +1,39 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "traincraft:bogie_iron"
+    },
+    {
+      "item": "traincraft:frame_iron"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    [],
+    [],
+    [],
+    [],
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "counts": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
+  ],
+  "result": {
+    "id": "traincraft:tender_southern_1102_spawn_egg",
+    "count": 1
+  }
+}

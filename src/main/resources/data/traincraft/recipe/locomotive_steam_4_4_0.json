@@ -1,33 +1,40 @@
 {
   "type": "traincraft:train_workbench",
   "slots": [
+    [],
+    {
+      "item": "traincraft:bogie_iron"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    {
+      "item": "minecraft:stick"
+    },
     {
       "item": "traincraft:chimney_iron"
+    },
+    {
+      "item": "traincraft:cab_wood"
     },
     {
       "item": "traincraft:boiler_iron"
     },
     {
-      "item": "traincraft:cab_iron"
-    },
-    {
       "item": "traincraft:firebox_iron"
     },
-    {
-      "item": "traincraft:engine_steam"
-    },
-    {
-      "item": "traincraft:controls"
-    },
-    {
-      "item": "traincraft:bogie_iron"
-    },
-    {
-      "item": "traincraft:frame_iron"
-    },
-    {
-      "item": "traincraft:bogie_iron"
-    }
+    []
+  ],
+  "counts": [
+    1,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
   ],
   "result": {
     "id": "traincraft:locomotive_steam_4_4_0_spawn_egg",

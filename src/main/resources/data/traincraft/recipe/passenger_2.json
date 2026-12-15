@@ -2,28 +2,37 @@
   "type": "traincraft:train_workbench",
   "slots": [
     {
-      "item": "traincraft:cab_iron"
+      "item": "minecraft:oak_planks"
     },
     {
-      "item": "traincraft:seats"
+      "item": "traincraft:bogie_wood"
     },
     {
-      "item": "traincraft:cab_iron"
+      "item": "traincraft:frame_wood"
     },
     {
-      "item": "traincraft:bogie_iron"
-    },
-    {
-      "item": "traincraft:frame_iron"
-    },
-    {
-      "item": "traincraft:bogie_iron"
+      "item": "minecraft:stick"
     },
     [],
     {
-      "item": "traincraft:steel_ingot"
+      "item": "traincraft:cab_wood"
     },
-    []
+    [],
+    [],
+    {
+      "item": "traincraft:seats"
+    }
+  ],
+  "counts": [
+    6,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
   ],
   "result": {
     "id": "traincraft:passenger_2_spawn_egg",

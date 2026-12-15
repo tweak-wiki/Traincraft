@@ -163,6 +163,23 @@ public class Traincraft {
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_TRAM_NY.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_TRAM_WOOD.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_VL_10.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_4000.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_4_4_0.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_A_4.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_ADLER.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_BR_01_DB.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_BERK_1225.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_C_62_CLASS.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_CORANATION_CLASS.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_D_51.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_ER_USSR.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_FOWLER_4_F.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_GS_4.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_HEAVY.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_MILW.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_SMALL.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_C_41.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.TENDER_SOUTHERN_1102.get(), TCStockRenderer::new);
         event.registerBlockEntityRenderer(traincraft.tile.TCTiles.CURVED_RAIL.get(),
             traincraft.renderer.TileTCCurvedRailRenderer::new);
     }

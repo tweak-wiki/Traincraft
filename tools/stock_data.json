@@ -19,7 +19,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.050000190734863f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   null,
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    1
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamUSATCUS": {
   "super": "SteamTrain",
@@ -41,7 +73,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    1
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamUSATCUK": {
   "super": "SteamTrain",
@@ -63,7 +130,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    1
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamSouthern1102": {
   "super": "SteamTrain",
@@ -85,7 +187,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.6999999523162845f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    2
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamSnowPlow": {
   "super": "SteamTrain",
@@ -107,7 +244,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.149999976158142f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    4
+   ],
+   null,
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    1
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamSmall": {
   "super": "SteamTrain",
@@ -145,7 +311,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.1000000059604647f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    1
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:torch",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamShay": {
   "super": "SteamTrain",
@@ -167,7 +368,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    2
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamPannier": {
   "super": "SteamTrain",
@@ -189,7 +425,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.099999904632568f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    2
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamMogulBlue": {
   "super": "SteamTrain",
@@ -231,7 +499,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.5999999761581423f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    2
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamMallardA4": {
   "super": "SteamTrain",
@@ -269,7 +569,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    2
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamMILWClassA": {
   "super": "SteamTrain",
@@ -291,7 +623,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.100000023841858f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    4
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    3
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamLSSP7": {
   "super": "SteamTrain",
@@ -313,7 +674,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.1f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   null,
+   null,
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    1
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamKingClass": {
   "super": "SteamTrain",
@@ -343,7 +730,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.750000005960464f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    3
+   ],
+   [
+    "traincraft:steel_firebox",
+    2
+   ],
+   null
+  ]
  },
  "EntityLocoSteamHeavy": {
   "super": "SteamTrain",
@@ -369,7 +788,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    3
+   ],
+   [
+    "traincraft:steel_firebox",
+    2
+   ],
+   null
+  ]
  },
  "EntityLocoSteamHallClass": {
   "super": "SteamTrain",
@@ -399,7 +850,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.350000005960465f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    2
+   ],
+   [
+    "traincraft:steel_firebox",
+    2
+   ],
+   null
+  ]
  },
  "EntityLocoSteamGS4": {
   "super": "SteamTrain",
@@ -425,7 +908,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.240000009536743f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    4
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    4
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamGLYN042T": {
   "super": "SteamTrain",
@@ -447,7 +959,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.299999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:frame_iron",
+    1
+   ],
+   null,
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    1
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamFowler": {
   "super": "SteamTrain",
@@ -469,7 +1010,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.25f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    4
+   ],
+   [
+    "traincraft:steel_frame",
+    4
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    3
+   ],
+   [
+    "traincraft:steel_firebox",
+    3
+   ],
+   null
+  ]
  },
  "EntityLocoSteamForneyRed": {
   "super": "SteamTrain",
@@ -511,7 +1084,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.8f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    2
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamEr_Ussr": {
   "super": "SteamTrain",
@@ -533,7 +1141,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.759999942779541f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    3
+   ],
+   [
+    "traincraft:steel_firebox",
+    2
+   ],
+   null
+  ]
  },
  "EntityLocoSteamD51Long": {
   "super": "SteamTrain",
@@ -559,7 +1199,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.66f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    5
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    2
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamD51": {
   "super": "SteamTrain",
@@ -585,7 +1260,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.66f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    5
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    2
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamCoranationClass": {
   "super": "SteamTrain",
@@ -607,7 +1317,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    3
+   ],
+   [
+    "traincraft:steel_firebox",
+    2
+   ],
+   null
+  ]
  },
  "EntityLocoSteamClimax": {
   "super": "SteamTrain",
@@ -629,7 +1371,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.5f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:frame_iron",
+    1
+   ],
+   null,
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    1
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamCherepanov": {
   "super": "SteamTrain",
@@ -651,7 +1422,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.7f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   [
+    "minecraft:stick",
+    1
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   null,
+   [
+    "traincraft:boiler_iron",
+    1
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamC62Class": {
   "super": "SteamTrain",
@@ -677,7 +1477,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.66f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    5
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    3
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamC41_080": {
   "super": "SteamTrain",
@@ -699,7 +1534,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.600000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    6
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    2
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamC41T": {
   "super": "SteamTrain",
@@ -721,7 +1591,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.7999999761581424f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    2
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamC41": {
   "super": "SteamTrain",
@@ -743,7 +1648,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.600000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    2
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamBerk765": {
   "super": "SteamTrain",
@@ -765,7 +1705,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    4
+   ],
+   [
+    "traincraft:steel_frame",
+    4
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    3
+   ],
+   [
+    "traincraft:steel_firebox",
+    3
+   ],
+   null
+  ]
  },
  "EntityLocoSteamBerk1225": {
   "super": "SteamTrain",
@@ -787,7 +1759,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    4
+   ],
+   [
+    "traincraft:steel_frame",
+    4
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    3
+   ],
+   [
+    "traincraft:steel_firebox",
+    3
+   ],
+   null
+  ]
  },
  "EntityLocoSteamBR80_DB": {
   "super": "SteamTrain",
@@ -813,7 +1817,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.300000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    2
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:water_bucket",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamBR01_DB": {
   "super": "SteamTrain",
@@ -843,7 +1882,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.500000011920929f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    2
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamAlice0_4_0": {
   "super": "SteamTrain",
@@ -865,7 +1936,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   null,
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   null,
+   [
+    "traincraft:boiler_steel",
+    1
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteamAlcoSC4": {
   "super": "SteamTrain",
@@ -887,7 +1987,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.600000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    1
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityLocoSteamAdler": {
   "super": "SteamTrain",
@@ -909,7 +2044,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.5f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    8
+   ],
+   [
+    "traincraft:bogie_wood",
+    3
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   null,
+   [
+    "traincraft:boiler_iron",
+    1
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   [
+    "minecraft:gold_ingot",
+    2
+   ]
+  ]
  },
  "EntityLocoSteam4_4_0": {
   "super": "SteamTrain",
@@ -955,7 +2125,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    3
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   [
+    "traincraft:boiler_iron",
+    1
+   ],
+   [
+    "traincraft:firebox_iron",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteam262T": {
   "super": "SteamTrain",
@@ -977,7 +2179,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.200000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    4
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   null,
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   [
+    "traincraft:boiler_steel",
+    1
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoSteam040VB": {
   "super": "SteamTrain",
@@ -999,7 +2230,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.6f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    4
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   null,
+   [
+    "traincraft:chimney_iron",
+    1
+   ],
+   null,
+   [
+    "traincraft:boiler_steel",
+    1
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoElectricVL10": {
   "super": "ElectricTrain",
@@ -1021,7 +2281,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.5000000476837156f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    2
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "minecraft:redstone",
+    2
+   ]
+  ]
  },
  "EntityLocoElectricTramWood": {
   "super": "ElectricTrain",
@@ -1043,7 +2341,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.399999976158142f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    4
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   null,
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "minecraft:redstone",
+    4
+   ]
+  ]
  },
  "EntityLocoElectricTramNY": {
   "super": "ElectricTrain",
@@ -1065,7 +2398,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.399999976158142f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    1
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    2
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "minecraft:redstone",
+    4
+   ]
+  ]
  },
  "EntityLocoElectricMinetrain": {
   "super": "ElectricTrain",
@@ -1087,7 +2455,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.059999942779541f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   null,
+   [
+    "traincraft:controls",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "minecraft:redstone",
+    1
+   ]
+  ]
  },
  "EntityLocoElectricICE1": {
   "super": "ElectricTrain",
@@ -1113,7 +2516,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.120000004768372f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    4
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "minecraft:redstone",
+    4
+   ]
+  ]
  },
  "EntityLocoElectricHighSpeedZeroED": {
   "super": "ElectricTrain",
@@ -1135,7 +2570,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.520000004768372f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    2
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "minecraft:redstone",
+    4
+   ]
+  ]
  },
  "EntityLocoElectricE10_DB": {
   "super": "ElectricTrain",
@@ -1173,7 +2643,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.8f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    2
+   ],
+   null
+  ]
  },
  "EntityLocoElectricE103": {
   "super": "ElectricTrain",
@@ -1199,7 +2704,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.590000009536743f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    2
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "traincraft:transformer",
+    2
+   ],
+   null
+  ]
  },
  "EntityLocoElectricClass85": {
   "super": "ElectricTrain",
@@ -1225,7 +2765,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.120000004768372f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    2
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "minecraft:redstone",
+    2
+   ]
+  ]
  },
  "EntityLocoElectricCD151": {
   "super": "ElectricTrain",
@@ -1279,7 +2857,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.949999988079071f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    2
+   ],
+   [
+    "traincraft:engine_electric",
+    3
+   ],
+   [
+    "traincraft:engine_diesel",
+    3
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ]
+  ]
  },
  "EntityLocoElectricBR_E69": {
   "super": "ElectricTrain",
@@ -1313,7 +2926,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.0999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    2
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "minecraft:redstone",
+    2
+   ]
+  ]
  },
  "EntityLocoElectricBR185": {
   "super": "ElectricTrain",
@@ -1383,7 +3034,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.399999976158142f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    2
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "minecraft:redstone",
+    4
+   ]
+  ]
  },
  "EntityLocoElectricBP4": {
   "super": "ElectricTrain",
@@ -1409,7 +3092,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.649999976158142f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transformer",
+    2
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   null
+  ]
  },
  "EntityLocoDieselWLs40": {
   "super": "DieselTrain",
@@ -1431,7 +3149,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    1
+   ],
+   [
+    "traincraft:steel_bogie",
+    4
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transmission",
+    1
+   ],
+   [
+    "traincraft:engine_diesel",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoDieselV60_DB": {
   "super": "DieselTrain",
@@ -1465,7 +3212,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.099999904632568f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    1
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transmission",
+    1
+   ],
+   [
+    "traincraft:engine_diesel",
+    3
+   ],
+   null
+  ]
  },
  "EntityLocoDieselShunter": {
   "super": "DieselTrain",
@@ -1499,7 +3278,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.780000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    1
+   ],
+   [
+    "traincraft:steel_bogie",
+    4
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transmission",
+    1
+   ],
+   [
+    "traincraft:engine_diesel",
+    3
+   ],
+   null
+  ]
  },
  "EntityLocoDieselSD70": {
   "super": "DieselTrain",
@@ -1545,7 +3359,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.7000000953674315f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    6
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "traincraft:engine_diesel",
+    4
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ]
+  ]
  },
  "EntityLocoDieselSD40": {
   "super": "DieselTrain",
@@ -1595,7 +3447,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.7000000953674315f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    6
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    6
+   ],
+   [
+    "traincraft:engine_diesel",
+    6
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ]
+  ]
  },
  "EntityLocoDieselMILW_H1044": {
   "super": "DieselTrain",
@@ -1645,7 +3535,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.000000023841858f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "traincraft:engine_diesel",
+    4
+   ],
+   [
+    "traincraft:engine_electric",
+    3
+   ]
+  ]
  },
  "EntityLocoDieselKof_DB": {
   "super": "DieselTrain",
@@ -1683,7 +3611,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.800000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    1
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:transmission",
+    1
+   ],
+   [
+    "traincraft:engine_diesel",
+    2
+   ],
+   null
+  ]
  },
  "EntityLocoDieselIC4_DSB_MG": {
   "super": "DieselTrain",
@@ -1709,7 +3672,8 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.200000002980232f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": null
  },
  "EntityLocoDieselGP7Red": {
   "super": "DieselTrain",
@@ -1795,7 +3759,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.6799999713897704f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "traincraft:engine_diesel",
+    4
+   ],
+   [
+    "traincraft:engine_electric",
+    3
+   ]
+  ]
  },
  "EntityLocoDieselFOLM1B": {
   "super": "DieselTrain",
@@ -1821,7 +3823,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.8f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    8
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "traincraft:engine_diesel",
+    4
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ]
+  ]
  },
  "EntityLocoDieselFOLM1": {
   "super": "DieselTrain",
@@ -1847,7 +3878,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.9f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    8
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "traincraft:engine_diesel",
+    4
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ]
+  ]
  },
  "EntityLocoDieselEMDF7": {
   "super": "DieselTrain",
@@ -1893,7 +3959,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.4f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "traincraft:engine_diesel",
+    6
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ]
+  ]
  },
  "EntityLocoDieselEMDF3": {
   "super": "DieselTrain",
@@ -1939,7 +4037,39 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.25f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "traincraft:engine_diesel",
+    6
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ]
+  ]
  },
  "EntityLocoDieselDeltic": {
   "super": "DieselTrain",
@@ -1961,7 +4091,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.7f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "traincraft:engine_diesel",
+    4
+   ],
+   [
+    "traincraft:engine_electric",
+    3
+   ]
+  ]
  },
  "EntityLocoDieselDD35A": {
   "super": "DieselTrain",
@@ -1987,7 +4155,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.349999904632568f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    8
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    8
+   ],
+   [
+    "traincraft:engine_diesel",
+    11
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ]
+  ]
  },
  "EntityLocoDieselClass66": {
   "super": "DieselTrain",
@@ -2017,7 +4223,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.5f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "traincraft:engine_diesel",
+    4
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ]
+  ]
  },
  "EntityLocoDieselChME3": {
   "super": "DieselTrain",
@@ -2039,7 +4283,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.2f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    1
+   ],
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ],
+   [
+    "traincraft:engine_diesel",
+    2
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ]
+  ]
  },
  "EntityLocoDieselCD742": {
   "super": "DieselTrain",
@@ -2077,7 +4359,45 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.700000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "traincraft:engine_diesel",
+    4
+   ],
+   [
+    "traincraft:engine_electric",
+    2
+   ]
+  ]
  },
  "EntityLocoDieselBamboo": {
   "super": "DieselTrain",
@@ -2159,7 +4479,27 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.600000023841858f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "traincraft:engine_diesel",
+    1
+   ],
+   null
+  ]
  },
  "EntityLocoDiesel44TonSwitcher": {
   "super": "DieselTrain",
@@ -2185,7 +4525,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.75f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:controls",
+    1
+   ],
+   [
+    "traincraft:steel_bogie",
+    4
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    2
+   ],
+   [
+    "traincraft:transmission",
+    1
+   ],
+   [
+    "traincraft:engine_diesel",
+    2
+   ],
+   null
+  ]
  },
  "EntityWorkCart": {
   "super": "AbstractWorkCart",
@@ -2207,7 +4576,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:crafting_table",
+    1
+   ],
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   null,
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   null,
+   null,
+   [
+    "minecraft:furnace",
+    1
+   ]
+  ]
  },
  "EntityPassengerRheingoldDining2": {
   "super": "AbstractWorkCart",
@@ -2249,7 +4647,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.739999771118164f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "minecraft:crafting_table",
+    1
+   ]
+  ]
  },
  "EntityPassengerRheingoldDining1": {
   "super": "AbstractWorkCart",
@@ -2291,7 +4712,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{0.550000011920929f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "minecraft:crafting_table",
+    1
+   ]
+  ]
  },
  "EntityMailWagen_DB": {
   "super": "AbstractWorkCart",
@@ -2313,7 +4757,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:crafting_table",
+    1
+   ]
+  ]
  },
  "EntityGWRBrakeVan": {
   "super": "AbstractWorkCart",
@@ -2335,7 +4805,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.800000190734863f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:crafting_table",
+    1
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   [
+    "minecraft:oak_planks",
+    8
+   ],
+   null,
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   null,
+   null,
+   [
+    "minecraft:furnace",
+    1
+   ]
+  ]
  },
  "EntityCabooseWorkCart": {
   "super": "AbstractWorkCart",
@@ -2357,7 +4856,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.9000000953674316f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:crafting_table",
+    1
+   ]
+  ]
  },
  "EntityCabooseLoggingPRR": {
   "super": "AbstractWorkCart",
@@ -2387,7 +4912,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:crafting_table",
+    1
+   ]
+  ]
  },
  "EntityCabooseLogging": {
   "super": "AbstractWorkCart",
@@ -2417,7 +4968,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    3
+   ],
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:crafting_table",
+    1
+   ]
+  ]
  },
  "EntityTender_Southern1102": {
   "super": "Tender",
@@ -2439,7 +5016,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    2
+   ]
+  ]
  },
  "EntityTender_C41": {
   "super": "Tender",
@@ -2461,7 +5064,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.5f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    2
+   ]
+  ]
  },
  "EntityTenderSmall": {
   "super": "Tender",
@@ -2499,7 +5128,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{1.600000023841858f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityTenderMILW": {
   "super": "Tender",
@@ -2521,7 +5173,27 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:coal",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityTenderHeavy": {
   "super": "Tender",
@@ -2547,7 +5219,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.5999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    4
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityTenderGS4": {
   "super": "Tender",
@@ -2573,7 +5271,27 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.199999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:coal",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityTenderFowler4F": {
   "super": "Tender",
@@ -2595,7 +5313,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    2
+   ]
+  ]
  },
  "EntityTenderEr_Ussr": {
   "super": "Tender",
@@ -2617,7 +5358,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.3399999141693115f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityTenderD51": {
   "super": "Tender",
@@ -2639,7 +5406,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityTenderCoranationClass": {
   "super": "Tender",
@@ -2661,7 +5454,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityTenderC62Class": {
   "super": "Tender",
@@ -2687,7 +5506,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    2
+   ]
+  ]
  },
  "EntityTenderBerk1225": {
   "super": "Tender",
@@ -2713,7 +5558,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.75f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    4
+   ],
+   [
+    "traincraft:steel_frame",
+    4
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    2
+   ]
+  ]
  },
  "EntityTenderBR01_DB": {
   "super": "Tender",
@@ -2735,7 +5603,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityTenderAdler": {
   "super": "Tender",
@@ -2757,7 +5651,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{1.100000023841858f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityTenderA4": {
   "super": "Tender",
@@ -2795,7 +5715,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.199999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityTender4_4_0": {
   "super": "Tender",
@@ -2841,7 +5784,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.299999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityTender4000": {
   "super": "Tender",
@@ -2875,7 +5841,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    3
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityTankWagon_DB": {
   "super": "LiquidTank",
@@ -2901,7 +5893,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:water_bucket",
+    1
+   ]
+  ]
  },
  "EntityTankWagonUS": {
   "super": "LiquidTank",
@@ -2959,7 +5977,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:water_bucket",
+    1
+   ]
+  ]
  },
  "EntityTankWagonThreeDome": {
   "super": "LiquidTank",
@@ -2985,7 +6029,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:water_bucket",
+    1
+   ]
+  ]
  },
  "EntityTankWagon2": {
   "super": "LiquidTank",
@@ -3007,7 +6077,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.0799999237060547f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:water_bucket",
+    1
+   ]
+  ]
  },
  "EntityTankWagon": {
   "super": "LiquidTank",
@@ -3029,7 +6125,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.4000000953674316f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:water_bucket",
+    1
+   ]
+  ]
  },
  "EntityTankLava": {
   "super": "LiquidTank",
@@ -3055,7 +6177,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.700000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:lava_bucket",
+    1
+   ]
+  ]
  },
  "EntityBUnitEMDF7": {
   "super": "LiquidTank",
@@ -3101,7 +6249,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   null,
+   null,
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "traincraft:engine_diesel",
+    6
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ]
+  ]
  },
  "EntityBUnitEMDF3": {
   "super": "LiquidTank",
@@ -3147,7 +6321,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   null,
+   null,
+   [
+    "traincraft:engine_electric",
+    4
+   ],
+   [
+    "traincraft:engine_diesel",
+    6
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ]
+  ]
  },
  "EntityBUnitDD35": {
   "super": "LiquidTank",
@@ -3173,7 +6373,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    8
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_chimney",
+    2
+   ],
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   [
+    "traincraft:engine_electric",
+    8
+   ],
+   [
+    "traincraft:engine_diesel",
+    11
+   ],
+   [
+    "traincraft:engine_electric",
+    4
+   ]
+  ]
  },
  "EntityTracksBuilder": {
   "super": "EntityRollingStock",
@@ -3195,7 +6430,42 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.199999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   [
+    "traincraft:steel_chimney",
+    1
+   ],
+   null,
+   [
+    "traincraft:boiler_steel",
+    1
+   ],
+   [
+    "traincraft:steel_firebox",
+    1
+   ],
+   [
+    "minecraft:rail",
+    16
+   ]
+  ]
  },
  "EntityPropagandaUSSR": {
   "super": "EntityRollingStock",
@@ -3225,7 +6495,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:painting",
+    2
+   ]
+  ]
  },
  "EntityPropagandaUS": {
   "super": "EntityRollingStock",
@@ -3255,7 +6548,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:painting",
+    2
+   ]
+  ]
  },
  "EntityPropagandaJapan": {
   "super": "EntityRollingStock",
@@ -3285,7 +6601,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:painting",
+    2
+   ]
+  ]
  },
  "EntityPropagandaBritain": {
   "super": "EntityRollingStock",
@@ -3315,7 +6654,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:painting",
+    2
+   ]
+  ]
  },
  "EntityJukeBoxCart": {
   "super": "EntityRollingStock",
@@ -3337,7 +6699,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.700000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:jukebox",
+    1
+   ]
+  ]
  },
  "EntityStockCarDRWG": {
   "super": "EntityRollingStock",
@@ -3359,7 +6747,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.299999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:leather",
+    1
+   ]
+  ]
  },
  "EntityStockCar": {
   "super": "EntityRollingStock",
@@ -3393,7 +6807,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.9000000953674316f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:leather",
+    1
+   ]
+  ]
  },
  "EntityPassenger_2class_DB": {
   "super": "EntityRollingStock",
@@ -3419,7 +6859,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassenger_1class_DB": {
   "super": "EntityRollingStock",
@@ -3441,7 +6910,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerTramNY": {
   "super": "EntityRollingStock",
@@ -3463,7 +6961,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   null
+  ]
  },
  "EntityPassengerRheingoldPanorama": {
   "super": "EntityRollingStock",
@@ -3489,7 +7010,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.900000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:glass",
+    1
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerRheingold": {
   "super": "EntityRollingStock",
@@ -3535,7 +7082,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.880000114440918f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerMILWTail": {
   "super": "EntityRollingStock",
@@ -3557,7 +7127,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerMILW": {
   "super": "EntityRollingStock",
@@ -3579,7 +7172,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerICE_Restaurant": {
   "super": "EntityRollingStock",
@@ -3605,7 +7221,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerICE_2class": {
   "super": "EntityRollingStock",
@@ -3631,7 +7270,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerICE_1class": {
   "super": "EntityRollingStock",
@@ -3657,7 +7319,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerHighSpeedCarZeroED": {
   "super": "EntityRollingStock",
@@ -3679,7 +7364,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.340000152587891f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   [
+    "traincraft:seats",
+    5
+   ],
+   null
+  ]
  },
  "EntityPassengerGS4_Tail": {
   "super": "EntityRollingStock",
@@ -3741,7 +7455,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.599999904632568f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerGS4_Observatory": {
   "super": "EntityRollingStock",
@@ -3803,7 +7540,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:glass",
+    1
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerGS4": {
   "super": "EntityRollingStock",
@@ -3873,7 +7636,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerDenverRioGrandeCombo": {
   "super": "EntityRollingStock",
@@ -3903,7 +7689,33 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.300000190734863f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:chest",
+    4
+   ],
+   [
+    "traincraft:bogie_iron",
+    4
+   ],
+   [
+    "traincraft:frame_wood",
+    3
+   ],
+   null,
+   null,
+   [
+    "traincraft:cab_wood",
+    3
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerDenverRioGrande": {
   "super": "EntityRollingStock",
@@ -3933,7 +7745,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.300000190734863f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_iron",
+    4
+   ],
+   [
+    "traincraft:frame_wood",
+    3
+   ],
+   null,
+   null,
+   [
+    "traincraft:cab_wood",
+    3
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerDBOriental": {
   "super": "EntityRollingStock",
@@ -3975,7 +7810,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.5f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   null,
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassengerBamboo": {
   "super": "EntityRollingStock",
@@ -4057,7 +7921,24 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.0999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityPassengerAdler": {
   "super": "EntityRollingStock",
@@ -4079,7 +7960,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.0999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    1
+   ],
+   null,
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassenger7": {
   "super": "EntityRollingStock",
@@ -4101,7 +8011,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   [
+    "traincraft:cab_iron",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassenger5": {
   "super": "EntityRollingStock",
@@ -4127,7 +8066,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityPassenger2": {
   "super": "EntityRollingStock",
@@ -4149,7 +8117,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.4000000953674316f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   null,
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityFlatCartUS": {
   "super": "EntityRollingStock",
@@ -4171,7 +8168,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.4800000190734863f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    3
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityFlatCartSU": {
   "super": "EntityRollingStock",
@@ -4193,7 +8213,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.4000000953674316f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityFlatCart": {
   "super": "EntityRollingStock",
@@ -4215,7 +8258,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    3
+   ],
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityFlatCar_DB": {
   "super": "EntityRollingStock",
@@ -4241,7 +8307,30 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityCaboose3": {
   "super": "EntityRollingStock",
@@ -4263,7 +8352,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.5999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityCaboose": {
   "super": "EntityRollingStock",
@@ -4285,7 +8403,36 @@
   "rows": "0",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.5999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   null,
+   [
+    "traincraft:cab_wood",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:seats",
+    1
+   ]
+  ]
  },
  "EntityFreightWood2": {
   "super": "Freight",
@@ -4307,7 +8454,33 @@
   "rows": "2",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.799999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    3
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:oak_log",
+    1
+   ]
+  ]
  },
  "EntityFreightWood": {
   "super": "Freight",
@@ -4329,7 +8502,33 @@
   "rows": "3",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.700000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:oak_log",
+    1
+   ]
+  ]
  },
  "EntityFreightWellcar": {
   "super": "Freight",
@@ -4411,7 +8610,33 @@
   "rows": "6",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    2
+   ]
+  ]
  },
  "EntityFreightWagenDB": {
   "super": "Freight",
@@ -4445,7 +8670,33 @@
   "rows": "6",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    2
+   ]
+  ]
  },
  "EntityFreightTrailer": {
   "super": "Freight",
@@ -4511,7 +8762,33 @@
   "rows": "6",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    1
+   ]
+  ]
  },
  "EntityFreightSlateWagon": {
   "super": "Freight",
@@ -4533,7 +8810,30 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{1.5f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:coal",
+    1
+   ]
+  ]
  },
  "EntityFreightShortCoveredHopper": {
   "super": "Freight",
@@ -4575,7 +8875,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:black_dye",
+    1
+   ]
+  ]
  },
  "EntityFreightOpenWagon": {
   "super": "Freight",
@@ -4597,7 +8923,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.4000000953674316f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:hopper",
+    1
+   ]
+  ]
  },
  "EntityFreightOpen2": {
   "super": "Freight",
@@ -4619,7 +8971,33 @@
   "rows": "2",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.640000104904175f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:hopper",
+    2
+   ]
+  ]
  },
  "EntityFreightMinetrain": {
   "super": "Freight",
@@ -4641,7 +9019,33 @@
   "rows": "2",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{1.399999976158142f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    1
+   ]
+  ]
  },
  "EntityFreightLongCoveredHopper": {
   "super": "Freight",
@@ -4687,7 +9091,33 @@
   "rows": "6",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.099999904632568f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:black_dye",
+    1
+   ]
+  ]
  },
  "EntityFreightKClassRailBox": {
   "super": "Freight",
@@ -4713,7 +9143,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.450000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:black_dye",
+    1
+   ]
+  ]
  },
  "EntityFreightIceWagon": {
   "super": "Freight",
@@ -4735,7 +9191,30 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{1.5f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    1
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:snowball",
+    9
+   ]
+  ]
  },
  "EntityFreightHopperUS": {
   "super": "Freight",
@@ -4805,7 +9284,33 @@
   "rows": "3",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:wheat",
+    3
+   ]
+  ]
  },
  "EntityFreightHeavyweightBaggage": {
   "super": "Freight",
@@ -4831,7 +9336,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{10.0f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    2
+   ]
+  ]
  },
  "EntityFreightHeavyweight": {
   "super": "Freight",
@@ -4853,7 +9384,33 @@
   "rows": "3",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.400000095367432f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    2
+   ]
+  ]
  },
  "EntityFreightGrain": {
   "super": "Freight",
@@ -4875,7 +9432,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:wheat",
+    3
+   ]
+  ]
  },
  "EntityFreightGondola_DB": {
   "super": "Freight",
@@ -4901,7 +9484,33 @@
   "rows": "5",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:hopper",
+    1
+   ]
+  ]
  },
  "EntityFreightGermanPost": {
   "super": "Freight",
@@ -4931,7 +9540,30 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.909999847412109f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   null,
+   [
+    "minecraft:chest",
+    1
+   ]
+  ]
  },
  "EntityFreightGTNG": {
   "super": "Freight",
@@ -4953,7 +9585,33 @@
   "rows": "2",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.050000190734863f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:hopper",
+    1
+   ]
+  ]
  },
  "EntityFreightGS4_Baggage": {
   "super": "Freight",
@@ -5015,7 +9673,27 @@
   "rows": "5",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    2
+   ]
+  ]
  },
  "EntityFreightDepressedFlatbed": {
   "super": "Freight",
@@ -5049,7 +9727,30 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{7.599999904632568f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityFreightDenverRioGrande": {
   "super": "Freight",
@@ -5079,7 +9780,30 @@
   "rows": "6",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.300000190734863f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:chest",
+    4
+   ],
+   [
+    "traincraft:bogie_iron",
+    4
+   ],
+   [
+    "traincraft:frame_wood",
+    3
+   ],
+   null,
+   null,
+   [
+    "traincraft:cab_wood",
+    3
+   ],
+   null,
+   null,
+   null
+  ]
  },
  "EntityFreightClosed": {
   "super": "Freight",
@@ -5101,7 +9825,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.640000104904175f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    4
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    4
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    1
+   ]
+  ]
  },
  "EntityFreightCenterbeam_Wood_2": {
   "super": "Freight",
@@ -5131,7 +9881,33 @@
   "rows": "6",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:oak_planks",
+    1
+   ]
+  ]
  },
  "EntityFreightCenterbeam_Wood_1": {
   "super": "Freight",
@@ -5161,7 +9937,33 @@
   "rows": "6",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:oak_planks",
+    1
+   ]
+  ]
  },
  "EntityFreightCenterbeam_Empty": {
   "super": "Freight",
@@ -5187,7 +9989,33 @@
   "rows": "6",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:oak_planks",
+    1
+   ]
+  ]
  },
  "EntityFreightCartUS": {
   "super": "Freight",
@@ -5269,7 +10097,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.119999885559082f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:hopper",
+    2
+   ]
+  ]
  },
  "EntityFreightCartSmall": {
   "super": "Freight",
@@ -5291,7 +10145,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.9000000953674316f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    2
+   ],
+   [
+    "minecraft:stick",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    1
+   ]
+  ]
  },
  "EntityFreightCartL": {
   "super": "Freight",
@@ -5317,7 +10197,33 @@
   "rows": "3",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.699999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    1
+   ]
+  ]
  },
  "EntityFreightCart2": {
   "super": "Freight",
@@ -5339,7 +10245,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.940000057220459f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    2
+   ]
+  ]
  },
  "EntityFreightCart": {
   "super": "Freight",
@@ -5361,7 +10293,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{2.940000057220459f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:bogie_iron",
+    2
+   ],
+   [
+    "traincraft:frame_iron",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    2
+   ]
+  ]
  },
  "EntityFreightBamboo": {
   "super": "Freight",
@@ -5443,7 +10401,27 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.0999999046325684f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:bogie_wood",
+    2
+   ],
+   [
+    "traincraft:frame_wood",
+    1
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    1
+   ]
+  ]
  },
  "EntityFreightBaggageMILW": {
   "super": "Freight",
@@ -5465,7 +10443,27 @@
   "rows": "6",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.349999904632568f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   null,
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    1
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    2
+   ]
+  ]
  },
  "EntityFreightASTFAutorack": {
   "super": "Freight",
@@ -5487,7 +10485,30 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{8.699999809265137f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    6
+   ],
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityFreight100TonHopper": {
   "super": "Freight",
@@ -5521,7 +10542,33 @@
   "rows": "6",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{5.800000190734863f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:hopper",
+    3
+   ]
+  ]
  },
  "EntityFlatCartWoodUS": {
   "super": "Freight",
@@ -5543,7 +10590,30 @@
   "rows": "3",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.4800000190734863f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:oak_planks",
+    6
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityFlatCarRails_DB": {
   "super": "Freight",
@@ -5569,7 +10639,33 @@
   "rows": "4",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:rail",
+    1
+   ]
+  ]
  },
  "EntityFlatCarLogs_DB": {
   "super": "Freight",
@@ -5595,7 +10691,33 @@
   "rows": "5",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:oak_log",
+    1
+   ]
+  ]
  },
  "EntityBulkheadFlatCart": {
   "super": "Freight",
@@ -5625,7 +10747,30 @@
   "rows": "3",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{4.599999904632568f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    4
+   ],
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
  },
  "EntityBoxCartUS": {
   "super": "Freight",
@@ -5707,7 +10852,33 @@
   "rows": "5",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{3.299999952316284f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    2
+   ]
+  ]
  },
  "EntityBoxCartPRR": {
   "super": "Freight",
@@ -5729,7 +10900,33 @@
   "rows": "5",
   "riders": "new float[][]{{0,1.2f, 0f}}",
   "hitbox": "new float[]{6.099999904632568f,2.1f,1.1f}",
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "minecraft:iron_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    3
+   ],
+   [
+    "minecraft:iron_ingot",
+    2
+   ],
+   null,
+   null,
+   null,
+   null,
+   [
+    "minecraft:chest",
+    2
+   ]
+  ]
  },
  "EntityPassengerCar1": {
   "super": "EntityRollingStock",
@@ -5819,6 +11016,35 @@
   "rows": "0",
   "riders": "new float[][]{{1f,0.5f, 0.2f}}",
   "hitbox": null,
-  "mass": null
+  "mass": null,
+  "recipe": [
+   [
+    "traincraft:steel_ingot",
+    5
+   ],
+   [
+    "traincraft:steel_bogie",
+    2
+   ],
+   [
+    "traincraft:steel_frame",
+    2
+   ],
+   [
+    "traincraft:steel_ingot",
+    2
+   ],
+   null,
+   [
+    "traincraft:steel_cabin",
+    1
+   ],
+   null,
+   [
+    "traincraft:seats",
+    1
+   ],
+   null
+  ]
  }
 }

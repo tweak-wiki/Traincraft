@@ -305,5 +305,39 @@ public class TCapabilities {
             (e, ctx) -> e.getEnergyStorage());
         event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_VL_10.get(),
             (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_4000.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_4_4_0.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_A_4.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_ADLER.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_BR_01_DB.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_BERK_1225.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_C_62_CLASS.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_CORANATION_CLASS.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_D_51.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_ER_USSR.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_FOWLER_4_F.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_GS_4.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_HEAVY.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_MILW.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_SMALL.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_C_41.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_SOUTHERN_1102.get(),
+            (e, ctx) -> e.getFluidTank(null));
     }
 }

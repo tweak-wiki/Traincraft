@@ -2,21 +2,6 @@
   "type": "traincraft:train_workbench",
   "slots": [
     {
-      "item": "traincraft:steel_chimney"
-    },
-    {
-      "item": "traincraft:boiler_steel"
-    },
-    {
-      "item": "traincraft:steel_cabin"
-    },
-    {
-      "item": "traincraft:engine_diesel"
-    },
-    {
-      "item": "traincraft:transmission"
-    },
-    {
       "item": "traincraft:controls"
     },
     {
@@ -26,8 +11,32 @@
       "item": "traincraft:steel_frame"
     },
     {
-      "item": "traincraft:steel_bogie"
-    }
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "traincraft:steel_chimney"
+    },
+    {
+      "item": "traincraft:steel_cabin"
+    },
+    {
+      "item": "traincraft:transmission"
+    },
+    {
+      "item": "traincraft:engine_diesel"
+    },
+    []
+  ],
+  "counts": [
+    1,
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    3,
+    1
   ],
   "result": {
     "id": "traincraft:locomotive_diesel_shunter_spawn_egg",

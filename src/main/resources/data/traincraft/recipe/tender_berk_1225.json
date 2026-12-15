@@ -1,0 +1,37 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    [],
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:steel_frame"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    [],
+    [],
+    [],
+    [],
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "counts": [
+    1,
+    4,
+    4,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
+  ],
+  "result": {
+    "id": "traincraft:tender_berk_1225_spawn_egg",
+    "count": 1
+  }
+}

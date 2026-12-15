@@ -1,0 +1,39 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "traincraft:bogie_wood"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    [],
+    [],
+    [],
+    [],
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "counts": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:tender_adler_spawn_egg",
+    "count": 1
+  }
+}

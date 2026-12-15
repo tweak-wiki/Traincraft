@@ -1,33 +1,40 @@
 {
   "type": "traincraft:train_workbench",
   "slots": [
+    [],
     {
-      "item": "traincraft:chimney_iron"
+      "item": "traincraft:steel_bogie"
     },
     {
-      "item": "traincraft:boiler_iron"
+      "item": "traincraft:steel_frame"
     },
     {
-      "item": "traincraft:cab_iron"
+      "item": "minecraft:iron_ingot"
     },
     {
-      "item": "traincraft:firebox_iron"
+      "item": "traincraft:steel_chimney"
     },
     {
-      "item": "traincraft:engine_steam"
+      "item": "traincraft:steel_cabin"
     },
     {
-      "item": "traincraft:controls"
+      "item": "traincraft:boiler_steel"
     },
     {
-      "item": "traincraft:bogie_iron"
+      "item": "traincraft:steel_firebox"
     },
-    {
-      "item": "traincraft:frame_iron"
-    },
-    {
-      "item": "traincraft:bogie_iron"
-    }
+    []
+  ],
+  "counts": [
+    1,
+    3,
+    3,
+    2,
+    2,
+    1,
+    3,
+    2,
+    1
   ],
   "result": {
     "id": "traincraft:locomotive_steam_er_ussr_spawn_egg",

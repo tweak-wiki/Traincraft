@@ -2,32 +2,37 @@
   "type": "traincraft:train_workbench",
   "slots": [
     {
+      "item": "minecraft:oak_planks"
+    },
+    {
+      "item": "traincraft:bogie_iron"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    [],
+    {
       "item": "traincraft:chimney_iron"
     },
+    [],
     {
-      "item": "traincraft:boiler_iron"
+      "item": "traincraft:boiler_steel"
     },
     {
-      "item": "traincraft:cab_iron"
+      "item": "traincraft:steel_firebox"
     },
-    {
-      "item": "traincraft:firebox_iron"
-    },
-    {
-      "item": "traincraft:engine_steam"
-    },
-    {
-      "item": "traincraft:controls"
-    },
-    {
-      "item": "traincraft:bogie_iron"
-    },
-    {
-      "item": "traincraft:frame_iron"
-    },
-    {
-      "item": "traincraft:bogie_iron"
-    }
+    []
+  ],
+  "counts": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
   ],
   "result": {
     "id": "traincraft:locomotive_steam_alice_0_4_0_spawn_egg",

@@ -17,6 +17,23 @@ import traincraft.entity.rollingstock.EntityPassenger2;
 import traincraft.entity.bogie.EntityBogie;
 import traincraft.entity.LocomotiveSteamSmall;
 import traincraft.entity.LocomotiveDiesel44Ton;
+import traincraft.entity.tender.TenderSouthern1102;
+import traincraft.entity.tender.TenderC41;
+import traincraft.entity.tender.TenderSmall;
+import traincraft.entity.tender.TenderMILW;
+import traincraft.entity.tender.TenderHeavy;
+import traincraft.entity.tender.TenderGS4;
+import traincraft.entity.tender.TenderFowler4F;
+import traincraft.entity.tender.TenderEr_Ussr;
+import traincraft.entity.tender.TenderD51;
+import traincraft.entity.tender.TenderCoranationClass;
+import traincraft.entity.tender.TenderC62Class;
+import traincraft.entity.tender.TenderBerk1225;
+import traincraft.entity.tender.TenderBR01_DB;
+import traincraft.entity.tender.TenderAdler;
+import traincraft.entity.tender.TenderA4;
+import traincraft.entity.tender.Tender4_4_0;
+import traincraft.entity.tender.Tender4000;
 import traincraft.entity.electric.LocomotiveElectricVL10;
 import traincraft.entity.electric.LocomotiveElectricTramWood;
 import traincraft.entity.electric.LocomotiveElectricTramNY;
@@ -541,4 +558,106 @@ public class TCEntities {
             .sized(1.1f, 2.1f)
             .clientTrackingRange(10)
             .build("locomotive_electric_vl_10"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Tender4000>> TENDER_4000 = ENTITIES.register("tender_4000",
+        () -> EntityType.Builder.of(Tender4000::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_4000"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Tender4_4_0>> TENDER_4_4_0 = ENTITIES.register("tender_4_4_0",
+        () -> EntityType.Builder.of(Tender4_4_0::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_4_4_0"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderA4>> TENDER_A_4 = ENTITIES.register("tender_a_4",
+        () -> EntityType.Builder.of(TenderA4::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_a_4"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderAdler>> TENDER_ADLER = ENTITIES.register("tender_adler",
+        () -> EntityType.Builder.of(TenderAdler::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_adler"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderBR01_DB>> TENDER_BR_01_DB = ENTITIES.register("tender_br_01_db",
+        () -> EntityType.Builder.of(TenderBR01_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_br_01_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderBerk1225>> TENDER_BERK_1225 = ENTITIES.register("tender_berk_1225",
+        () -> EntityType.Builder.of(TenderBerk1225::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_berk_1225"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderC62Class>> TENDER_C_62_CLASS = ENTITIES.register("tender_c_62_class",
+        () -> EntityType.Builder.of(TenderC62Class::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_c_62_class"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderCoranationClass>> TENDER_CORANATION_CLASS = ENTITIES.register("tender_coranation_class",
+        () -> EntityType.Builder.of(TenderCoranationClass::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_coranation_class"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderD51>> TENDER_D_51 = ENTITIES.register("tender_d_51",
+        () -> EntityType.Builder.of(TenderD51::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_d_51"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderEr_Ussr>> TENDER_ER_USSR = ENTITIES.register("tender_er_ussr",
+        () -> EntityType.Builder.of(TenderEr_Ussr::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_er_ussr"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderFowler4F>> TENDER_FOWLER_4_F = ENTITIES.register("tender_fowler_4_f",
+        () -> EntityType.Builder.of(TenderFowler4F::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_fowler_4_f"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderGS4>> TENDER_GS_4 = ENTITIES.register("tender_gs_4",
+        () -> EntityType.Builder.of(TenderGS4::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_gs_4"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderHeavy>> TENDER_HEAVY = ENTITIES.register("tender_heavy",
+        () -> EntityType.Builder.of(TenderHeavy::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_heavy"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderMILW>> TENDER_MILW = ENTITIES.register("tender_milw",
+        () -> EntityType.Builder.of(TenderMILW::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_milw"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderSmall>> TENDER_SMALL = ENTITIES.register("tender_small",
+        () -> EntityType.Builder.of(TenderSmall::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_small"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderC41>> TENDER_C_41 = ENTITIES.register("tender_c_41",
+        () -> EntityType.Builder.of(TenderC41::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_c_41"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenderSouthern1102>> TENDER_SOUTHERN_1102 = ENTITIES.register("tender_southern_1102",
+        () -> EntityType.Builder.of(TenderSouthern1102::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tender_southern_1102"));
 }

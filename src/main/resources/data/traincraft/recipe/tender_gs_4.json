@@ -1,0 +1,35 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:steel_frame"
+    },
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "counts": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:tender_gs_4_spawn_egg",
+    "count": 1
+  }
+}

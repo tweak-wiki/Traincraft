@@ -741,5 +741,162 @@
   "skins": [
    "vl10.png"
   ]
+ },
+ "tender_4000": {
+  "entity": "EntityTender4000",
+  "model": "Model4000GallonTender",
+  "tmt": "tmt/tender_4000.json",
+  "skins": [
+   "gwr_tender_green.png",
+   "gwr_tender_blue.png",
+   "gwr_tender_red.png",
+   "gwr_tender_lime.png"
+  ]
+ },
+ "tender_4_4_0": {
+  "entity": "EntityTender4_4_0",
+  "model": "ModelNormalSteamTender",
+  "tmt": "tmt/tender_4_4_0.json",
+  "skins": [
+   "4-4-0-loco_tender_black.png",
+   "4-4-0-loco_tender_white.png",
+   "4-4-0-loco_tender_brown.png",
+   "4-4-0-loco_tender_blue.png",
+   "4-4-0-loco_tender_green.png",
+   "4-4-0-loco_tender_red.png",
+   "4-4-0-loco_tender_purple.png"
+  ]
+ },
+ "tender_a_4": {
+  "entity": "EntityTenderA4",
+  "model": "ModelTenderA4",
+  "tmt": "tmt/tender_a_4.json",
+  "skins": [
+   "tendera4_uk_blue.png",
+   "tendera4_uk_lime.png",
+   "tendera4_uk_black.png",
+   "tendera4_uk_green.png",
+   "tendera4_uk_white.png"
+  ]
+ },
+ "tender_adler": {
+  "entity": "EntityTenderAdler",
+  "model": "ModelTenderAdler",
+  "tmt": "tmt/tender_adler.json",
+  "skins": [
+   "tender_adler.png"
+  ]
+ },
+ "tender_br_01_db": {
+  "entity": "EntityTenderBR01_DB",
+  "model": "ModelTenderBR01_DB",
+  "tmt": "tmt/tender_br_01_db.json",
+  "skins": [
+   "tenderbr01_db.png"
+  ]
+ },
+ "tender_berk_1225": {
+  "entity": "EntityTenderBerk1225",
+  "model": "Model1225Tender",
+  "tmt": "tmt/tender_berk_1225.json",
+  "skins": [
+   "berkshire_tender_black.png",
+   "berkshire_tender_grey.png"
+  ]
+ },
+ "tender_c_62_class": {
+  "entity": "EntityTenderC62Class",
+  "model": "ModelC62Tender",
+  "tmt": "tmt/tender_c_62_class.json",
+  "skins": [
+   "c62_tender_black.png",
+   "c62_tender_red.png"
+  ]
+ },
+ "tender_coranation_class": {
+  "entity": "EntityTenderCoranationClass",
+  "model": "ModelCoranationClassTender",
+  "tmt": "tmt/tender_coranation_class.json",
+  "skins": [
+   "coranationclasstender.png"
+  ]
+ },
+ "tender_d_51": {
+  "entity": "EntityTenderD51",
+  "model": "ModelD51Tender",
+  "tmt": "tmt/tender_d_51.json",
+  "skins": [
+   "d51_tender.png"
+  ]
+ },
+ "tender_er_ussr": {
+  "entity": "EntityTenderEr_Ussr",
+  "model": "ModelTenderEr_Ussr",
+  "tmt": "tmt/tender_er_ussr.json",
+  "skins": [
+   "tenderer_ussr.png"
+  ]
+ },
+ "tender_fowler_4_f": {
+  "entity": "EntityTenderFowler4F",
+  "model": "ModelFowler4FTender",
+  "tmt": "tmt/tender_fowler_4_f.json",
+  "skins": [
+   "fowler_4f_tender.png"
+  ]
+ },
+ "tender_gs_4": {
+  "entity": "EntityTenderGS4",
+  "model": "ModelGS4Tender",
+  "tmt": "tmt/tender_gs_4.json",
+  "skins": [
+   "gs4_tender_orange.png",
+   "gs4_tender_white.png"
+  ]
+ },
+ "tender_heavy": {
+  "entity": "EntityTenderHeavy",
+  "model": "ModelTenderHeavy",
+  "tmt": "tmt/tender_heavy.json",
+  "skins": [
+   "heavytender_black.png",
+   "heavytender_brown.png"
+  ]
+ },
+ "tender_milw": {
+  "entity": "EntityTenderMILW",
+  "model": "ModelMILWTender",
+  "tmt": "tmt/tender_milw.json",
+  "skins": [
+   "milw_tender.png"
+  ]
+ },
+ "tender_small": {
+  "entity": "EntityTenderSmall",
+  "model": "ModelTender",
+  "tmt": "tmt/tender_small.json",
+  "skins": [
+   "tender2_black.png",
+   "tender2_red.png",
+   "tender2_blue.png",
+   "tender2_green.png",
+   "tender2_yellow.png"
+  ]
+ },
+ "tender_c_41": {
+  "entity": "EntityTender_C41",
+  "model": "ModelTenderC41",
+  "tmt": "tmt/tender_c_41.json",
+  "skins": [
+   "c41tender.png"
+  ]
+ },
+ "tender_southern_1102": {
+  "entity": "EntityTender_Southern1102",
+  "model": "ModelSouthern1102Tender",
+  "tmt": "tmt/tender_southern_1102.json",
+  "skins": [
+   "southern1102tender.png"
+  ]
  }
 }
