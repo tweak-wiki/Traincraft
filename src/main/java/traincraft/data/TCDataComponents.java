@@ -56,6 +56,13 @@ public class TCDataComponents {
             .networkSynchronized(ByteBufCodecs.INT)
             .build());
 
+    /** Recipe book's last-viewed page. */
+    public static final Supplier<DataComponentType<Integer>> BOOK_PAGE = TYPES.register("book_page",
+        () -> DataComponentType.<Integer>builder()
+            .persistent(Codec.INT)
+            .networkSynchronized(ByteBufCodecs.INT)
+            .build());
+
     /** Track layer's first-click anchor. */
     public static final Supplier<DataComponentType<TrackCursor>> TRACK_CURSOR = TYPES.register("track_cursor",
         () -> DataComponentType.<TrackCursor>builder()

@@ -123,6 +123,11 @@ public class TrainWorkbenchRecipe implements Recipe<RecipeInput> {
         return list;
     }
 
+    /** Required count per slot, parallel to {@link #getIngredients()}. */
+    public List<Integer> getSlotCounts() {
+        return counts;
+    }
+
     public static class Type implements RecipeType<TrainWorkbenchRecipe> {
         public static final Type INSTANCE = new Type();
         private Type() {}

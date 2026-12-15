@@ -83,6 +83,7 @@ public abstract class CatalogueContainerCart<A extends CatalogueContainerCart<A>
                         : new ChestMenu(net.minecraft.world.inventory.MenuType.GENERIC_9x6, containerId, playerInventory, this.cargo, rows),
                     getDisplayName()
                 ));
+                traincraft.admin.TCAdmin.logWagon(this);
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }

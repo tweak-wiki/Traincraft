@@ -490,6 +490,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
                 if (seat.isFree()) {
                     if (player.startRiding(this)) {
                         seat.setCurrentUser(player);
+                        traincraft.admin.TCAdmin.logWagon(this);
                         return InteractionResult.SUCCESS;
                     }
                 }
@@ -727,7 +728,22 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
             if (this.previous.next == this) this.previous.next = null;
             this.previous = null;
         }
+        if (!this.level().isClientSide && reason == Entity.RemovalReason.KILLED) {
+            traincraft.admin.TCAdmin.deleteWagon(this);
+        }
         super.remove(reason);
+    }
+
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        if (!this.level().isClientSide && source.getEntity() instanceof Player killer) {
+            net.minecraft.network.chat.Component notice =
+                    traincraft.admin.TCAdmin.removalNotice(this, killer);
+            if (notice != null) {
+                killer.displayClientMessage(notice, false);
+            }
+        }
+        return super.hurt(source, amount);
     }
 
     public void setNextRollingStock(@Nullable AbstractRollingStock<?> next) {

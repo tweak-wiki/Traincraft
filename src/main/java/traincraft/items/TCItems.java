@@ -108,6 +108,10 @@ public class TCItems {
         () -> new ItemTrackLayer());
     public static final DeferredHolder<Item, Item> ATO_CARD = ITEMS.register("ato_card",
         () -> new ItemATOCard());
+    public static final DeferredHolder<Item, Item> RECIPE_BOOK = ITEMS.register("recipe_book",
+        () -> new ItemRecipeBook());
+    public static final DeferredHolder<Item, Item> ADMIN_BOOK = ITEMS.register("admin_book",
+        () -> new ItemAdminBook());
     public static final DeferredHolder<Item, Item> WIRELESS_TRANSMITTER = ITEMS.register("wireless_transmitter",
         () -> new ItemWirelessTransmitter());
 

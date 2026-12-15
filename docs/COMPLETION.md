@@ -292,8 +292,8 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:block:mtc_receiver` MTC status receiver — test: MtcGameTests#receiverReads
 - [ ] `parity:block:mtc_destination` destination receiver — test: MtcGameTests#destinationReads
 - [ ] `parity:block:pdm_radio` PDM instruction radio — test: PdmGameTests#dispatches
-- [ ] `parity:item:recipe_book` recipe book item — test: RecipeBookGameTests#showsRecipe
-- [ ] `parity:item:admin_book` admin book + transport log — test: AdminGameTests#logsTransport
+- [x] `parity:item:recipe_book` recipe book item — test: RecipeBookGameTests#showsRecipe
+- [x] `parity:item:admin_book` admin book + transport log — test: AdminGameTests#logsTransport
 - [ ] `parity:item:zeppelin` zeppelin item — test: ZeppelinGameTests#spawns
 - [ ] `parity:item:airship` airship item — test: ZeppelinGameTests#spawnsAirship
 - [ ] `parity:item:tc_rail_straights` small/medium/long straight + road crossings — test: TcRailGameTests#allStraightsPlace
@@ -335,7 +335,7 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:behavior:jukebox_stream` jukebox cart streams URL — test: JukeboxGameTests#streamsUrl
 - [ ] `parity:behavior:village_station` village train station + villager — test: WorldgenGameTests#stationGenerates
 - [ ] `parity:behavior:retrogen` retrogen for pre-existing chunks — test: WorldgenGameTests#retrogenerates
-- [ ] `parity:behavior:removal_notices` OP removal broadcast — test: AdminGameTests#broadcastsRemoval
+- [x] `parity:behavior:removal_notices` OP removal notice + log delete — test: AdminGameTests#broadcastsRemoval
 - [ ] `parity:behavior:real_speed` km/h display mode — test: ConfigGameTests#realSpeedDisplays
 - [ ] `parity:behavior:modpack_recipes` harder recipe set behind flag — test: ConfigGameTests#modpackDisablesEasy
 - [ ] `parity:behavior:family_toggles` ENABLE_* gates registration — test: ConfigGameTests#familyToggleGates

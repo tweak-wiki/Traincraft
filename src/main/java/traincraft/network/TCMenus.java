@@ -35,4 +35,7 @@ public class TCMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ContainerGuideBook>> GUIDE_BOOK = MENUS.register("guide_book",
         () -> new MenuType<>(ContainerGuideBook::new, FeatureFlags.DEFAULT_FLAGS));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerRecipeBook>> RECIPE_BOOK = MENUS.register("recipe_book",
+        () -> new MenuType<>(traincraft.gui.ContainerRecipeBook::new, FeatureFlags.DEFAULT_FLAGS));
 }

@@ -95,6 +95,7 @@ public class Traincraft {
         event.register(TCMenus.TRAIN_WORKBENCH.get(), ScreenTrainWorkbench::new);
         event.register(TCMenus.OPEN_HEARTH_FURNACE.get(), ScreenOpenHearthFurnace::new);
         event.register(TCMenus.GUIDE_BOOK.get(), GuideBookScreen::new);
+        event.register(TCMenus.RECIPE_BOOK.get(), traincraft.gui.RecipeBookScreen::new);
     }
 
     private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {

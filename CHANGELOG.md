@@ -9,6 +9,8 @@
 - Audio: all 34 1.7.10 sounds reintroduced with per-stock horn/run/idle
   dispatch, speed-tiered pitch, horn cooldown, animal startle.
 - Missing `generator` part item + its 1.7.10 crafting recipe.
+- Recipe book (paged workbench browser) + admin book (OP transport-log
+  summary) with per-wagon XML-ish logs and OP removal notices.
 
 ### Changed
 - Electric fueling is now 1.7.10-exact: redstone/redstone-block/FE-item
