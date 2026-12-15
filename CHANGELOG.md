@@ -3,10 +3,17 @@
 ## 5.0.0-alpha3 (in development)
 
 ### Added
+- Full 1.7.10 stock catalogue: 185 ridable entities (39 steam, 20 diesel, 13 electric, 17 tenders, 42 freight, 9 tanks, 25 passenger, 20 carts) with exact converted TMT geometry, original skins, parity stats, and converted workbench recipes.
+- TMT converter (`tools/convert_model.py`, `mise run convert-model`): quad-exact bake of boxes, ShapeBoxes, trapezoids, mirrors, sub-model composition, glow parts.
+- Stock generator (`tools/gen_stock.py`): entities, registry, eggs, lang, recipes, and manifest rows from 1.7.10 data.
+- Selection-based Train Workbench (1.7.10-faithful): pick stock from a scrollable list; recipes carry per-slot counts; duplicate-material stock disambiguated by selection.
+- `LocomotiveElectric` base: internal FE battery trickle-charged from adjacent FE blocks (no catenary in 5.0.0).
+- `TenderBase`, `LiquidTankBase`, `CatalogueContainerCart` bases; generic `TCStockRenderer` serves all stock.
+- CatalogueGameTests: registry-wide spawn/mount/link/throttle/charge coverage that fails naming the stock (63 GameTests total).
 - Drivable rolling stock: W/S input applies throttle/brake along the cart's heading.
 - Fuel gating: locomotives only accelerate when they have the fuel/water/heat they need.
 - Steam locomotive item interactions: water bucket -> water tank, canister of water -> water tank, coal/charcoal -> burn slot, sneak+click -> whistle.
-- Diesel locomotive (`LocomotiveDieselSmall`): new entity, renderer, spawn egg, recipe, lang, and silent engine hook (audio deferred post-5.0.0).
+- GE 44 Ton Switcher (`LocomotiveDiesel44Ton`, was `LocomotiveDieselSmall`): diesel loco with fuel tank, converted model/skins, parity stats.
 - `LocomotiveDiesel` base API class with a fuel tank that consumes diesel or refined fuel mB-by-mB while moving.
 - `ItemCanister` is now a real fluid container (typed fluid component) with right-click pick-up and sneak+right-click empty.
 - Distillery `CONTAINER_INPUT_SLOT` -> `CONTAINER_OUTPUT_SLOT` flow: empty canisters/buckets are filled from the internal fluid tank.
@@ -14,10 +21,10 @@
 - Coupling physics: spring force pulls follower toward `COUPLING_DISTANCE` behind leader; couplings break beyond 6 blocks to avoid teleporting after derailments.
 - Persistent coupling: next/previous link UUIDs stored in NBT and resolved on tick once both endpoints load.
 - Driver status HUD: action-bar updates every ~2s and only on change, with steam temperature/water/burn or diesel fuel percentage.
-- Freight cart chest: 27-slot `SimpleContainer` opened on sneak + empty-hand right-click, contents drop on `KILLED` removal, persisted via NBT.
+- Freight cart chest: rows-driven `SimpleContainer` opened on sneak + empty-hand right-click, contents drop on `KILLED` removal, persisted via NBT.
 - Custom rail blocks `traincraft:rail_steel` (1.5x speed) and `traincraft:rail_copper` (1.2x speed); rolling stock checks the rail beneath it each tick and scales `getMaxSpeed`/`getAcceleration` accordingly.
-- Custom 3x3 Train Workbench recipe type with output slot, automatic preview, and ingredient consumption on take.
-- 77 recipe JSONs spanning vanilla crafting, smelting/blasting, distillery (oil chain), three assembly-table tiers, and the train workbench.
+- Custom Train Workbench recipe type: select stock from a list, fill the 3x3 grid with counted materials, take the output.
+- 258 recipe JSONs spanning vanilla crafting, smelting/blasting, distillery (oil chain), three assembly-table tiers, and 185 converted train-workbench stock recipes.
 - Track Layer item + curved rail block + curved-rail tile entity for placing cubic Bezier track segments between two existing rails.
   - Two-click placement workflow with control points pushed along each endpoint's rail tangent.
   - 3D Bezier so curves between rails at different y-values arc smoothly.

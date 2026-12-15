@@ -299,11 +299,18 @@ public class AssetValidationTest {
         var manifest = JsonParser.parseString(Files.readString(ROOT.resolve("tools/stock_manifest.json"))).getAsJsonObject();
         Pattern row = Pattern.compile("`entity:traincraft:([a-z0-9_]+)`");
         List<String> uncovered = new ArrayList<>();
+        java.util.Set<String> rows = new java.util.HashSet<>();
         for (String line : Files.readAllLines(ROOT.resolve("docs/COMPLETION.md"))) {
             var m = row.matcher(line);
-            if (m.find() && !manifest.has(m.group(1)) && !m.group(1).equals("bogie")) {
-                uncovered.add(m.group(1));
+            if (m.find()) {
+                rows.add(m.group(1));
+                if (!manifest.has(m.group(1)) && !m.group(1).equals("bogie")) {
+                    uncovered.add(m.group(1));
+                }
             }
+        }
+        for (String eid : manifest.keySet()) {
+            if (!rows.contains(eid)) uncovered.add("manifest:" + eid);
         }
         assertTrue(uncovered.isEmpty(), "manifest rows without generated stock: " + uncovered);
     }

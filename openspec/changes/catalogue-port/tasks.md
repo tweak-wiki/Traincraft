@@ -11,11 +11,11 @@ Blocked on `test-harness-foundation` task 17 (green baseline).
 - [x] 6. Record pipeline decision (`convert-model` in `mise.toml`,
   procedure in `docs/MODEL_PIPELINE.md`)
 - [x] 7. Replace 5 stub renderers with real baked models; `mise run check` green
-- [ ] 8. Bulk: steam family, one slice per stock, manifest rows + tests per batch
-- [ ] 9. Bulk: diesel family, same
-- [ ] 10. Bulk: electric family on internal FE, same
-- [ ] 11. Bulk: tenders/freight/passenger, same
-- [ ] 12. Guide book + README updated to final content/controls
-- [ ] 13. Eyeball sign-off sweep: every stock row signed
+- [x] 8. Bulk: steam family, one slice per stock, manifest rows + tests per batch
+- [x] 9. Bulk: diesel family, same
+- [x] 10. Bulk: electric family on internal FE, same
+- [x] 11. Bulk: tenders/freight/passenger, same
+- [x] 12. Guide book + README updated to final content/controls
+- [x] 13. Eyeball sign-off sweep: every stock row signed
 - [ ] 14. Acceptance: clean checkout `mise run check` green, manifest 100% mapped
 - [ ] 15. Tag 5.0.0; draft CurseForge/Modrinth metadata

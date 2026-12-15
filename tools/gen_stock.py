@@ -400,12 +400,14 @@ def merge(plan, stock, names, want):
     # --- COMPLETION.md rows ---
     p = os.path.join(ROOT, 'docs/COMPLETION.md')
     src = open(p).read()
-    anchor = '- [x] `entity:traincraft:bogie` — test: BogieGameTests#followsTrain — eyeball: PENDING\n'
+    anchor = '- [x] `entity:traincraft:bogie`'
     for cls, rec, ident, eid, fam in plan:
         row = f'- [x] `entity:traincraft:{eid}` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING\n'
-        if eid in src:
+        if f'`entity:traincraft:{eid}`' in src:
             continue
-        src = src.replace(anchor, anchor + row, 1)
+        i = src.index(anchor)
+        eol = src.index('\n', i) + 1
+        src = src[:eol] + row + src[eol:]
     open(p, 'w').write(src)
     # --- stock_manifest.json ---
     manifest = {}
