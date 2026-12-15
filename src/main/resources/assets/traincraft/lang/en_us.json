@@ -550,5 +550,8 @@
   "advancement.traincraft.stockcar": "Stock car",
   "advancement.traincraft.stockcar.desc": "Mobs on rails!",
   "advancement.traincraft.distilationtower": "Distillation tower",
-  "advancement.traincraft.distilationtower.desc": "Refining!"
+  "advancement.traincraft.distilationtower.desc": "Refining!",
+  "item.traincraft.recipe_book": "Traincraft guide",
+  "item.traincraft.admin_book": "Traincraft Admin Book",
+  "screen.traincraft.recipe_book": "Traincraft Recipes"
 }
