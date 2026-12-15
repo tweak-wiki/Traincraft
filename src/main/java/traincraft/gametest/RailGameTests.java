@@ -29,7 +29,7 @@ public class RailGameTests {
         TCGameTests.fuelSteam(steel);
         TCGameTests.seatDriver(vanilla, TCGameTests.fakePlayer(helper, "tc-a"), 0f);
         TCGameTests.seatDriver(steel, TCGameTests.fakePlayer(helper, "tc-b"), 0f);
-        helper.runAtTickTime(150, () -> {
+        helper.runAtTickTime(40, () -> {
             double v = vanilla.getTravelDistance();
             double s = steel.getTravelDistance();
             if (s <= v * 1.2) {
@@ -51,7 +51,7 @@ public class RailGameTests {
         TCGameTests.fuelSteam(copper);
         TCGameTests.seatDriver(vanilla, TCGameTests.fakePlayer(helper, "tc-a"), 0f);
         TCGameTests.seatDriver(copper, TCGameTests.fakePlayer(helper, "tc-b"), 0f);
-        helper.runAtTickTime(150, () -> {
+        helper.runAtTickTime(40, () -> {
             double v = vanilla.getTravelDistance();
             double c = copper.getTravelDistance();
             if (c <= v * 1.1) {

@@ -105,13 +105,22 @@ def parse_parts(src):
     consts = {n: float(v) for n, v in re.findall(r'(?:int|float)\s+(\w+)\s*=\s*(-?[\d.]+)F?\s*;', src)}
     for n, v in consts.items():
         src = re.sub(r'\b' + n + r'\b', str(v), src)
-    decl = re.compile(r'(\w+)(\[(\d+)\])?\s*=\s*new\s+(CustomModelRenderer|ModelRendererTurbo)\s*\(\s*this\s*,([^;]+?)\)\s*;')
+    # Techne-style rotation helper: resolve calls to target parts, drop the def.
+    helper_calls = list(re.finditer(r'setRotation\((\w+),\s*([^,]+),\s*([^,]+),\s*([^)]+)\)', src))
+    src = re.sub(r'private void setRotation\([^)]*\)\s*\{[^}]*\}', '', src)
+    decl = re.compile(r'(\w+)(\[(\d+)\])?\s*=\s*new\s+(CustomModelRenderer|ModelRendererTurbo|ModelRenderer)\s*\(\s*this\s*,([^;]+?)\)\s*;')
     for m in decl.finditer(src):
         arr, idx, cls, args = m.group(1), m.group(3), m.group(4), parse_args(m.group(5))
         key = f"{arr}[{idx}]" if idx is not None else arr
         if key in ('this',):
             continue
-        parts[key] = Part(key, cls, int(num(args[0])), int(num(args[1])), int(num(args[2])), int(num(args[3])))
+        if cls == 'ModelRenderer':
+            parts[key] = Part(key, cls, int(num(args[0])), int(num(args[1])), 64, 32)
+        else:
+            parts[key] = Part(key, cls, int(num(args[0])), int(num(args[1])), int(num(args[2])), int(num(args[3])))
+    for m in re.finditer(PID + r'\.setTextureSize\(([^;]+?)\)\s*;', src):
+        a = parse_args(m.group(2))
+        part(m.group(1)).tw, part(m.group(1)).th = int(num(a[0])), int(num(a[1]))
     for m in re.finditer(PID + r'\.addBox\(([^;]+?)\)\s*;', src, re.S):
         vals = [num(t) for t in parse_args(m.group(2))]
         exp = vals[6] if len(vals) > 6 else 0.0
@@ -135,11 +144,18 @@ def parse_parts(src):
             p.rot[axis] = num(rhs)
         except ValueError:
             p.rot_anim[axis] = rhs
+    for m in helper_calls:
+        p = part(m.group(1))
+        for axis, rhs in enumerate((m.group(2), m.group(3), m.group(4))):
+            try:
+                p.rot[axis] = num(rhs)
+            except ValueError:
+                p.rot_anim[axis] = rhs.strip()
     for m in re.finditer(PID + r'\.mirror\s*=\s*(true|false)\s*;', src):
         part(m.group(1)).mirror = (m.group(2) == 'true')
     for m in re.finditer(PID + r'\.showModel\s*=\s*(true|false)\s*;', src):
         part(m.group(1)).show = (m.group(2) == 'true')
-    known = {'addBox', 'addShapeBox', 'addTrapezoid', 'addFlexTrapezoid', 'setRotationPoint',
+    known = {'addBox', 'addShapeBox', 'addTrapezoid', 'addFlexTrapezoid', 'setRotationPoint', 'setTextureSize',
              'setPosition', 'rotateAngleX', 'rotateAngleY', 'rotateAngleZ', 'mirror', 'showModel', 'render'}
     bases = sorted({k.split('[')[0] for k in parts}, key=len, reverse=True)
     for m in re.finditer(r'(?:^|[^\w.])(?:' + '|'.join(bases) + r')(?:\[\w+\])?\.(\w+)', src):
@@ -209,14 +225,13 @@ def trap_verts(s, mirror):
 
 
 def shape_verts(p, s):
-    custom = p.cls == 'CustomModelRenderer'
     if s[0] == 'box':
         _, x, y, z, w, h, d, exp = s
-        if custom:
+        if p.cls == 'CustomModelRenderer':
             x0, y0, z0 = x - exp, y - exp, z - exp
             x1, y1, z1 = x + w + exp, y + h + exp, z + d + exp
         else:
-            e = exp + 0.005
+            e = exp + (0.005 if p.cls == 'ModelRendererTurbo' else 0.0)
             x0, y0, z0 = x - e, y - e, z - e
             x1, y1, z1 = x + w + e, y + h + e, z + d + e
             if p.mirror:
@@ -267,22 +282,26 @@ def strip_ifs(body):
 
 
 def scan_render(body, fields):
-    """Walk render() in order. Returns (part_texture, subcalls).
+    """Walk render() in order. Returns (part_texture, subcalls, glow_parts).
 
     part_texture maps part key (or bare array name) -> texture path or None (skin).
-    subcalls holds (field, texture or None, matrix) for sub-model renders.
+    subcalls holds (field, texture or None, matrix, glow) for sub-model renders.
+    glow_parts holds part keys rendered with the lightmap disabled (fireboxes).
     """
     body = strip_ifs(re.sub(r'//.*', '', body))
     tex, mat, stack = None, [row[:] for row in IDENT], []
-    part_tex, subcalls = {}, []
+    part_tex, subcalls, glow = {}, [], set()
+    lighting = True
     tok = re.compile(
         r'bindTexture\(new ResourceLocation\((.*?)\)\)'
         r'|glPushMatrix\(\)|glPopMatrix\(\)'
         r'|glTranslate[fd]\(([^)]*)\)|glScalef\(([^)]*)\)|glRotatef\(([^)]*)\)'
-        r'|(\w+)(\[(\w+)\])?\.render\(')
+        r'|(\w+)(\[(\w+)\])?\.render\(|(disable|enable)Lightmap\(\)')
     for m in tok.finditer(body):
-        bind, tr, sc, ro, name, idx = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(7)
-        if bind is not None:
+        bind, tr, sc, ro, name, idx, lamp = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(7), m.group(8)
+        if lamp is not None:
+            lighting = (lamp == 'enable')
+        elif bind is not None:
             lit = re.search(r'"(textures/[^"]+)"', bind)
             pre = re.search(r'trainsPrefix\s*\+\s*"([^"]+)"', bind)
             if lit:
@@ -313,16 +332,22 @@ def scan_render(body, fields):
             else:
                 print(f"WARN: non-axis rotation ignored: {ro}", file=sys.stderr)
         elif name in fields:
-            subcalls.append((name, tex, [row[:] for row in mat]))
-        elif tex is not None and (idx is None or not idx.isdigit()):
-            part_tex[name] = tex  # whole array (loop) or named part
-        elif tex is not None:
-            part_tex[f"{name}[{idx}]"] = tex
-    return part_tex, subcalls
+            subcalls.append((name, tex, [row[:] for row in mat], not lighting))
+        elif idx is None or not idx.isdigit():
+            if tex is not None:
+                part_tex[name] = tex  # whole array (loop) or named part
+            if not lighting:
+                glow.add(name)
+        else:
+            if tex is not None:
+                part_tex[f"{name}[{idx}]"] = tex
+            if not lighting:
+                glow.add(f"{name}[{idx}]")
+    return part_tex, subcalls, glow
 
 
-def bake_part(p, prefix):
-    custom = p.cls == 'CustomModelRenderer'
+def bake_part(p, prefix, glow=False):
+    custom = p.cls != 'ModelRendererTurbo'
     animated = any(p.rot_anim)
     if animated:
         local = [row[:] for row in IDENT]  # runtime applies T(pivot).R
@@ -347,7 +372,7 @@ def bake_part(p, prefix):
                           'v': [[round(p_[0], 5), round(p_[1], 5), round(p_[2], 5),
                                  round(uv[0] / p.tw, 6), round(uv[1] / p.th, 6)]
                                 for p_, uv in zip(pts, uvs)]})
-    rec = {'name': p.name, 'quads': quads}
+    rec = {'name': p.name, 'quads': quads, 'glow': glow}
     if animated:
         rec['pivot'] = [round(c / 16.0, 5) for c in p.pivot]
         rec['animated'] = {ax: e for ax, e in zip('XYZ', p.rot_anim) if e}
@@ -369,7 +394,7 @@ def convert_file(model, prefix=None, default_tex=None, _depth=0):
     parts = parse_parts(src)
     fields = {name: typ for typ, name in
               re.findall(r'private\s+(Model\w+|BR185_\w+)\s+(\w+)\s*=\s*new\s+\1\s*\(', src)}
-    part_tex, subcalls = scan_render(render_body(src), set(fields))
+    part_tex, subcalls, glow = scan_render(render_body(src), set(fields))
     groups = {}
     for key in sorted(parts, key=part_key):
         p = parts[key]
@@ -377,12 +402,15 @@ def convert_file(model, prefix=None, default_tex=None, _depth=0):
             continue
         arr = key.split('[')[0]
         tex = part_tex.get(key, part_tex.get(arr, default_tex))
-        groups.setdefault(tex, []).append(bake_part(p, prefix))
-    for field, tex, mat in subcalls:
+        groups.setdefault(tex, []).append(bake_part(p, prefix, key in glow or arr in glow))
+    for field, tex, mat, subglow in subcalls:
         if _depth > 2:
             raise ValueError(f"sub-model nesting too deep at {model}.{field}")
         sub = convert_file(fields[field], mat_mul(prefix, mat), tex, _depth + 1)
         for t, recs in sub.items():
+            if subglow:
+                for r in recs:
+                    r['glow'] = True
             groups.setdefault(t, []).extend(recs)
     return groups
 

@@ -29,32 +29,45 @@ public class LocomotiveDiesel44Ton extends LocomotiveDiesel<LocomotiveDiesel44To
 
     @Override
     public double getAcceleration() {
-        return 0.4;
+        return 2.1;
     }
 
     @Override
     public double getBreakPower() {
-        return 0.5;
+        return 2.895;
     }
 
     @Override
     public double getMaxSpeed() {
-        return 30.0;
+        return 15.5556;
     }
 
     @Override
     public double getMaxReverseSpeed() {
-        return 12.0;
+        return 7.7778;
     }
 
     @Override
     public double getMass() {
-        return 14000.0;
+        return 16000.0;
     }
 
     @Override
     public int getFuelTankCapacity() {
-        return 32000;
+        return 6850;
+    }
+
+    @Override
+    public boolean canLinkToAnotherRollingStock(traincraft.api.AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
+        return true;
+    }
+
+    @Override
+    public void linkToAnotherRollingStock(traincraft.api.AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
+        if (this.next == null && other != this && other.getPrevious() == null) {
+            this.setNextRollingStock(other);
+            other.setPreviousRollingStock(this);
+        }
     }
 
     private static ResourceLocation skin(String file) {

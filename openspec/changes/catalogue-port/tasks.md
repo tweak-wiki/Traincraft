@@ -2,15 +2,15 @@
 
 Blocked on `test-harness-foundation` task 17 (green baseline).
 
-- [ ] 1. Inventory: script-list all `models/*.java` + `raw_models/*.mtb`,
+- [x] 1. Inventory: script-list all `models/*.java` + `raw_models/*.mtb`,
   hand-triage each → `docs/STOCK_INVENTORY.md` (stock/part/cut)
-- [ ] 2. Inventory: derive exact 5.0.0 stock count + texture-availability flags
-- [ ] 3. Spike: box-only model → `LayerDefinition` → rendered in-client
-- [ ] 4. Spike: trapezoid-heavy model → decide custom quads vs simplified geo
-- [ ] 5. Spike: color-variant model → decide skin system vs variant textures
-- [ ] 6. Record pipeline decision (converter script pinned in `mise.toml` as
-  `convert-model`, or BlockBench procedure in `docs/MODEL_PIPELINE.md`)
-- [ ] 7. Replace 5 stub renderers with real baked models; `mise run check` green
+- [x] 2. Inventory: derive exact 5.0.0 stock count + texture-availability flags
+- [x] 3. Spike: box-only model → baked quads → rendered in-client
+- [x] 4. Spike: trapezoid-heavy model → custom baked quads (exact TMT math)
+- [x] 5. Spike: color-variant model → variant textures via skin system
+- [x] 6. Record pipeline decision (`convert-model` in `mise.toml`,
+  procedure in `docs/MODEL_PIPELINE.md`)
+- [x] 7. Replace 5 stub renderers with real baked models; `mise run check` green
 - [ ] 8. Bulk: steam family, one slice per stock, manifest rows + tests per batch
 - [ ] 9. Bulk: diesel family, same
 - [ ] 10. Bulk: electric family on internal FE, same

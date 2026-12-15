@@ -255,4 +255,56 @@ public class AssetValidationTest {
         }
         assertTrue(unmapped.isEmpty(), "manifest rows without test links: " + unmapped);
     }
+
+    @Test
+    void stockSliceComplete() throws IOException {
+        // Every catalogue stock: baked model, skins, recipe, lang, egg model.
+        var manifest = JsonParser.parseString(Files.readString(ROOT.resolve("tools/stock_manifest.json"))).getAsJsonObject();
+        var lang = JsonParser.parseString(Files.readString(ASSETS.resolve("lang/en_us.json"))).getAsJsonObject();
+        List<String> missing = new ArrayList<>();
+        for (String eid : manifest.keySet()) {
+            var entry = manifest.getAsJsonObject(eid);
+            Path tmt = ASSETS.resolve(entry.get("tmt").getAsString());
+            if (!Files.exists(tmt)) {
+                missing.add(eid + ": no tmt");
+                continue;
+            }
+            var groups = JsonParser.parseString(Files.readString(tmt)).getAsJsonObject().getAsJsonArray("groups");
+            int quads = 0;
+            for (var g : groups) {
+                var go = g.getAsJsonObject();
+                String tex = go.has("texture") && !go.get("texture").isJsonNull() ? go.get("texture").getAsString() : null;
+                if (tex != null && !Files.exists(ASSETS.resolve(tex))) missing.add(eid + ": no group tex " + tex);
+                for (var p : go.getAsJsonArray("parts")) {
+                    quads += p.getAsJsonObject().getAsJsonArray("quads").size();
+                }
+            }
+            if (quads == 0) missing.add(eid + ": empty tmt");
+            for (var s : entry.getAsJsonArray("skins")) {
+                if (!Files.exists(ASSETS.resolve("textures/trains/" + s.getAsString()))) missing.add(eid + ": no skin " + s);
+            }
+            Path recipe = DATA.resolve("recipe/" + eid + ".json");
+            if (!Files.exists(recipe)) missing.add(eid + ": no recipe");
+            else JsonParser.parseString(Files.readString(recipe));
+            if (!lang.has("entity.traincraft." + eid)) missing.add(eid + ": no entity lang");
+            if (!lang.has("item.traincraft." + eid + "_spawn_egg")) missing.add(eid + ": no egg lang");
+            if (!Files.exists(ASSETS.resolve("models/item/" + eid + "_spawn_egg.json"))) missing.add(eid + ": no egg model");
+        }
+        assertTrue(missing.isEmpty(), "incomplete stock slices: " + missing);
+    }
+
+    @Test
+    void manifestCoversStock() throws IOException {
+        // Every COMPLETION entity row is generated catalogue stock or the hand-built bogie.
+        var manifest = JsonParser.parseString(Files.readString(ROOT.resolve("tools/stock_manifest.json"))).getAsJsonObject();
+        Pattern row = Pattern.compile("`entity:traincraft:([a-z0-9_]+)`");
+        List<String> uncovered = new ArrayList<>();
+        for (String line : Files.readAllLines(ROOT.resolve("docs/COMPLETION.md"))) {
+            var m = row.matcher(line);
+            if (m.find() && !manifest.has(m.group(1)) && !m.group(1).equals("bogie")) {
+                uncovered.add(m.group(1));
+            }
+        }
+        assertTrue(uncovered.isEmpty(), "manifest rows without generated stock: " + uncovered);
+    }
 }

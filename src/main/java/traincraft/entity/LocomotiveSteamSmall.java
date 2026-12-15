@@ -30,32 +30,45 @@ public class LocomotiveSteamSmall extends LocomotiveSteam<LocomotiveSteamSmall> 
 
     @Override
     public double getAcceleration() {
-        return 0.3;
+        return 1.5;
     }
 
     @Override
     public double getBreakPower() {
-        return 0.5;
+        return 2.904;
     }
 
     @Override
     public double getMaxSpeed() {
-        return 25.0;
+        return 12.5;
     }
 
     @Override
     public double getMaxReverseSpeed() {
-        return 8.0;
+        return 9.375;
     }
 
     @Override
     public double getMass() {
-        return 12000.0;
+        return 15000.0;
     }
 
     @Override
     public int getWaterTankCapacity() {
-        return 24000;
+        return 5000;
+    }
+
+    @Override
+    public boolean canLinkToAnotherRollingStock(traincraft.api.AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
+        return true;
+    }
+
+    @Override
+    public void linkToAnotherRollingStock(traincraft.api.AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
+        if (this.next == null && other != this && other.getPrevious() == null) {
+            this.setNextRollingStock(other);
+            other.setPreviousRollingStock(this);
+        }
     }
 
     private static ResourceLocation skin(String file) {

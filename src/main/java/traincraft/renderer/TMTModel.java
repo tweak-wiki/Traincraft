@@ -35,7 +35,7 @@ public class TMTModel {
     public record Group(String texture, List<Part> parts) {}
 
     public record Part(String name, List<float[]> verts, List<float[]> normals,
-                       float[] pivot, float[][] basis) {
+                       float[] pivot, float[][] basis, boolean glow) {
         boolean animated() {
             return pivot != null;
         }
@@ -69,7 +69,8 @@ public class TMTModel {
                         basis[r] = toFloats(rows.get(r).getAsJsonArray(), 4);
                     }
                 }
-                parts.add(new Part(part.get("name").getAsString(), verts, normals, pivot, basis));
+                parts.add(new Part(part.get("name").getAsString(), verts, normals, pivot, basis,
+                    part.has("glow") && part.get("glow").getAsBoolean()));
             }
             groups.add(new Group(texture, parts));
         }
@@ -138,6 +139,7 @@ public class TMTModel {
 
     private static void emit(Part part, PoseStack pose, VertexConsumer buf,
                              int packedLight, int packedOverlay) {
+        int light = part.glow() ? 0xF000F0 : packedLight;
         Matrix4f m = pose.last().pose();
         var n = pose.last();
         for (int q = 0; q < part.normals().size(); q++) {
@@ -146,7 +148,7 @@ public class TMTModel {
                 float[] v = part.verts().get(q * 4 + k);
                 buf.addVertex(m, v[0], v[1], v[2])
                     .setColor(0xFFFFFFFF).setUv(v[3], v[4])
-                    .setOverlay(packedOverlay).setLight(packedLight)
+                    .setOverlay(packedOverlay).setLight(light)
                     .setNormal(n, norm[0], norm[1], norm[2]);
             }
         }

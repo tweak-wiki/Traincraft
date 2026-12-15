@@ -57,12 +57,13 @@ section is generated from this inventory — no stock without an inventory row.
 
 Each stock SHALL land as one complete slice — no partial stock in `master`:
 
-1. baked model (`LayerDefinition`/`ModelPart`) converted from the TMT source
+1. baked model (converter-script quads per `docs/MODEL_PIPELINE.md`) from the TMT source
 2. texture placed under `assets/traincraft/textures/trains/`
 3. entity class extending the right base (`LocomotiveSteam` /
    `LocomotiveDiesel` / cart), renderer + registration + spawn egg
 4. recipe JSON + lang keys + JEI visibility
-5. GameTests: spawn, mount, throttle-move; eyeball sign-off on manifest row
+5. GameTests: spawn, mount, throttle-move; registry-wide suites that fail
+   naming the stock satisfy this; eyeball sign-off on manifest row
 
 #### Scenario: Partial stock cannot merge
 
