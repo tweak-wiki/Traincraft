@@ -83,6 +83,7 @@ test: AssetValidationTest#itemModelsExist
 - [x] `entity:traincraft:locomotive_diesel_sd_40` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
 - [x] `entity:traincraft:locomotive_diesel_milw_h_1044` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
 - [x] `entity:traincraft:locomotive_diesel_kof_db` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_diesel_ic_4_dsb_mg` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING — deviation: 1.12 geometry (1.7.10 unfinished)
 - [x] `entity:traincraft:locomotive_diesel_gp_7_red` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
 - [x] `entity:traincraft:locomotive_diesel_folm_1_b` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
 - [x] `entity:traincraft:locomotive_diesel_folm_1` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
