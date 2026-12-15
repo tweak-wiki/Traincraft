@@ -1,0 +1,39 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:oak_planks"
+    },
+    {
+      "item": "traincraft:bogie_wood"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    [],
+    [],
+    [],
+    [],
+    {
+      "item": "minecraft:crafting_table"
+    }
+  ],
+  "counts": [
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:cart_caboose_logging_spawn_egg",
+    "count": 1
+  }
+}

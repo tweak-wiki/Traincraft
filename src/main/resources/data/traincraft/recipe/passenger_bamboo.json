@@ -1,0 +1,33 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    [],
+    {
+      "item": "traincraft:bogie_wood"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "counts": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:passenger_bamboo_spawn_egg",
+    "count": 1
+  }
+}

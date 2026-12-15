@@ -1,0 +1,39 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "traincraft:bogie_iron"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    [],
+    [],
+    {
+      "item": "traincraft:cab_wood"
+    },
+    [],
+    [],
+    {
+      "item": "traincraft:seats"
+    }
+  ],
+  "counts": [
+    4,
+    4,
+    3,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:passenger_denver_rio_grande_combo_spawn_egg",
+    "count": 1
+  }
+}

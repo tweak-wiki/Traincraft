@@ -1,0 +1,39 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:oak_planks"
+    },
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:steel_frame"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    [],
+    [],
+    [],
+    [],
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "counts": [
+    6,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:cart_stock_car_drwg_spawn_egg",
+    "count": 1
+  }
+}

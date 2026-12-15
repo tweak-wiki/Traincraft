@@ -534,4 +534,136 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> TANK_WAGON_DB_SPAWN_EGG = ITEMS.register("tank_wagon_db_spawn_egg",
         () -> new RollingStockSpawnEggItem(
             TCEntities.TANK_WAGON_DB, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_CABOOSE_SPAWN_EGG = ITEMS.register("cart_caboose_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_CABOOSE, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_CABOOSE_3_SPAWN_EGG = ITEMS.register("cart_caboose_3_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_CABOOSE_3, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_CABOOSE_LOGGING_SPAWN_EGG = ITEMS.register("cart_caboose_logging_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_CABOOSE_LOGGING, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_CABOOSE_LOGGING_PRR_SPAWN_EGG = ITEMS.register("cart_caboose_logging_prr_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_CABOOSE_LOGGING_PRR, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_CABOOSE_WORK_SPAWN_EGG = ITEMS.register("cart_caboose_work_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_CABOOSE_WORK, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_FLAT_CAR_DB_SPAWN_EGG = ITEMS.register("cart_flat_car_db_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_FLAT_CAR_DB, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_FLAT_SPAWN_EGG = ITEMS.register("cart_flat_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_FLAT, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_FLAT_CART_SU_SPAWN_EGG = ITEMS.register("cart_flat_cart_su_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_FLAT_CART_SU, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_FLAT_CART_US_SPAWN_EGG = ITEMS.register("cart_flat_cart_us_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_FLAT_CART_US, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_GWR_BRAKE_SPAWN_EGG = ITEMS.register("cart_gwr_brake_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_GWR_BRAKE, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_JUKE_BOX_SPAWN_EGG = ITEMS.register("cart_juke_box_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_JUKE_BOX, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_MAIL_WAGEN_DB_SPAWN_EGG = ITEMS.register("cart_mail_wagen_db_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_MAIL_WAGEN_DB, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_PROPAGANDA_BRITAIN_SPAWN_EGG = ITEMS.register("cart_propaganda_britain_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_PROPAGANDA_BRITAIN, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_PROPAGANDA_JAPAN_SPAWN_EGG = ITEMS.register("cart_propaganda_japan_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_PROPAGANDA_JAPAN, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_PROPAGANDA_US_SPAWN_EGG = ITEMS.register("cart_propaganda_us_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_PROPAGANDA_US, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_PROPAGANDA_USSR_SPAWN_EGG = ITEMS.register("cart_propaganda_ussr_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_PROPAGANDA_USSR, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_STOCK_SPAWN_EGG = ITEMS.register("cart_stock_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_STOCK, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_STOCK_CAR_DRWG_SPAWN_EGG = ITEMS.register("cart_stock_car_drwg_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_STOCK_CAR_DRWG, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_TRACKS_BUILDER_SPAWN_EGG = ITEMS.register("cart_tracks_builder_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_TRACKS_BUILDER, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CART_WORK_SPAWN_EGG = ITEMS.register("cart_work_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.CART_WORK, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_5_SPAWN_EGG = ITEMS.register("passenger_5_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_5, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_7_SPAWN_EGG = ITEMS.register("passenger_7_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_7, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_ADLER_SPAWN_EGG = ITEMS.register("passenger_adler_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_ADLER, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_BAMBOO_SPAWN_EGG = ITEMS.register("passenger_bamboo_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_BAMBOO, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_CAR_1_SPAWN_EGG = ITEMS.register("passenger_car_1_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_CAR_1, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_DB_ORIENTAL_SPAWN_EGG = ITEMS.register("passenger_db_oriental_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_DB_ORIENTAL, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_DENVER_RIO_GRANDE_SPAWN_EGG = ITEMS.register("passenger_denver_rio_grande_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_DENVER_RIO_GRANDE, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_DENVER_RIO_GRANDE_COMBO_SPAWN_EGG = ITEMS.register("passenger_denver_rio_grande_combo_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_DENVER_RIO_GRANDE_COMBO, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_GS_4_SPAWN_EGG = ITEMS.register("passenger_gs_4_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_GS_4, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_GS_4_OBSERVATORY_SPAWN_EGG = ITEMS.register("passenger_gs_4_observatory_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_GS_4_OBSERVATORY, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_GS_4_TAIL_SPAWN_EGG = ITEMS.register("passenger_gs_4_tail_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_GS_4_TAIL, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_HIGH_SPEED_CAR_ZERO_ED_SPAWN_EGG = ITEMS.register("passenger_high_speed_car_zero_ed_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_HIGH_SPEED_CAR_ZERO_ED, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_ICE_1_CLASS_SPAWN_EGG = ITEMS.register("passenger_ice_1_class_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_ICE_1_CLASS, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_ICE_2_CLASS_SPAWN_EGG = ITEMS.register("passenger_ice_2_class_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_ICE_2_CLASS, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_ICE_RESTAURANT_SPAWN_EGG = ITEMS.register("passenger_ice_restaurant_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_ICE_RESTAURANT, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_MILW_SPAWN_EGG = ITEMS.register("passenger_milw_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_MILW, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_MILW_TAIL_SPAWN_EGG = ITEMS.register("passenger_milw_tail_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_MILW_TAIL, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_RHEINGOLD_SPAWN_EGG = ITEMS.register("passenger_rheingold_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_RHEINGOLD, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_RHEINGOLD_DINING_1_SPAWN_EGG = ITEMS.register("passenger_rheingold_dining_1_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_RHEINGOLD_DINING_1, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_RHEINGOLD_DINING_2_SPAWN_EGG = ITEMS.register("passenger_rheingold_dining_2_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_RHEINGOLD_DINING_2, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_RHEINGOLD_PANORAMA_SPAWN_EGG = ITEMS.register("passenger_rheingold_panorama_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_RHEINGOLD_PANORAMA, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_TRAM_NY_SPAWN_EGG = ITEMS.register("passenger_tram_ny_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_TRAM_NY, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_1_CLASS_DB_SPAWN_EGG = ITEMS.register("passenger_1_class_db_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_1_CLASS_DB, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PASSENGER_2_CLASS_DB_SPAWN_EGG = ITEMS.register("passenger_2_class_db_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.PASSENGER_2_CLASS_DB, new Item.Properties()));
 }

@@ -86,12 +86,17 @@ def class_id(cls, rec):
     name = suffix(cls).lstrip('_')
     if fam['prefix'] == 'cart_':
         name = re.sub(r'(Cart|Car|Wagon|Van)$', '', name)
+    idname = name
     if fam['prefix'] == 'passenger_':
-        name = name[len('Passenger'):] if name.startswith('Passenger') else name
+        stripped = name[len('Passenger'):] if name.startswith('Passenger') else name
+        idname = stripped if stripped else name
+        name = stripped if stripped and not stripped[0].isdigit() else 'Passenger' + stripped
     if fam['prefix'] == 'tank_' and name.startswith('Tank') and name != 'Tank':
         name = name[len('Tank'):]
+        idname = name
     ident = re.sub(r'\W', '', fam['cls_prefix'] + name)
-    return ident, fam['prefix'] + snake(name)
+    assert ident and (ident[0].isalpha() or ident[0] == '_'), f'bad ident for {cls}'
+    return ident, fam['prefix'] + snake(idname)
 
 
 LINK = """

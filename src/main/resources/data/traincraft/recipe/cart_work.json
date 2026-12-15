@@ -1,0 +1,41 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:crafting_table"
+    },
+    {
+      "item": "traincraft:bogie_wood"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    [],
+    {
+      "item": "traincraft:cab_wood"
+    },
+    [],
+    [],
+    {
+      "item": "minecraft:furnace"
+    }
+  ],
+  "counts": [
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:cart_work_spawn_egg",
+    "count": 1
+  }
+}

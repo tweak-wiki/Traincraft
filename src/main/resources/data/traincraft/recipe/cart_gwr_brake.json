@@ -1,0 +1,41 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:crafting_table"
+    },
+    {
+      "item": "traincraft:bogie_iron"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    {
+      "item": "minecraft:oak_planks"
+    },
+    [],
+    {
+      "item": "traincraft:cab_wood"
+    },
+    [],
+    [],
+    {
+      "item": "minecraft:furnace"
+    }
+  ],
+  "counts": [
+    1,
+    2,
+    1,
+    8,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:cart_gwr_brake_spawn_egg",
+    "count": 1
+  }
+}

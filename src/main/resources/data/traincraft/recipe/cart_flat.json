@@ -1,0 +1,37 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:oak_planks"
+    },
+    {
+      "item": "traincraft:bogie_wood"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "counts": [
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:cart_flat_spawn_egg",
+    "count": 1
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "traincraft:steel_ingot"
+    },
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:steel_frame"
+    },
+    {
+      "item": "traincraft:steel_ingot"
+    },
+    [],
+    {
+      "item": "traincraft:steel_cabin"
+    },
+    [],
+    {
+      "item": "traincraft:seats"
+    },
+    []
+  ],
+  "counts": [
+    5,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:passenger_car_1_spawn_egg",
+    "count": 1
+  }
+}

@@ -17,6 +17,50 @@ import traincraft.entity.rollingstock.EntityPassenger2;
 import traincraft.entity.bogie.EntityBogie;
 import traincraft.entity.LocomotiveSteamSmall;
 import traincraft.entity.LocomotiveDiesel44Ton;
+import traincraft.entity.passenger.Passenger2class_DB;
+import traincraft.entity.passenger.Passenger1class_DB;
+import traincraft.entity.passenger.TramNY;
+import traincraft.entity.passenger.RheingoldPanorama;
+import traincraft.entity.passenger.RheingoldDining2;
+import traincraft.entity.passenger.RheingoldDining1;
+import traincraft.entity.passenger.Rheingold;
+import traincraft.entity.passenger.MILWTail;
+import traincraft.entity.passenger.MILW;
+import traincraft.entity.passenger.ICE_Restaurant;
+import traincraft.entity.passenger.ICE_2class;
+import traincraft.entity.passenger.ICE_1class;
+import traincraft.entity.passenger.HighSpeedCarZeroED;
+import traincraft.entity.passenger.GS4_Tail;
+import traincraft.entity.passenger.GS4_Observatory;
+import traincraft.entity.passenger.GS4;
+import traincraft.entity.passenger.DenverRioGrandeCombo;
+import traincraft.entity.passenger.DenverRioGrande;
+import traincraft.entity.passenger.DBOriental;
+import traincraft.entity.passenger.Car1;
+import traincraft.entity.passenger.Bamboo;
+import traincraft.entity.passenger.Adler;
+import traincraft.entity.passenger.Passenger7;
+import traincraft.entity.passenger.Passenger5;
+import traincraft.entity.cart.Work;
+import traincraft.entity.cart.TracksBuilder;
+import traincraft.entity.cart.StockCarDRWG;
+import traincraft.entity.cart.Stock;
+import traincraft.entity.cart.PropagandaUSSR;
+import traincraft.entity.cart.PropagandaUS;
+import traincraft.entity.cart.PropagandaJapan;
+import traincraft.entity.cart.PropagandaBritain;
+import traincraft.entity.cart.MailWagen_DB;
+import traincraft.entity.cart.JukeBox;
+import traincraft.entity.cart.GWRBrake;
+import traincraft.entity.cart.FlatCartUS;
+import traincraft.entity.cart.FlatCartSU;
+import traincraft.entity.cart.Flat;
+import traincraft.entity.cart.FlatCar_DB;
+import traincraft.entity.cart.CabooseWork;
+import traincraft.entity.cart.CabooseLoggingPRR;
+import traincraft.entity.cart.CabooseLogging;
+import traincraft.entity.cart.Caboose3;
+import traincraft.entity.cart.Caboose;
 import traincraft.entity.tank.TankWagon_DB;
 import traincraft.entity.tank.TankWagonUS;
 import traincraft.entity.tank.TankWagonThreeDome;
@@ -1010,4 +1054,268 @@ public class TCEntities {
             .sized(1.1f, 2.1f)
             .clientTrackingRange(10)
             .build("tank_wagon_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Caboose>> CART_CABOOSE = ENTITIES.register("cart_caboose",
+        () -> EntityType.Builder.of(Caboose::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_caboose"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Caboose3>> CART_CABOOSE_3 = ENTITIES.register("cart_caboose_3",
+        () -> EntityType.Builder.of(Caboose3::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_caboose_3"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CabooseLogging>> CART_CABOOSE_LOGGING = ENTITIES.register("cart_caboose_logging",
+        () -> EntityType.Builder.of(CabooseLogging::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_caboose_logging"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CabooseLoggingPRR>> CART_CABOOSE_LOGGING_PRR = ENTITIES.register("cart_caboose_logging_prr",
+        () -> EntityType.Builder.of(CabooseLoggingPRR::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_caboose_logging_prr"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CabooseWork>> CART_CABOOSE_WORK = ENTITIES.register("cart_caboose_work",
+        () -> EntityType.Builder.of(CabooseWork::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_caboose_work"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FlatCar_DB>> CART_FLAT_CAR_DB = ENTITIES.register("cart_flat_car_db",
+        () -> EntityType.Builder.of(FlatCar_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_flat_car_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Flat>> CART_FLAT = ENTITIES.register("cart_flat",
+        () -> EntityType.Builder.of(Flat::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_flat"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FlatCartSU>> CART_FLAT_CART_SU = ENTITIES.register("cart_flat_cart_su",
+        () -> EntityType.Builder.of(FlatCartSU::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_flat_cart_su"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FlatCartUS>> CART_FLAT_CART_US = ENTITIES.register("cart_flat_cart_us",
+        () -> EntityType.Builder.of(FlatCartUS::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_flat_cart_us"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<GWRBrake>> CART_GWR_BRAKE = ENTITIES.register("cart_gwr_brake",
+        () -> EntityType.Builder.of(GWRBrake::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_gwr_brake"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<JukeBox>> CART_JUKE_BOX = ENTITIES.register("cart_juke_box",
+        () -> EntityType.Builder.of(JukeBox::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_juke_box"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MailWagen_DB>> CART_MAIL_WAGEN_DB = ENTITIES.register("cart_mail_wagen_db",
+        () -> EntityType.Builder.of(MailWagen_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_mail_wagen_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PropagandaBritain>> CART_PROPAGANDA_BRITAIN = ENTITIES.register("cart_propaganda_britain",
+        () -> EntityType.Builder.of(PropagandaBritain::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_propaganda_britain"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PropagandaJapan>> CART_PROPAGANDA_JAPAN = ENTITIES.register("cart_propaganda_japan",
+        () -> EntityType.Builder.of(PropagandaJapan::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_propaganda_japan"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PropagandaUS>> CART_PROPAGANDA_US = ENTITIES.register("cart_propaganda_us",
+        () -> EntityType.Builder.of(PropagandaUS::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_propaganda_us"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PropagandaUSSR>> CART_PROPAGANDA_USSR = ENTITIES.register("cart_propaganda_ussr",
+        () -> EntityType.Builder.of(PropagandaUSSR::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_propaganda_ussr"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Stock>> CART_STOCK = ENTITIES.register("cart_stock",
+        () -> EntityType.Builder.of(Stock::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_stock"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<StockCarDRWG>> CART_STOCK_CAR_DRWG = ENTITIES.register("cart_stock_car_drwg",
+        () -> EntityType.Builder.of(StockCarDRWG::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_stock_car_drwg"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TracksBuilder>> CART_TRACKS_BUILDER = ENTITIES.register("cart_tracks_builder",
+        () -> EntityType.Builder.of(TracksBuilder::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_tracks_builder"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Work>> CART_WORK = ENTITIES.register("cart_work",
+        () -> EntityType.Builder.of(Work::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("cart_work"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Passenger5>> PASSENGER_5 = ENTITIES.register("passenger_5",
+        () -> EntityType.Builder.of(Passenger5::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_5"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Passenger7>> PASSENGER_7 = ENTITIES.register("passenger_7",
+        () -> EntityType.Builder.of(Passenger7::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_7"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Adler>> PASSENGER_ADLER = ENTITIES.register("passenger_adler",
+        () -> EntityType.Builder.of(Adler::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_adler"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Bamboo>> PASSENGER_BAMBOO = ENTITIES.register("passenger_bamboo",
+        () -> EntityType.Builder.of(Bamboo::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_bamboo"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Car1>> PASSENGER_CAR_1 = ENTITIES.register("passenger_car_1",
+        () -> EntityType.Builder.of(Car1::new, MobCategory.MISC)
+            .sized(0.98f, 0.98f)
+            .clientTrackingRange(10)
+            .build("passenger_car_1"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<DBOriental>> PASSENGER_DB_ORIENTAL = ENTITIES.register("passenger_db_oriental",
+        () -> EntityType.Builder.of(DBOriental::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_db_oriental"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<DenverRioGrande>> PASSENGER_DENVER_RIO_GRANDE = ENTITIES.register("passenger_denver_rio_grande",
+        () -> EntityType.Builder.of(DenverRioGrande::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_denver_rio_grande"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<DenverRioGrandeCombo>> PASSENGER_DENVER_RIO_GRANDE_COMBO = ENTITIES.register("passenger_denver_rio_grande_combo",
+        () -> EntityType.Builder.of(DenverRioGrandeCombo::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_denver_rio_grande_combo"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<GS4>> PASSENGER_GS_4 = ENTITIES.register("passenger_gs_4",
+        () -> EntityType.Builder.of(GS4::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_gs_4"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<GS4_Observatory>> PASSENGER_GS_4_OBSERVATORY = ENTITIES.register("passenger_gs_4_observatory",
+        () -> EntityType.Builder.of(GS4_Observatory::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_gs_4_observatory"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<GS4_Tail>> PASSENGER_GS_4_TAIL = ENTITIES.register("passenger_gs_4_tail",
+        () -> EntityType.Builder.of(GS4_Tail::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_gs_4_tail"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<HighSpeedCarZeroED>> PASSENGER_HIGH_SPEED_CAR_ZERO_ED = ENTITIES.register("passenger_high_speed_car_zero_ed",
+        () -> EntityType.Builder.of(HighSpeedCarZeroED::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_high_speed_car_zero_ed"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ICE_1class>> PASSENGER_ICE_1_CLASS = ENTITIES.register("passenger_ice_1_class",
+        () -> EntityType.Builder.of(ICE_1class::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_ice_1_class"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ICE_2class>> PASSENGER_ICE_2_CLASS = ENTITIES.register("passenger_ice_2_class",
+        () -> EntityType.Builder.of(ICE_2class::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_ice_2_class"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ICE_Restaurant>> PASSENGER_ICE_RESTAURANT = ENTITIES.register("passenger_ice_restaurant",
+        () -> EntityType.Builder.of(ICE_Restaurant::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_ice_restaurant"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MILW>> PASSENGER_MILW = ENTITIES.register("passenger_milw",
+        () -> EntityType.Builder.of(MILW::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_milw"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MILWTail>> PASSENGER_MILW_TAIL = ENTITIES.register("passenger_milw_tail",
+        () -> EntityType.Builder.of(MILWTail::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_milw_tail"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Rheingold>> PASSENGER_RHEINGOLD = ENTITIES.register("passenger_rheingold",
+        () -> EntityType.Builder.of(Rheingold::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_rheingold"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<RheingoldDining1>> PASSENGER_RHEINGOLD_DINING_1 = ENTITIES.register("passenger_rheingold_dining_1",
+        () -> EntityType.Builder.of(RheingoldDining1::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_rheingold_dining_1"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<RheingoldDining2>> PASSENGER_RHEINGOLD_DINING_2 = ENTITIES.register("passenger_rheingold_dining_2",
+        () -> EntityType.Builder.of(RheingoldDining2::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_rheingold_dining_2"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<RheingoldPanorama>> PASSENGER_RHEINGOLD_PANORAMA = ENTITIES.register("passenger_rheingold_panorama",
+        () -> EntityType.Builder.of(RheingoldPanorama::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_rheingold_panorama"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TramNY>> PASSENGER_TRAM_NY = ENTITIES.register("passenger_tram_ny",
+        () -> EntityType.Builder.of(TramNY::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_tram_ny"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Passenger1class_DB>> PASSENGER_1_CLASS_DB = ENTITIES.register("passenger_1_class_db",
+        () -> EntityType.Builder.of(Passenger1class_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_1_class_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Passenger2class_DB>> PASSENGER_2_CLASS_DB = ENTITIES.register("passenger_2_class_db",
+        () -> EntityType.Builder.of(Passenger2class_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("passenger_2_class_db"));
 }

@@ -1,0 +1,41 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:steel_frame"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    [],
+    {
+      "item": "traincraft:steel_cabin"
+    },
+    [],
+    {
+      "item": "traincraft:seats"
+    },
+    []
+  ],
+  "counts": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    5,
+    1
+  ],
+  "result": {
+    "id": "traincraft:passenger_high_speed_car_zero_ed_spawn_egg",
+    "count": 1
+  }
+}

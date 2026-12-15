@@ -1453,5 +1453,468 @@
    "tankwagon_db_blue.png",
    "tankwagon_db_green.png"
   ]
+ },
+ "cart_caboose": {
+  "entity": "EntityCaboose",
+  "model": "ModelCaboose",
+  "tmt": "tmt/cart_caboose.json",
+  "skins": [
+   "caboose.png"
+  ]
+ },
+ "cart_caboose_3": {
+  "entity": "EntityCaboose3",
+  "model": "ModelCaboose3",
+  "tmt": "tmt/cart_caboose_3.json",
+  "skins": [
+   "caboose3.png"
+  ]
+ },
+ "cart_caboose_logging": {
+  "entity": "EntityCabooseLogging",
+  "model": "ModelCabooseLogging",
+  "tmt": "tmt/cart_caboose_logging.json",
+  "skins": [
+   "cablogging_red.png",
+   "cablogging_cyan.png",
+   "cablogging_grey.png"
+  ]
+ },
+ "cart_caboose_logging_prr": {
+  "entity": "EntityCabooseLoggingPRR",
+  "model": "ModelPRRCaboose",
+  "tmt": "tmt/cart_caboose_logging_prr.json",
+  "skins": [
+   "prrcaboose_red.png",
+   "prrcaboose_blue.png",
+   "prrcaboose_green.png"
+  ]
+ },
+ "cart_caboose_work": {
+  "entity": "EntityCabooseWorkCart",
+  "model": "ModelWorkCaboose",
+  "tmt": "tmt/cart_caboose_work.json",
+  "skins": [
+   "workcaboose.png"
+  ]
+ },
+ "cart_flat_car_db": {
+  "entity": "EntityFlatCar_DB",
+  "model": "ModelFlatCar_DB",
+  "tmt": "tmt/cart_flat_car_db.json",
+  "skins": [
+   "flatcar_db_red.png",
+   "flatcar_db_green.png"
+  ]
+ },
+ "cart_flat": {
+  "entity": "EntityFlatCart",
+  "model": "ModelFlatCar",
+  "tmt": "tmt/cart_flat.json",
+  "skins": [
+   "flatcart.png"
+  ]
+ },
+ "cart_flat_cart_su": {
+  "entity": "EntityFlatCartSU",
+  "model": "ModelFlatCarSU",
+  "tmt": "tmt/cart_flat_cart_su.json",
+  "skins": [
+   "flatcarsu.png"
+  ]
+ },
+ "cart_flat_cart_us": {
+  "entity": "EntityFlatCartUS",
+  "model": "ModelFlatCarUS",
+  "tmt": "tmt/cart_flat_cart_us.json",
+  "skins": [
+   "flatcartus.png"
+  ]
+ },
+ "cart_gwr_brake": {
+  "entity": "EntityGWRBrakeVan",
+  "model": "ModelGWRBrakeVan",
+  "tmt": "tmt/cart_gwr_brake.json",
+  "skins": [
+   "gwrbrakevan.png"
+  ]
+ },
+ "cart_juke_box": {
+  "entity": "EntityJukeBoxCart",
+  "model": "ModelJukeBox",
+  "tmt": "tmt/cart_juke_box.json",
+  "skins": [
+   "jukebox.png"
+  ]
+ },
+ "cart_mail_wagen_db": {
+  "entity": "EntityMailWagen_DB",
+  "model": "ModelMailWagen",
+  "tmt": "tmt/cart_mail_wagen_db.json",
+  "skins": [
+   "mailwagen_db.png"
+  ]
+ },
+ "cart_propaganda_britain": {
+  "entity": "EntityPropagandaBritain",
+  "model": "ModelPropagandaCar",
+  "tmt": "tmt/cart_propaganda_britain.json",
+  "skins": [
+   "propaganda_britain_blue.png",
+   "propaganda_britain_white.png",
+   "propaganda_britain_yellow.png"
+  ]
+ },
+ "cart_propaganda_japan": {
+  "entity": "EntityPropagandaJapan",
+  "model": "ModelPropagandaCar",
+  "tmt": "tmt/cart_propaganda_japan.json",
+  "skins": [
+   "propaganda_japan_red.png",
+   "propaganda_japan_white.png",
+   "propaganda_japan_yellow.png"
+  ]
+ },
+ "cart_propaganda_us": {
+  "entity": "EntityPropagandaUS",
+  "model": "ModelPropagandaCar",
+  "tmt": "tmt/cart_propaganda_us.json",
+  "skins": [
+   "propaganda_us_blue.png",
+   "propaganda_us_white.png",
+   "propaganda_us_red.png"
+  ]
+ },
+ "cart_propaganda_ussr": {
+  "entity": "EntityPropagandaUSSR",
+  "model": "ModelPropagandaCar",
+  "tmt": "tmt/cart_propaganda_ussr.json",
+  "skins": [
+   "propaganda_ussr_blue.png",
+   "propaganda_ussr_white.png",
+   "propaganda_ussr_red.png"
+  ]
+ },
+ "cart_stock": {
+  "entity": "EntityStockCar",
+  "model": "ModelStockCar",
+  "tmt": "tmt/cart_stock.json",
+  "skins": [
+   "stockcar_blue.png",
+   "stockcar_red.png",
+   "stockcar_yellow.png",
+   "stockcar_white.png"
+  ]
+ },
+ "cart_stock_car_drwg": {
+  "entity": "EntityStockCarDRWG",
+  "model": "ModelDRWGStockCar",
+  "tmt": "tmt/cart_stock_car_drwg.json",
+  "skins": [
+   "drwgstockcar.png"
+  ]
+ },
+ "cart_tracks_builder": {
+  "entity": "EntityTracksBuilder",
+  "model": "ModelBuilder",
+  "tmt": "tmt/cart_tracks_builder.json",
+  "skins": [
+   "builder2.png"
+  ]
+ },
+ "cart_work": {
+  "entity": "EntityWorkCart",
+  "model": "ModelWorkCart",
+  "tmt": "tmt/cart_work.json",
+  "skins": [
+   "workcart.png"
+  ]
+ },
+ "passenger_5": {
+  "entity": "EntityPassenger5",
+  "model": "ModelPassenger5",
+  "tmt": "tmt/passenger_5.json",
+  "skins": [
+   "passenger5_green.png",
+   "passenger5_yellow.png"
+  ]
+ },
+ "passenger_7": {
+  "entity": "EntityPassenger7",
+  "model": "ModelPassenger7",
+  "tmt": "tmt/passenger_7.json",
+  "skins": [
+   "passenger7.png"
+  ]
+ },
+ "passenger_adler": {
+  "entity": "EntityPassengerAdler",
+  "model": "ModelPassengerAdler",
+  "tmt": "tmt/passenger_adler.json",
+  "skins": [
+   "passengeradler.png"
+  ]
+ },
+ "passenger_bamboo": {
+  "entity": "EntityPassengerBamboo",
+  "model": "ModelBambooTrainPassenger",
+  "tmt": "tmt/passenger_bamboo.json",
+  "skins": [
+   "passenger_bamboo_red.png",
+   "passenger_bamboo_blue.png",
+   "passenger_bamboo_black.png",
+   "passenger_bamboo_yellow.png",
+   "passenger_bamboo_magenta.png",
+   "passenger_bamboo_cyan.png",
+   "passenger_bamboo_pink.png",
+   "passenger_bamboo_lightgrey.png",
+   "passenger_bamboo_green.png",
+   "passenger_bamboo_white.png",
+   "passenger_bamboo_lightblue.png",
+   "passenger_bamboo_lime.png",
+   "passenger_bamboo_brown.png",
+   "passenger_bamboo_purple.png",
+   "passenger_bamboo_orange.png",
+   "passenger_bamboo_grey.png"
+  ]
+ },
+ "passenger_car_1": {
+  "entity": "EntityPassengerCar1",
+  "model": "ModelPassenger6",
+  "tmt": "tmt/passenger_car_1.json",
+  "skins": [
+   "passenger_red.png",
+   "passenger_blue.png",
+   "passenger_green.png",
+   "passenger_white.png",
+   "passenger_black.png",
+   "passenger_cyan.png",
+   "passenger_orange.png",
+   "passenger_grey.png",
+   "passenger_lightgrey.png",
+   "passenger_brown.png",
+   "passenger_pink.png",
+   "passenger_purple.png",
+   "passenger_lime.png",
+   "passenger_magenta.png",
+   "passenger_lightblue.png",
+   "passenger_yellow.png",
+   "passenger_skin17.png",
+   "passenger_skin19.png"
+  ]
+ },
+ "passenger_db_oriental": {
+  "entity": "EntityPassengerDBOriental",
+  "model": "ModelPassenger_DB_oriental",
+  "tmt": "tmt/passenger_db_oriental.json",
+  "skins": [
+   "passenger_db_oriental_yellow.png",
+   "passenger_db_oriental_blue.png",
+   "passenger_db_oriental_white.png",
+   "passenger_db_oriental_green.png",
+   "passenger_db_oriental_purple.png",
+   "passenger_db_oriental_red.png"
+  ]
+ },
+ "passenger_denver_rio_grande": {
+  "entity": "EntityPassengerDenverRioGrande",
+  "model": "ModelDRGPassenger",
+  "tmt": "tmt/passenger_denver_rio_grande.json",
+  "skins": [
+   "drg_passenger_yellow.png",
+   "drg_passenger_red.png",
+   "drg_passenger_green.png"
+  ]
+ },
+ "passenger_denver_rio_grande_combo": {
+  "entity": "EntityPassengerDenverRioGrandeCombo",
+  "model": "ModelDRGCombo",
+  "tmt": "tmt/passenger_denver_rio_grande_combo.json",
+  "skins": [
+   "drg_combo_yellow.png",
+   "drg_combo_red.png",
+   "drg_combo_green.png"
+  ]
+ },
+ "passenger_gs_4": {
+  "entity": "EntityPassengerGS4",
+  "model": "ModelGS4Passenger",
+  "tmt": "tmt/passenger_gs_4.json",
+  "skins": [
+   "gs4_passenger_orange.png",
+   "gs4_passenger_white.png",
+   "gs4_passenger_yellow.png",
+   "gs4_passenger_brown.png",
+   "gs4_passenger_green.png",
+   "gs4_passenger_lime.png",
+   "gs4_passenger_red.png",
+   "gs4_passenger_grey.png",
+   "gs4_passenger_green.png",
+   "gs4_passenger_lightgrey.png",
+   "gs4_passenger_blue.png",
+   "gs4_passenger_black.png",
+   "gs4_passenger_lightblue.png"
+  ]
+ },
+ "passenger_gs_4_observatory": {
+  "entity": "EntityPassengerGS4_Observatory",
+  "model": "ModelGS4Tavern",
+  "tmt": "tmt/passenger_gs_4_observatory.json",
+  "skins": [
+   "gs4_tavern_orange.png",
+   "gs4_tavern_white.png",
+   "gs4_tavern_yellow.png",
+   "gs4_tavern_brown.png",
+   "gs4_tavern_lime.png",
+   "gs4_tavern_red.png",
+   "gs4_tavern_grey.png",
+   "gs4_tavern_green.png",
+   "gs4_tavern_lightgrey.png",
+   "gs4_tavern_black.png",
+   "gs4_tavern_lightblue.png"
+  ]
+ },
+ "passenger_gs_4_tail": {
+  "entity": "EntityPassengerGS4_Tail",
+  "model": "ModelGS4Tail",
+  "tmt": "tmt/passenger_gs_4_tail.json",
+  "skins": [
+   "gs4_tail_orange.png",
+   "gs4_tail_white.png",
+   "gs4_tail_yellow.png",
+   "gs4_tail_brown.png",
+   "gs4_tail_lime.png",
+   "gs4_tail_red.png",
+   "gs4_tail_grey.png",
+   "gs4_tail_green.png",
+   "gs4_tail_lightgrey.png",
+   "gs4_tail_black.png",
+   "gs4_tail_lightblue.png"
+  ]
+ },
+ "passenger_high_speed_car_zero_ed": {
+  "entity": "EntityPassengerHighSpeedCarZeroED",
+  "model": "ModelPassengerHighSpeedCarZeroED",
+  "tmt": "tmt/passenger_high_speed_car_zero_ed.json",
+  "skins": [
+   "passengerhighspeedcarzeroed.png"
+  ]
+ },
+ "passenger_ice_1_class": {
+  "entity": "EntityPassengerICE_1class",
+  "model": "ModelICE1Passenger",
+  "tmt": "tmt/passenger_ice_1_class.json",
+  "skins": [
+   "ice1_1st_class_white.png",
+   "ice1_1st_class_blue.png"
+  ]
+ },
+ "passenger_ice_2_class": {
+  "entity": "EntityPassengerICE_2class",
+  "model": "ModelICE1Passenger",
+  "tmt": "tmt/passenger_ice_2_class.json",
+  "skins": [
+   "ice1_2nd_class_white.png",
+   "ice1_2nd_class_blue.png"
+  ]
+ },
+ "passenger_ice_restaurant": {
+  "entity": "EntityPassengerICE_Restaurant",
+  "model": "ModelICE1Restaurant",
+  "tmt": "tmt/passenger_ice_restaurant.json",
+  "skins": [
+   "ice1_restaurant_white.png",
+   "ice1_restaurant_blue.png"
+  ]
+ },
+ "passenger_milw": {
+  "entity": "EntityPassengerMILW",
+  "model": "ModelMILWPassenger",
+  "tmt": "tmt/passenger_milw.json",
+  "skins": [
+   "milw_passenger.png"
+  ]
+ },
+ "passenger_milw_tail": {
+  "entity": "EntityPassengerMILWTail",
+  "model": "ModelMILWTail",
+  "tmt": "tmt/passenger_milw_tail.json",
+  "skins": [
+   "milw_passenger_tail.png"
+  ]
+ },
+ "passenger_rheingold": {
+  "entity": "EntityPassengerRheingold",
+  "model": "ModelRheingoldPassenger",
+  "tmt": "tmt/passenger_rheingold.json",
+  "skins": [
+   "rheingold_passenger_blue.png",
+   "rheingold_passenger_red.png",
+   "rheingold_passenger_green.png",
+   "rheingold_passenger_lightblue.png",
+   "rheingold_passenger_magenta.png",
+   "rheingold_passenger_lime.png",
+   "rheingold_passenger_brown.png"
+  ]
+ },
+ "passenger_rheingold_dining_1": {
+  "entity": "EntityPassengerRheingoldDining1",
+  "model": "ModelRheingoldPassenger_Dining1",
+  "tmt": "tmt/passenger_rheingold_dining_1.json",
+  "skins": [
+   "rheingold_passenger_dining1_blue.png",
+   "rheingold_passenger_dining1_red.png",
+   "rheingold_passenger_dining1_green.png",
+   "rheingold_passenger_dining1_lightblue.png",
+   "rheingold_passenger_dining1_magenta.png",
+   "rheingold_passenger_dining1_lime.png"
+  ]
+ },
+ "passenger_rheingold_dining_2": {
+  "entity": "EntityPassengerRheingoldDining2",
+  "model": "ModelRheingoldPassenger_Dining2",
+  "tmt": "tmt/passenger_rheingold_dining_2.json",
+  "skins": [
+   "rheingold_passenger_dining2_blue.png",
+   "rheingold_passenger_dining2_red.png",
+   "rheingold_passenger_dining2_green.png",
+   "rheingold_passenger_dining2_lightblue.png",
+   "rheingold_passenger_dining2_magenta.png",
+   "rheingold_passenger_dining2_lime.png"
+  ]
+ },
+ "passenger_rheingold_panorama": {
+  "entity": "EntityPassengerRheingoldPanorama",
+  "model": "ModelRheingoldPassenger_Panorama",
+  "tmt": "tmt/passenger_rheingold_panorama.json",
+  "skins": [
+   "rheingold_passenger_panorama_blue.png",
+   "rheingold_passenger_panorama_red.png"
+  ]
+ },
+ "passenger_tram_ny": {
+  "entity": "EntityPassengerTramNY",
+  "model": "ModelTramNY",
+  "tmt": "tmt/passenger_tram_ny.json",
+  "skins": [
+   "locotramny.png"
+  ]
+ },
+ "passenger_1_class_db": {
+  "entity": "EntityPassenger_1class_DB",
+  "model": "ModelPassenger_1class_DB",
+  "tmt": "tmt/passenger_1_class_db.json",
+  "skins": [
+   "passenger_1class_db.png"
+  ]
+ },
+ "passenger_2_class_db": {
+  "entity": "EntityPassenger_2class_DB",
+  "model": "ModelPassenger_2class_DB",
+  "tmt": "tmt/passenger_2_class_db.json",
+  "skins": [
+   "passenger_2class_db_green.png",
+   "passenger_2class_db_grey.png"
+  ]
  }
 }
