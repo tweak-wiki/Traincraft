@@ -127,10 +127,14 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
                 entries.add(new Entry(Component.translatable("item.traincraft.connector"), TCItems.CONNECTOR.get()));
                 break;
             case ENTITIES:
-                entries.add(new Entry(Component.translatable("entity.traincraft.locomotive_steam_small"), TCItems.LOCOMOTIVE_STEAM_SMALL_SPAWN_EGG.get()));
-                entries.add(new Entry(Component.translatable("entity.traincraft.locomotive_diesel_44ton"), TCItems.LOCOMOTIVE_DIESEL_44TON_SPAWN_EGG.get()));
-                entries.add(new Entry(Component.translatable("entity.traincraft.freight_cart"), TCItems.FREIGHT_CART_SPAWN_EGG.get()));
-                entries.add(new Entry(Component.translatable("entity.traincraft.passenger_2"), TCItems.PASSENGER_2_SPAWN_EGG.get()));
+                // Every spawn egg, sorted: entity name derived from the egg id.
+                TCItems.ITEMS.getEntries().stream()
+                    .filter(h -> h.get() instanceof traincraft.items.RollingStockSpawnEggItem)
+                    .sorted((a, b) -> a.getId().getPath().compareTo(b.getId().getPath()))
+                    .forEach(h -> {
+                        String eid = h.getId().getPath().replaceFirst("_spawn_egg$", "");
+                        entries.add(new Entry(Component.translatable("entity.traincraft." + eid), h.get()));
+                    });
                 entries.add(new Entry(Component.translatable("entity.traincraft.bogie"), ItemStack.EMPTY));
                 break;
             case RECIPES:

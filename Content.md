@@ -55,10 +55,10 @@ One per placeable block (all except Curved Rail, which is tool-placed).
 - **ATO Card** — automatic train operation config (behavior in parity)
 - **Wireless Transmitter** — remote signaling (behavior in parity)
 
-### Spawn eggs (4)
+### Spawn eggs (185)
 
-Locomotive Steam Small, Locomotive Diesel Small, Freight Cart, Passenger Cart.
-(Bogie has no egg; it spawns with its train.)
+Full 1.7.10 catalogue: 39 steam, 20 diesel, 13 electric, 17 tenders, 42 freight,
+9 tank wagons, 25 passenger cars, 20 carts. (Bogie has no egg.)
 
 ## Armor (13)
 

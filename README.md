@@ -27,7 +27,7 @@ A Minecraft mod that adds trains, wagons, and industrial machinery to your world
 - **Train Parts**: 28 components for building locomotives (bogie, boiler, cabin, engine, etc.)
 - **Tools**: Wrench, Canister (real fluid storage), Connector, Skin Changer, Chunk Loader Activator, **Track Layer**
 - **Special Items**: Guide Book, ATO Card, Wireless Transmitter
-- **Spawn Eggs**: Locomotive Steam Small, Locomotive Diesel Small, Freight Cart, Passenger Cart
+- **Spawn Eggs**: full 1.7.10 catalogue — 39 steam, 20 diesel, 13 electric locos, 17 tenders, 42 freight, 9 tank wagons, 25 passenger cars, 20 carts (185 ridable stock)
 
 #### Armor (14 pieces - Dyeable)
 - Engineer's Set (overalls, jacket, hat)
@@ -44,17 +44,16 @@ A Minecraft mod that adds trains, wagons, and industrial machinery to your world
 - Energy storage for Battery (100,000 FE capacity)
 
 #### Entities
-- **AbstractRollingStock**: Base entity for all trains with player-input throttle, fuel-gated acceleration, coupling physics, persistent links, and per-rail speed multipliers
-- **LocomotiveSteamSmall**: Steam locomotive with burn system, water tank, temperature mechanics, and whistle on sneak+click
-- **LocomotiveDieselSmall**: Diesel locomotive with fuel tank that consumes diesel/refined fuel while moving
-- **EntityBogie**: Wheel set for rolling stock
-- **EntityFreightCart**: Freight wagon with a 27-slot chest opened on sneak + empty-hand right-click
-- **EntityPassengerCart**: Passenger wagon
+- **AbstractRollingStock**: base entity for all trains with player-input throttle, fuel-gated acceleration, coupling physics, persistent links, and per-rail speed multipliers
+- **185 catalogue stock** converted from the 1.7.10 originals: exact TMT geometry, original skins (skinnable via Skin Changer), 1.7.10 speeds/fuel/water/seats, converted workbench recipes
+- **Locomotives**: steam (coal + water + heat), diesel (diesel/refined-fuel tank), electric (internal FE battery, charges from adjacent FE blocks)
+- **EntityBogie**: standalone wheel-frame truck (Bettendorf look); catalogue stock bake their bogies into the model
+- **EntityFreightCart**: freight wagon with rows-driven cargo inventory, sneak + empty-hand right-click to open, drops on death
 
 #### Recipe Types (4)
 - **Distillery**: Custom recipe type for fluid processing
 - **Assembly Table**: Tiered crafting system (3 tiers) with numbered ingredients
-- **Train Workbench**: 3x3 crafting grid for train components
+- **Train Workbench**: pick stock from a scrollable list, fill the 3x3 grid with the 1.7.10 materials (with counts) to build it
 - **Smelting**: Standard furnace recipes
 
 #### Integrations
@@ -100,17 +99,20 @@ The port has achieved approximately **95% feature parity** with the original 1.1
 ## What's New (Recent Commits)
 
 ### 5.0.0-alpha3 / Current Development
+- **Full stock catalogue**: all 185 ridable 1.7.10 stock as entities with converted models, original skins, parity stats, and converted recipes (steam/diesel/electric/tender/freight/tank/passenger/cart families).
+- **Selection workbench**: 1.7.10-faithful crafting — select stock from the list; many stock share materials, so the selection (not the grid) picks the output. Recipes carry per-slot counts.
+- **Electric traction**: electrics run on an internal FE battery that charges from adjacent FE blocks (no catenary in 5.0.0).
 - **Drivable trains**: W/S throttle on rolling stock with fuel-gated acceleration; sneak+click for steam whistle.
-- **Diesel locomotive**: Full entity with fuel tank, recipe, spawn egg, renderer, and silent engine hook (audio post-5.0.0).
-- **Working canister**: Real handheld fluid container (CUSTOM_DATA component); right-click fluid sources to fill, sneak+click to empty.
+- **GE 44 Ton Switcher**: diesel loco with fuel tank, converted model/skins, parity stats; 19 more diesels in the catalogue batch above.
+- **Working canister**: Real handheld fluid container (typed fluid component); right-click fluid sources to fill, sneak+click to empty.
 - **Distillery container slot**: Place an empty canister or bucket to extract fluid from the internal tank.
 - **Coupling physics**: Linked rolling stock pull each other via a spring force, with persistent NBT-backed links that survive world reloads.
 - **Driver HUD**: Live action-bar status showing steam temperature/water/burn or diesel fuel level.
-- **Freight cart chest**: 27-slot inventory opens on sneak + empty-hand right-click, drops on death.
+- **Freight cart chest**: rows-driven inventory (36 slots for the freight cart) opens on sneak + empty-hand right-click, drops on death.
 - **Custom rails**: Steel Rail (1.5x speed), Copper Rail (1.2x), with per-tier multipliers applied to TC rolling stock.
 - **Bezier curve tracks**: Track Layer item + Curved Rail block. Two-click placement between rails creates a smooth cubic Bezier curve. Trains follow the curve via `moveAlongTrack` override; sneak+click removes the entire curve.
 - **Train Workbench recipe type**: Custom 3x3 positional recipe type with output slot and automatic preview.
-- **Recipe set**: 73+ recipe JSONs covering vanilla crafting, smelting/blasting, distillery (oil chain), three assembly-table tiers, and the train workbench.
+- **Recipe set**: 258 recipe JSONs covering vanilla crafting, smelting/blasting, distillery (oil chain), three assembly-table tiers, and 185 converted train-workbench stock recipes.
 
 ### 5.0.0-alpha2
 - **JEI Compatibility**: Full integration with JEI for recipes and crafting systems (TrainWorkbench / AssemblyTable / Distillery categories).
@@ -129,6 +131,9 @@ The port has achieved approximately **95% feature parity** with the original 1.1
 | Refill steam water | Right-click loco with water bucket *or* canister of water |
 | Add coal | Right-click loco with coal/charcoal |
 | Refill diesel fuel | Right-click loco with canister of diesel/refined fuel |
+| Charge an electric | Park next to a battery (or any FE block); it trickle-charges |
+| Cycle a paint scheme | Right-click in air near stock with the Skin Changer |
+| Build stock | Open the Train Workbench, pick stock from the list, fill the grid |
 | Open freight cart inventory | Sneak + empty-hand right-click |
 | Couple two carts | Right-click each in turn with the Connector |
 | Lay a curved track | Right-click two existing rails with the Track Layer |
