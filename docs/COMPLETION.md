@@ -56,8 +56,8 @@ Tools (9):
 - [x] `item:traincraft:ato_card` — test: AssetValidationTest#itemModelsExist
 - [x] `item:traincraft:wireless_transmitter` — test: AssetValidationTest#itemModelsExist
 
-Spawn eggs (4): locomotive_steam_small, locomotive_diesel_small, freight_cart,
-passenger_cart — test: AssetValidationTest#itemModelsExist
+Spawn eggs (4): locomotive_steam_small, locomotive_diesel_44ton, freight_cart,
+passenger_2 — test: AssetValidationTest#itemModelsExist
 
 Armor (13): overalls, jacket, hat, ticketman_jacket/pants/hat,
 driver_jacket/pants/hat, composite_suit_head/chest/pants/feet —
@@ -72,9 +72,9 @@ test: AssetValidationTest#itemModelsExist
 ## Entities (5)
 
 - [x] `entity:traincraft:locomotive_steam_small` — test: LocomotiveGameTests#steamThrottle — eyeball: PENDING
-- [x] `entity:traincraft:locomotive_diesel_small` — test: LocomotiveGameTests#dieselThrottle — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_diesel_44ton` — test: LocomotiveGameTests#dieselThrottle — eyeball: PENDING
 - [x] `entity:traincraft:freight_cart` — test: FreightGameTests#chestOpens — eyeball: PENDING
-- [x] `entity:traincraft:passenger_cart` — test: PassengerGameTests#mounts — eyeball: PENDING
+- [x] `entity:traincraft:passenger_2` — test: PassengerGameTests#mounts — eyeball: PENDING
 - [x] `entity:traincraft:bogie` — test: BogieGameTests#followsTrain — eyeball: PENDING
 
 ## Behaviors

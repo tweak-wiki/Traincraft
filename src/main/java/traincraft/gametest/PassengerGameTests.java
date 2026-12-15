@@ -12,7 +12,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.level.block.Blocks;
 import traincraft.entity.TCEntities;
-import traincraft.entity.rollingstock.EntityPassengerCart;
+import traincraft.entity.rollingstock.EntityPassenger2;
 
 // FakePlayer.startRiding hardcodes false and connectionless ServerPlayers NPE on
 // teleport, so riding is exercised with pigs: same vanilla mechanics, no network.
@@ -25,7 +25,7 @@ public class PassengerGameTests {
     public static void mounts(GameTestHelper helper) {
         TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
         TCGameTests.layRails(helper, 2, 1, 1, 14, Blocks.RAIL);
-        EntityPassengerCart cart = helper.spawn(TCEntities.PASSENGER_CART.get(), new BlockPos(2, 2, 4));
+        EntityPassenger2 cart = helper.spawn(TCEntities.PASSENGER_2.get(), new BlockPos(2, 2, 4));
         Pig pig = helper.spawn(EntityType.PIG, new BlockPos(2, 2, 5));
         if (!pig.startRiding(cart)) {
             helper.fail("rider could not mount the cart");
@@ -42,7 +42,7 @@ public class PassengerGameTests {
     public static void dismountFreesSeat(GameTestHelper helper) {
         TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
         TCGameTests.layRails(helper, 2, 1, 1, 14, Blocks.RAIL);
-        EntityPassengerCart cart = helper.spawn(TCEntities.PASSENGER_CART.get(), new BlockPos(2, 2, 4));
+        EntityPassenger2 cart = helper.spawn(TCEntities.PASSENGER_2.get(), new BlockPos(2, 2, 4));
         Pig pig = helper.spawn(EntityType.PIG, new BlockPos(2, 2, 5));
         pig.startRiding(cart);
         cart.getSeats().get(0).setCurrentUser(pig);

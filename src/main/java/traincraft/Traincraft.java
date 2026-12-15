@@ -27,10 +27,7 @@ import traincraft.liquids.TCLiquids;
 import traincraft.network.TCMenus;
 import traincraft.recipe.DistilleryRecipe;
 import traincraft.recipe.TCRecipes;
-import traincraft.renderer.EntityFreightCartRenderer;
-import traincraft.renderer.EntityBogieRenderer;
 import traincraft.renderer.TCStockRenderer;
-import traincraft.renderer.EntityPassengerCartRenderer;
 import traincraft.tile.TCTiles;
 import traincraft.gametest.TCGameTests;
 import traincraft.capabilities.TCapabilities;
@@ -92,10 +89,10 @@ public class Traincraft {
 
     private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_SMALL.get(), TCStockRenderer::new);
-        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_SMALL.get(), traincraft.renderer.LocomotiveDieselSmallRenderer::new);
-        event.registerEntityRenderer(TCEntities.FREIGHT_CART.get(), EntityFreightCartRenderer::new);
-        event.registerEntityRenderer(TCEntities.PASSENGER_CART.get(), EntityPassengerCartRenderer::new);
-        event.registerEntityRenderer(TCEntities.BOGIE.get(), EntityBogieRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_44TON.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.FREIGHT_CART.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.PASSENGER_2.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.BOGIE.get(), TCStockRenderer::new);
         event.registerBlockEntityRenderer(traincraft.tile.TCTiles.CURVED_RAIL.get(),
             traincraft.renderer.TileTCCurvedRailRenderer::new);
     }

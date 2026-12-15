@@ -128,9 +128,9 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
                 break;
             case ENTITIES:
                 entries.add(new Entry(Component.translatable("entity.traincraft.locomotive_steam_small"), TCItems.LOCOMOTIVE_STEAM_SMALL_SPAWN_EGG.get()));
-                entries.add(new Entry(Component.translatable("entity.traincraft.locomotive_diesel_small"), TCItems.LOCOMOTIVE_DIESEL_SMALL_SPAWN_EGG.get()));
+                entries.add(new Entry(Component.translatable("entity.traincraft.locomotive_diesel_44ton"), TCItems.LOCOMOTIVE_DIESEL_44TON_SPAWN_EGG.get()));
                 entries.add(new Entry(Component.translatable("entity.traincraft.freight_cart"), TCItems.FREIGHT_CART_SPAWN_EGG.get()));
-                entries.add(new Entry(Component.translatable("entity.traincraft.passenger_cart"), TCItems.PASSENGER_CART_SPAWN_EGG.get()));
+                entries.add(new Entry(Component.translatable("entity.traincraft.passenger_2"), TCItems.PASSENGER_2_SPAWN_EGG.get()));
                 entries.add(new Entry(Component.translatable("entity.traincraft.bogie"), ItemStack.EMPTY));
                 break;
             case RECIPES:

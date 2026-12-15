@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import traincraft.entity.LocomotiveDieselSmall;
+import traincraft.entity.LocomotiveDiesel44Ton;
 import traincraft.entity.LocomotiveSteamSmall;
 import traincraft.entity.TCEntities;
 import traincraft.liquids.TCLiquids;
@@ -81,7 +81,7 @@ public class LocomotiveGameTests {
     @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 300, required = true)
     public static void dieselThrottle(GameTestHelper helper) {
         railBed(helper);
-        LocomotiveDieselSmall loco = helper.spawn(TCEntities.LOCOMOTIVE_DIESEL_SMALL.get(), new BlockPos(2, 2, 1));
+        LocomotiveDiesel44Ton loco = helper.spawn(TCEntities.LOCOMOTIVE_DIESEL_44TON.get(), new BlockPos(2, 2, 1));
         loco.getFluidTank(null).fill(new FluidStack(TCLiquids.DIESEL.get(), 4000), IFluidHandler.FluidAction.EXECUTE);
         TCGameTests.seatDriver(loco, TCGameTests.fakePlayer(helper, "tc-driver"), 0f);
         helper.succeedWhen(() -> {
@@ -94,7 +94,7 @@ public class LocomotiveGameTests {
     @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 200, required = true)
     public static void dieselDrain(GameTestHelper helper) {
         railBed(helper);
-        LocomotiveDieselSmall loco = helper.spawn(TCEntities.LOCOMOTIVE_DIESEL_SMALL.get(), new BlockPos(2, 2, 1));
+        LocomotiveDiesel44Ton loco = helper.spawn(TCEntities.LOCOMOTIVE_DIESEL_44TON.get(), new BlockPos(2, 2, 1));
         loco.getFluidTank(null).fill(new FluidStack(TCLiquids.DIESEL.get(), 4000), IFluidHandler.FluidAction.EXECUTE);
         TCGameTests.seatDriver(loco, TCGameTests.fakePlayer(helper, "tc-driver"), 0f);
         helper.runAtTickTime(120, () -> {

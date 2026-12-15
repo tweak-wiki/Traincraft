@@ -391,8 +391,11 @@ def main():
     name = sys.argv[1] if len(sys.argv) > 1 else 'ModelLoco3'
     groups = convert_file(name)
     out = [{'texture': t, 'parts': recs} for t, recs in groups.items()]
-    slug = re.sub(r'^Model', '', name)
-    slug = re.sub(r'(?<!^)([A-Z])', r'_\1', slug).lower()
+    if len(sys.argv) > 2:
+        slug = sys.argv[2]
+    else:
+        slug = re.sub(r'^Model', '', name)
+        slug = re.sub(r'(?<!^)([A-Z])', r'_\1', slug).lower()
     dest = os.path.join(ROOT, 'src/main/resources/assets/traincraft/tmt', f'{slug}.json')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, 'w') as f:

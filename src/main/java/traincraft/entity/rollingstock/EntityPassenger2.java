@@ -8,21 +8,24 @@ package traincraft.entity.rollingstock;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import traincraft.Traincraft;
 import traincraft.api.AbstractRollingStock;
 import traincraft.api.PassengerSeat;
 
 import java.util.List;
 
-public class EntityPassengerCart extends AbstractRollingStock<EntityPassengerCart> {
+public class EntityPassenger2 extends AbstractRollingStock<EntityPassenger2> {
 
-    public EntityPassengerCart(EntityType<?> type, Level level) {
+    public EntityPassenger2(EntityType<?> type, Level level) {
         super(type, level);
         registerSeats(List.of(
             new PassengerSeat(-0.3, 0.5, -0.5, 0.6, 1.0, 0.5, false),
             new PassengerSeat(-0.3, 0.5, 0.0, 0.6, 1.0, 0.5, false),
             new PassengerSeat(-0.3, 0.5, 0.5, 0.6, 1.0, 0.5, false)
         ));
+        registerSkins(new java.util.LinkedHashMap<>(java.util.Map.of("default", skin("passenger3.png"))));
     }
 
     @Override
@@ -66,5 +69,27 @@ public class EntityPassengerCart extends AbstractRollingStock<EntityPassengerCar
     @Override
     public Item getDropItem() {
         return Items.MINECART;
+    }
+
+    private static ResourceLocation skin(String file) {
+        return ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, ("textures/trains/" + file).toLowerCase(java.util.Locale.ROOT));
+    }
+
+    @Override
+    public ResourceLocation getTmtModel() {
+        return ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "tmt/passenger_2.json");
+    }
+
+    private static final float[] OFFSET = {0.0F, -0.18F, -0.1F};
+    private static final float[] ROTATION = {0.0F, 180.0F, 180.0F};
+
+    @Override
+    public float[] getModelOffset() {
+        return OFFSET;
+    }
+
+    @Override
+    public float[] getModelRotation() {
+        return ROTATION;
     }
 }

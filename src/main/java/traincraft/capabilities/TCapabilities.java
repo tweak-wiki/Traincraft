@@ -47,9 +47,9 @@ public class TCapabilities {
             (e, ctx) -> e.getInventory(null));
         event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_SMALL.get(),
             (e, ctx) -> e.getFluidTank(null));
-        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_SMALL.get(),
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_44TON.get(),
             (e, ctx) -> e.getInventory(null));
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_SMALL.get(),
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_44TON.get(),
             (e, ctx) -> e.getFluidTank(null));
     }
 }

@@ -9,8 +9,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import traincraft.Traincraft;
 import traincraft.api.AbstractRollingStock;
 
 public class EntityBogie extends AbstractRollingStock<EntityBogie> {
@@ -27,6 +29,7 @@ public class EntityBogie extends AbstractRollingStock<EntityBogie> {
     public EntityBogie(EntityType<?> type, Level level) {
         super(type, level);
         // Bogie-specific initialization
+        registerSkins(new java.util.LinkedHashMap<>(java.util.Map.of("default", skin("bettendorf_trucks.png"))));
     }
     
     @Override
@@ -150,5 +153,14 @@ public class EntityBogie extends AbstractRollingStock<EntityBogie> {
     @Override
     public Item getDropItem() {
         return Items.MINECART;
+    }
+
+    private static ResourceLocation skin(String file) {
+        return ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, ("textures/trains/" + file).toLowerCase(java.util.Locale.ROOT));
+    }
+
+    @Override
+    public ResourceLocation getTmtModel() {
+        return ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "tmt/bogie.json");
     }
 }

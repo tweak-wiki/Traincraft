@@ -117,10 +117,10 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> FREIGHT_CART_SPAWN_EGG = ITEMS.register("freight_cart_spawn_egg",
         () -> new RollingStockSpawnEggItem(
             TCEntities.FREIGHT_CART, new Item.Properties()));
-    public static final DeferredHolder<Item, Item> PASSENGER_CART_SPAWN_EGG = ITEMS.register("passenger_cart_spawn_egg",
+    public static final DeferredHolder<Item, Item> PASSENGER_2_SPAWN_EGG = ITEMS.register("passenger_2_spawn_egg",
         () -> new RollingStockSpawnEggItem(
-            TCEntities.PASSENGER_CART, new Item.Properties()));
-    public static final DeferredHolder<Item, Item> LOCOMOTIVE_DIESEL_SMALL_SPAWN_EGG = ITEMS.register("locomotive_diesel_small_spawn_egg",
+            TCEntities.PASSENGER_2, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_DIESEL_44TON_SPAWN_EGG = ITEMS.register("locomotive_diesel_44ton_spawn_egg",
         () -> new RollingStockSpawnEggItem(
-            TCEntities.LOCOMOTIVE_DIESEL_SMALL, new Item.Properties()));
+            TCEntities.LOCOMOTIVE_DIESEL_44TON, new Item.Properties()));
 }

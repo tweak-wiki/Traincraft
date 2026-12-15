@@ -21,10 +21,12 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import org.jetbrains.annotations.Nullable;
+import traincraft.Traincraft;
 import traincraft.api.AbstractRollingStock;
 import traincraft.api.PassengerSeat;
 
@@ -47,6 +49,7 @@ public class EntityFreightCart extends AbstractRollingStock<EntityFreightCart> {
     public EntityFreightCart(EntityType<?> type, Level level) {
         super(type, level);
         registerSeats(List.of(new PassengerSeat(-0.3, 0.5, -0.3, 0.6, 1.0, 0.6, false)));
+        registerSkins(new java.util.LinkedHashMap<>(java.util.Map.of("default", skin("freightcart.png"))));
     }
 
     @Override
@@ -153,5 +156,27 @@ public class EntityFreightCart extends AbstractRollingStock<EntityFreightCart> {
     @Override
     public Item getDropItem() {
         return Items.MINECART;
+    }
+
+    private static ResourceLocation skin(String file) {
+        return ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, ("textures/trains/" + file).toLowerCase(java.util.Locale.ROOT));
+    }
+
+    @Override
+    public ResourceLocation getTmtModel() {
+        return ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "tmt/freight_cart.json");
+    }
+
+    private static final float[] OFFSET = {0.0F, -0.18F, 0.0F};
+    private static final float[] ROTATION = {0.0F, 180.0F, 180.0F};
+
+    @Override
+    public float[] getModelOffset() {
+        return OFFSET;
+    }
+
+    @Override
+    public float[] getModelRotation() {
+        return ROTATION;
     }
 }

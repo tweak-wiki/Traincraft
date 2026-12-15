@@ -13,10 +13,10 @@ import net.minecraft.core.registries.Registries;
 import traincraft.Traincraft;
 import traincraft.api.AbstractRollingStock;
 import traincraft.entity.rollingstock.EntityFreightCart;
-import traincraft.entity.rollingstock.EntityPassengerCart;
+import traincraft.entity.rollingstock.EntityPassenger2;
 import traincraft.entity.bogie.EntityBogie;
 import traincraft.entity.LocomotiveSteamSmall;
-import traincraft.entity.LocomotiveDieselSmall;
+import traincraft.entity.LocomotiveDiesel44Ton;
 
 public class TCEntities {
 
@@ -40,15 +40,15 @@ public class TCEntities {
             .clientTrackingRange(10)
             .build("bogie"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<EntityPassengerCart>> PASSENGER_CART = ENTITIES.register("passenger_cart",
-        () -> EntityType.Builder.of(EntityPassengerCart::new, MobCategory.MISC)
+    public static final DeferredHolder<EntityType<?>, EntityType<EntityPassenger2>> PASSENGER_2 = ENTITIES.register("passenger_2",
+        () -> EntityType.Builder.of(EntityPassenger2::new, MobCategory.MISC)
             .sized(0.98f, 0.98f)
             .clientTrackingRange(10)
-            .build("passenger_cart"));
+            .build("passenger_2"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselSmall>> LOCOMOTIVE_DIESEL_SMALL = ENTITIES.register("locomotive_diesel_small",
-        () -> EntityType.Builder.of(LocomotiveDieselSmall::new, MobCategory.MISC)
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDiesel44Ton>> LOCOMOTIVE_DIESEL_44TON = ENTITIES.register("locomotive_diesel_44ton",
+        () -> EntityType.Builder.of(LocomotiveDiesel44Ton::new, MobCategory.MISC)
             .sized(0.98f, 0.98f)
             .clientTrackingRange(10)
-            .build("locomotive_diesel_small"));
+            .build("locomotive_diesel_44ton"));
 }
