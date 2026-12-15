@@ -710,4 +710,304 @@ public class TCEntities {
             .sized(1.1f, 2.1f)
             .clientTrackingRange(10)
             .build("tender_southern_1102"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightBoxCartPRR>> FREIGHT_BOX_CART_PRR = ENTITIES.register("freight_box_cart_prr",
+        () -> EntityType.Builder.of(FreightBoxCartPRR::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_box_cart_prr"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightBoxCartUS>> FREIGHT_BOX_CART_US = ENTITIES.register("freight_box_cart_us",
+        () -> EntityType.Builder.of(FreightBoxCartUS::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_box_cart_us"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightBulkheadFlatCart>> FREIGHT_BULKHEAD_FLAT_CART = ENTITIES.register("freight_bulkhead_flat_cart",
+        () -> EntityType.Builder.of(FreightBulkheadFlatCart::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_bulkhead_flat_cart"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightFlatCarLogs_DB>> FREIGHT_FLAT_CAR_LOGS_DB = ENTITIES.register("freight_flat_car_logs_db",
+        () -> EntityType.Builder.of(FreightFlatCarLogs_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_flat_car_logs_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightFlatCarRails_DB>> FREIGHT_FLAT_CAR_RAILS_DB = ENTITIES.register("freight_flat_car_rails_db",
+        () -> EntityType.Builder.of(FreightFlatCarRails_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_flat_car_rails_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightFlatCartWoodUS>> FREIGHT_FLAT_CART_WOOD_US = ENTITIES.register("freight_flat_cart_wood_us",
+        () -> EntityType.Builder.of(FreightFlatCartWoodUS::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_flat_cart_wood_us"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Freight100TonHopper>> FREIGHT_100_TON_HOPPER = ENTITIES.register("freight_100_ton_hopper",
+        () -> EntityType.Builder.of(Freight100TonHopper::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_100_ton_hopper"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightASTFAutorack>> FREIGHT_ASTF_AUTORACK = ENTITIES.register("freight_astf_autorack",
+        () -> EntityType.Builder.of(FreightASTFAutorack::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_astf_autorack"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightBaggageMILW>> FREIGHT_BAGGAGE_MILW = ENTITIES.register("freight_baggage_milw",
+        () -> EntityType.Builder.of(FreightBaggageMILW::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_baggage_milw"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightBamboo>> FREIGHT_BAMBOO = ENTITIES.register("freight_bamboo",
+        () -> EntityType.Builder.of(FreightBamboo::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_bamboo"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightCart2>> FREIGHT_CART_2 = ENTITIES.register("freight_cart_2",
+        () -> EntityType.Builder.of(FreightCart2::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_cart_2"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightCartL>> FREIGHT_CART_L = ENTITIES.register("freight_cart_l",
+        () -> EntityType.Builder.of(FreightCartL::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_cart_l"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightCartSmall>> FREIGHT_CART_SMALL = ENTITIES.register("freight_cart_small",
+        () -> EntityType.Builder.of(FreightCartSmall::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_cart_small"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightCartUS>> FREIGHT_CART_US = ENTITIES.register("freight_cart_us",
+        () -> EntityType.Builder.of(FreightCartUS::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_cart_us"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightCenterbeam_Empty>> FREIGHT_CENTERBEAM_EMPTY = ENTITIES.register("freight_centerbeam_empty",
+        () -> EntityType.Builder.of(FreightCenterbeam_Empty::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_centerbeam_empty"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightCenterbeam_Wood_1>> FREIGHT_CENTERBEAM_WOOD_1 = ENTITIES.register("freight_centerbeam_wood_1",
+        () -> EntityType.Builder.of(FreightCenterbeam_Wood_1::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_centerbeam_wood_1"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightCenterbeam_Wood_2>> FREIGHT_CENTERBEAM_WOOD_2 = ENTITIES.register("freight_centerbeam_wood_2",
+        () -> EntityType.Builder.of(FreightCenterbeam_Wood_2::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_centerbeam_wood_2"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightClosed>> FREIGHT_CLOSED = ENTITIES.register("freight_closed",
+        () -> EntityType.Builder.of(FreightClosed::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_closed"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightDenverRioGrande>> FREIGHT_DENVER_RIO_GRANDE = ENTITIES.register("freight_denver_rio_grande",
+        () -> EntityType.Builder.of(FreightDenverRioGrande::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_denver_rio_grande"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightDepressedFlatbed>> FREIGHT_DEPRESSED_FLATBED = ENTITIES.register("freight_depressed_flatbed",
+        () -> EntityType.Builder.of(FreightDepressedFlatbed::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_depressed_flatbed"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightGS4_Baggage>> FREIGHT_GS_4_BAGGAGE = ENTITIES.register("freight_gs_4_baggage",
+        () -> EntityType.Builder.of(FreightGS4_Baggage::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_gs_4_baggage"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightGTNG>> FREIGHT_GTNG = ENTITIES.register("freight_gtng",
+        () -> EntityType.Builder.of(FreightGTNG::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_gtng"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightGermanPost>> FREIGHT_GERMAN_POST = ENTITIES.register("freight_german_post",
+        () -> EntityType.Builder.of(FreightGermanPost::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_german_post"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightGondola_DB>> FREIGHT_GONDOLA_DB = ENTITIES.register("freight_gondola_db",
+        () -> EntityType.Builder.of(FreightGondola_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_gondola_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightGrain>> FREIGHT_GRAIN = ENTITIES.register("freight_grain",
+        () -> EntityType.Builder.of(FreightGrain::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_grain"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightHeavyweight>> FREIGHT_HEAVYWEIGHT = ENTITIES.register("freight_heavyweight",
+        () -> EntityType.Builder.of(FreightHeavyweight::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_heavyweight"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightHeavyweightBaggage>> FREIGHT_HEAVYWEIGHT_BAGGAGE = ENTITIES.register("freight_heavyweight_baggage",
+        () -> EntityType.Builder.of(FreightHeavyweightBaggage::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_heavyweight_baggage"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightHopperUS>> FREIGHT_HOPPER_US = ENTITIES.register("freight_hopper_us",
+        () -> EntityType.Builder.of(FreightHopperUS::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_hopper_us"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightIceWagon>> FREIGHT_ICE_WAGON = ENTITIES.register("freight_ice_wagon",
+        () -> EntityType.Builder.of(FreightIceWagon::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_ice_wagon"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightKClassRailBox>> FREIGHT_K_CLASS_RAIL_BOX = ENTITIES.register("freight_k_class_rail_box",
+        () -> EntityType.Builder.of(FreightKClassRailBox::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_k_class_rail_box"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightLongCoveredHopper>> FREIGHT_LONG_COVERED_HOPPER = ENTITIES.register("freight_long_covered_hopper",
+        () -> EntityType.Builder.of(FreightLongCoveredHopper::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_long_covered_hopper"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightMinetrain>> FREIGHT_MINETRAIN = ENTITIES.register("freight_minetrain",
+        () -> EntityType.Builder.of(FreightMinetrain::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_minetrain"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightOpen2>> FREIGHT_OPEN_2 = ENTITIES.register("freight_open_2",
+        () -> EntityType.Builder.of(FreightOpen2::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_open_2"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightOpenWagon>> FREIGHT_OPEN_WAGON = ENTITIES.register("freight_open_wagon",
+        () -> EntityType.Builder.of(FreightOpenWagon::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_open_wagon"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightShortCoveredHopper>> FREIGHT_SHORT_COVERED_HOPPER = ENTITIES.register("freight_short_covered_hopper",
+        () -> EntityType.Builder.of(FreightShortCoveredHopper::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_short_covered_hopper"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightSlateWagon>> FREIGHT_SLATE_WAGON = ENTITIES.register("freight_slate_wagon",
+        () -> EntityType.Builder.of(FreightSlateWagon::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_slate_wagon"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightTrailer>> FREIGHT_TRAILER = ENTITIES.register("freight_trailer",
+        () -> EntityType.Builder.of(FreightTrailer::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_trailer"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightWagenDB>> FREIGHT_WAGEN_DB = ENTITIES.register("freight_wagen_db",
+        () -> EntityType.Builder.of(FreightWagenDB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_wagen_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightWellcar>> FREIGHT_WELLCAR = ENTITIES.register("freight_wellcar",
+        () -> EntityType.Builder.of(FreightWellcar::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_wellcar"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightWood>> FREIGHT_WOOD = ENTITIES.register("freight_wood",
+        () -> EntityType.Builder.of(FreightWood::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_wood"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreightWood2>> FREIGHT_WOOD_2 = ENTITIES.register("freight_wood_2",
+        () -> EntityType.Builder.of(FreightWood2::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("freight_wood_2"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TankDD35>> TANK_DD_35 = ENTITIES.register("tank_dd_35",
+        () -> EntityType.Builder.of(TankDD35::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tank_dd_35"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TankEMDF3>> TANK_EMDF_3 = ENTITIES.register("tank_emdf_3",
+        () -> EntityType.Builder.of(TankEMDF3::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tank_emdf_3"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TankEMDF7>> TANK_EMDF_7 = ENTITIES.register("tank_emdf_7",
+        () -> EntityType.Builder.of(TankEMDF7::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tank_emdf_7"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TankLava>> TANK_LAVA = ENTITIES.register("tank_lava",
+        () -> EntityType.Builder.of(TankLava::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tank_lava"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TankWagon>> TANK_WAGON = ENTITIES.register("tank_wagon",
+        () -> EntityType.Builder.of(TankWagon::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tank_wagon"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TankWagon2>> TANK_WAGON_2 = ENTITIES.register("tank_wagon_2",
+        () -> EntityType.Builder.of(TankWagon2::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tank_wagon_2"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TankWagonThreeDome>> TANK_WAGON_THREE_DOME = ENTITIES.register("tank_wagon_three_dome",
+        () -> EntityType.Builder.of(TankWagonThreeDome::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tank_wagon_three_dome"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TankWagonUS>> TANK_WAGON_US = ENTITIES.register("tank_wagon_us",
+        () -> EntityType.Builder.of(TankWagonUS::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tank_wagon_us"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TankWagon_DB>> TANK_WAGON_DB = ENTITIES.register("tank_wagon_db",
+        () -> EntityType.Builder.of(TankWagon_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("tank_wagon_db"));
 }
