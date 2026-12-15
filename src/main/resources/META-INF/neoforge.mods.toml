@@ -1,26 +1,39 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="LGPL-3.0"
+issueTrackerURL="https://github.com/tweak-wiki/Traincraft/issues"
 
 [[mods]]
 modId="traincraft"
-version="5.0.0-alpha1"
+version="${modVersion}"
 displayName="Traincraft"
-description="A mod that adds trains, rolling stock, and railway systems to Minecraft."
+description='''A mod that adds trains, rolling stock, and railway systems to Minecraft.'''
 authors="Spitfire4466, Mrbrutal, canitzp, NitroxydeX"
 credits="Original mod by Spitfire4466 & Mrbrutal"
-homepage="https://github.com/TheFirstIstari/Traincraft"
-displayURL="https://github.com/TheFirstIstari/Traincraft"
-#logoFile="logo.png"
+displayURL="https://github.com/tweak-wiki/Traincraft"
+updateJSONURL="https://raw.githubusercontent.com/tweak-wiki/Traincraft/master/docs/update.json"
 
 [[dependencies.traincraft]]
     modId="minecraft"
-    mandatory=true
+    type="required"
     versionRange="[1.21.1,1.22)"
     ordering="NONE"
+    side="BOTH"
 
 [[dependencies.traincraft]]
     modId="neoforge"
-    mandatory=true
+    type="required"
     versionRange="[21.1,21.2)"
     ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.traincraft]]
+    modId="jei"
+    type="optional"
+    versionRange="[19.5,20)"
+    ordering="AFTER"
+    side="BOTH"
+    reason="Recipe viewing for distillery, assembly table, and train workbench"
+
+[features.traincraft]
+    javaVersion="[21,)"

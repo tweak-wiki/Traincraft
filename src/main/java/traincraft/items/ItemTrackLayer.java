@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.phys.Vec3;
+import traincraft.data.TCDataComponents;
 import traincraft.blocks.TCBlocks;
 import traincraft.blocks.rail.TileTCCurvedRail;
 import traincraft.curves.CurveData;
@@ -108,6 +109,10 @@ public class ItemTrackLayer extends Item {
 
         if (!level.isClientSide) {
             int placed = layCurve(level, player, start, startDirection, pos, endDirection);
+            if (placed > 0 && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer
+                && level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                context.getItemInHand().hurtAndBreak(1, serverLevel, serverPlayer, item -> {});
+            }
             player.displayClientMessage(Component.literal("Laid " + placed + " curve segments."), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -127,7 +132,7 @@ public class ItemTrackLayer extends Item {
     }
 
     /** Build a Bezier from start->end along the natural rail directions, place segment blocks. */
-    private int layCurve(Level level, Player player, BlockPos start, Direction startDir, BlockPos end, Direction endDir) {
+    public static int layCurve(Level level, Player player, BlockPos start, Direction startDir, BlockPos end, Direction endDir) {
         Vec3 p0 = Vec3.atCenterOf(start);
         Vec3 p3 = Vec3.atCenterOf(end);
 
@@ -200,7 +205,7 @@ public class ItemTrackLayer extends Item {
      * Walk the AABB of the curve attached to the clicked tile and remove every curved-rail block
      * that shares its curveId. Returns the number of blocks removed.
      */
-    private int removeCurve(Level level, BlockPos clicked) {
+    public static int removeCurve(Level level, BlockPos clicked) {
         traincraft.blocks.rail.TileTCCurvedRail tile = traincraft.blocks.rail.BlockTCCurvedRail.getTile(level, clicked);
         if (tile == null || tile.getCurveId() == null || tile.getCurve() == null) return 0;
         UUID curveId = tile.getCurveId();
@@ -256,44 +261,57 @@ public class ItemTrackLayer extends Item {
         return new Vec3(d.getStepX(), 0, d.getStepZ());
     }
 
-    private static CompoundTag tag(ItemStack stack) {
+    private static CompoundTag legacyTag(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         return data != null ? data.copyTag() : new CompoundTag();
     }
 
-    private static void writeTag(ItemStack stack, CompoundTag tag) {
-        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+    private static void stripLegacy(ItemStack stack) {
+        stack.update(DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> {
+            CompoundTag tag = data.copyTag();
+            tag.remove(START_X);
+            tag.remove(START_Y);
+            tag.remove(START_Z);
+            tag.remove(START_DIR);
+            return CustomData.of(tag);
+        });
+    }
+
+    private static TCDataComponents.TrackCursor readCursor(ItemStack stack) {
+        TCDataComponents.TrackCursor cursor = stack.get(TCDataComponents.TRACK_CURSOR.get());
+        if (cursor != null) return cursor;
+        // Legacy fallback: migrate pre-typed CUSTOM_DATA forward once.
+        CompoundTag t = legacyTag(stack);
+        if (!t.contains(START_X, 99)) return null;
+        cursor = new TCDataComponents.TrackCursor(
+            new BlockPos(t.getInt(START_X), t.getInt(START_Y), t.getInt(START_Z)),
+            Direction.from3DDataValue(t.getInt(START_DIR)));
+        stack.set(TCDataComponents.TRACK_CURSOR.get(), cursor);
+        stripLegacy(stack);
+        return cursor;
     }
 
     public static boolean hasStart(ItemStack stack) {
-        return tag(stack).contains(START_X, 99);
+        return readCursor(stack) != null;
     }
 
     private static void setStart(ItemStack stack, BlockPos pos, Direction dir) {
-        CompoundTag tag = tag(stack);
-        tag.putInt(START_X, pos.getX());
-        tag.putInt(START_Y, pos.getY());
-        tag.putInt(START_Z, pos.getZ());
-        tag.putInt(START_DIR, dir.get3DDataValue());
-        writeTag(stack, tag);
+        stack.set(TCDataComponents.TRACK_CURSOR.get(), new TCDataComponents.TrackCursor(pos, dir));
+        stripLegacy(stack);
     }
 
     private static BlockPos readStart(ItemStack stack) {
-        CompoundTag t = tag(stack);
-        return new BlockPos(t.getInt(START_X), t.getInt(START_Y), t.getInt(START_Z));
+        TCDataComponents.TrackCursor cursor = readCursor(stack);
+        return cursor == null ? BlockPos.ZERO : cursor.pos();
     }
 
     private static Direction readStartDir(ItemStack stack) {
-        CompoundTag t = tag(stack);
-        return Direction.from3DDataValue(t.getInt(START_DIR));
+        TCDataComponents.TrackCursor cursor = readCursor(stack);
+        return cursor == null ? Direction.NORTH : cursor.dir();
     }
 
     private static void clearStart(ItemStack stack) {
-        CompoundTag t = tag(stack);
-        t.remove(START_X);
-        t.remove(START_Y);
-        t.remove(START_Z);
-        t.remove(START_DIR);
-        writeTag(stack, t);
+        stack.remove(TCDataComponents.TRACK_CURSOR.get());
+        stripLegacy(stack);
     }
 }

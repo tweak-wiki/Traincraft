@@ -27,12 +27,15 @@ public class TileWindMill extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TileWindMill entity) {
-        int skyAccess = level.getSkyDarken();
         int exposure = level.getMaxLocalRawBrightness(pos);
-        entity.windStrength = Math.max(0, exposure - skyAccess);
+        generate(entity, Math.max(0, exposure - level.getSkyDarken()));
+    }
 
-        if (entity.windStrength > 0) {
-            entity.energyStorage.receiveEnergy(entity.windStrength * 5, false);
+    /** Applies wind strength to storage. Separated so tests can drive it without staging skylight. */
+    public static void generate(TileWindMill entity, int windStrength) {
+        entity.windStrength = windStrength;
+        if (windStrength > 0) {
+            entity.energyStorage.receiveEnergy(windStrength * 5, false);
             entity.setChanged();
         }
     }

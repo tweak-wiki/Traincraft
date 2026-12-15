@@ -6,7 +6,6 @@
 package traincraft.tile;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.Level;
@@ -14,12 +13,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
-import traincraft.TCSounds;
 import traincraft.api.AbstractRollingStock;
 import traincraft.blocks.signal.BlockSignal;
 import traincraft.tile.TCTiles;
-
-import java.util.List;
 
 public class TileSignal extends BaseTile {
     
@@ -28,6 +24,7 @@ public class TileSignal extends BaseTile {
     
     // Track the previous powered state to avoid unnecessary updates
     private boolean previousPoweredState = false;
+    private AABB detectionBox = null;
     
     public TileSignal(BlockPos pos, BlockState state) {
         super(TCTiles.SIGNAL.get(), pos, state);
@@ -37,7 +34,11 @@ public class TileSignal extends BaseTile {
         if (level.isClientSide) {
             return;
         }
-        
+        // Scan every 16 ticks, staggered by position hash so signal yards don't scan all at once.
+        if (((level.getGameTime() + (long) pos.hashCode()) & 15) != 0) {
+            return;
+        }
+
         // Detect trains in the area
         boolean trainDetected = tile.detectTrains(level, pos);
         
@@ -45,12 +46,7 @@ public class TileSignal extends BaseTile {
         if (trainDetected != tile.previousPoweredState) {
             tile.previousPoweredState = trainDetected;
             level.setBlockAndUpdate(pos, state.setValue(BlockSignal.POWERED, trainDetected));
-            tile.sync(); // Send update to clients
             
-            // Play signal activation sound when state changes
-            if (trainDetected) {
-                level.playSound(null, pos, TCSounds.SIGNAL_ACTIVATE.get(), SoundSource.BLOCKS, 0.5f, 1.0f);
-            }
         }
     }
     
@@ -61,30 +57,27 @@ public class TileSignal extends BaseTile {
      * @return true if a train is detected, false otherwise
      */
     private boolean detectTrains(Level level, BlockPos pos) {
-        // Create a bounding box for train detection
-        AABB detectionBox = new AABB(
-            pos.getX() - DETECTION_RADIUS, 
-            pos.getY() - DETECTION_RADIUS, 
-            pos.getZ() - DETECTION_RADIUS,
-            pos.getX() + DETECTION_RADIUS, 
-            pos.getY() + DETECTION_RADIUS, 
-            pos.getZ() + DETECTION_RADIUS
-        );
-        
-        // Check for any rolling stock entities in the area
-        List<AbstractRollingStock> rollingStock = level.getEntitiesOfClass(AbstractRollingStock.class, detectionBox);
-        return !rollingStock.isEmpty();
+        if (this.detectionBox == null) {
+            this.detectionBox = new AABB(
+                pos.getX() - DETECTION_RADIUS,
+                pos.getY() - DETECTION_RADIUS,
+                pos.getZ() - DETECTION_RADIUS,
+                pos.getX() + DETECTION_RADIUS,
+                pos.getY() + DETECTION_RADIUS,
+                pos.getZ() + DETECTION_RADIUS);
+        }
+        return !level.getEntitiesOfClass(AbstractRollingStock.class, this.detectionBox).isEmpty();
     }
     
     @Override
-    protected void save(net.minecraft.nbt.CompoundTag tag, SyncState state) {
-        super.save(tag, state);
+    protected void save(net.minecraft.nbt.CompoundTag tag) {
+        super.save(tag);
         tag.putBoolean("powered", this.previousPoweredState);
     }
     
     @Override
-    protected void load(net.minecraft.nbt.CompoundTag tag, SyncState state) {
-        super.load(tag, state);
+    protected void load(net.minecraft.nbt.CompoundTag tag) {
+        super.load(tag);
         if (tag.contains("powered")) {
             this.previousPoweredState = tag.getBoolean("powered");
         }

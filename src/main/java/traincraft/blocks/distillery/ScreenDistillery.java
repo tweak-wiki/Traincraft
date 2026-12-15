@@ -33,19 +33,20 @@ public class ScreenDistillery extends AbstractContainerScreen<ContainerDistiller
         int y = (this.height - this.imageHeight) / 2;
         guiGraphics.blit(TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight);
 
-        TileDistillery tile = menu.tile;
-        if (tile.getMaxBurnTime() > 0) {
-            int burnHeight = (int) (13.0f * tile.getBurnTime() / tile.getMaxBurnTime());
+        int maxBurn = menu.data.get(ContainerDistillery.DATA_MAX_BURN);
+        if (maxBurn > 0) {
+            int burnHeight = (int) (13.0f * menu.data.get(ContainerDistillery.DATA_BURN) / maxBurn);
             guiGraphics.blit(TEXTURE, x + 58, y + 37 + (13 - burnHeight), 176, 13 - burnHeight, 13, burnHeight);
         }
 
-        if (tile.getMaxRecipeBurnTime() > 0) {
-            int progress = (int) (24.0f * (tile.getMaxRecipeBurnTime() - tile.getRecipeBurnTime()) / tile.getMaxRecipeBurnTime());
+        int maxRecipe = menu.data.get(ContainerDistillery.DATA_MAX_RECIPE_BURN);
+        if (maxRecipe > 0) {
+            int progress = (int) (24.0f * (maxRecipe - menu.data.get(ContainerDistillery.DATA_RECIPE_BURN)) / maxRecipe);
             guiGraphics.blit(TEXTURE, x + 86, y + 35, 176, 0, progress, 38);
         }
 
-        int fluidAmount = tile.getFluidTank().getFluidAmount();
-        int fluidCapacity = tile.getFluidTank().getCapacity();
+        int fluidAmount = menu.data.get(ContainerDistillery.DATA_FLUID_AMOUNT);
+        int fluidCapacity = TileDistillery.FLUID_TANK_CAPACITY;
         if (fluidCapacity > 0 && fluidAmount > 0) {
             int fluidHeight = (int) (52.0f * fluidAmount / fluidCapacity);
             guiGraphics.blit(TEXTURE, x + 144, y + 6 + (52 - fluidHeight), 189, 52 - fluidHeight, 20, fluidHeight);
@@ -58,16 +59,19 @@ public class ScreenDistillery extends AbstractContainerScreen<ContainerDistiller
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         renderTooltip(guiGraphics, mouseX, mouseY);
 
-        TileDistillery tile = menu.tile;
+        int fluidId = menu.data.get(ContainerDistillery.DATA_FLUID_ID);
         int x = (this.width - this.imageWidth) / 2;
         int y = (this.height - this.imageHeight) / 2;
 
         if (mouseX >= x + 144 && mouseX < x + 164 && mouseY >= y + 6 && mouseY < y + 58) {
-            var fluid = tile.getFluidTank().getFluid();
-            if (!fluid.isEmpty()) {
-                int fluidCapacity = tile.getFluidTank().getCapacity();
-                guiGraphics.renderTooltip(this.font, Component.translatable(fluid.getTranslationKey())
-                    .append(Component.literal(String.format(" (%d / %d mB)", fluid.getAmount(), fluidCapacity))), mouseX, mouseY);
+            int amount = menu.data.get(ContainerDistillery.DATA_FLUID_AMOUNT);
+            if (amount > 0 && fluidId >= 0) {
+                var fluid = net.minecraft.core.registries.BuiltInRegistries.FLUID.byId(fluidId);
+                if (fluid != null) {
+                    int fluidCapacity = TileDistillery.FLUID_TANK_CAPACITY;
+                    guiGraphics.renderTooltip(this.font, fluid.getFluidType().getDescription().copy()
+                        .append(Component.literal(String.format(" (%d / %d mB)", amount, fluidCapacity))), mouseX, mouseY);
+                }
             }
         }
     }

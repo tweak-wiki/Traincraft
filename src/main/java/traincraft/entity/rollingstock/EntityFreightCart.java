@@ -27,7 +27,6 @@ import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import org.jetbrains.annotations.Nullable;
 import traincraft.api.AbstractRollingStock;
 import traincraft.api.PassengerSeat;
-import traincraft.api.SyncState;
 
 import java.util.List;
 
@@ -86,8 +85,8 @@ public class EntityFreightCart extends AbstractRollingStock<EntityFreightCart> {
     }
 
     @Override
-    protected void readFromNBT(CompoundTag nbt, SyncState state) {
-        super.readFromNBT(nbt, state);
+    protected void readFromNBT(CompoundTag nbt) {
+        super.readFromNBT(nbt);
         if (nbt.contains("cargo_wrap", 10)) {
             NonNullList<ItemStack> items = NonNullList.withSize(CARGO_SIZE, ItemStack.EMPTY);
             ContainerHelper.loadAllItems(nbt.getCompound("cargo_wrap"), items, this.registryAccess());
@@ -96,8 +95,16 @@ public class EntityFreightCart extends AbstractRollingStock<EntityFreightCart> {
     }
 
     @Override
-    protected void writeToNBT(CompoundTag nbt, SyncState state) {
-        super.writeToNBT(nbt, state);
+    protected void writeToNBT(CompoundTag nbt) {
+        super.writeToNBT(nbt);
+        boolean empty = true;
+        for (int i = 0; i < CARGO_SIZE; i++) {
+            if (!cargo.getItem(i).isEmpty()) {
+                empty = false;
+                break;
+            }
+        }
+        if (empty) return;
         NonNullList<ItemStack> items = NonNullList.withSize(CARGO_SIZE, ItemStack.EMPTY);
         for (int i = 0; i < CARGO_SIZE; i++) items.set(i, cargo.getItem(i));
         CompoundTag wrap = new CompoundTag();

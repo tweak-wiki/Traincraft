@@ -7,7 +7,6 @@ package traincraft.blocks.distillery;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -21,7 +20,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
-import traincraft.TCSounds;
 
 public class BlockDistillery extends BaseEntityBlock {
 
@@ -61,17 +59,16 @@ public class BlockDistillery extends BaseEntityBlock {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof TileDistillery tile) {
                 player.openMenu(tile);
-                // Play sound when opening the distillery
-                level.playSound(null, pos, TCSounds.DISTILLERY_PROCESS.get(), SoundSource.BLOCKS, 0.3f, 1.0f);
             }
         }
         return InteractionResult.SUCCESS;
     }
 
+    // Tick cost: server only; burns fuel, advances one recipe, fills containers. Idle machines skip save (dirty gate).
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return createTickerHelper(type, traincraft.tile.TCTiles.DISTILLERY.get(),
-            level.isClientSide ? TileDistillery::clientTick : TileDistillery::serverTick);
+        if (level.isClientSide) return null;
+        return createTickerHelper(type, traincraft.tile.TCTiles.DISTILLERY.get(), TileDistillery::serverTick);
     }
 }

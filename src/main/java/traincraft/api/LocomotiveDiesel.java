@@ -102,13 +102,6 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
                 this.burnTime = BURN_TICKS_PER_MB;
             }
 
-            // Periodically loop the engine sound while the loco is running.
-            if (this.burnTime > 0 && this.tickCount % 30 == 0) {
-                float volume = (float) Math.min(0.3 + speed * 0.5, 1.0);
-                this.level().playSound(null, getX(), getY(), getZ(),
-                    traincraft.TCSounds.LOCOMOTIVE_DIESEL_ENGINE.get(),
-                    net.minecraft.sounds.SoundSource.NEUTRAL, volume, 1.0f);
-            }
         }
     }
 
@@ -138,8 +131,8 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
     }
 
     @Override
-    protected void readFromNBT(CompoundTag nbt, SyncState state) {
-        super.readFromNBT(nbt, state);
+    protected void readFromNBT(CompoundTag nbt) {
+        super.readFromNBT(nbt);
         this.burnTime = nbt.getInt("burnTime");
 
         CompoundTag invTag = nbt.getCompound("locoInventory");
@@ -150,8 +143,8 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
     }
 
     @Override
-    protected void writeToNBT(CompoundTag nbt, SyncState state) {
-        super.writeToNBT(nbt, state);
+    protected void writeToNBT(CompoundTag nbt) {
+        super.writeToNBT(nbt);
         nbt.putInt("burnTime", this.burnTime);
 
         CompoundTag invTag = this.inventory.serializeNBT(this.registryAccess());

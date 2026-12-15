@@ -24,7 +24,7 @@ public class ScreenAssemblyTable extends AbstractContainerScreen<ContainerAssemb
 
     public ScreenAssemblyTable(ContainerAssemblyTable menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
-        this.tier = menu.tile != null ? menu.tile.getTier() : 1;
+        this.tier = Math.max(1, menu.data.get(ContainerAssemblyTable.DATA_TIER));
         this.imageWidth = 176;
         this.imageHeight = 256;
     }

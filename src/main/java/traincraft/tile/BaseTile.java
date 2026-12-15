@@ -28,18 +28,18 @@ public abstract class BaseTile extends BlockEntity implements Container {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        save(tag, SyncState.SAVE);
+        save(tag);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        load(tag, SyncState.SAVE);
+        load(tag);
     }
 
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
-        save(tag, SyncState.SYNC);
+        save(tag);
         return tag;
     }
 
@@ -49,24 +49,12 @@ public abstract class BaseTile extends BlockEntity implements Container {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    protected void save(CompoundTag tag, SyncState state) {
+    protected void save(CompoundTag tag) {
     }
 
-    protected void load(CompoundTag tag, SyncState state) {
-    }
-
-    protected void sync() {
-        if (level != null && !level.isClientSide) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-        }
+    protected void load(CompoundTag tag) {
     }
 
     @Nullable
     protected abstract AbstractContainerMenu createMenu(int windowId, Inventory playerInventory);
-
-    public enum SyncState {
-        SAVE,
-        SYNC,
-        DROP
-    }
 }

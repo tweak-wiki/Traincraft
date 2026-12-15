@@ -8,13 +8,23 @@ package traincraft.blocks.openhearthfurnace;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import org.jetbrains.annotations.Nullable;
 
 public class ContainerOpenHearthFurnace extends AbstractContainerMenu {
 
     final TileOpenHearthFurnace tile;
+    private final IItemHandler handler;
+    public final ContainerData data;
+    public static final int DATA_BURN = 0;
+    public static final int DATA_MAX_BURN = 1;
+    public static final int DATA_COOK = 2;
+    public static final int DATA_MAX_COOK = 3;
 
     public ContainerOpenHearthFurnace(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, null);
@@ -23,13 +33,13 @@ public class ContainerOpenHearthFurnace extends AbstractContainerMenu {
     public ContainerOpenHearthFurnace(int containerId, Inventory playerInventory, TileOpenHearthFurnace tile) {
         super(traincraft.network.TCMenus.OPEN_HEARTH_FURNACE.get(), containerId);
         this.tile = tile;
+        this.handler = tile != null ? tile.getItemHandler() : new ItemStackHandler(TileOpenHearthFurnace.INVENTORY_SIZE);
+        this.data = createData(tile);
+        addDataSlots(this.data);
 
-        if (tile != null) {
-            var handler = tile.getItemHandler();
-            addSlot(new SlotItemHandler(handler, TileOpenHearthFurnace.INPUT_SLOT, 56, 17));
-            addSlot(new SlotItemHandler(handler, TileOpenHearthFurnace.FUEL_SLOT, 56, 53));
-            addSlot(new OutputSlot(handler, TileOpenHearthFurnace.OUTPUT_SLOT, 116, 35));
-        }
+        addSlot(new SlotItemHandler(handler, TileOpenHearthFurnace.INPUT_SLOT, 56, 17));
+        addSlot(new SlotItemHandler(handler, TileOpenHearthFurnace.FUEL_SLOT, 56, 53));
+        addSlot(new OutputSlot(handler, TileOpenHearthFurnace.OUTPUT_SLOT, 116, 35));
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -39,6 +49,24 @@ public class ContainerOpenHearthFurnace extends AbstractContainerMenu {
         for (int col = 0; col < 9; col++) {
             addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
         }
+    }
+
+    private static ContainerData createData(@Nullable TileOpenHearthFurnace tile) {
+        return new ContainerData() {
+            private final int[] clientValues = new int[4];
+            @Override public int get(int index) {
+                if (tile == null) return clientValues[index];
+                return switch (index) {
+                    case DATA_BURN -> tile.getBurnTime();
+                    case DATA_MAX_BURN -> tile.getMaxBurnTime();
+                    case DATA_COOK -> tile.getCookTime();
+                    case DATA_MAX_COOK -> tile.getMaxCookTime();
+                    default -> 0;
+                };
+            }
+            @Override public void set(int index, int value) { clientValues[index] = value; }
+            @Override public int getCount() { return 4; }
+        };
     }
 
     @Override

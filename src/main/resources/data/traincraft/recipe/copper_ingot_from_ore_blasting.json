@@ -1,7 +1,7 @@
 {
   "type": "minecraft:blasting",
   "ingredient": {
-    "item": "traincraft:copper_ore"
+    "tag": "c:ores/copper"
   },
   "result": {
     "id": "traincraft:copper_ingot"

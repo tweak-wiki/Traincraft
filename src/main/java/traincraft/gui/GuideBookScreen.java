@@ -127,18 +127,16 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
                 entries.add(new Entry(Component.translatable("item.traincraft.connector"), TCItems.CONNECTOR.get()));
                 break;
             case ENTITIES:
-                // Add entity entries (placeholder)
-                entries.add(new Entry(Component.translatable("entity.traincraft.locomotive_steam_small"), ItemStack.EMPTY));
-                entries.add(new Entry(Component.translatable("entity.traincraft.freight_cart"), ItemStack.EMPTY));
-                entries.add(new Entry(Component.translatable("entity.traincraft.passenger_cart"), ItemStack.EMPTY));
+                entries.add(new Entry(Component.translatable("entity.traincraft.locomotive_steam_small"), TCItems.LOCOMOTIVE_STEAM_SMALL_SPAWN_EGG.get()));
+                entries.add(new Entry(Component.translatable("entity.traincraft.locomotive_diesel_small"), TCItems.LOCOMOTIVE_DIESEL_SMALL_SPAWN_EGG.get()));
+                entries.add(new Entry(Component.translatable("entity.traincraft.freight_cart"), TCItems.FREIGHT_CART_SPAWN_EGG.get()));
+                entries.add(new Entry(Component.translatable("entity.traincraft.passenger_cart"), TCItems.PASSENGER_CART_SPAWN_EGG.get()));
                 entries.add(new Entry(Component.translatable("entity.traincraft.bogie"), ItemStack.EMPTY));
                 break;
             case RECIPES:
-                // Add recipe entries (placeholder)
-                entries.add(new Entry(Component.translatable("recipe.traincraft.assembly_table_i"), ItemStack.EMPTY));
-                entries.add(new Entry(Component.translatable("recipe.traincraft.assembly_table_ii"), ItemStack.EMPTY));
-                entries.add(new Entry(Component.translatable("recipe.traincraft.assembly_table_iii"), ItemStack.EMPTY));
-                entries.add(new Entry(Component.translatable("recipe.traincraft.distillery"), ItemStack.EMPTY));
+                entries.add(new Entry(Component.translatable("gui.jei.category.assembly_table"), TCBlocks.ASSEMBLY_TABLE_I.get()));
+                entries.add(new Entry(Component.translatable("gui.jei.category.distillery"), TCBlocks.DISTILLERY.get()));
+                entries.add(new Entry(Component.translatable("gui.jei.category.train_workbench"), TCBlocks.TRAIN_WORKBENCH.get()));
                 break;
         }
     }

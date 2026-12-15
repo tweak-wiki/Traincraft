@@ -55,39 +55,45 @@ public class ItemConnector extends Item {
         }
     }
 
-    private static CompoundTag getDataTag(ItemStack stack) {
+    private static Integer readLink(ItemStack stack) {
+        Integer typed = stack.get(traincraft.data.TCDataComponents.CONNECTOR_ENTITY.get());
+        if (typed != null) return typed;
+        // Legacy fallback: pre-typed CUSTOM_DATA entity id.
         CustomData customData = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
         if (customData != null) {
-            return customData.copyTag();
+            CompoundTag tag = customData.copyTag();
+            if (tag.contains(ROLLING_STOCK_ID_KEY, 3)) {
+                return tag.getInt(ROLLING_STOCK_ID_KEY);
+            }
         }
-        return new CompoundTag();
+        return null;
     }
 
-    private static void setDataTag(ItemStack stack, CompoundTag tag) {
-        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, CustomData.of(tag));
+    private static void stripLegacy(ItemStack stack) {
+        stack.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> {
+            CompoundTag tag = data.copyTag();
+            tag.remove(ROLLING_STOCK_ID_KEY);
+            return CustomData.of(tag);
+        });
     }
 
     public static boolean hasRollingStockOnStack(ItemStack stack) {
-        CompoundTag tag = getDataTag(stack);
-        return tag.contains(ROLLING_STOCK_ID_KEY);
+        return readLink(stack) != null;
     }
 
     public static void putRollingStockOnStack(ItemStack stack, AbstractRollingStock<?> rollingStock) {
-        CompoundTag tag = getDataTag(stack);
-        tag.putInt(ROLLING_STOCK_ID_KEY, rollingStock.getId());
-        setDataTag(stack, tag);
+        stack.set(traincraft.data.TCDataComponents.CONNECTOR_ENTITY.get(), rollingStock.getId());
+        stripLegacy(stack);
     }
 
     public static void removeRollingStockFromStack(ItemStack stack) {
-        CompoundTag tag = getDataTag(stack);
-        tag.remove(ROLLING_STOCK_ID_KEY);
-        setDataTag(stack, tag);
+        stack.remove(traincraft.data.TCDataComponents.CONNECTOR_ENTITY.get());
+        stripLegacy(stack);
     }
 
     public static AbstractRollingStock<?> getRollingStockFromStack(ItemStack stack, Level level) {
-        if (hasRollingStockOnStack(stack)) {
-            CompoundTag tag = getDataTag(stack);
-            int entityId = tag.getInt(ROLLING_STOCK_ID_KEY);
+        Integer entityId = readLink(stack);
+        if (entityId != null) {
             Entity entity = level.getEntity(entityId);
             if (entity instanceof AbstractRollingStock<?> rollingStock) {
                 return rollingStock;
@@ -105,6 +111,10 @@ public class ItemConnector extends Item {
                     other.linkToAnotherRollingStock(rollingStock, player);
                     rollingStock.linkToAnotherRollingStock(other, player);
                     removeRollingStockFromStack(connectorStack);
+                    if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer
+                        && player.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                        connectorStack.hurtAndBreak(1, serverLevel, serverPlayer, item -> {});
+                    }
                     player.sendSystemMessage(Component.literal("Connection established."));
                 } else {
                     player.sendSystemMessage(Component.literal("These rolling stocks can't be connected."));

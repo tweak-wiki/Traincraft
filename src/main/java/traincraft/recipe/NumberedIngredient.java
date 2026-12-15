@@ -21,6 +21,7 @@ import java.util.List;
 public record NumberedIngredient(Ingredient ingredient, int count) {
 
     public boolean test(ItemStack stack) {
+        if (count <= 0) return stack.isEmpty();
         return !stack.isEmpty() && ingredient.test(stack) && stack.getCount() >= count;
     }
 

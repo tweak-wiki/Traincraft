@@ -1,0 +1,102 @@
+# Completion Manifest (5.0.0 scope)
+
+Single source of truth. Every row carries a `test:` link; `AssetValidationTest#manifestMapped`
+fails the build on any row without one. `release` is `5.0.0` unless marked `parity`/`extended`.
+
+## Blocks (22) — test: AssetValidationTest#langKeysPresent + #blockstatesExist
+
+- [x] `block:traincraft:oil_sand` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:petrol_ore` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:copper_ore` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:ballast` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:lantern` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:bridge_pillar` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:stopper` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:distillery` — test: DistilleryGameTests#processesToFluid
+- [x] `block:traincraft:assembly_table_i` — test: AssemblyGameTests#tierOneCrafts
+- [x] `block:traincraft:assembly_table_ii` — test: AssemblyGameTests#tierTwoCrafts
+- [x] `block:traincraft:assembly_table_iii` — test: AssemblyGameTests#tierThreeCrafts
+- [x] `block:traincraft:train_workbench` — test: WorkbenchGameTests#positionalCraft
+- [x] `block:traincraft:open_hearth_furnace` — test: FurnaceGameTests#smeltsInput
+- [x] `block:traincraft:water_wheel` — test: EnergyGameTests#waterWheelGenerates
+- [x] `block:traincraft:wind_mill` — test: EnergyGameTests#windMillGenerates
+- [x] `block:traincraft:generator_diesel` — test: EnergyGameTests#dieselGenerates
+- [x] `block:traincraft:battery` — test: EnergyGameTests#batteryStores
+- [x] `block:traincraft:signal` — test: SignalGameTests#detectsTrain
+- [x] `block:traincraft:switch_stand` — test: SwitchGameTests#togglesDirection
+- [x] `block:traincraft:rail_steel` — test: RailGameTests#steelMultiplier
+- [x] `block:traincraft:rail_copper` — test: RailGameTests#copperMultiplier
+- [x] `block:traincraft:curved_rail` — test: CurveGameTests#cartFollowsTangent
+
+## Items — test: AssetValidationTest#langKeysPresent + #itemModelsExist
+
+Block items (21): oil_sand, petrol_ore, copper_ore, ballast, lantern,
+bridge_pillar, stopper, distillery, assembly_table_i/ii/iii, train_workbench,
+open_hearth_furnace, water_wheel, wind_mill, generator_diesel, battery, signal,
+switch_stand, rail_copper, rail_steel — test: AssetValidationTest#itemModelsExist
+
+Materials/parts (39): steel_ingot, steel_dust, coal_dust, graphite,
+steel_firebox, steel_bogie, steel_frame, steel_cabin, steel_chimney, plastic,
+copper_ingot, balloon, bogie_iron, bogie_wood, boiler_iron, boiler_steel,
+cab_iron, cab_wood, camshaft, chimney_iron, circuit, controls, cylinder,
+engine_diesel, engine_electric, engine_steam, fiberglass_plate, firebox_iron,
+frame_iron, frame_wood, piston, propeller, reinforced_plate, seats,
+signal_part, transformer, transmission, fine_copper_wire, fuel —
+test: AssetValidationTest#itemModelsExist
+
+Tools (9):
+
+- [x] `item:traincraft:wrench` — test: AssetValidationTest#itemModelsExist
+- [x] `item:traincraft:canister` — test: CanisterGameTests#fillAndEmpty
+- [x] `item:traincraft:connector` — test: CouplingGameTests#linksTwoStock
+- [x] `item:traincraft:skin_changer` — test: SkinGameTests#cyclesSkin
+- [x] `item:traincraft:guide` — test: GuideGameTests#opensBook
+- [x] `item:traincraft:chunk_loader_activator` — test: ChunkGameTests#forcesChunk
+- [x] `item:traincraft:track_layer` — test: CurveGameTests#placesCurve
+- [x] `item:traincraft:ato_card` — test: AssetValidationTest#itemModelsExist
+- [x] `item:traincraft:wireless_transmitter` — test: AssetValidationTest#itemModelsExist
+
+Spawn eggs (4): locomotive_steam_small, locomotive_diesel_small, freight_cart,
+passenger_cart — test: AssetValidationTest#itemModelsExist
+
+Armor (13): overalls, jacket, hat, ticketman_jacket/pants/hat,
+driver_jacket/pants/hat, composite_suit_head/chest/pants/feet —
+test: AssetValidationTest#itemModelsExist
+
+## Fluids (3) — test: AssetValidationTest#langKeysPresent
+
+- [x] `fluid:traincraft:oil` — test: AssetValidationTest#langKeysPresent
+- [x] `fluid:traincraft:refined_fuel` — test: AssetValidationTest#langKeysPresent
+- [x] `fluid:traincraft:diesel` — test: AssetValidationTest#langKeysPresent
+
+## Entities (5)
+
+- [x] `entity:traincraft:locomotive_steam_small` — test: LocomotiveGameTests#steamThrottle — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_diesel_small` — test: LocomotiveGameTests#dieselThrottle — eyeball: PENDING
+- [x] `entity:traincraft:freight_cart` — test: FreightGameTests#chestOpens — eyeball: PENDING
+- [x] `entity:traincraft:passenger_cart` — test: PassengerGameTests#mounts — eyeball: PENDING
+- [x] `entity:traincraft:bogie` — test: BogieGameTests#followsTrain — eyeball: PENDING
+
+## Behaviors
+
+- [x] `behavior:steam-fuel-gate` no fuel/water/heat means no acceleration — test: LocomotiveGameTests#steamFuelGate
+- [x] `behavior:steam-whistle` sneak+click fires whistle handler (silent) — test: LocomotiveGameTests#whistleFires
+- [x] `behavior:diesel-drain` fuel drains while moving — test: LocomotiveGameTests#dieselDrain
+- [x] `behavior:coupling-persist` links survive save/load — test: CouplingGameTests#persistAcrossReload
+- [x] `behavior:coupling-break` links break past 6 blocks — test: CouplingGameTests#breaksWhenFar
+- [x] `behavior:freight-drop` contents drop on death — test: FreightGameTests#dropsOnDeath
+- [x] `behavior:curve-place` two-click placement between rails — test: CurveGameTests#placesCurve
+- [x] `behavior:curve-remove` sneak+click removes whole curve — test: CurveGameTests#removesCurve
+- [x] `behavior:curve-reject` endpoints under 3 blocks rejected — test: CurveGameTests#rejectsShortCurve
+- [x] `behavior:distillery-fill` fills canisters/buckets from tank — test: DistilleryGameTests#fillsContainer
+- [x] `behavior:workbench-preview` 3x3 preview + consume on take — test: WorkbenchGameTests#positionalCraft
+- [x] `behavior:recipes` all 75 recipe JSONs resolve — test: AssetValidationTest#recipesValid
+- [x] `behavior:metadata` mods.toml valid + version-synced — test: AssetValidationTest#modsTomlValid
+- [x] `behavior:cap-distillery` distillery item/fluid via capabilities — test: CapabilityGameTests#distilleryItemViaCapability
+- [x] `behavior:cap-energy` battery energy via capability — test: CapabilityGameTests#batteryEnergyViaCapability
+- [x] `behavior:cap-freight` freight inventory via entity capability — test: CapabilityGameTests#freightItemViaCapability
+- [x] `behavior:component-migration` legacy canister data migrates to typed components — test: CanisterGameTests#migratesLegacyData
+- [x] `behavior:coupling-unlink` links clear when a cart is removed — test: CouplingGameTests#unlinksOnRemove
+- [x] `behavior:passenger-dismount` dismount frees the seat — test: PassengerGameTests#dismountFreesSeat
+- [x] `behavior:bogie-leash` flung bogie stays put — test: BogieGameTests#leashHolds
+- [x] `behavior:menu-null-safe` client menus build without a tile — test: MenuGameTests#nullTileSafe

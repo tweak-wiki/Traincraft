@@ -29,6 +29,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
+import traincraft.data.TCDataComponents;
 
 /**
  * A handheld fluid container.
@@ -50,6 +51,12 @@ public class ItemCanister extends Item {
 
     /** Returns the fluid currently stored, or empty. */
     public static FluidStack getStored(ItemStack stack) {
+        TCDataComponents.StoredFluid typed = stack.get(TCDataComponents.STORED_FLUID.get());
+        if (typed != null) {
+            FluidStack resolved = typed.toStack();
+            return resolved == null ? FluidStack.EMPTY : resolved;
+        }
+        // Legacy fallback: pre-typed CUSTOM_DATA keys.
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) return FluidStack.EMPTY;
         CompoundTag tag = data.copyTag();
@@ -62,23 +69,19 @@ public class ItemCanister extends Item {
         return new FluidStack(fluid, amount);
     }
 
-    /** Persists the supplied fluid back into the item's CUSTOM_DATA. */
+    /** Persists the supplied fluid back into the item's typed component. */
     public static void setStored(ItemStack stack, FluidStack fluid) {
         if (fluid.isEmpty()) {
-            // Strip the stored-fluid keys without dropping any other custom data.
-            stack.update(DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> {
-                CompoundTag tag = data.copyTag();
-                tag.remove(FLUID_TAG);
-                tag.remove(AMOUNT_TAG);
-                return CustomData.of(tag);
-            });
-            return;
+            stack.remove(TCDataComponents.STORED_FLUID.get());
+        } else {
+            stack.set(TCDataComponents.STORED_FLUID.get(), TCDataComponents.StoredFluid.of(
+                new FluidStack(fluid.getFluid(), Math.min(fluid.getAmount(), CAPACITY))));
         }
-        ResourceLocation id = BuiltInRegistries.FLUID.getKey(fluid.getFluid());
+        // Strip the legacy keys so old and new never disagree.
         stack.update(DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> {
             CompoundTag tag = data.copyTag();
-            tag.putString(FLUID_TAG, id.toString());
-            tag.putInt(AMOUNT_TAG, Math.min(fluid.getAmount(), CAPACITY));
+            tag.remove(FLUID_TAG);
+            tag.remove(AMOUNT_TAG);
             return CustomData.of(tag);
         });
     }

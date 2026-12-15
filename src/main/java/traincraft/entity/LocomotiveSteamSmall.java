@@ -8,13 +8,19 @@ package traincraft.entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import traincraft.Traincraft;
 import traincraft.api.LocomotiveSteam;
 
 public class LocomotiveSteamSmall extends LocomotiveSteam<LocomotiveSteamSmall> {
 
     public LocomotiveSteamSmall(EntityType<?> type, Level level) {
         super(type, level);
+        registerSeats(java.util.List.of(new traincraft.api.PassengerSeat(0, 0, 0, 1, 1, 1, true)));
+        registerSkins(new java.util.LinkedHashMap<>(java.util.Map.of(
+            "Blue", skin("loco3_Blue.png"), "Red", skin("loco3_Red.png"), "Green", skin("loco3_Green.png"),
+            "Yellow", skin("loco3_Yellow.png"), "Black", skin("loco3_Black.png"))));
     }
 
     @Override
@@ -50,5 +56,33 @@ public class LocomotiveSteamSmall extends LocomotiveSteam<LocomotiveSteamSmall> 
     @Override
     public int getWaterTankCapacity() {
         return 24000;
+    }
+
+    private static ResourceLocation skin(String file) {
+        return ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, ("textures/trains/" + file).toLowerCase(java.util.Locale.ROOT));
+    }
+
+    @Override
+    public ResourceLocation getTmtModel() {
+        return ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "tmt/loco3.json");
+    }
+
+    private static final float[] OFFSET = {-0.99F, 0.0F, 0.0F};
+    private static final float[] ROTATION = {0.0F, -90.0F, 0.0F};
+    private static final float[] SCALE = {0.8F, 0.8F, 0.8F};
+
+    @Override
+    public float[] getModelOffset() {
+        return OFFSET;
+    }
+
+    @Override
+    public float[] getModelRotation() {
+        return ROTATION;
+    }
+
+    @Override
+    public float[] getModelScale() {
+        return SCALE;
     }
 }

@@ -29,17 +29,20 @@ import traincraft.recipe.DistilleryRecipe;
 import traincraft.recipe.TCRecipes;
 import traincraft.renderer.EntityFreightCartRenderer;
 import traincraft.renderer.EntityBogieRenderer;
-import traincraft.renderer.LocomotiveSteamSmallRenderer;
+import traincraft.renderer.TCStockRenderer;
 import traincraft.renderer.EntityPassengerCartRenderer;
 import traincraft.tile.TCTiles;
-import traincraft.TCSounds;
+import traincraft.gametest.TCGameTests;
+import traincraft.capabilities.TCapabilities;
+import traincraft.data.TCDataComponents;
+import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(Traincraft.MOD_ID)
 public class Traincraft {
 
     public static final String MOD_ID = "traincraft";
     public static final String MOD_NAME = "Traincraft";
-    public static final String MOD_VERSION = "5.0.0-alpha2";
+    public static final String MOD_VERSION = "5.0.0-alpha3";
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
     public Traincraft(IEventBus modEventBus) {
@@ -53,7 +56,12 @@ public class Traincraft {
         TCMenus.MENUS.register(modEventBus);
         TCRecipes.RECIPE_SERIALIZERS.register(modEventBus);
         TCRecipes.RECIPE_TYPES.register(modEventBus);
-        TCSounds.SOUND_EVENTS.register(modEventBus);
+        TCDataComponents.TYPES.register(modEventBus);
+        modEventBus.addListener(TCGameTests::registerTests);
+        modEventBus.addListener(TCapabilities::register);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) ->
+            traincraft.items.ItemChunkLoaderActivator.releasePlayerChunks(
+                (net.minecraft.server.level.ServerPlayer) event.getEntity()));
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::addCreativeTabContents);
@@ -83,7 +91,7 @@ public class Traincraft {
     }
 
     private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_SMALL.get(), LocomotiveSteamSmallRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_SMALL.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_SMALL.get(), traincraft.renderer.LocomotiveDieselSmallRenderer::new);
         event.registerEntityRenderer(TCEntities.FREIGHT_CART.get(), EntityFreightCartRenderer::new);
         event.registerEntityRenderer(TCEntities.PASSENGER_CART.get(), EntityPassengerCartRenderer::new);

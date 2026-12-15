@@ -8,13 +8,25 @@ package traincraft.blocks.distillery;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
 import traincraft.Traincraft;
 
 public class ContainerDistillery extends AbstractContainerMenu {
 
     final TileDistillery tile;
+    private final IItemHandler handler;
+    public final ContainerData data;
+    public static final int DATA_BURN = 0;
+    public static final int DATA_MAX_BURN = 1;
+    public static final int DATA_RECIPE_BURN = 2;
+    public static final int DATA_MAX_RECIPE_BURN = 3;
+    public static final int DATA_FLUID_AMOUNT = 4;
+    public static final int DATA_FLUID_ID = 5;
 
     public ContainerDistillery(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, null);
@@ -23,12 +35,15 @@ public class ContainerDistillery extends AbstractContainerMenu {
     public ContainerDistillery(int containerId, Inventory playerInventory, TileDistillery tile) {
         super(traincraft.network.TCMenus.DISTILLERY.get(), containerId);
         this.tile = tile;
+        this.handler = tile != null ? tile.getItemHandler() : new ItemStackHandler(TileDistillery.INVENTORY_SIZE);
+        this.data = createData(tile);
+        addDataSlots(this.data);
 
-        addSlot(new SlotItemHandlerRestricted(tile.getItemHandler(), TileDistillery.INPUT_SLOT, 56, 17));
-        addSlot(new SlotItemHandlerRestricted(tile.getItemHandler(), TileDistillery.BURN_SLOT, 56, 53));
-        addSlot(new SlotItemHandlerRestricted(tile.getItemHandler(), TileDistillery.OUTPUT_SLOT, 116, 60, true));
-        addSlot(new SlotItemHandlerRestricted(tile.getItemHandler(), TileDistillery.CONTAINER_INPUT_SLOT, 123, 8));
-        addSlot(new SlotItemHandlerRestricted(tile.getItemHandler(), TileDistillery.CONTAINER_OUTPUT_SLOT, 123, 33, true));
+        addSlot(new SlotItemHandlerRestricted(handler, TileDistillery.INPUT_SLOT, 56, 17));
+        addSlot(new SlotItemHandlerRestricted(handler, TileDistillery.BURN_SLOT, 56, 53));
+        addSlot(new SlotItemHandlerRestricted(handler, TileDistillery.OUTPUT_SLOT, 116, 60, true));
+        addSlot(new SlotItemHandlerRestricted(handler, TileDistillery.CONTAINER_INPUT_SLOT, 123, 8));
+        addSlot(new SlotItemHandlerRestricted(handler, TileDistillery.CONTAINER_OUTPUT_SLOT, 123, 33, true));
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -38,6 +53,28 @@ public class ContainerDistillery extends AbstractContainerMenu {
         for (int col = 0; col < 9; col++) {
             addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
         }
+    }
+
+    private static ContainerData createData(@Nullable TileDistillery tile) {
+        return new ContainerData() {
+            private final int[] clientValues = new int[6];
+            @Override public int get(int index) {
+                if (tile == null) return clientValues[index];
+                return switch (index) {
+                    case DATA_BURN -> tile.getBurnTime();
+                    case DATA_MAX_BURN -> tile.getMaxBurnTime();
+                    case DATA_RECIPE_BURN -> tile.getRecipeBurnTime();
+                    case DATA_MAX_RECIPE_BURN -> tile.getMaxRecipeBurnTime();
+                    case DATA_FLUID_AMOUNT -> tile.getFluidTank().getFluidAmount();
+                    case DATA_FLUID_ID -> tile.getFluidTank().isEmpty() ? -1
+                        : net.minecraft.core.registries.BuiltInRegistries.FLUID.getId(
+                            tile.getFluidTank().getFluid().getFluid());
+                    default -> 0;
+                };
+            }
+            @Override public void set(int index, int value) { clientValues[index] = value; }
+            @Override public int getCount() { return 6; }
+        };
     }
 
     @Override

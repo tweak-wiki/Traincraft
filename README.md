@@ -63,7 +63,7 @@ A Minecraft mod that adds trains, wagons, and industrial machinery to your world
 
 #### Gameplay Systems
 - **Energy**: RF/FE-based power generation and storage
-- **Sound**: Atmospheric sounds for machinery and vehicles
+- **Sound**: Deferred post-5.0.0 — interaction hooks in place, silent (see `openspec/`)
 - **Guide Book**: In-game documentation and crafting recipes
 - **Armor Dyeing**: Customizable armor colors
 
@@ -93,7 +93,7 @@ The port has achieved approximately **95% feature parity** with the original 1.1
 - Multi-face block textures (proper top/front/side variants)
 - Armor dyeing system (new)
 - JEI integration (new)
-- Sound system (new)
+- Silent interaction hooks ready for post-5.0.0 audio (new)
 - Guide book (new)
 - Modern NeoForge APIs (capabilities, DeferredRegister, data generation)
 
@@ -101,7 +101,7 @@ The port has achieved approximately **95% feature parity** with the original 1.1
 
 ### 5.0.0-alpha3 / Current Development
 - **Drivable trains**: W/S throttle on rolling stock with fuel-gated acceleration; sneak+click for steam whistle.
-- **Diesel locomotive**: Full entity with fuel tank, recipe, spawn egg, renderer, and engine sound event.
+- **Diesel locomotive**: Full entity with fuel tank, recipe, spawn egg, renderer, and silent engine hook (audio post-5.0.0).
 - **Working canister**: Real handheld fluid container (CUSTOM_DATA component); right-click fluid sources to fill, sneak+click to empty.
 - **Distillery container slot**: Place an empty canister or bucket to extract fluid from the internal tank.
 - **Coupling physics**: Linked rolling stock pull each other via a spring force, with persistent NBT-backed links that survive world reloads.
@@ -115,7 +115,7 @@ The port has achieved approximately **95% feature parity** with the original 1.1
 ### 5.0.0-alpha2
 - **JEI Compatibility**: Full integration with JEI for recipes and crafting systems (TrainWorkbench / AssemblyTable / Distillery categories).
 - **Armor Dyeing**: Customizable armor colors via the `DyeableArmorItem` interface.
-- **Sound System**: TCSounds registry with whistle/engine/wheels/processing/activation events.
+- **Sound hooks**: Whistle/engine/interaction hooks in place; all silent until post-5.0.0 audio.
 - **Guide Book**: In-game documentation (`GuideBookScreen` + `ItemGuide` + `ContainerGuideBook`).
 - **Recipe data generation**: Automated JSON generation for Train Workbench, Assembly Table, Distillery, and standard furnace recipes.
 
@@ -200,12 +200,10 @@ Traincraft/
 │   │   │   ├── tile/           # Tile entities
 │   │   │   ├── world/          # World generation
 │   │   │   ├── Traincraft.java # Main mod class
-│   │   │   └── TCSounds.java   # Sound registry
 │   │   └── resources/
 │   │       └── assets/traincraft/
 │   │           ├── lang/        # Localization
 │   │           ├── models/     # Item/block models
-│   │           ├── sounds/     # Sound files
 │   │           └── textures/   # Textures
 │   ├── build.gradle           # Build configuration
 │   └── gradle.properties       # Gradle properties

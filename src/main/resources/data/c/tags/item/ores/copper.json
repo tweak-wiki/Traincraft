@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "traincraft:copper_ore",
+    "minecraft:copper_ore"
+  ]
+}

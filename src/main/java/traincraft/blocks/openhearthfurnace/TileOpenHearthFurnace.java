@@ -52,6 +52,8 @@ public class TileOpenHearthFurnace extends BlockEntity implements MenuProvider {
     private int maxBurnTime = 0;
     private int cookTime = 0;
     private int maxCookTime = 200;
+    private ItemStack lastCookInput = ItemStack.EMPTY;
+    private ItemStack cachedCookResult = ItemStack.EMPTY;
 
     public TileOpenHearthFurnace(BlockPos pos, BlockState state) {
         super(traincraft.tile.TCTiles.OPEN_HEARTH_FURNACE.get(), pos, state);
@@ -114,9 +116,6 @@ public class TileOpenHearthFurnace extends BlockEntity implements MenuProvider {
         }
     }
 
-    public static void clientTick(Level level, BlockPos pos, BlockState state, TileOpenHearthFurnace entity) {
-    }
-
     private boolean canCraft() {
         ItemStack input = itemHandler.getStackInSlot(INPUT_SLOT);
         if (input.isEmpty()) return false;
@@ -149,16 +148,19 @@ public class TileOpenHearthFurnace extends BlockEntity implements MenuProvider {
 
     private ItemStack getCookingResult(ItemStack input) {
         if (level == null) return ItemStack.EMPTY;
+        if (ItemStack.isSameItemSameComponents(input, lastCookInput)) {
+            return cachedCookResult;
+        }
+        lastCookInput = input.copy();
+        cachedCookResult = ItemStack.EMPTY;
         var recipes = level.getRecipeManager().getRecipesFor(RecipeType.SMELTING, new SingleRecipeInput(input), level);
         for (RecipeHolder<?> holder : recipes) {
-            if (holder.value() instanceof net.minecraft.world.item.crafting.SmokingRecipe smokingRecipe) {
-                return smokingRecipe.getResultItem(level.registryAccess());
-            }
             if (holder.value() instanceof net.minecraft.world.item.crafting.SmeltingRecipe smeltingRecipe) {
-                return smeltingRecipe.getResultItem(level.registryAccess());
+                cachedCookResult = smeltingRecipe.getResultItem(level.registryAccess());
+                break;
             }
         }
-        return ItemStack.EMPTY;
+        return cachedCookResult;
     }
 
     @Override

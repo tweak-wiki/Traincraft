@@ -37,6 +37,9 @@ public interface IDyeableArmorItem {
      * @return the RGB color value, or DEFAULT_COLOR if not set
      */
     default int getColor(ItemStack stack) {
+        Integer typed = stack.get(traincraft.data.TCDataComponents.DYE_COLOR.get());
+        if (typed != null) return typed;
+        // Legacy fallback: pre-typed CUSTOM_DATA display tag.
         CustomData customData = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
         if (customData != null) {
             CompoundTag nbt = customData.copyTag();
@@ -57,12 +60,13 @@ public interface IDyeableArmorItem {
      * @param color the RGB color value to set
      */
     default void setColor(ItemStack stack, int color) {
-        CustomData customData = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
-        CompoundTag nbt = customData != null ? customData.copyTag() : new CompoundTag();
-        CompoundTag display = nbt.contains(COLOR_TAG, 10) ? nbt.getCompound(COLOR_TAG) : new CompoundTag();
-        display.putInt(COLOR_KEY, color);
-        nbt.put(COLOR_TAG, display);
-        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, CustomData.of(nbt));
+        stack.set(traincraft.data.TCDataComponents.DYE_COLOR.get(), color);
+        // Strip the legacy keys so old and new never disagree.
+        stack.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> {
+            CompoundTag nbt = data.copyTag();
+            nbt.remove(COLOR_TAG);
+            return CustomData.of(nbt);
+        });
     }
 
     /**

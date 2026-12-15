@@ -15,6 +15,7 @@ public class LocomotiveDieselSmall extends LocomotiveDiesel<LocomotiveDieselSmal
 
     public LocomotiveDieselSmall(EntityType<?> type, Level level) {
         super(type, level);
+        registerSeats(java.util.List.of(new traincraft.api.PassengerSeat(0, 0, 0, 1, 1, 1, true)));
     }
 
     @Override

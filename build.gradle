@@ -33,6 +33,9 @@ neoForge {
         server {
             type = "server"
         }
+        gameTestServer {
+            type = "gameTestServer"
+        }
     }
 
     mods {
@@ -54,4 +57,26 @@ dependencies {
     compileOnly("mezz.jei:jei-1.21-neoforge-api:19.5.0.59")
     // at runtime, use the full JEI jar for NeoForge
     runtimeOnly("mezz.jei:jei-1.21-neoforge:19.5.0.59")
+}
+
+// Layer 0: plain JUnit + Gson, no game boot
+dependencies {
+    testImplementation(platform('org.junit:junit-bom:5.11.0'))
+    testImplementation('org.junit.jupiter:junit-jupiter')
+    testImplementation('com.google.code.gson:gson:2.11.0')
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+processResources {
+    def props = [modVersion: project.modVersion]
+    inputs.properties(props)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(props) }
+}
+
+// GameTests must really execute: a boot failure exits 0, so up-to-date skips would hide red.
+tasks.named("runGameTestServer") {
+    outputs.upToDateWhen { false }
 }

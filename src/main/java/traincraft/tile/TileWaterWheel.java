@@ -16,6 +16,8 @@ public class TileWaterWheel extends BlockEntity {
 
     private final ModifiableEnergyStorage energyStorage = new ModifiableEnergyStorage(1000, 100, 0, 0);
 
+    private static final net.minecraft.core.Direction[] DIRECTIONS = net.minecraft.core.Direction.values();
+    private final net.minecraft.core.BlockPos.MutableBlockPos cursor = new net.minecraft.core.BlockPos.MutableBlockPos();
     private boolean hasWater = false;
 
     public TileWaterWheel(BlockPos pos, BlockState state) {
@@ -28,9 +30,9 @@ public class TileWaterWheel extends BlockEntity {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TileWaterWheel entity) {
         boolean nearWater = false;
-        for (var dir : net.minecraft.core.Direction.values()) {
-            var neighbor = level.getBlockState(pos.relative(dir));
-            if (neighbor.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) {
+        for (net.minecraft.core.Direction dir : DIRECTIONS) {
+            entity.cursor.set(pos.getX(), pos.getY(), pos.getZ()).move(dir);
+            if (level.getBlockState(entity.cursor).getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) {
                 nearWater = true;
                 break;
             }

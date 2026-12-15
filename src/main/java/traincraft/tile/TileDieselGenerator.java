@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-public class TileDieselGenerator extends BlockEntity {
+public class TileDieselGenerator extends BlockEntity implements net.minecraft.world.Container {
 
     private final ItemStackHandler itemHandler = new ItemStackHandler(1) {
         @Override
@@ -24,7 +24,7 @@ public class TileDieselGenerator extends BlockEntity {
         }
     };
 
-    private final ModifiableEnergyStorage energyStorage = new ModifiableEnergyStorage(10000, 0, 1000, 0);
+    private final ModifiableEnergyStorage energyStorage = new ModifiableEnergyStorage(10000, 1000, 1000, 0);
 
     private int burnTime = 0;
     private int maxBurnTime = 0;
@@ -60,6 +60,53 @@ public class TileDieselGenerator extends BlockEntity {
                     entity.setChanged();
                 }
             }
+        }
+    }
+
+    @Override
+    public int getContainerSize() {
+        return itemHandler.getSlots();
+    }
+
+    @Override
+    public boolean isEmpty() {
+        for (int i = 0; i < itemHandler.getSlots(); i++) {
+            if (!itemHandler.getStackInSlot(i).isEmpty()) return false;
+        }
+        return true;
+    }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return itemHandler.getStackInSlot(slot);
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int amount) {
+        return itemHandler.extractItem(slot, amount, false);
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        ItemStack stack = itemHandler.getStackInSlot(slot);
+        itemHandler.setStackInSlot(slot, ItemStack.EMPTY);
+        return stack;
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        itemHandler.setStackInSlot(slot, stack);
+    }
+
+    @Override
+    public boolean stillValid(net.minecraft.world.entity.player.Player player) {
+        return true;
+    }
+
+    @Override
+    public void clearContent() {
+        for (int i = 0; i < itemHandler.getSlots(); i++) {
+            itemHandler.setStackInSlot(i, ItemStack.EMPTY);
         }
     }
 

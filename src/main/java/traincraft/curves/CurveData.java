@@ -67,22 +67,39 @@ public record CurveData(Vec3 p0, Vec3 p1, Vec3 p2, Vec3 p3) {
 
     /**
      * Find the parameter {@code t in [0,1]} whose curve point is nearest to {@code target}.
-     * Uses a 64-sample coarse grid scan followed by a few Newton iterations.
+     * With a {@code hint} (previous tick's t), scans a small window with allocation-free
+     * double math; without one (NaN), scans the full curve. Falls back to a full scan when
+     * the window finds nothing close (teleport / curve switch).
      */
     public double closestT(Vec3 target) {
-        // Coarse scan.
-        double bestT = 0.0;
-        double bestD = Double.MAX_VALUE;
+        return closestT(target, Double.NaN);
+    }
+
+    public double closestT(Vec3 target, double hint) {
+        double lo = 0.0, hi = 1.0;
         int samples = 64;
+        boolean warm = !Double.isNaN(hint) && hint >= 0.0 && hint <= 1.0;
+        if (warm) {
+            lo = Math.max(0.0, hint - 0.1);
+            hi = Math.min(1.0, hint + 0.1);
+            samples = 12;
+        }
+        double bestT = lo;
+        double bestD = Double.MAX_VALUE;
         for (int i = 0; i <= samples; i++) {
-            double t = (double) i / samples;
-            double d = evaluate(t).distanceToSqr(target);
+            double t = lo + (hi - lo) * i / samples;
+            double dx = evalX(t) - target.x;
+            double dy = evalY(t) - target.y;
+            double dz = evalZ(t) - target.z;
+            double d = dx * dx + dy * dy + dz * dz;
             if (d < bestD) {
                 bestD = d;
                 bestT = t;
             }
         }
-        // Newton's method: minimise f(t) = |B(t)-target|^2
+        if (warm && bestD > 9.0) {
+            return closestT(target);
+        }
         // f'(t) = 2 (B(t)-target) . B'(t); f''(t) ≈ 2 B'(t).B'(t) (drop B'' term for stability).
         for (int iter = 0; iter < 5; iter++) {
             Vec3 b = evaluate(bestT);
@@ -91,10 +108,24 @@ public record CurveData(Vec3 p0, Vec3 p1, Vec3 p2, Vec3 p3) {
             double num = d.dot(t);
             double den = t.dot(t);
             if (den < 1e-9) break;
-            double step = num / den;
-            bestT = clamp01(bestT - step);
+            bestT = clamp01(bestT - num / den);
         }
         return bestT;
+    }
+
+    private double evalX(double t) {
+        double u = 1.0 - t;
+        return u * u * u * p0.x + 3.0 * u * u * t * p1.x + 3.0 * u * t * t * p2.x + t * t * t * p3.x;
+    }
+
+    private double evalY(double t) {
+        double u = 1.0 - t;
+        return u * u * u * p0.y + 3.0 * u * u * t * p1.y + 3.0 * u * t * t * p2.y + t * t * t * p3.y;
+    }
+
+    private double evalZ(double t) {
+        double u = 1.0 - t;
+        return u * u * u * p0.z + 3.0 * u * u * t * p1.z + 3.0 * u * t * t * p2.z + t * t * t * p3.z;
     }
 
     private static double clamp01(double v) {

@@ -12,7 +12,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import traincraft.api.AbstractRollingStock;
-import traincraft.api.SyncState;
 
 public class EntityBogie extends AbstractRollingStock<EntityBogie> {
     
@@ -49,23 +48,20 @@ public class EntityBogie extends AbstractRollingStock<EntityBogie> {
      * Make this bogie follow the main train entity
      */
     private void followMainTrain() {
-        // Calculate the target position based on the main train's position and our offset
-        Vec3 targetPos = this.mainTrain.position().add(this.positionOffset);
-        
-        // Calculate direction to target position
-        Vec3 direction = targetPos.subtract(this.position());
-        
-        // If we're too far from our target position, move toward it
-        double distance = direction.length();
-        if (distance > 0.1) {
-            // Normalize direction and apply movement
-            Vec3 movement = direction.normalize().scale(Math.min(distance * 0.1, 0.5));
-            this.setDeltaMovement(movement);
+        Vec3 base = this.mainTrain.position();
+        double dx = base.x + this.positionOffset.x - this.getX();
+        double dy = base.y + this.positionOffset.y - this.getY();
+        double dz = base.z + this.positionOffset.z - this.getZ();
+        double distSq = dx * dx + dy * dy + dz * dz;
+        if (distSq > 64.0) return; // leash: derailed bogie stays put instead of flying across the map
+        double dist = Math.sqrt(distSq);
+        if (dist > 0.1) {
+            double step = Math.min(dist * 0.1, 0.5) / dist;
+            this.setDeltaMovement(dx * step, dy * step, dz * step);
         }
-        
-        // Orient the bogie to face the direction of movement
-        if (direction.horizontalDistance() > 0.1) {
-            this.setYRot((float) Math.toDegrees(Math.atan2(-direction.x, direction.z)));
+        double horizontalSq = dx * dx + dz * dz;
+        if (horizontalSq > 0.01) {
+            this.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
         }
     }
     
@@ -85,33 +81,32 @@ public class EntityBogie extends AbstractRollingStock<EntityBogie> {
     }
     
     @Override
-    protected void readFromNBT(CompoundTag nbt, SyncState state) {
-        super.readFromNBT(nbt, state);
-        
-        // Read position offset
-        if (nbt.contains("positionOffsetX") && nbt.contains("positionOffsetY") && nbt.contains("positionOffsetZ")) {
-            this.positionOffset = new Vec3(
-                nbt.getDouble("positionOffsetX"),
-                nbt.getDouble("positionOffsetY"),
-                nbt.getDouble("positionOffsetZ")
-            );
+    protected void readFromNBT(CompoundTag nbt) {
+        super.readFromNBT(nbt);
+        double ox = nbt.getDouble("positionOffsetX");
+        double oy = nbt.getDouble("positionOffsetY");
+        double oz = nbt.getDouble("positionOffsetZ");
+        if (Double.isFinite(ox) && Double.isFinite(oy) && Double.isFinite(oz)
+            && (ox != 0.0 || oy != 0.0 || oz != 0.0)) {
+            this.positionOffset = new Vec3(ox, oy, oz);
         }
-        
-        this.followDistance = nbt.getDouble("followDistance");
+        double follow = nbt.getDouble("followDistance");
+        if (follow > 0.0 && Double.isFinite(follow)) {
+            this.followDistance = follow;
+        }
     }
     
     @Override
-    protected void writeToNBT(CompoundTag nbt, SyncState state) {
-        super.writeToNBT(nbt, state);
-        
-        // Write position offset
-        if (this.positionOffset != null) {
+    protected void writeToNBT(CompoundTag nbt) {
+        super.writeToNBT(nbt);
+        if (this.positionOffset != null && this.positionOffset.lengthSqr() > 0.0) {
             nbt.putDouble("positionOffsetX", this.positionOffset.x);
             nbt.putDouble("positionOffsetY", this.positionOffset.y);
             nbt.putDouble("positionOffsetZ", this.positionOffset.z);
         }
-        
-        nbt.putDouble("followDistance", this.followDistance);
+        if (this.followDistance != 1.5) {
+            nbt.putDouble("followDistance", this.followDistance);
+        }
     }
     
     // Bogies don't have their own acceleration, they follow the main train

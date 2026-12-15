@@ -17,6 +17,11 @@ import traincraft.blocks.openhearthfurnace.BlockOpenHearthFurnace;
 import traincraft.blocks.signal.BlockSignal;
 import traincraft.blocks.switchstand.BlockSwitchStand;
 import traincraft.blocks.trainworkbench.BlockTrainWorkbench;
+import traincraft.tile.TCTiles;
+import traincraft.tile.TileBattery;
+import traincraft.tile.TileDieselGenerator;
+import traincraft.tile.TileWaterWheel;
+import traincraft.tile.TileWindMill;
 
 public class TCBlocks {
 
@@ -61,17 +66,17 @@ public class TCBlocks {
     public static final DeferredHolder<Block, BlockOpenHearthFurnace> OPEN_HEARTH_FURNACE = BLOCKS.register("open_hearth_furnace",
         () -> new BlockOpenHearthFurnace(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.0f, 6.0f).noOcclusion().lightLevel(s -> s.getValue(BlockOpenHearthFurnace.ACTIVE) ? 12 : 0)));
 
-    public static final DeferredHolder<Block, Block> WATER_WHEEL = BLOCKS.register("water_wheel",
-        () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0f, 3.0f)));
+    public static final DeferredHolder<Block, BlockTickingEntity<TileWaterWheel>> WATER_WHEEL = BLOCKS.register("water_wheel",
+        () -> new BlockTickingEntity<>(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0f, 3.0f), TCTiles.WATER_WHEEL, TileWaterWheel::new, TileWaterWheel::serverTick));
 
-    public static final DeferredHolder<Block, Block> WIND_MILL = BLOCKS.register("wind_mill",
-        () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0f, 3.0f)));
+    public static final DeferredHolder<Block, BlockTickingEntity<TileWindMill>> WIND_MILL = BLOCKS.register("wind_mill",
+        () -> new BlockTickingEntity<>(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0f, 3.0f), TCTiles.WIND_MILL, TileWindMill::new, TileWindMill::serverTick));
 
-    public static final DeferredHolder<Block, Block> GENERATOR_DIESEL = BLOCKS.register("generator_diesel",
-        () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.0f, 6.0f)));
+    public static final DeferredHolder<Block, BlockTickingEntity<TileDieselGenerator>> GENERATOR_DIESEL = BLOCKS.register("generator_diesel",
+        () -> new BlockTickingEntity<>(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.0f, 6.0f), TCTiles.GENERATOR_DIESEL, TileDieselGenerator::new, TileDieselGenerator::serverTick));
 
-    public static final DeferredHolder<Block, Block> BATTERY = BLOCKS.register("battery",
-        () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.0f, 6.0f)));
+    public static final DeferredHolder<Block, BlockTickingEntity<TileBattery>> BATTERY = BLOCKS.register("battery",
+        () -> new BlockTickingEntity<>(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.0f, 6.0f), TCTiles.BATTERY, TileBattery::new, null));
 
     public static final DeferredHolder<Block, BlockSignal> SIGNAL = BLOCKS.register("signal",
         () -> new BlockSignal(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2.0f, 6.0f).noOcclusion()));

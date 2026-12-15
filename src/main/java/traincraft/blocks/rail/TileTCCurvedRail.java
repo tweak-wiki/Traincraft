@@ -11,6 +11,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.phys.Vec3;
 import traincraft.curves.CurveData;
 
 import java.util.UUID;
@@ -29,6 +30,7 @@ public class TileTCCurvedRail extends BlockEntity {
     private double tEnd = 1.0;
     @Nullable
     private UUID curveId;
+    private double @Nullable [] stripCache = null;
 
     public TileTCCurvedRail(BlockPos pos, BlockState state) {
         super(traincraft.tile.TCTiles.CURVED_RAIL.get(), pos, state);
@@ -39,7 +41,29 @@ public class TileTCCurvedRail extends BlockEntity {
         this.tStart = tStart;
         this.tEnd = tEnd;
         this.curveId = curveId;
+        this.stripCache = null;
         setChanged();
+    }
+
+    /**
+     * Flattened strip points (7 x xyz) across this block's t-range for the renderer.
+     * Computed once per curve assignment; the renderer reads it with zero allocation.
+     */
+    public double[] stripPoints() {
+        if (stripCache == null) {
+            double[] pts = new double[21];
+            if (curve != null) {
+                for (int i = 0; i <= 6; i++) {
+                    double t = tStart + (tEnd - tStart) * i / 6.0;
+                    Vec3 p = curve.evaluate(t);
+                    pts[i * 3] = p.x;
+                    pts[i * 3 + 1] = p.y;
+                    pts[i * 3 + 2] = p.z;
+                }
+            }
+            stripCache = pts;
+        }
+        return stripCache;
     }
 
     @Nullable

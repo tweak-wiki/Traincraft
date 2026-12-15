@@ -70,14 +70,15 @@ public class BlockOpenHearthFurnace extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
+    // Tick cost: server only, fuel + cook progress with dirty-gated save; visuals use animateTick, not a ticker.
     @Nullable
     @Override
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (type != traincraft.tile.TCTiles.OPEN_HEARTH_FURNACE.get()) {
+        if (level.isClientSide || type != traincraft.tile.TCTiles.OPEN_HEARTH_FURNACE.get()) {
             return null;
         }
-        BlockEntityTicker<TileOpenHearthFurnace> ticker = level.isClientSide ? TileOpenHearthFurnace::clientTick : TileOpenHearthFurnace::serverTick;
+        BlockEntityTicker<TileOpenHearthFurnace> ticker = TileOpenHearthFurnace::serverTick;
         return (BlockEntityTicker<T>) ticker;
     }
 

@@ -28,14 +28,15 @@ public class ScreenOpenHearthFurnace extends AbstractContainerScreen<ContainerOp
         int y = (this.height - this.imageHeight) / 2;
         guiGraphics.blit(TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight);
 
-        TileOpenHearthFurnace tile = menu.tile;
-        if (tile.getMaxBurnTime() > 0) {
-            int burnHeight = (int) (13.0f * tile.getBurnTime() / tile.getMaxBurnTime());
+        int maxBurn = menu.data.get(ContainerOpenHearthFurnace.DATA_MAX_BURN);
+        if (maxBurn > 0) {
+            int burnHeight = (int) (13.0f * menu.data.get(ContainerOpenHearthFurnace.DATA_BURN) / maxBurn);
             guiGraphics.blit(TEXTURE, x + 58, y + 37 + (13 - burnHeight), 176, 13 - burnHeight, 14, burnHeight);
         }
 
-        if (tile.getMaxCookTime() > 0) {
-            int progress = (int) (24.0f * tile.getCookTime() / tile.getMaxCookTime());
+        int maxCook = menu.data.get(ContainerOpenHearthFurnace.DATA_MAX_COOK);
+        if (maxCook > 0) {
+            int progress = (int) (24.0f * menu.data.get(ContainerOpenHearthFurnace.DATA_COOK) / maxCook);
             guiGraphics.blit(TEXTURE, x + 86, y + 35, 176, 26, progress, 17);
         }
     }

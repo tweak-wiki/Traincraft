@@ -8,12 +8,19 @@ package traincraft.blocks.assemblytable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
 
 public class ContainerAssemblyTable extends AbstractContainerMenu {
 
     final TileAssemblyTable tile;
+    private final IItemHandler handler;
+    public final ContainerData data;
+    public static final int DATA_TIER = 0;
 
     public ContainerAssemblyTable(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, null);
@@ -22,34 +29,34 @@ public class ContainerAssemblyTable extends AbstractContainerMenu {
     public ContainerAssemblyTable(int containerId, Inventory playerInventory, TileAssemblyTable tile) {
         super(traincraft.network.TCMenus.ASSEMBLY_TABLE.get(), containerId);
         this.tile = tile;
+        this.handler = tile != null ? tile.getItemHandler() : new ItemStackHandler(TileAssemblyTable.INVENTORY_SIZE);
+        this.data = createData(tile);
+        addDataSlots(this.data);
 
-        if (tile != null) {
-            var handler = tile.getItemHandler();
+        // Crafting slots (0-9)
+        addSlot(new AssemblySlot(handler, 0, 25, 27));
+        addSlot(new AssemblySlot(handler, 1, 79, 27));
+        addSlot(new AssemblySlot(handler, 2, 115, 27));
+        addSlot(new AssemblySlot(handler, 3, 145, 27));
+        addSlot(new AssemblySlot(handler, 4, 25, 61));
+        addSlot(new AssemblySlot(handler, 5, 79, 61));
+        addSlot(new AssemblySlot(handler, 6, 115, 61));
+        addSlot(new AssemblySlot(handler, 7, 43, 93));
+        addSlot(new AssemblySlot(handler, 8, 79, 93));
+        addSlot(new AssemblySlot(handler, 9, 145, 93));
 
-            // Crafting slots (0-9)
-            addSlot(new AssemblySlot(handler, 0, 25, 27));
-            addSlot(new AssemblySlot(handler, 1, 79, 27));
-            addSlot(new AssemblySlot(handler, 2, 115, 27));
-            addSlot(new AssemblySlot(handler, 3, 145, 27));
-            addSlot(new AssemblySlot(handler, 4, 25, 61));
-            addSlot(new AssemblySlot(handler, 5, 79, 61));
-            addSlot(new AssemblySlot(handler, 6, 115, 61));
-            addSlot(new AssemblySlot(handler, 7, 43, 93));
-            addSlot(new AssemblySlot(handler, 8, 79, 93));
-            addSlot(new AssemblySlot(handler, 9, 145, 93));
-
-            // Storage slots (10-17)
-            for (int i = 0; i < 2; i++) {
-                for (int j = 0; j < 4; j++) {
-                    addSlot(new net.neoforged.neoforge.items.SlotItemHandler(handler, 10 + (j + i * 4), 8 + j * 18, 128 + i * 18));
-                }
+        // Storage slots (10-17)
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 4; j++) {
+                addSlot(new net.neoforged.neoforge.items.SlotItemHandler(handler, 10 + (j + i * 4), 8 + j * 18, 128 + i * 18));
             }
+        }
 
-            // Output slots (18-25)
-            for (int i = 0; i < 2; i++) {
-                for (int j = 0; j < 4; j++) {
-                    addSlot(new AssemblyOutputSlot(tile, 18 + (j + i * 4), 92 + j * 18, 128 + i * 18));
-                }
+        // Output slots (18-25)
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 4; j++) {
+                addSlot(new AssemblyOutputSlot(handler, 18 + (j + i * 4), 92 + j * 18, 128 + i * 18,
+                    tile != null ? tile::onItemCrafted : () -> {}));
             }
         }
 
@@ -64,6 +71,18 @@ public class ContainerAssemblyTable extends AbstractContainerMenu {
         for (int i = 0; i < 9; i++) {
             addSlot(new Slot(playerInventory, i, 8 + i * 18, 232));
         }
+    }
+
+    private static ContainerData createData(@Nullable TileAssemblyTable tile) {
+        return new ContainerData() {
+            private final int[] clientValues = new int[1];
+            @Override public int get(int index) {
+                if (tile == null) return clientValues[index];
+                return index == DATA_TIER ? tile.getTier() : 0;
+            }
+            @Override public void set(int index, int value) { clientValues[index] = value; }
+            @Override public int getCount() { return 1; }
+        };
     }
 
     @Override

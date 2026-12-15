@@ -77,9 +77,11 @@ public class TileTrainWorkbench extends BlockEntity implements MenuProvider {
      * Consume one of each ingredient in the grid. Called by the output slot when the player takes the result.
      */
     public void consumeIngredients() {
-        if (currentRecipe == null) return;
+        // Snapshot: extracting below re-triggers refreshRecipe, which can null the field mid-loop.
+        TrainWorkbenchRecipe recipe = currentRecipe;
+        if (recipe == null) return;
         for (int i = 0; i < GRID_SIZE; i++) {
-            if (!currentRecipe.ingredient(i).isEmpty()) {
+            if (!recipe.ingredient(i).isEmpty()) {
                 itemHandler.extractItem(i, 1, false);
             }
         }

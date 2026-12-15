@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
-import traincraft.TCSounds;
 import traincraft.recipe.AssemblyTableRecipe;
 import traincraft.blocks.TCBlocks;
 import traincraft.tile.TCTiles;
@@ -119,16 +118,14 @@ public class TileAssemblyTable extends BlockEntity implements MenuProvider {
     }
 
         public void onItemCrafted() {
-        if (currentRecipe == null || level == null) return;
+        AssemblyTableRecipe recipe = currentRecipe;
+        if (recipe == null || level == null) return;
 
         for (int i = 0; i < 10; i++) {
-            var ingredient = currentRecipe.getIngredient(i);
+            var ingredient = recipe.getIngredient(i);
             itemHandler.extractItem(i, ingredient.count(), false);
         }
 
-        // Play crafting sound
-        level.playSound(null, worldPosition, TCSounds.ASSEMBLY_TABLE_CRAFT.get(), 
-            net.minecraft.sounds.SoundSource.BLOCKS, 0.5f, 1.0f);
 
         currentRecipe = null;
         checkForRecipe();

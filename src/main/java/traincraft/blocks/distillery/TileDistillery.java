@@ -26,7 +26,6 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
-import traincraft.TCSounds;
 import traincraft.recipe.DistilleryRecipe;
 
 public class TileDistillery extends BlockEntity implements MenuProvider {
@@ -46,6 +45,9 @@ public class TileDistillery extends BlockEntity implements MenuProvider {
     private int maxBurnTime = 0;
     private int recipeBurnTime = 0;
     private int maxRecipeBurnTime = 0;
+    private ItemStack lastRecipeInput = ItemStack.EMPTY;
+    private @Nullable DistilleryRecipe cachedRecipe = null;
+    private @Nullable DistilleryRecipe currentRecipe = null;
 
     public TileDistillery(BlockPos pos, BlockState state) {
         super(traincraft.tile.TCTiles.DISTILLERY.get(), pos, state);
@@ -71,6 +73,7 @@ public class TileDistillery extends BlockEntity implements MenuProvider {
     }
 
         public static void serverTick(Level level, BlockPos pos, BlockState state, TileDistillery entity) {
+        boolean busy = entity.burnTime > 0 || entity.recipeBurnTime > 0;
         entity.burnTime--;
         if (entity.burnTime <= 0) {
             entity.burnTime = entity.maxBurnTime = 0;
@@ -78,10 +81,11 @@ public class TileDistillery extends BlockEntity implements MenuProvider {
 
         if (entity.recipeBurnTime > 0) {
             entity.recipeBurnTime--;
-            if (entity.recipeBurnTime <= 0) {
-                entity.completeRecipe();
+            if (entity.recipeBurnTime <= 0 && entity.completeRecipe()) {
                 entity.recipeBurnTime = entity.maxRecipeBurnTime = 0;
-                level.setBlock(pos, state.setValue(BlockDistillery.ACTIVE, false), 3);
+                if (state.getValue(BlockDistillery.ACTIVE)) {
+                    level.setBlock(pos, state.setValue(BlockDistillery.ACTIVE, false), 3);
+                }
             }
         }
 
@@ -96,16 +100,10 @@ public class TileDistillery extends BlockEntity implements MenuProvider {
         // Move fluid from the internal tank into a player-provided canister or bucket.
         entity.tryFillContainer();
 
-        // Play distillery processing sound periodically
-        if (entity.burnTime > 0 && level.getGameTime() % 20 == 0) {
-            level.playSound(null, pos, TCSounds.DISTILLERY_PROCESS.get(), 
-                net.minecraft.sounds.SoundSource.BLOCKS, 0.3f, 1.0f);
+        // Idle machines skip the save entirely; the completion tick still persists final state.
+        if (busy || entity.burnTime > 0 || entity.recipeBurnTime > 0) {
+            entity.setChanged();
         }
-
-        entity.setChanged();
-    }
-
-    public static void clientTick(Level level, BlockPos pos, BlockState state, TileDistillery entity) {
     }
 
     private void tryConsumeFuel() {
@@ -126,55 +124,69 @@ public class TileDistillery extends BlockEntity implements MenuProvider {
         if (level == null) return;
         ItemStack input = itemHandler.getStackInSlot(INPUT_SLOT);
         if (input.isEmpty()) return;
-
-        var recipeManager = level.getRecipeManager();
-        for (RecipeHolder<DistilleryRecipe> holder : recipeManager.getAllRecipesFor(DistilleryRecipe.Type.INSTANCE)) {
-            DistilleryRecipe recipe = holder.value();
-            if (recipe.matches(input, level)) {
-                ItemStack output = recipe.getResultItem(level.registryAccess());
-                ItemStack currentOutput = itemHandler.getStackInSlot(OUTPUT_SLOT);
-                if (!currentOutput.isEmpty() && !ItemStack.isSameItem(currentOutput, output)) continue;
-                if (currentOutput.getCount() + output.getCount() > output.getMaxStackSize()) continue;
-
-                FluidStack fluidOutput = recipe.getFluidOutput();
-                if (fluidOutput != null && !fluidOutput.isEmpty()) {
-                    if (!fluidTank.isEmpty() && !fluidTank.getFluid().isFluidEqual(fluidOutput)) continue;
-                    if (fluidTank.getFluidAmount() + fluidOutput.getAmount() > fluidTank.getCapacity()) continue;
-                }
-
-                input.shrink(1);
-                itemHandler.setStackInSlot(INPUT_SLOT, input);
-
-                if (currentOutput.isEmpty()) {
-                    itemHandler.setStackInSlot(OUTPUT_SLOT, output.copy());
-                } else {
-                    currentOutput.grow(output.getCount());
-                }
-
-                if (fluidOutput != null && !fluidOutput.isEmpty()) {
-                    fluidTank.fill(fluidOutput, IFluidHandler.FluidAction.EXECUTE);
-                }
-
-                this.recipeBurnTime = recipe.getBurnTime();
-                this.maxRecipeBurnTime = recipe.getBurnTime();
-                level.setBlock(worldPosition, getBlockState().setValue(BlockDistillery.ACTIVE, true), 3);
-                setChanged();
-                return;
-            }
+        if (!ItemStack.isSameItemSameComponents(input, lastRecipeInput)) {
+            lastRecipeInput = input.copy();
+            cachedRecipe = findRecipe(input);
         }
-    }
-
-    private void completeRecipe() {
+        DistilleryRecipe recipe = cachedRecipe;
+        if (recipe == null) return;
+        // Reserve inputs now; output and fluid pay out at completion.
+        input.shrink(1);
+        itemHandler.setStackInSlot(INPUT_SLOT, input);
+        this.currentRecipe = recipe;
+        this.recipeBurnTime = recipe.getBurnTime();
+        this.maxRecipeBurnTime = recipe.getBurnTime();
+        if (!getBlockState().getValue(BlockDistillery.ACTIVE)) {
+            level.setBlock(worldPosition, getBlockState().setValue(BlockDistillery.ACTIVE, true), 3);
+        }
+        setChanged();
     }
 
     /**
-     * Move up to one canister/bucket worth of fluid out of the tank into the container slot.
+     * Pays out the reserved recipe. Returns false when output space is blocked, in which case
+     * the caller retries shortly instead of voiding the reserved inputs.
+     */
+    private boolean completeRecipe() {
+        DistilleryRecipe recipe = currentRecipe;
+        currentRecipe = null;
+        if (recipe == null || level == null) return true;
+        ItemStack output = recipe.getResultItem(level.registryAccess());
+        ItemStack currentOutput = itemHandler.getStackInSlot(OUTPUT_SLOT);
+        FluidStack fluidOutput = recipe.getFluidOutput();
+        boolean itemBlocked = !currentOutput.isEmpty() && !ItemStack.isSameItem(currentOutput, output)
+            || currentOutput.getCount() + output.getCount() > output.getMaxStackSize();
+        boolean fluidBlocked = fluidOutput != null && !fluidOutput.isEmpty()
+            && ((!fluidTank.isEmpty() && !fluidTank.getFluid().isFluidEqual(fluidOutput))
+                || fluidTank.getFluidAmount() + fluidOutput.getAmount() > fluidTank.getCapacity());
+        if (itemBlocked || fluidBlocked) {
+            currentRecipe = recipe;
+            recipeBurnTime = 20;
+            return false;
+        }
+        if (currentOutput.isEmpty()) {
+            itemHandler.setStackInSlot(OUTPUT_SLOT, output.copy());
+        } else {
+            currentOutput.grow(output.getCount());
+        }
+        if (fluidOutput != null && !fluidOutput.isEmpty()) {
+            fluidTank.fill(fluidOutput, IFluidHandler.FluidAction.EXECUTE);
+        }
+        setChanged();
+        return true;
+    }
+
+    private @Nullable DistilleryRecipe findRecipe(ItemStack input) {
+        for (RecipeHolder<DistilleryRecipe> holder : level.getRecipeManager().getAllRecipesFor(DistilleryRecipe.Type.INSTANCE)) {
+            if (holder.value().matches(input, level)) return holder.value();
+        }
+        return null;
+    }
+
+    /**
+     * Move fluid out of the tank into the container slot.
      * <p>
-     * Supports two container types:
-     * <ul>
-     *     <li>An empty Traincraft canister: filled with up to its remaining capacity from the tank.</li>
-     *     <li>A vanilla empty bucket: when the tank holds water, swap for a water bucket.</li>
-     * </ul>
+     * Supports canisters plus any fluid container (buckets, tanks, ...) through the fluid
+     * handler API, for whatever fluid the tank currently holds.
      * The result is placed in {@link #CONTAINER_OUTPUT_SLOT}, leaving the input slot empty.
      */
     private void tryFillContainer() {
@@ -200,16 +212,19 @@ public class TileDistillery extends BlockEntity implements MenuProvider {
             return;
         }
 
-        // Vanilla bucket -> water bucket conversion.
-        if (input.is(net.minecraft.world.item.Items.BUCKET)
-            && fluidTank.getFluid().getFluid() == net.minecraft.world.level.material.Fluids.WATER
-            && fluidTank.getFluidAmount() >= 1000
-            && outputSlot.isEmpty()) {
-            fluidTank.drain(1000, IFluidHandler.FluidAction.EXECUTE);
-            input.shrink(1);
-            itemHandler.setStackInSlot(CONTAINER_INPUT_SLOT, input);
-            itemHandler.setStackInSlot(CONTAINER_OUTPUT_SLOT, new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
-            setChanged();
+        // Any fluid container: fill from the tank via the fluid handler API.
+        var capability = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(input);
+        if (capability.isPresent() && outputSlot.isEmpty()) {
+            var container = capability.get();
+            int filled = container.fill(fluidTank.getFluid(), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE);
+            if (filled > 0) {
+                container.fill(fluidTank.getFluid(), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                fluidTank.drain(filled, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                input.shrink(1);
+                itemHandler.setStackInSlot(CONTAINER_INPUT_SLOT, input);
+                itemHandler.setStackInSlot(CONTAINER_OUTPUT_SLOT, container.getContainer());
+                setChanged();
+            }
         }
     }
 

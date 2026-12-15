@@ -111,6 +111,7 @@ public class BlockSignal extends Block implements SimpleWaterloggedBlock, Entity
                 return new TileSignal(pos, state);
     }
 
+    // Tick cost: server only, entity scan every 16 ticks staggered by position hash; no per-tick allocation.
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {

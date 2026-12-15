@@ -9,14 +9,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.NotNull;
+import net.neoforged.neoforge.items.IItemHandler;
 
 public class AssemblyOutputSlot extends SlotItemHandler {
 
-    private final TileAssemblyTable tile;
+    private final Runnable onCrafted;
 
-    public AssemblyOutputSlot(TileAssemblyTable tile, int index, int x, int y) {
-        super(tile.getItemHandler(), index, x, y);
-        this.tile = tile;
+    public AssemblyOutputSlot(IItemHandler handler, int index, int x, int y, Runnable onCrafted) {
+        super(handler, index, x, y);
+        this.onCrafted = onCrafted;
     }
 
     @Override
@@ -26,7 +27,7 @@ public class AssemblyOutputSlot extends SlotItemHandler {
 
     @Override
     public void onTake(Player player, ItemStack stack) {
-        tile.onItemCrafted();
+        onCrafted.run();
         super.onTake(player, stack);
     }
 

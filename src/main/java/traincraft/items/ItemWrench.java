@@ -42,6 +42,16 @@ public class ItemWrench extends Item {
                     case Z -> net.minecraft.core.Direction.Axis.X;
                 };
                 context.getLevel().setBlock(context.getClickedPos(), state.setValue(RotatedPillarBlock.AXIS, newAxis), 3);
+            } else if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+                var facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                var rotated = switch (facing) {
+                    case NORTH -> net.minecraft.core.Direction.EAST;
+                    case EAST -> net.minecraft.core.Direction.SOUTH;
+                    case SOUTH -> net.minecraft.core.Direction.WEST;
+                    case WEST -> net.minecraft.core.Direction.NORTH;
+                    default -> facing;
+                };
+                context.getLevel().setBlock(context.getClickedPos(), state.setValue(BlockStateProperties.HORIZONTAL_FACING, rotated), 3);
             }
         }
         return InteractionResult.SUCCESS;

@@ -1,138 +1,101 @@
-# Traincraft Content
+# Traincraft Content (5.0.0-alpha3)
 
-## Blocks
+Live inventory of the rewrite. The machine-checked source of truth is
+`docs/COMPLETION.md`; this file is the human-readable summary.
+
+## Blocks (22)
 
 | Block | Registry Name | Notes |
 |:--- |:--- |:--- |
-| Assembly Table I | `traincraft:assembly_table_i` | 10-slot crafting, tier 1 |
-| Assembly Table II | `traincraft:assembly_table_ii` | 10-slot crafting, tier 2 |
-| Assembly Table III | `traincraft:assembly_table_iii` | 10-slot crafting, tier 3 |
-| Battery | `traincraft:battery` | 100,000 FE energy storage |
-| Ballast | `traincraft:ballast` | Decorative block |
-| Bridge Pillar | `traincraft:bridge_pillar` | Decorative block |
-| Copper Ore | `traincraft:copper_ore` | Generates in stone layers |
-| Diesel Generator | `traincraft:generator_diesel` | Burns fuel for RF, has facing |
-| Distillery | `traincraft:distillery` | Fluid processing, has active state |
+| Assembly Table I/II/III | `traincraft:assembly_table_i/ii/iii` | 10-slot tiered crafting |
+| Battery | `traincraft:battery` | 100,000 FE storage |
+| Ballast | `traincraft:ballast` | Decorative |
+| Bridge Pillar | `traincraft:bridge_pillar` | Decorative |
+| Copper Ore | `traincraft:copper_ore` | Worldgen, stone layers |
+| Curved Rail | `traincraft:curved_rail` | Bezier multi-block, placed by Track Layer |
+| Diesel Generator | `traincraft:generator_diesel` | Burns fuel for FE |
+| Distillery | `traincraft:distillery` | Fluid processing, active state |
 | Lantern | `traincraft:lantern` | Light source |
-| Oil Sand | `traincraft:oil_sand` | Generates in sand layers |
-| Open Hearth Furnace | `traincraft:open_hearth_furnace` | Smelting, has active state + light |
-| Petrol Ore | `traincraft:petrol_ore` | Generates in stone layers |
+| Oil Sand | `traincraft:oil_sand` | Worldgen, sand layers |
+| Open Hearth Furnace | `traincraft:open_hearth_furnace` | Smelting, active state + light |
+| Petrol Ore | `traincraft:petrol_ore` | Worldgen, stone layers |
+| Rail Copper | `traincraft:rail_copper` | 1.2x speed for TC stock |
+| Rail Steel | `traincraft:rail_steel` | 1.5x speed for TC stock |
+| Signal | `traincraft:signal` | Train detection + redstone |
 | Stopper | `traincraft:stopper` | Train buffer |
-| Train Workbench | `traincraft:train_workbench` | 3x3 crafting grid |
-| Water Wheel | `traincraft:water_wheel` | Generates RF near water |
-| Wind Mill | `traincraft:wind_mill` | Generates RF from sky exposure |
+| Switch Stand | `traincraft:switch_stand` | Track direction state |
+| Train Workbench | `traincraft:train_workbench` | 3x3 positional crafting |
+| Water Wheel | `traincraft:water_wheel` | FE near water |
+| Wind Mill | `traincraft:wind_mill` | FE from sky exposure |
 
-## Items
+## Items (73 + 13 armor)
 
-### Materials
-- Steel Ingot, Steel Dust, Coal Dust, Graphite
-- Copper Ingot, Plastic
-- Fine Copper Wire
+### Materials & parts (39 simple items)
 
-### Train Parts (28)
-- Steel Firebox, Steel Bogie, Steel Frame, Steel Cabin, Steel Chimney
-- Balloon, Bogie Iron, Bogie Wood
-- Boiler Iron, Boiler Steel, Cab Iron, Cab Wood
-- Camshaft, Chimney Iron, Circuit, Controls, Cylinder
-- Engine Diesel, Engine Electric, Engine Steam
-- Fiberglass Plate, Firebox Iron, Frame Iron, Frame Wood
-- Piston, Propeller, Rail Copper, Rail Steel
-- Reinforced Plate, Seats, Signal, Transformer, Transmission
+Steel Ingot, Steel Dust, Coal Dust, Graphite, Copper Ingot, Plastic,
+Fine Copper Wire, Fuel, plus 31 train parts: Steel Firebox/Bogie/Frame/Cabin/
+Chimney, Balloon, Bogie Iron/Wood, Boiler Iron/Steel, Cab Iron/Wood, Camshaft,
+Chimney Iron, Circuit, Controls, Cylinder, Engine Diesel/Electric/Steam,
+Fiberglass Plate, Firebox Iron, Frame Iron/Wood, Piston, Propeller, Reinforced
+Plate, Seats, Signal Part, Transformer, Transmission.
 
-### Tools
-- **Wrench** - Rotates blocks (durability: 200)
-- **Canister** - Collects fluids from source blocks (capacity: 16,000 mB)
-- **Connector** - Links rolling stock together (durability: 200)
-- **Skin Changer** - Cycles rolling stock skins
-- **Chunk Loader Activator** - Force loads chunks
-- **ATO Card** - Automatic Train Operation configuration
-- **Wireless Transmitter** - Remote train signaling
-- **Guide** - In-game documentation
-- **Fuel** - Fuel item
+### Block items (21)
 
-### Spawn Eggs
-- Locomotive Steam Small Spawn Egg
+One per placeable block (all except Curved Rail, which is tool-placed).
 
-## Armor
+### Tools (9)
 
-### Engineer's Set
-- Overalls (Leggings)
-- Jacket (Chestplate)
-- Hat (Helmet)
+- **Wrench** — rotates blocks
+- **Canister** — real fluid container (typed component, 16,000 mB)
+- **Connector** — links rolling stock (200 durability)
+- **Skin Changer** — cycles rolling stock skins
+- **Chunk Loader Activator** — force loads chunks (real tickets in perf-pass)
+- **Track Layer** — two-click Bezier curves between rails; sneak+click removes
+- **Guide** — opens the guide book
+- **ATO Card** — automatic train operation config (behavior in parity)
+- **Wireless Transmitter** — remote signaling (behavior in parity)
 
-### Ticketman Set
-- Ticketman Jacket (Chestplate)
-- Ticketman Pants (Leggings)
-- Ticketman Hat (Helmet)
+### Spawn eggs (4)
 
-### Driver Set
-- Driver Jacket (Chestplate)
-- Driver Pants (Leggings)
-- Driver Hat (Helmet)
+Locomotive Steam Small, Locomotive Diesel Small, Freight Cart, Passenger Cart.
+(Bogie has no egg; it spawns with its train.)
 
-### Composite Suit
-- Composite Suit Helmet (Helmet)
-- Composite Suit Chest (Chestplate)
-- Composite Suit Pants (Leggings)
-- Composite Suit Boots (Boots)
+## Armor (13)
 
-## Fluids
+Engineer's set (overalls/jacket/hat), Ticketman set (jacket/pants/hat, dyeable),
+Driver set (jacket/pants/hat, dyeable), Composite Suit (head/chest/pants/feet).
 
-| Fluid | Registry Name | Notes |
-|:--- |:--- |:--- |
-| Oil | `traincraft:oil` | Source + flowing |
-| Refined Fuel | `traincraft:refined_fuel` | Source + flowing |
-| Diesel | `traincraft:diesel` | Source + flowing |
+## Fluids (3)
 
-## Tile Entities
+Oil, Refined Fuel, Diesel — source + flowing + FluidType each.
 
-| Tile Entity | Ticks | Behavior |
-|:--- |:---:|:--- |
-| Assembly Table I | No | 10-slot crafting input, 8 storage, 8 output |
-| Assembly Table II | No | Same as I, higher tier recipes |
-| Assembly Table III | No | Same as I, highest tier recipes |
-| Battery | No | Stores up to 100,000 FE |
-| Diesel Generator | Yes | Burns fuel, generates 40 FE/tick |
-| Distillery | Yes | Processes items into fluids, burn system |
-| Open Hearth Furnace | Yes | Smelts items, burn/cook progress |
-| Train Workbench | No | 3x3 crafting grid |
-| Water Wheel | Yes | Generates 10 FE/tick when near water |
-| Wind Mill | Yes | Generates FE based on sky exposure |
+## Block entities (13)
 
-## Entities
+Distillery, Assembly Table I/II/III, Train Workbench, Open Hearth Furnace,
+Water Wheel, Wind Mill, Diesel Generator, Battery, Signal, Switch Stand,
+Curved Rail. Tickers: distillery, furnace, generators, signal (server-side);
+assembly/workbench/battery/curved rail do not tick.
 
-| Entity | Registry Name | Notes |
-|:--- |:--- |:--- |
-| Locomotive Steam Small | `traincraft:locomotive_steam_small` | Steam locomotive with renderer |
+## Entities (5)
 
-### Entity Features
-- **Linking** - Connect rolling stock using the Connector item
-- **Skins** - Multiple visual variants per entity, cycled with Skin Changer
-- **Seats** - Passenger seating with controlling seat
-- **Capabilities** - Inventory, fluid tank, and energy storage
-- **Ownership** - Owner system with public/private restrictions
+Locomotive Steam Small (burn/water/temperature, whistle hook), Locomotive
+Diesel Small (fuel tank), Freight Cart (27-slot chest), Passenger Cart, Bogie.
+Framework: W/S throttle, fuel gating, coupling spring + NBT-persistent links,
+driver HUD, per-rail speed multipliers, curve following.
 
-## World Generation
+## World generation
 
-| Feature | Biome | Vein Size | Height Range |
-|:--- |:--- |:---:|:---:|
-| Copper Ore | All stone biomes | 6 | 5-50 |
-| Petrol Ore | All stone biomes | 14 | 10-50 |
-| Oil Sand | All sand biomes | 10 | 25-75 |
+Copper Ore (vein 6, y 5–50), Petrol Ore (vein 14, y 10–50), Oil Sand (vein 10,
+y 25–75).
 
-## Recipes
+## Recipes (77 JSONs)
 
-### Recipe Types
-- **Distillery** - Custom recipe for fluid processing
-- **Assembly Table** - Tiered crafting with numbered ingredients
-- **Train Workbench** - 3x3 crafting for train components
-- **Smelting** - Standard furnace recipes
+Vanilla crafting, smelting/blasting, distillery (oil chain), three
+assembly-table tiers, train workbench positional. Types: `distillery`,
+`assembly_table`, `train_workbench`, vanilla smelting.
 
-### Sample Recipes
-- Steel Ingot (smelting raw iron)
-- Steel Frame (crafting with steel ingots)
-- Fine Copper Wire (crafting with copper ingots)
-- Controls (crafting with steel ingots + circuit)
-- Steel Bogie (crafting with steel ingots)
-- Wrench (crafting with steel + iron)
-- Locomotive Steam Small (assembly table, tier 1)
+## Systems
+
+FE energy, guide book (blocks/items/entities/recipes tabs), JEI categories for
+all three custom types, armor dyeing. Audio: deferred post-5.0.0 — interaction
+hooks are in place and silent (`openspec/` change `full-parity` task 14).

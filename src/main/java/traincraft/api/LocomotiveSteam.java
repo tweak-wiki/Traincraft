@@ -7,7 +7,6 @@ package traincraft.api;
 
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
@@ -22,7 +21,6 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import traincraft.TCSounds;
 
 public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends AbstractRollingStock<A> {
 
@@ -52,6 +50,7 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
     public int maxBurnTime = 0;
     public int burnTime = 0;
     public double temperature = getDefaultTemperature();
+    private int whistleBlasts = 0;
 
     protected LocomotiveSteam(EntityType<?> type, Level level) {
         super(type, level);
@@ -122,15 +121,6 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
             return;
         }
 
-        // Play engine sound when the locomotive is moving
-        if (this.getDeltaMovement().length() > 0.01 && this.tickCount % 30 == 0) {
-            // Throttle the engine loop to once every ~1.5s so we don't queue 20 events/second.
-            double speed = this.getDeltaMovement().horizontalDistance();
-            float volume = (float) Math.min(0.3 + (speed * 0.5), 1.0);
-            this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                traincraft.TCSounds.LOCOMOTIVE_STEAM_ENGINE.get(), SoundSource.NEUTRAL,
-                volume, 1.0f);
-        }
 
         if (this.burnTime > 0) {
             this.burnTime--;
@@ -159,30 +149,42 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
 
     
     /**
-     * Plays the locomotive whistle sound.
-     * This method can be called when the player activates the whistle.
+     * Whistle blast hook. Silent until audio returns post-5.0.0; the counter keeps it observable.
      */
     public void playWhistleSound() {
         if (!this.level().isClientSide) {
-            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), 
-                TCSounds.LOCOMOTIVE_STEAM_WHISTLE.get(), SoundSource.NEUTRAL, 
-                1.0f, 1.0f);
+            // shortcut: counter instead of audio, restore sound dispatch at audio reintroduction.
+            this.whistleBlasts++;
         }
+    }
+
+    public int whistleBlasts() {
+        return this.whistleBlasts;
     }
 
     
     @Override
     public boolean handlePlayerClickWithItem(Player player, InteractionHand hand, ItemStack stack, Vec3 hitVector) {
-        // 1) Refill the water tank from a vanilla water bucket.
-        if (stack.is(net.minecraft.world.item.Items.WATER_BUCKET)) {
-            int filled = this.waterTank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000),
-                IFluidHandler.FluidAction.EXECUTE);
-            if (filled > 0) {
+        // 1) Refill the water tank from any fluid container holding water (buckets, tanks, ...).
+        java.util.Optional<net.neoforged.neoforge.fluids.capability.IFluidHandlerItem> container =
+            net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack);
+        if (container.isPresent()) {
+            int space = this.waterTank.getCapacity() - this.waterTank.getFluidAmount();
+            net.neoforged.neoforge.fluids.FluidStack simulated = container.get().drain(
+                new net.neoforged.neoforge.fluids.FluidStack(getWaterFluid(), space),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE);
+            if (!simulated.isEmpty() && simulated.getFluid() == getWaterFluid()) {
+                container.get().drain(simulated, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                this.waterTank.fill(simulated, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
                 if (!player.getAbilities().instabuild) {
-                    stack.shrink(1);
-                    ItemStack empty = new ItemStack(net.minecraft.world.item.Items.BUCKET);
-                    if (!player.getInventory().add(empty)) {
-                        player.drop(empty, false);
+                    ItemStack drained = container.get().getContainer();
+                    if (stack.getCount() == 1) {
+                        player.setItemInHand(hand, drained);
+                    } else {
+                        stack.shrink(1);
+                        if (!player.getInventory().add(drained)) {
+                            player.drop(drained, false);
+                        }
                     }
                 }
                 return true;
@@ -225,8 +227,8 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
     }
 
     @Override
-    protected void readFromNBT(CompoundTag nbt, SyncState state) {
-        super.readFromNBT(nbt, state);
+    protected void readFromNBT(CompoundTag nbt) {
+        super.readFromNBT(nbt);
         this.burnTime = nbt.getInt("burnTime");
         this.maxBurnTime = nbt.getInt("maxBurnTime");
         this.temperature = nbt.getDouble("temperature");
@@ -243,8 +245,8 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
     
 
     
-    protected void writeToNBT(CompoundTag nbt, SyncState state) {
-        super.writeToNBT(nbt, state);
+    protected void writeToNBT(CompoundTag nbt) {
+        super.writeToNBT(nbt);
         nbt.putInt("burnTime", this.burnTime);
         nbt.putInt("maxBurnTime", this.maxBurnTime);
         nbt.putDouble("temperature", this.temperature);

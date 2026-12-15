@@ -111,5 +111,8 @@
   "item.traincraft.track_layer": "Track Layer",
   "item.traincraft.canister.empty": "Empty",
   "item.traincraft.canister.emptied": "Canister emptied.",
-  "item.traincraft.canister.hint": "Right-click a fluid source to fill, sneak + right-click to empty"
+  "item.traincraft.canister.hint": "Right-click a fluid source to fill, sneak + right-click to empty",
+  "item.traincraft.ato_card": "ATO Card",
+  "item.traincraft.wireless_transmitter": "Wireless Transmitter",
+  "item.traincraft.signal_part": "Signal Part"
 }

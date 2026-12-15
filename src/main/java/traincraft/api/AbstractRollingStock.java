@@ -27,7 +27,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -44,7 +44,12 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     private EnumRestriction restriction = EnumRestriction.PUBLIC;
     private int activeSkin = 0;
     private double travelDistance = 0D;
-    private final Map<String, net.minecraft.resources.ResourceLocation> skins = new HashMap<>();
+    private double cachedRailMultiplier = 1.0;
+    private int railMultiplierTick = -10;
+    private String lastDriverStatus = null;
+    private double lastCurveT = Double.NaN;
+    private java.util.UUID lastCurveId = null;
+    private final Map<String, net.minecraft.resources.ResourceLocation> skins = new LinkedHashMap<>();
     @Nullable
     protected AbstractRollingStock<?> next;
     @Nullable
@@ -66,25 +71,30 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     /**
      * Returns the speed multiplier of the rail block the rolling stock is currently sitting on.
      * Vanilla rails return 1.0; Traincraft rails return their configured multiplier.
+     * Recomputed at most every 10 ticks; crossing a rail boundary mid-window lags <= 0.5s.
      */
     private double getCurrentRailSpeedMultiplier() {
+        if (this.tickCount - this.railMultiplierTick < 10) {
+            return this.cachedRailMultiplier;
+        }
+        this.railMultiplierTick = this.tickCount;
         // BaseRailBlock places its rail state on the same level as the entity's blockPosition.
         net.minecraft.world.level.block.state.BlockState state = this.level().getBlockState(this.blockPosition());
         if (state.getBlock() instanceof traincraft.blocks.rail.BlockTCCurvedRail curved) {
-            return curved.getSpeedMultiplier();
+            return this.cachedRailMultiplier = curved.getSpeedMultiplier();
         }
         if (state.getBlock() instanceof traincraft.blocks.rail.BlockTCRail rail) {
-            return rail.getSpeedMultiplier();
+            return this.cachedRailMultiplier = rail.getSpeedMultiplier();
         }
         // Some rails sit one block below the entity's bounding box origin.
         net.minecraft.world.level.block.state.BlockState below = this.level().getBlockState(this.blockPosition().below());
         if (below.getBlock() instanceof traincraft.blocks.rail.BlockTCCurvedRail curved) {
-            return curved.getSpeedMultiplier();
+            return this.cachedRailMultiplier = curved.getSpeedMultiplier();
         }
         if (below.getBlock() instanceof traincraft.blocks.rail.BlockTCRail rail) {
-            return rail.getSpeedMultiplier();
+            return this.cachedRailMultiplier = rail.getSpeedMultiplier();
         }
-        return 1.0;
+        return this.cachedRailMultiplier = 1.0;
     }
 
     /**
@@ -113,7 +123,11 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         if (curve == null) return;
 
         Vec3 here = this.position();
-        double tCur = curve.closestT(here);
+        java.util.UUID curveId = tile.getCurveId();
+        double hint = java.util.Objects.equals(curveId, this.lastCurveId) ? this.lastCurveT : Double.NaN;
+        double tCur = curve.closestT(here, hint);
+        this.lastCurveT = tCur;
+        this.lastCurveId = curveId;
         Vec3 onCurve = curve.evaluate(tCur);
         Vec3 tangent = curve.tangent(tCur);
         double tangentLen = tangent.length();
@@ -142,13 +156,16 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         double tNext = Math.max(0.0, Math.min(1.0, tCur + dt));
         Vec3 nextPos = curve.evaluate(tNext);
 
-        // Snap onto the curve, then set motion to point along the new tangent so vanilla collision
-        // continues to work after this frame.
-        this.setPos(onCurve.x, onCurve.y, onCurve.z);
+        // Vanilla's moveAlongTrack moves the entity itself and nothing moves after us, so the
+        // override must advance position directly. shortcut: teleport, no collision; switch to
+        // move() if carts phasing through obstacles on curves becomes a problem.
+        this.setPos(nextPos.x, nextPos.y, nextPos.z);
         Vec3 nextTangent = curve.tangent(tNext);
         if (nextTangent.lengthSqr() > 1e-9) {
             Vec3 step = nextPos.subtract(onCurve);
-            this.setDeltaMovement(step.x, motion.y, step.z);
+            // Y comes from the curve step (slopes included); never inherit fall speed, or the
+            // cart plunges on leaving the curve.
+            this.setDeltaMovement(step.x, step.y, step.z);
             // Update yaw so the model and rendering line up with the curve direction.
             float yaw = (float) (Math.atan2(-nextTangent.x, nextTangent.z) * 180.0 / Math.PI);
             this.setYRot(yaw);
@@ -174,11 +191,15 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         LivingEntity controller = getControllingPassenger();
         if (controller != null) {
             applyCustomPhysics(controller);
-            // Push a status line to the driver every half-second so they can see fuel/water levels.
-            if (this.tickCount % 10 == 0 && controller instanceof Player p) {
+            // Status line at most every 2s and only when the text changed.
+            if (this.tickCount % 40 == 0 && controller instanceof Player p) {
                 net.minecraft.network.chat.Component status = statusForDriver();
                 if (status != null) {
-                    p.displayClientMessage(status, true);
+                    String text = status.getString();
+                    if (!text.equals(this.lastDriverStatus)) {
+                        this.lastDriverStatus = text;
+                        p.displayClientMessage(status, true);
+                    }
                 }
             }
         }
@@ -193,6 +214,12 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
      * naturally until both entities exist.
      */
     private void resolvePendingLinks() {
+        if (pendingNextUuid == null && pendingPreviousUuid == null) return;
+        if (this.tickCount - pendingLinkTick > 1200) {
+            pendingNextUuid = null;
+            pendingPreviousUuid = null;
+            return;
+        }
         if (pendingNextUuid != null && this.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             net.minecraft.world.entity.Entity e = sl.getEntity(pendingNextUuid);
             if (e instanceof AbstractRollingStock<?> rs) {
@@ -220,18 +247,17 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         if (leader == null || leader.isRemoved() || !leader.isAlive() || leader.level() != this.level()) return;
 
         // Don't couple if the leader is more than a few blocks away — the link is broken in practice.
-        Vec3 toLeader = leader.position().subtract(this.position());
-        double dist = toLeader.length();
+        double dx = leader.getX() - this.getX();
+        double dy = leader.getY() - this.getY();
+        double dz = leader.getZ() - this.getZ();
+        double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (dist < 1e-3 || dist > 6.0) return;
 
-        Vec3 dir = toLeader.normalize();
-        double error = dist - COUPLING_DISTANCE;
-
         // Spring correction: positive error pulls follower toward leader; negative pushes apart.
-        // Apply mostly in the horizontal plane to preserve gravity behaviour.
-        Vec3 correction = new Vec3(dir.x, 0, dir.z).scale(error * COUPLING_STIFFNESS);
+        // Horizontal plane only to preserve gravity behaviour.
+        double k = (dist - COUPLING_DISTANCE) * COUPLING_STIFFNESS / dist;
         Vec3 motion = getDeltaMovement();
-        setDeltaMovement(motion.x + correction.x, motion.y, motion.z + correction.z);
+        setDeltaMovement(motion.x + dx * k, motion.y, motion.z + dz * k);
     }
 
     private void applyCustomPhysics(LivingEntity controller) {
@@ -288,26 +314,31 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        readFromNBT(tag, SyncState.SAVE);
+        readFromNBT(tag);
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        writeToNBT(tag, SyncState.SAVE);
+        writeToNBT(tag);
     }
 
     @Nullable
     private UUID pendingNextUuid;
     @Nullable
     private UUID pendingPreviousUuid;
+    /** Tick when pending links were loaded; orphans that never resolve expire after 60s. */
+    private int pendingLinkTick = 0;
 
-    protected void readFromNBT(CompoundTag nbt, SyncState state) {
+    protected void readFromNBT(CompoundTag nbt) {
         if (nbt.hasUUID("owner")) {
             this.owner = nbt.getUUID("owner");
         }
         if (nbt.hasUUID("link_next")) this.pendingNextUuid = nbt.getUUID("link_next");
         if (nbt.hasUUID("link_previous")) this.pendingPreviousUuid = nbt.getUUID("link_previous");
+        if (this.pendingNextUuid != null || this.pendingPreviousUuid != null) {
+            this.pendingLinkTick = this.tickCount;
+        }
         if (nbt.contains("name", 8)) {
             this.name = nbt.getString("name");
         }
@@ -333,7 +364,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         }
     }
 
-    protected void writeToNBT(CompoundTag nbt, SyncState state) {
+    protected void writeToNBT(CompoundTag nbt) {
         if (this.owner != null) {
             nbt.putUUID("owner", this.owner);
         }
@@ -394,6 +425,12 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     public void ejectPassengers() {
         super.ejectPassengers();
         this.seats.forEach(seat -> seat.setCurrentUser(null));
+    }
+
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        this.seats.stream().filter(s -> s.isUsedBy(passenger)).forEach(s -> s.setCurrentUser(null));
     }
 
     @Nullable
@@ -484,6 +521,34 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         this.skins.putAll(skinMap);
     }
 
+    private static final float[] ZERO_OFFSET = {0, 0, 0};
+    private static final float[] UNIT_SCALE = {1, 1, 1};
+
+    /** Converted-model asset ({@code traincraft:tmt/<name>.json}), or null while this stock has none. */
+    public net.minecraft.resources.ResourceLocation getTmtModel() {
+        return null;
+    }
+
+    /** 1.7.10 {@code modelOffsets()}; shared constants, never mutate. */
+    public float[] getModelOffset() {
+        return ZERO_OFFSET;
+    }
+
+    /** 1.7.10 {@code modelRotations()} in degrees; shared constants, never mutate. */
+    public float[] getModelRotation() {
+        return ZERO_OFFSET;
+    }
+
+    /** 1.7.10 {@code getRenderScale()}; shared constants, never mutate. */
+    public float[] getModelScale() {
+        return UNIT_SCALE;
+    }
+
+    /** Runtime pose in degrees {x, y, z} for a converted animated part; zeros rest it. */
+    public float[] getAnimatedAngle(String part) {
+        return ZERO_OFFSET;
+    }
+
     public void registerSeats(List<PassengerSeat> seatList) {
         this.seats.addAll(seatList);
     }
@@ -560,6 +625,20 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     @Nullable
     public AbstractRollingStock<?> getPrevious() {
         return this.previous;
+    }
+
+    @Override
+    public void remove(Entity.RemovalReason reason) {
+        // Break coupling links bidirectionally so unloaded carts can be garbage-collected.
+        if (this.next != null) {
+            if (this.next.previous == this) this.next.previous = null;
+            this.next = null;
+        }
+        if (this.previous != null) {
+            if (this.previous.next == this) this.previous.next = null;
+            this.previous = null;
+        }
+        super.remove(reason);
     }
 
     public void setNextRollingStock(@Nullable AbstractRollingStock<?> next) {

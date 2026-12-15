@@ -33,7 +33,6 @@ public class TileSwitchStand extends BaseTile {
         if (this.level != null && !this.level.isClientSide) {
             this.level.setBlockAndUpdate(this.worldPosition, 
                 this.getBlockState().setValue(BlockSwitchStand.POWERED, switchState));
-            this.sync(); // Send update to clients
         }
     }
     
@@ -55,14 +54,14 @@ public class TileSwitchStand extends BaseTile {
     }
     
     @Override
-    protected void save(net.minecraft.nbt.CompoundTag tag, SyncState state) {
-        super.save(tag, state);
+    protected void save(net.minecraft.nbt.CompoundTag tag) {
+        super.save(tag);
         tag.putBoolean("switchState", this.switchState);
     }
     
     @Override
-    protected void load(net.minecraft.nbt.CompoundTag tag, SyncState state) {
-        super.load(tag, state);
+    protected void load(net.minecraft.nbt.CompoundTag tag) {
+        super.load(tag);
         if (tag.contains("switchState")) {
             this.switchState = tag.getBoolean("switchState");
         }
