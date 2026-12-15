@@ -140,14 +140,63 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
                     this.inventory.setStackInSlot(BURN_SLOT, burnStack);
                 }
             }
+            // Coupled tenders feed the firebox when our own slot runs dry.
+            if (this.burnTime <= 0) {
+                burnFromTender();
+            }
         }
 
+        if (this.tickCount % 10 == 0) {
+            drinkFromTender();
+        }
         if (this.temperature > 373.15 && this.waterTank.getFluidAmount() > 0) {
             this.waterTank.drain(1, IFluidHandler.FluidAction.EXECUTE);
         }
     }
 
-    
+    /** Burn one fuel item from the first coupled tender holding any. */
+    private void burnFromTender() {
+        for (AbstractRollingStock<?> neighbor : new AbstractRollingStock<?>[]{this.next, this.previous}) {
+            if (!(neighbor instanceof traincraft.entity.stock.TenderBase)) {
+                continue;
+            }
+            var storage = neighbor.getInventory(null);
+            if (storage == null) {
+                continue;
+            }
+            for (int i = 0; i < storage.getSlots(); i++) {
+                ItemStack stack = storage.getStackInSlot(i);
+                int burnTime = stack.isEmpty() ? 0 : stack.getBurnTime(null);
+                if (burnTime > 0) {
+                    this.maxBurnTime = burnTime;
+                    this.burnTime = burnTime;
+                    stack.shrink(1);
+                    return;
+                }
+            }
+        }
+    }
+
+    /** Top up from coupled tender water tanks, 100 mB per neighbor per call. */
+    private void drinkFromTender() {
+        for (AbstractRollingStock<?> neighbor : new AbstractRollingStock<?>[]{this.next, this.previous}) {
+            if (!(neighbor instanceof traincraft.entity.stock.TenderBase)) {
+                continue;
+            }
+            var tank = neighbor.getFluidTank(null);
+            if (tank == null) {
+                continue;
+            }
+            net.neoforged.neoforge.fluids.FluidStack drained = tank.drain(100, IFluidHandler.FluidAction.SIMULATE);
+            if (drained.getAmount() == 100 && drained.getFluid() == getWaterFluid()
+                    && this.waterTank.fill(new net.neoforged.neoforge.fluids.FluidStack(
+                            drained.getFluid(), 100), IFluidHandler.FluidAction.SIMULATE) == 100) {
+                tank.drain(100, IFluidHandler.FluidAction.EXECUTE);
+                this.waterTank.fill(new net.neoforged.neoforge.fluids.FluidStack(
+                        drained.getFluid(), 100), IFluidHandler.FluidAction.EXECUTE);
+            }
+        }
+    }
     /**
      * Whistle blast hook. Sounds the horn; the counter keeps it observable.
      */
@@ -160,6 +209,14 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
     @Override
     protected boolean hasSoundFuel() {
         return this.burnTime > 0;
+    }
+
+    @Override
+    protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
+        openStockMenu(player, traincraft.network.TCMenus.LOCO_MENU.get(),
+                (type, id, inv, stock) -> new traincraft.gui.ContainerLocoMenu(
+                        type, id, inv, stock, stock.isForney()),
+                getDisplayName());
     }
 
     public int whistleBlasts() {

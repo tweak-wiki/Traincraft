@@ -75,19 +75,29 @@ public abstract class CatalogueContainerCart<A extends CatalogueContainerCart<A>
     public InteractionResult interact(Player player, InteractionHand hand) {
         // Sneak + empty-hand right-click opens the cargo inventory; otherwise fall through to seat/link logic.
         if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()) {
-            if (!this.level().isClientSide) {
-                int rows = Math.max(1, Math.min(6, getCargoRows()));
-                player.openMenu(new SimpleMenuProvider(
-                    (containerId, playerInventory, p) -> rows <= 3
-                        ? ChestMenu.threeRows(containerId, playerInventory, this.cargo)
-                        : new ChestMenu(net.minecraft.world.inventory.MenuType.GENERIC_9x6, containerId, playerInventory, this.cargo, rows),
-                    getDisplayName()
-                ));
+            if (!this.level().isClientSide
+                    && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                openCargoMenu(serverPlayer);
                 traincraft.admin.TCAdmin.logWagon(this);
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
         return super.interact(player, hand);
+    }
+
+    @Override
+    protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
+        openCargoMenu(player);
+    }
+
+    private void openCargoMenu(net.minecraft.server.level.ServerPlayer player) {
+        int rows = Math.max(1, Math.min(6, getCargoRows()));
+        player.openMenu(new SimpleMenuProvider(
+            (containerId, playerInventory, p) -> rows <= 3
+                ? ChestMenu.threeRows(containerId, playerInventory, this.cargo)
+                : new ChestMenu(net.minecraft.world.inventory.MenuType.GENERIC_9x6, containerId, playerInventory, this.cargo, rows),
+            getDisplayName()
+        ));
     }
 
     @Override

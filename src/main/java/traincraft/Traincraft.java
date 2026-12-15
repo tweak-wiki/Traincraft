@@ -75,6 +75,10 @@ public class Traincraft {
         modEventBus.addListener(this::addCreativeTabContents);
         modEventBus.addListener(this::registerScreens);
         modEventBus.addListener(this::registerColors);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+            modEventBus.addListener(traincraft.client.TCClient::registerKeys);
+            NeoForge.EVENT_BUS.addListener(traincraft.client.TCClient::clientTick);
+        }
         modEventBus.addListener(this::registerEntityRenderers);
 
         LOGGER.info("Traincraft {} loaded!", MOD_VERSION);
@@ -98,6 +102,12 @@ public class Traincraft {
         event.register(TCMenus.OPEN_HEARTH_FURNACE.get(), ScreenOpenHearthFurnace::new);
         event.register(TCMenus.GUIDE_BOOK.get(), GuideBookScreen::new);
         event.register(TCMenus.RECIPE_BOOK.get(), traincraft.gui.RecipeBookScreen::new);
+        event.register(TCMenus.LOCO_MENU.get(), traincraft.gui.LocoScreen::new);
+        event.register(TCMenus.TENDER_MENU.get(), traincraft.gui.TenderScreen::new);
+        event.register(TCMenus.LIQUID_MENU.get(), traincraft.gui.LiquidScreen::new);
+        event.register(TCMenus.WORK_MENU.get(), traincraft.gui.WorkScreen::new);
+        event.register(TCMenus.BUILDER_MENU.get(), traincraft.gui.BuilderScreen::new);
+        event.register(TCMenus.JUKEBOX_MENU.get(), traincraft.gui.JukeboxScreen::new);
     }
 
     private void registerColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event) {

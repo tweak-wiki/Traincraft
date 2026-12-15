@@ -28,7 +28,7 @@ import traincraft.liquids.TCLiquids;
  */
 public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends AbstractRollingStock<A> {
 
-    public static final int INVENTORY_SIZE = 6;
+    public static final int INVENTORY_SIZE = 11;
     /** Burn ticks produced by consuming 1 mB of diesel fuel. */
     public static final int BURN_TICKS_PER_MB = 2;
 
@@ -75,6 +75,14 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
     }
 
     @Override
+    protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
+        openStockMenu(player, traincraft.network.TCMenus.LOCO_MENU.get(),
+                (type, id, inv, stock) -> new traincraft.gui.ContainerLocoMenu(
+                        type, id, inv, stock, false),
+                getDisplayName());
+    }
+
+    @Override
     public net.minecraft.network.chat.Component statusForDriver() {
         int fuelPct = (int) (100.0 * this.fuelTank.getFluidAmount() / this.fuelTank.getCapacity());
         return net.minecraft.network.chat.Component.literal(
@@ -96,6 +104,20 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
     public void tick() {
         super.tick();
         if (this.level().isClientSide) return;
+
+        // Slot 0 auto-drains fuel canisters into the tank (click refuel also works).
+        ItemStack canister = this.inventory.getStackInSlot(0);
+        if (!canister.isEmpty()) {
+            FluidStack stored = traincraft.items.ItemCanister.getStored(canister);
+            if (!stored.isEmpty() && isFuelValid(stored)
+                    && this.fuelTank.getFluidAmount() < this.fuelTank.getCapacity()) {
+                int moved = Math.min(stored.getAmount(),
+                        this.fuelTank.getCapacity() - this.fuelTank.getFluidAmount());
+                this.fuelTank.fill(new FluidStack(stored.getFluid(), moved),
+                        IFluidHandler.FluidAction.EXECUTE);
+                traincraft.items.ItemCanister.drain(canister, moved);
+            }
+        }
 
         // Only consume fuel when the locomotive is actually being driven forward or backward.
         double speed = this.getDeltaMovement().horizontalDistance();
@@ -132,7 +154,7 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
                 }
             }
         }
-        // Sneak + click sounds the horn (1.7.10 used the H key; keybinds unported).
+        // Sneak + click sounds the horn (H key also works while riding).
         if (player.isShiftKeyDown()) {
             playHorn();
             return true;

@@ -30,9 +30,18 @@ public abstract class LiquidTankBase<A extends LiquidTankBase<A>> extends Abstra
             return isTankFluidValid(stack);
         }
     };
-
     protected LiquidTankBase(EntityType<?> type, Level level) {
         super(type, level);
+    }
+
+    /** Container in/out pair for the liquid menu. */
+    private final net.neoforged.neoforge.items.ItemStackHandler containers =
+            new net.neoforged.neoforge.items.ItemStackHandler(2);
+
+    @Override
+    public net.neoforged.neoforge.items.IItemHandler getInventory(
+            @org.jetbrains.annotations.Nullable net.minecraft.core.Direction side) {
+        return containers;
     }
 
     /** Tank capacity in mB. */
@@ -75,5 +84,11 @@ public abstract class LiquidTankBase<A extends LiquidTankBase<A>> extends Abstra
     protected void writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
         nbt.put("wagonTank", tank.writeToNBT(this.registryAccess(), new CompoundTag()));
+    }
+
+    @Override
+    protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
+        openStockMenu(player, traincraft.network.TCMenus.LIQUID_MENU.get(),
+                traincraft.gui.ContainerLiquidMenu::new, getDisplayName());
     }
 }

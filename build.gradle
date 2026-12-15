@@ -57,6 +57,9 @@ dependencies {
     compileOnly("mezz.jei:jei-1.21-neoforge-api:19.5.0.59")
     // at runtime, use the full JEI jar for NeoForge
     runtimeOnly("mezz.jei:jei-1.21-neoforge:19.5.0.59")
+    // MP3 decoder for the jukebox cart, embedded in our jar
+    implementation("javazoom:jlayer:1.0.1")
+    jarJar("javazoom:jlayer:1.0.1")
 }
 
 // Layer 0: plain JUnit + Gson, no game boot

@@ -29,6 +29,9 @@ public abstract class TenderBase<A extends TenderBase<A>> extends AbstractRollin
         }
     };
 
+    /** Coal/coke storage shared with coupled locomotives (slot 0 + 3x3). */
+    private final net.neoforged.neoforge.items.ItemStackHandler storage = new net.neoforged.neoforge.items.ItemStackHandler(10);
+
     protected TenderBase(EntityType<?> type, Level level) {
         super(type, level);
     }
@@ -41,6 +44,12 @@ public abstract class TenderBase<A extends TenderBase<A>> extends AbstractRollin
     @Override
     public IFluidHandler getFluidTank(@Nullable net.minecraft.core.Direction side) {
         return waterTank;
+    }
+
+    @Override
+    public net.neoforged.neoforge.items.IItemHandler getInventory(
+            @org.jetbrains.annotations.Nullable net.minecraft.core.Direction side) {
+        return storage;
     }
 
     @Override
@@ -66,5 +75,11 @@ public abstract class TenderBase<A extends TenderBase<A>> extends AbstractRollin
     protected void writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
         nbt.put("tenderTank", waterTank.writeToNBT(this.registryAccess(), new CompoundTag()));
+    }
+
+    @Override
+    protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
+        openStockMenu(player, traincraft.network.TCMenus.TENDER_MENU.get(),
+                traincraft.gui.ContainerTenderMenu::new, getDisplayName());
     }
 }

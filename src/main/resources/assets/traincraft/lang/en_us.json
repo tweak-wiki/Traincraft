@@ -92,6 +92,7 @@
   "screen.traincraft.guide_book.category.items": "Items",
   "screen.traincraft.guide_book.category.entities": "Entities",
   "screen.traincraft.guide_book.category.recipes": "Recipes",
+  "screen.traincraft.jukebox.url": "Stream URL",
   "gui.jei.category.assembly_table": "Assembly Table",
   "gui.jei.category.distillery": "Distillery",
   "gui.jei.category.train_workbench": "Train Workbench",
@@ -555,5 +556,9 @@
   "item.traincraft.admin_book": "Traincraft Admin Book",
   "screen.traincraft.recipe_book": "Traincraft Recipes",
   "screen.traincraft.lantern": "Signal Lamp",
-  "screen.traincraft.lantern.color": "Color (hex)"
+  "screen.traincraft.lantern.color": "Color (hex)",
+  "key.categories.traincraft": "Traincraft",
+  "key.traincraft.horn": "Sound horn/whistle",
+  "key.traincraft.inventory": "Open vehicle inventory",
+  "key.traincraft.furnace": "Open work cart"
 }

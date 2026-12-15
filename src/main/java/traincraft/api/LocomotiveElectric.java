@@ -14,10 +14,10 @@ import net.neoforged.neoforge.energy.EnergyStorage;
 
 /**
  * Base class for electric locomotives. 1.7.10 fueling, ported: redstone,
- * redstone blocks, or FE items in hand charge the internal battery (slot 0
- * upstream; no loco GUI yet, so click-to-fuel), plus a trickle from FE blocks
- * two below / two-to-four above. Upstream overhead wires were dead code —
- * never instantiated, charging commented out — so there is no catenary here.
+ * redstone blocks, or FE items charge the internal battery, via slot 0 or
+ * click-to-fuel, plus a trickle from FE blocks two below / two-to-four above.
+ * Upstream overhead wires were dead code — never instantiated, charging
+ * commented out — so there is no catenary here.
  */
 public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extends AbstractRollingStock<A> {
 
@@ -47,6 +47,42 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
 
     private final EnergyStorage energy = new EnergyStorage(MAX_ENERGY, MAX_ENERGY, 80);
 
+    private final net.neoforged.neoforge.items.ItemStackHandler inventory =
+            new net.neoforged.neoforge.items.ItemStackHandler(11);
+
+    @Override
+    public net.neoforged.neoforge.items.IItemHandler getInventory(
+            @org.jetbrains.annotations.Nullable net.minecraft.core.Direction side) {
+        return inventory;
+    }
+
+    /** Slot 0 auto-fuel; shared with click-to-fuel. Returns true when fueled. */
+    private boolean tryFuel(net.minecraft.world.item.ItemStack stack, boolean consume) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        int space = this.energy.getMaxEnergyStored() - this.energy.getEnergyStored();
+        if (stack.is(net.minecraft.world.item.Items.REDSTONE) && space >= REDSTONE_CHARGE) {
+            this.energy.receiveEnergy(REDSTONE_CHARGE, false);
+            if (consume) stack.shrink(1);
+            return true;
+        }
+        if (stack.is(net.minecraft.world.item.Items.REDSTONE_BLOCK) && space >= REDSTONE_BLOCK_CHARGE) {
+            this.energy.receiveEnergy(REDSTONE_BLOCK_CHARGE, false);
+            if (consume) stack.shrink(1);
+            return true;
+        }
+        var fe = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        if (fe != null && fe.canExtract() && space > 0) {
+            int got = fe.extractEnergy(Math.min(space / RF_TO_FE, fe.getEnergyStored()), false);
+            if (got > 0) {
+                this.energy.receiveEnergy(got * RF_TO_FE, false);
+                return true;
+            }
+        }
+        return false;
+    }
+
     protected LocomotiveElectric(EntityType<?> type, Level level) {
         super(type, level);
     }
@@ -74,6 +110,14 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
     }
 
     @Override
+    protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
+        openStockMenu(player, traincraft.network.TCMenus.LOCO_MENU.get(),
+                (type, id, inv, stock) -> new traincraft.gui.ContainerLocoMenu(
+                        type, id, inv, stock, false),
+                getDisplayName());
+    }
+
+    @Override
     public boolean handlePlayerClickWithItem(net.minecraft.world.entity.player.Player player,
                                              net.minecraft.world.InteractionHand hand,
                                              net.minecraft.world.item.ItemStack stack,
@@ -82,7 +126,7 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
         if (!this.level().isClientSide && fuelFromHand(player, stack)) {
             return true;
         }
-        // Sneak + click sounds the horn (1.7.10 used the H key; keybinds unported).
+        // Sneak + click sounds the horn (H key also works while riding).
         if (player.isShiftKeyDown()) {
             playHorn();
             return true;
@@ -92,26 +136,7 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
 
     private boolean fuelFromHand(net.minecraft.world.entity.player.Player player,
                                  net.minecraft.world.item.ItemStack stack) {
-        int space = this.energy.getMaxEnergyStored() - this.energy.getEnergyStored();
-        if (stack.is(net.minecraft.world.item.Items.REDSTONE) && space >= REDSTONE_CHARGE) {
-            this.energy.receiveEnergy(REDSTONE_CHARGE, false);
-            if (!player.getAbilities().instabuild) stack.shrink(1);
-            return true;
-        }
-        if (stack.is(net.minecraft.world.item.Items.REDSTONE_BLOCK) && space >= REDSTONE_BLOCK_CHARGE) {
-            this.energy.receiveEnergy(REDSTONE_BLOCK_CHARGE, false);
-            if (!player.getAbilities().instabuild) stack.shrink(1);
-            return true;
-        }
-        var fe = stack.getCapability(Capabilities.EnergyStorage.ITEM);
-        if (fe != null && fe.canExtract() && space > 0) {
-            int got = fe.extractEnergy(Math.min(space / RF_TO_FE, fe.getEnergyStored()), false);
-            if (got > 0) {
-                this.energy.receiveEnergy(got * RF_TO_FE, false);
-                return true;
-            }
-        }
-        return false;
+        return tryFuel(stack, !player.getAbilities().instabuild);
     }
 
     @Override
@@ -130,6 +155,7 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
         if (this.getDeltaMovement().horizontalDistance() > 0.01) {
             this.energy.extractEnergy(getDrainPerTick(), false);
         }
+        tryFuel(this.inventory.getStackInSlot(0), true);
         tickVerticalCharge();
     }
 

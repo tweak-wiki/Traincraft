@@ -64,6 +64,15 @@ def family_of(cls, rec):
     if cls.startswith('EntityPassenger'):
         return dict(pkg='passenger', base='AbstractRollingStock', base_import='traincraft.api.AbstractRollingStock',
                     prefix='passenger_', cls_prefix='', loco=False, mass=7000)
+    if sup == 'AbstractWorkCart':
+        return dict(pkg='cart', base='WorkCartBase', base_import='traincraft.entity.stock.WorkCartBase',
+                    prefix='cart_', cls_prefix='', loco=False, mass=5000)
+    if cls == 'EntityTracksBuilder':
+        return dict(pkg='cart', base='BuilderBase', base_import='traincraft.entity.stock.BuilderBase',
+                    prefix='cart_', cls_prefix='', loco=False, mass=5000)
+    if cls == 'EntityJukeBoxCart':
+        return dict(pkg='cart', base='JukeBoxBase', base_import='traincraft.entity.stock.JukeBoxBase',
+                    prefix='cart_', cls_prefix='', loco=False, mass=5000)
     return dict(pkg='cart', base='AbstractRollingStock', base_import='traincraft.api.AbstractRollingStock',
                 prefix='cart_', cls_prefix='', loco=False, mass=5000)
 

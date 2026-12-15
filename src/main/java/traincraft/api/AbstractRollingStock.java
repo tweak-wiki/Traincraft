@@ -649,10 +649,52 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     public boolean trainIsATOSupported() {
         return this.atoInstalled || ATO_BUILTIN.contains(entityId());
     }
-
     private String entityId() {
         return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType())
                 .getPath();
+    }
+
+    /**
+     * Driver key pressed while riding (1.7.10 codes): 7 = vehicle GUI (R),
+     * 8 = horn (H), 9 = work GUI (F). Subclasses open their own menus.
+     */
+    public void pressKey(int key, net.minecraft.server.level.ServerPlayer player) {
+        if (key == 8) {
+            playHorn();
+        } else if (key == 7) {
+            openVehicleMenu(player);
+        } else if (key == 9) {
+            openWorkMenu(player);
+        }
+    }
+
+    /** Per-type inventory screen; base stock has none. */
+    protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
+    }
+
+    /** Work GUI for work carts and builders; base stock has none. */
+    protected void openWorkMenu(net.minecraft.server.level.ServerPlayer player) {
+    }
+
+    @FunctionalInterface
+    protected interface MenuFactory<T extends net.minecraft.world.inventory.AbstractContainerMenu> {
+        T create(net.minecraft.world.inventory.MenuType<T> type, int containerId,
+                 net.minecraft.world.entity.player.Inventory inventory, AbstractRollingStock<?> stock);
+    }
+
+    /** Open an entity-bound menu, syncing the entity id in the open data. */
+    protected <T extends net.minecraft.world.inventory.AbstractContainerMenu> void openStockMenu(
+            net.minecraft.server.level.ServerPlayer player, net.minecraft.world.inventory.MenuType<T> type,
+            MenuFactory<T> factory, net.minecraft.network.chat.Component title) {
+        player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                (containerId, inventory, p) -> factory.create(type, containerId, inventory, this),
+                title),
+                buf -> buf.writeInt(this.getId()));
+    }
+
+    /** Forney Red uses its own slot layout (regen-safe eid check; generated class holds no logic). */
+    public boolean isForney() {
+        return entityId().equals("locomotive_steam_forney_red");
     }
 
     public void registerSkins(Map<String, net.minecraft.resources.ResourceLocation> skinMap) {

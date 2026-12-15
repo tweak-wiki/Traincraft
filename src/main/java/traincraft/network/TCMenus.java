@@ -38,4 +38,30 @@ public class TCMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerRecipeBook>> RECIPE_BOOK = MENUS.register("recipe_book",
         () -> new MenuType<>(traincraft.gui.ContainerRecipeBook::new, FeatureFlags.DEFAULT_FLAGS));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerLocoMenu>> LOCO_MENU =
+            MENUS.register("loco_menu", () -> vehicle(() -> traincraft.client.ClientMenus::loco));
+    public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerTenderMenu>> TENDER_MENU =
+            MENUS.register("tender_menu", () -> vehicle(() -> traincraft.client.ClientMenus::tender));
+    public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerLiquidMenu>> LIQUID_MENU =
+            MENUS.register("liquid_menu", () -> vehicle(() -> traincraft.client.ClientMenus::liquid));
+    public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerWorkMenu>> WORK_MENU =
+            MENUS.register("work_menu", () -> vehicle(() -> traincraft.client.ClientMenus::work));
+    public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerBuilderMenu>> BUILDER_MENU =
+            MENUS.register("builder_menu", () -> vehicle(() -> traincraft.client.ClientMenus::builder));
+    public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerJukeboxMenu>> JUKEBOX_MENU =
+            MENUS.register("jukebox_menu", () -> vehicle(() -> traincraft.client.ClientMenus::jukebox));
+    /**
+     * The client factory method ref must only resolve on the client; resolving
+     * it here would load client classes on the server. The server never calls
+     * the factory (it builds menus through the open-menu providers instead).
+     */
+    private static <T extends net.minecraft.world.inventory.AbstractContainerMenu> MenuType<T> vehicle(
+            java.util.function.Supplier<net.neoforged.neoforge.network.IContainerFactory<T>> client) {
+        return net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(
+                net.neoforged.fml.loading.FMLEnvironment.dist.isClient() ? client.get()
+                        : (containerId, playerInventory, buf) -> {
+                            throw new IllegalStateException("vehicle menus open client-side only");
+                        });
+    }
 }
