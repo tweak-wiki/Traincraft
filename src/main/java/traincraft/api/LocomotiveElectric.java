@@ -6,7 +6,6 @@
 package traincraft.api;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
@@ -64,8 +63,9 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
         }
         if (this.energy.getEnergyStored() < this.energy.getMaxEnergyStored()) {
             BlockPos here = this.blockPosition();
-            for (Direction dir : Direction.values()) {
-                var provider = this.level().getCapability(Capabilities.EnergyStorage.BLOCK, here.relative(dir), dir.getOpposite());
+            for (BlockPos target : BlockPos.betweenClosed(here.offset(-1, -1, -1), here.offset(1, 1, 1))) {
+                if (target.equals(here)) continue;
+                var provider = this.level().getCapability(Capabilities.EnergyStorage.BLOCK, target, null);
                 if (provider != null && provider.canExtract()) {
                     int pulled = provider.extractEnergy(Math.min(CHARGE_PER_TICK,
                         this.energy.getMaxEnergyStored() - this.energy.getEnergyStored()), false);

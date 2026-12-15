@@ -122,7 +122,10 @@ public class CatalogueGameTests {
             } else if (loco instanceof LocomotiveDiesel<?> diesel) {
                 diesel.getFluidTank(null).fill(new FluidStack(TCLiquids.DIESEL.get(), 4000), IFluidHandler.FluidAction.EXECUTE);
             } else if (loco instanceof LocomotiveElectric<?> electric) {
-                electric.getEnergyStorage().receiveEnergy(electric.getEnergyStorage().getMaxEnergyStored(), false);
+                var storage = electric.getEnergyStorage();
+                while (storage.getEnergyStored() < storage.getMaxEnergyStored()) {
+                    storage.receiveEnergy(storage.getMaxEnergyStored(), false);
+                }
             } else {
                 helper.fail(stock.id() + " is not a locomotive");
                 return;
