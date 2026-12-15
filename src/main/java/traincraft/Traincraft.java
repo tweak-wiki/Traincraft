@@ -150,6 +150,19 @@ public class Traincraft {
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_SHUNTER.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_V_60_DB.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_W_LS_40.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_BP_4.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_BR_185.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_BR_E_69.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_CD_151.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_CLASS_85.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_E_103.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_E_10_DB.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_HIGH_SPEED_ZERO_ED.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_ICE_1.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_MINETRAIN.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_TRAM_NY.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_TRAM_WOOD.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_ELECTRIC_VL_10.get(), TCStockRenderer::new);
         event.registerBlockEntityRenderer(traincraft.tile.TCTiles.CURVED_RAIL.get(),
             traincraft.renderer.TileTCCurvedRailRenderer::new);
     }

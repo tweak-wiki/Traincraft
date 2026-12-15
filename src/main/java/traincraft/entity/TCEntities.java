@@ -17,6 +17,19 @@ import traincraft.entity.rollingstock.EntityPassenger2;
 import traincraft.entity.bogie.EntityBogie;
 import traincraft.entity.LocomotiveSteamSmall;
 import traincraft.entity.LocomotiveDiesel44Ton;
+import traincraft.entity.electric.LocomotiveElectricVL10;
+import traincraft.entity.electric.LocomotiveElectricTramWood;
+import traincraft.entity.electric.LocomotiveElectricTramNY;
+import traincraft.entity.electric.LocomotiveElectricMinetrain;
+import traincraft.entity.electric.LocomotiveElectricICE1;
+import traincraft.entity.electric.LocomotiveElectricHighSpeedZeroED;
+import traincraft.entity.electric.LocomotiveElectricE10_DB;
+import traincraft.entity.electric.LocomotiveElectricE103;
+import traincraft.entity.electric.LocomotiveElectricClass85;
+import traincraft.entity.electric.LocomotiveElectricCD151;
+import traincraft.entity.electric.LocomotiveElectricBR_E69;
+import traincraft.entity.electric.LocomotiveElectricBR185;
+import traincraft.entity.electric.LocomotiveElectricBP4;
 import traincraft.entity.diesel.LocomotiveDieselWLs40;
 import traincraft.entity.diesel.LocomotiveDieselV60_DB;
 import traincraft.entity.diesel.LocomotiveDieselShunter;
@@ -450,4 +463,82 @@ public class TCEntities {
             .sized(1.1f, 2.1f)
             .clientTrackingRange(10)
             .build("locomotive_diesel_w_ls_40"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricBP4>> LOCOMOTIVE_ELECTRIC_BP_4 = ENTITIES.register("locomotive_electric_bp_4",
+        () -> EntityType.Builder.of(LocomotiveElectricBP4::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_bp_4"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricBR185>> LOCOMOTIVE_ELECTRIC_BR_185 = ENTITIES.register("locomotive_electric_br_185",
+        () -> EntityType.Builder.of(LocomotiveElectricBR185::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_br_185"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricBR_E69>> LOCOMOTIVE_ELECTRIC_BR_E_69 = ENTITIES.register("locomotive_electric_br_e_69",
+        () -> EntityType.Builder.of(LocomotiveElectricBR_E69::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_br_e_69"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricCD151>> LOCOMOTIVE_ELECTRIC_CD_151 = ENTITIES.register("locomotive_electric_cd_151",
+        () -> EntityType.Builder.of(LocomotiveElectricCD151::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_cd_151"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricClass85>> LOCOMOTIVE_ELECTRIC_CLASS_85 = ENTITIES.register("locomotive_electric_class_85",
+        () -> EntityType.Builder.of(LocomotiveElectricClass85::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_class_85"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricE103>> LOCOMOTIVE_ELECTRIC_E_103 = ENTITIES.register("locomotive_electric_e_103",
+        () -> EntityType.Builder.of(LocomotiveElectricE103::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_e_103"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricE10_DB>> LOCOMOTIVE_ELECTRIC_E_10_DB = ENTITIES.register("locomotive_electric_e_10_db",
+        () -> EntityType.Builder.of(LocomotiveElectricE10_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_e_10_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricHighSpeedZeroED>> LOCOMOTIVE_ELECTRIC_HIGH_SPEED_ZERO_ED = ENTITIES.register("locomotive_electric_high_speed_zero_ed",
+        () -> EntityType.Builder.of(LocomotiveElectricHighSpeedZeroED::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_high_speed_zero_ed"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricICE1>> LOCOMOTIVE_ELECTRIC_ICE_1 = ENTITIES.register("locomotive_electric_ice_1",
+        () -> EntityType.Builder.of(LocomotiveElectricICE1::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_ice_1"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricMinetrain>> LOCOMOTIVE_ELECTRIC_MINETRAIN = ENTITIES.register("locomotive_electric_minetrain",
+        () -> EntityType.Builder.of(LocomotiveElectricMinetrain::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_minetrain"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricTramNY>> LOCOMOTIVE_ELECTRIC_TRAM_NY = ENTITIES.register("locomotive_electric_tram_ny",
+        () -> EntityType.Builder.of(LocomotiveElectricTramNY::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_tram_ny"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricTramWood>> LOCOMOTIVE_ELECTRIC_TRAM_WOOD = ENTITIES.register("locomotive_electric_tram_wood",
+        () -> EntityType.Builder.of(LocomotiveElectricTramWood::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_tram_wood"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveElectricVL10>> LOCOMOTIVE_ELECTRIC_VL_10 = ENTITIES.register("locomotive_electric_vl_10",
+        () -> EntityType.Builder.of(LocomotiveElectricVL10::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_electric_vl_10"));
 }

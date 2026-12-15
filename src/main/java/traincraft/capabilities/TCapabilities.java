@@ -279,5 +279,31 @@ public class TCapabilities {
             (e, ctx) -> e.getInventory(null));
         event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_W_LS_40.get(),
             (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_BP_4.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_BR_185.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_BR_E_69.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_CD_151.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_CLASS_85.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_E_103.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_E_10_DB.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_HIGH_SPEED_ZERO_ED.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_ICE_1.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_MINETRAIN.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_TRAM_NY.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_TRAM_WOOD.get(),
+            (e, ctx) -> e.getEnergyStorage());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, TCEntities.LOCOMOTIVE_ELECTRIC_VL_10.get(),
+            (e, ctx) -> e.getEnergyStorage());
     }
 }

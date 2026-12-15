@@ -606,5 +606,140 @@
   "skins": [
    "wls40.png"
   ]
+ },
+ "locomotive_electric_bp_4": {
+  "entity": "EntityLocoElectricBP4",
+  "model": "ModelBP4",
+  "tmt": "tmt/locomotive_electric_bp_4.json",
+  "skins": [
+   "bp4_green.png",
+   "bp4_purple.png"
+  ]
+ },
+ "locomotive_electric_br_185": {
+  "entity": "EntityLocoElectricBR185",
+  "model": "BR185_EngineModel",
+  "tmt": "tmt/locomotive_electric_br_185.json",
+  "skins": [
+   "br185_engine_red.png",
+   "br185_engine_blue.png",
+   "br185_engine_magenta.png",
+   "br185_engine_cyan.png",
+   "br185_engine_grey.png",
+   "br185_engine_lightblue.png",
+   "br185_engine_lightgrey.png",
+   "br185_engine_orange.png",
+   "br185_engine_pink.png",
+   "br185_engine_purple.png",
+   "br185_engine_white.png",
+   "br185_engine_yellow.png",
+   "br185_engine_black.png"
+  ]
+ },
+ "locomotive_electric_br_e_69": {
+  "entity": "EntityLocoElectricBR_E69",
+  "model": "ModelBR_E69",
+  "tmt": "tmt/locomotive_electric_br_e_69.json",
+  "skins": [
+   "locobr_e69_green.png",
+   "locobr_e69_red.png",
+   "locobr_e69_black.png",
+   "locobr_e69_grey.png"
+  ]
+ },
+ "locomotive_electric_cd_151": {
+  "entity": "EntityLocoElectricCD151",
+  "model": "ModelLocoCD151",
+  "tmt": "tmt/locomotive_electric_cd_151.json",
+  "skins": [
+   "cd151_blue.png",
+   "cd151_yellow.png",
+   "cd151_red.png",
+   "cd151_green.png",
+   "cd151_cyan.png",
+   "cd151_brown.png",
+   "cd151_orange.png",
+   "cd151_purple.png",
+   "cd151_white.png"
+  ]
+ },
+ "locomotive_electric_class_85": {
+  "entity": "EntityLocoElectricClass85",
+  "model": "ModelClass85",
+  "tmt": "tmt/locomotive_electric_class_85.json",
+  "skins": [
+   "class85_blue.png",
+   "class85_red.png"
+  ]
+ },
+ "locomotive_electric_e_103": {
+  "entity": "EntityLocoElectricE103",
+  "model": "ModelE103",
+  "tmt": "tmt/locomotive_electric_e_103.json",
+  "skins": [
+   "e103_red.png",
+   "e103_blue.png"
+  ]
+ },
+ "locomotive_electric_e_10_db": {
+  "entity": "EntityLocoElectricE10_DB",
+  "model": "ModelE10DB",
+  "tmt": "tmt/locomotive_electric_e_10_db.json",
+  "skins": [
+   "locoe10_db_blue.png",
+   "locoe10_db_red.png",
+   "locoe10_db_grey.png",
+   "locoe10_db_brown.png",
+   "locoe10_db_green.png"
+  ]
+ },
+ "locomotive_electric_high_speed_zero_ed": {
+  "entity": "EntityLocoElectricHighSpeedZeroED",
+  "model": "ModelLocoHighSpeedZeroED",
+  "tmt": "tmt/locomotive_electric_high_speed_zero_ed.json",
+  "skins": [
+   "locohighspeedzeroed.png"
+  ]
+ },
+ "locomotive_electric_ice_1": {
+  "entity": "EntityLocoElectricICE1",
+  "model": "ModelICE1",
+  "tmt": "tmt/locomotive_electric_ice_1.json",
+  "skins": [
+   "ice1_engine_white.png",
+   "ice1_engine_blue.png"
+  ]
+ },
+ "locomotive_electric_minetrain": {
+  "entity": "EntityLocoElectricMinetrain",
+  "model": "ModelLocoMinetrain",
+  "tmt": "tmt/locomotive_electric_minetrain.json",
+  "skins": [
+   "locominetrain.png"
+  ]
+ },
+ "locomotive_electric_tram_ny": {
+  "entity": "EntityLocoElectricTramNY",
+  "model": "ModelTramNY",
+  "tmt": "tmt/locomotive_electric_tram_ny.json",
+  "skins": [
+   "locotramny.png"
+  ]
+ },
+ "locomotive_electric_tram_wood": {
+  "entity": "EntityLocoElectricTramWood",
+  "model": "ModelTram",
+  "tmt": "tmt/locomotive_electric_tram_wood.json",
+  "skins": [
+   "tram.png"
+  ]
+ },
+ "locomotive_electric_vl_10": {
+  "entity": "EntityLocoElectricVL10",
+  "model": "ModelVL10",
+  "tmt": "tmt/locomotive_electric_vl_10.json",
+  "skins": [
+   "vl10.png"
+  ]
  }
 }
