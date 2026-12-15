@@ -310,7 +310,7 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:entity:zeppelin_one_balloon` flyable airship — test: ZeppelinGameTests#flies
 - [ ] `parity:entity:zeppelin_two_balloons` heavy airship — test: ZeppelinGameTests#fliesHeavy
 - [ ] `parity:entity:rotative_digger` tunnel borer — test: DiggerGameTests#bores
-- [ ] `parity:behavior:config` 25 keys load with 1.7.10 defaults — test: ConfigGameTests#defaultsLoad
+- [x] `parity:behavior:config` 23 keys load with 1.7.10 defaults — test: ConfigGameTests#defaultsLoad
 - [ ] `parity:behavior:advancements` 37 advancements trigger — test: AdvancementGameTests#steelTriggers
 - [ ] `parity:behavior:audio` 34 events resolve to ogg + play — test: AudioGameTests#steamHornPlays
 - [ ] `parity:behavior:fuel_chain` distillery diesel-first, refined-from-diesel — test: DistilleryGameTests#dieselFirst

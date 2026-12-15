@@ -6,7 +6,7 @@ Blocked on `catalogue-port` task 14 (5.0.0 accepted).
 - [x] 2. Enumerate original content from source → `docs/PARITY_INVENTORY.md`
 - [x] 3. Diff vs 5.0.0 manifest → parity row set; extend `docs/COMPLETION.md`
   with `release=parity` rows (each deviation from exactness recorded + reasoned)
-- [ ] 4. Config system (modern equivalent of original config)
+- [x] 4. Config system (modern equivalent of original config)
 - [ ] 5. Recipe book + admin book items, full behavior + tests
 - [ ] 6. Functional signal/switch-stand/lantern train logic + tests
 - [ ] 7. tcRail switchable rail system (21 shapes) + special tracks

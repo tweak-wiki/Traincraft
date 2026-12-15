@@ -39,7 +39,7 @@ public class Traincraft {
 
     public static final String MOD_ID = "traincraft";
     public static final String MOD_NAME = "Traincraft";
-    public static final String MOD_VERSION = "5.0.0-alpha3";
+    public static final String MOD_VERSION = "5.0.0";
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
     public Traincraft(IEventBus modEventBus) {
@@ -54,6 +54,8 @@ public class Traincraft {
         TCRecipes.RECIPE_SERIALIZERS.register(modEventBus);
         TCRecipes.RECIPE_TYPES.register(modEventBus);
         TCDataComponents.TYPES.register(modEventBus);
+        net.neoforged.fml.ModLoadingContext.get().getActiveContainer().registerConfig(
+            net.neoforged.fml.config.ModConfig.Type.COMMON, traincraft.config.TCConfig.SPEC);
         modEventBus.addListener(TCGameTests::registerTests);
         modEventBus.addListener(TCapabilities::register);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) ->
