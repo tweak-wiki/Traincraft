@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class TileWaterWheel extends BlockEntity {
 
-    private final ModifiableEnergyStorage energyStorage = new ModifiableEnergyStorage(1000, 100, 0, 0);
+    private final ModifiableEnergyStorage energyStorage = new ModifiableEnergyStorage(80, 80, 80, 0);
 
     private static final net.minecraft.core.Direction[] DIRECTIONS = net.minecraft.core.Direction.values();
     private final net.minecraft.core.BlockPos.MutableBlockPos cursor = new net.minecraft.core.BlockPos.MutableBlockPos();
@@ -29,22 +29,25 @@ public class TileWaterWheel extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TileWaterWheel entity) {
-        boolean nearWater = false;
+        // Upstream: flowing (non-source), non-lava liquid on any of the 6 sides.
+        boolean flowing = false;
         for (net.minecraft.core.Direction dir : DIRECTIONS) {
             entity.cursor.set(pos.getX(), pos.getY(), pos.getZ()).move(dir);
-            if (level.getBlockState(entity.cursor).getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) {
-                nearWater = true;
+            var fluid = level.getFluidState(entity.cursor);
+            if (!fluid.isEmpty() && !fluid.isSource()
+                    && !fluid.is(net.minecraft.tags.FluidTags.LAVA)) {
+                flowing = true;
                 break;
             }
         }
 
-        if (nearWater != entity.hasWater) {
-            entity.hasWater = nearWater;
+        if (flowing != entity.hasWater) {
+            entity.hasWater = flowing;
             entity.setChanged();
         }
 
         if (entity.hasWater) {
-            entity.energyStorage.receiveEnergy(10, false);
+            entity.energyStorage.receiveEnergy(5, false);
             entity.setChanged();
         }
     }

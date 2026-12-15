@@ -26,7 +26,8 @@ public class EnergyGameTests {
     public static void waterWheelGenerates(GameTestHelper helper) {
         TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
         helper.setBlock(new BlockPos(2, 1, 2), TCBlocks.WATER_WHEEL.get());
-        helper.setBlock(new BlockPos(2, 1, 3), Blocks.WATER);
+        // Source two away: flow reaches (2,1,3) as flowing water, adjacent to the wheel.
+        helper.setBlock(new BlockPos(2, 1, 4), Blocks.WATER);
         TileWaterWheel be = helper.getBlockEntity(new BlockPos(2, 1, 2));
         if (be == null) {
             helper.fail("water wheel block entity missing");
@@ -39,7 +40,27 @@ public class EnergyGameTests {
         });
     }
 
-    @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 100, required = true)
+    @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 200, required = true)
+    public static void wheelNeedsFlow(GameTestHelper helper) {
+        TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
+        helper.setBlock(new BlockPos(2, 1, 2), TCBlocks.WATER_WHEEL.get());
+        // Enclosed source: cannot flow, stays a source block against the wheel.
+        helper.setBlock(new BlockPos(2, 1, 3), Blocks.WATER);
+        helper.setBlock(new BlockPos(2, 2, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(1, 1, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(2, 1, 4), Blocks.STONE);
+        TileWaterWheel be = helper.getBlockEntity(new BlockPos(2, 1, 2));
+        helper.runAtTickTime(60, () -> {
+            if (be == null || be.getEnergyStorage().getEnergyStored() != 0) {
+                helper.fail("water wheel generated from still water");
+            } else {
+                helper.succeed();
+            }
+        });
+    }
+
+    @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 200, required = true)
     public static void windMillGenerates(GameTestHelper helper) {
         TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
         helper.setBlock(new BlockPos(2, 1, 2), TCBlocks.WIND_MILL.get());
@@ -48,13 +69,49 @@ public class EnergyGameTests {
             helper.fail("wind mill block entity missing");
             return;
         }
-        // GameTest chunks have no computed skylight, so drive the generation math directly.
-        TileWindMill.generate(be, 10);
-        if (be.getEnergyStorage().getEnergyStored() != 50) {
-            helper.fail("wind mill did not convert wind to energy");
+        if (TileWindMill.productionFor(10, 64) != 170 || TileWindMill.productionFor(10, -60) != 0) {
+            helper.fail("wind production formula wrong");
+            return;
+        }
+        // Test structures sit at y -60 where the altitude term kills output, so
+        // drive ticks at a fabricated altitude: the storage path is what matters.
+        BlockPos high = helper.absolutePos(new BlockPos(2, 1, 2)).atY(64);
+        for (int i = 0; i < 5; i++) {
+            TileWindMill.serverTick(helper.getLevel(), high,
+                    helper.getBlockState(new BlockPos(2, 1, 2)), be);
+        }
+        if (be.getEnergyStorage().getEnergyStored() <= 0) {
+            helper.fail("wind mill stored no energy");
             return;
         }
         helper.succeed();
+    }
+
+    @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 400, required = true)
+    public static void windmillNeedsSky(GameTestHelper helper) {
+        TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
+        helper.setBlock(new BlockPos(2, 1, 2), TCBlocks.WIND_MILL.get());
+        helper.setBlock(new BlockPos(8, 1, 8), TCBlocks.WIND_MILL.get());
+        for (int x = 1; x <= 3; x++) {
+            for (int z = 1; z <= 3; z++) {
+                helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+            }
+        }
+        TileWindMill covered = helper.getBlockEntity(new BlockPos(2, 1, 2));
+        TileWindMill open = helper.getBlockEntity(new BlockPos(8, 1, 8));
+        if (covered == null || open == null) {
+            helper.fail("wind mill block entity missing");
+            return;
+        }
+        // Sky check runs every 120 ticks against real blocks above the mill.
+        helper.runAtTickTime(150, () -> {
+            if (covered.getStandsOpen() != 1 || open.getStandsOpen() != 0) {
+                helper.fail("sky gate wrong: covered=" + covered.getStandsOpen()
+                        + " open=" + open.getStandsOpen());
+            } else {
+                helper.succeed();
+            }
+        });
     }
 
     @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 200, required = true)

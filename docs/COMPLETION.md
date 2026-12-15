@@ -314,8 +314,8 @@ test: AssetValidationTest#itemModelsExist
 - [x] `parity:behavior:lantern_color` wrench sets lamp color via packet — test: LanternGameTests#setsColor
 - [x] `parity:behavior:switch_throw` lever toggle + redstone out (rail throw with tcRail) — test: SwitchGameTests#togglesDirection
 - [x] `parity:behavior:signal_scan` redstone aspect; red brakes carts — test: SignalGameTests#redBrakesCart
-- [ ] `parity:behavior:windmill_sky` windmill needs sky (radius cfg) — test: EnergyGameTests#windmillNeedsSky
-- [ ] `parity:behavior:waterwheel_flow` water wheel needs flow — test: EnergyGameTests#wheelNeedsFlow
+- [x] `parity:behavior:windmill_sky` windmill needs sky (radius cfg) — test: EnergyGameTests#windmillNeedsSky
+- [x] `parity:behavior:waterwheel_flow` water wheel needs flow — test: EnergyGameTests#wheelNeedsFlow
 - [ ] `parity:behavior:menu_loco` locomotive containers — test: VehicleMenuGameTests#locoMenu
 - [ ] `parity:behavior:menu_freight` freight/tender/liquid containers — test: VehicleMenuGameTests#freightMenu
 - [ ] `parity:behavior:menu_builder` builder + work-cart containers — test: VehicleMenuGameTests#builderMenu
