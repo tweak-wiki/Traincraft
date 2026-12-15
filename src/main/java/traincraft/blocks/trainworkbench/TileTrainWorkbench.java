@@ -30,6 +30,9 @@ public class TileTrainWorkbench extends BlockEntity implements MenuProvider {
     @Nullable
     private TrainWorkbenchRecipe currentRecipe;
 
+    @Nullable
+    private net.minecraft.resources.ResourceLocation selected;
+
     private final ItemStackHandler itemHandler = new ItemStackHandler(INVENTORY_SIZE) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -56,14 +59,40 @@ public class TileTrainWorkbench extends BlockEntity implements MenuProvider {
         return itemHandler;
     }
 
+    /** All workbench recipes sorted by id. Client and server share this order for button indices. */
+    public static java.util.List<net.minecraft.resources.ResourceLocation> sortedRecipeIds(net.minecraft.world.level.Level level) {
+        return level.getRecipeManager().getAllRecipesFor(TCRecipes.TRAIN_WORKBENCH_TYPE.get()).stream()
+            .map(net.minecraft.world.item.crafting.RecipeHolder::id)
+            .sorted((a, b) -> a.getPath().compareTo(b.getPath()))
+            .toList();
+    }
+
+    public void select(@Nullable net.minecraft.resources.ResourceLocation id) {
+        this.selected = id;
+        refreshRecipe();
+        setChanged();
+    }
+
+    @Nullable
+    public net.minecraft.resources.ResourceLocation getSelected() {
+        return selected;
+    }
+
+    public int selectedIndex() {
+        if (level == null || selected == null) return -1;
+        return sortedRecipeIds(level).indexOf(selected);
+    }
+
     private void refreshRecipe() {
         if (level == null) return;
         currentRecipe = null;
-        for (var holder : level.getRecipeManager().getAllRecipesFor(TCRecipes.TRAIN_WORKBENCH_TYPE.get())) {
-            TrainWorkbenchRecipe recipe = holder.value();
-            if (recipe.matches(itemHandler)) {
+        // 1.7.10-faithful: the player picks stock from a list; many stock share
+        // materials, so matching runs against the selection, never the grid alone.
+        if (selected != null) {
+            var holder = level.getRecipeManager().byKey(selected);
+            if (holder.isPresent() && holder.get().value() instanceof TrainWorkbenchRecipe recipe
+                && recipe.matches(itemHandler)) {
                 currentRecipe = recipe;
-                break;
             }
         }
         ItemStack preview = currentRecipe == null
@@ -82,7 +111,7 @@ public class TileTrainWorkbench extends BlockEntity implements MenuProvider {
         if (recipe == null) return;
         for (int i = 0; i < GRID_SIZE; i++) {
             if (!recipe.ingredient(i).isEmpty()) {
-                itemHandler.extractItem(i, 1, false);
+                itemHandler.extractItem(i, recipe.count(i), false);
             }
         }
         // Re-evaluate; if grid still matches, output slot will be repopulated for the next craft.
@@ -98,12 +127,14 @@ public class TileTrainWorkbench extends BlockEntity implements MenuProvider {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("inventory", itemHandler.serializeNBT(registries));
+        if (selected != null) tag.putString("selected", selected.toString());
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         itemHandler.deserializeNBT(registries, tag.getCompound("inventory"));
+        selected = tag.contains("selected") ? net.minecraft.resources.ResourceLocation.parse(tag.getString("selected")) : null;
     }
 
     @Override

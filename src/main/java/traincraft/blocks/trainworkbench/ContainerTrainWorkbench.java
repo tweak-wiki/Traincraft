@@ -18,6 +18,7 @@ public class ContainerTrainWorkbench extends AbstractContainerMenu {
 
     private final TileTrainWorkbench tile;
     private final IItemHandler handler;
+    private final net.minecraft.world.inventory.ContainerData data;
 
     public ContainerTrainWorkbench(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, null);
@@ -27,6 +28,8 @@ public class ContainerTrainWorkbench extends AbstractContainerMenu {
         super(traincraft.network.TCMenus.TRAIN_WORKBENCH.get(), containerId);
         this.tile = tile;
         this.handler = tile != null ? tile.getItemHandler() : new ItemStackHandler(TileTrainWorkbench.INVENTORY_SIZE);
+        this.data = new net.minecraft.world.inventory.SimpleContainerData(1);
+        addDataSlots(this.data);
 
         // 3x3 input grid (slots 0..8). Layout matches the gui_builder.png background.
         for (int row = 0; row < 3; row++) {
@@ -106,6 +109,27 @@ public class ContainerTrainWorkbench extends AbstractContainerMenu {
             }
         }
         return result;
+    }
+
+    public int getSelectedIndex() {
+        return data.get(0);
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (tile == null || tile.getLevel() == null) return false;
+        var ids = TileTrainWorkbench.sortedRecipeIds(tile.getLevel());
+        if (id < 0 || id >= ids.size()) return false;
+        tile.select(ids.get(id));
+        return true;
+    }
+
+    @Override
+    public void broadcastChanges() {
+        if (tile != null) {
+            data.set(0, tile.selectedIndex());
+        }
+        super.broadcastChanges();
     }
 
     @Override

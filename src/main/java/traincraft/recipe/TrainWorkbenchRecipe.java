@@ -29,25 +29,38 @@ import java.util.List;
  * <p>
  * The 9 slot ingredients are positional (slot index 0..8); each slot in the
  * grid must match the corresponding ingredient (or both must be empty).
- * Each consumed slot decrements by one when the result is taken.
+ * Each consumed slot decrements by its count (default 1) when taken.
  */
 public class TrainWorkbenchRecipe implements Recipe<RecipeInput> {
 
     public static final int SLOT_COUNT = 9;
 
     private final List<Ingredient> slots; // exactly SLOT_COUNT entries; Ingredient.EMPTY for blank slots
+    private final List<Integer> counts; // parallel required counts, all >= 1
     private final ItemStack result;
 
     public TrainWorkbenchRecipe(List<Ingredient> slots, ItemStack result) {
+        this(slots, result, List.of(1, 1, 1, 1, 1, 1, 1, 1, 1));
+    }
+
+    public TrainWorkbenchRecipe(List<Ingredient> slots, ItemStack result, List<Integer> counts) {
         if (slots.size() != SLOT_COUNT) {
             throw new IllegalArgumentException("Train workbench recipe requires exactly " + SLOT_COUNT + " slots");
         }
+        if (counts.size() != SLOT_COUNT) {
+            throw new IllegalArgumentException("Train workbench recipe requires exactly " + SLOT_COUNT + " counts");
+        }
         this.slots = List.copyOf(slots);
+        this.counts = List.copyOf(counts);
         this.result = result;
     }
 
     public Ingredient ingredient(int slot) {
         return slots.get(slot);
+    }
+
+    public int count(int slot) {
+        return counts.get(slot);
     }
 
     public boolean matches(net.neoforged.neoforge.items.IItemHandler handler) {
@@ -56,7 +69,7 @@ public class TrainWorkbenchRecipe implements Recipe<RecipeInput> {
             Ingredient ing = slots.get(i);
             if (ing.isEmpty()) {
                 if (!stack.isEmpty()) return false;
-            } else if (!ing.test(stack)) {
+            } else if (!ing.test(stack) || stack.getCount() < counts.get(i)) {
                 return false;
             }
         }
@@ -71,7 +84,7 @@ public class TrainWorkbenchRecipe implements Recipe<RecipeInput> {
             Ingredient ing = slots.get(i);
             if (ing.isEmpty()) {
                 if (!stack.isEmpty()) return false;
-            } else if (!ing.test(stack)) {
+            } else if (!ing.test(stack) || stack.getCount() < counts.get(i)) {
                 return false;
             }
         }
@@ -134,14 +147,16 @@ public class TrainWorkbenchRecipe implements Recipe<RecipeInput> {
         // slots; in practice the JSON simply lists the 9 ingredients in row-major order.
         private static final MapCodec<TrainWorkbenchRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
             Ingredient.CODEC.listOf().fieldOf("slots").forGetter(r -> r.slots),
-            ItemStack.CODEC.fieldOf("result").forGetter(r -> r.result)
+            ItemStack.CODEC.fieldOf("result").forGetter(r -> r.result),
+            Codec.INT.listOf().optionalFieldOf("counts", List.of(1, 1, 1, 1, 1, 1, 1, 1, 1)).forGetter(r -> r.counts)
         ).apply(inst, TrainWorkbenchRecipe::new));
 
         private static final StreamCodec<RegistryFriendlyByteBuf, TrainWorkbenchRecipe> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.collection(ArrayList::new, Ingredient.CONTENTS_STREAM_CODEC),
                 r -> r.slots,
             ItemStack.STREAM_CODEC, r -> r.result,
-            TrainWorkbenchRecipe::new
+            ByteBufCodecs.collection(ArrayList::new, ByteBufCodecs.INT), r -> r.counts,
+            (slots, result, counts) -> new TrainWorkbenchRecipe(slots, result, counts)
         );
 
         private Serializer() {}

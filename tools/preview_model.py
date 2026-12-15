@@ -20,7 +20,9 @@ def load(slug, skin=None):
             if skin is None:
                 cands = sorted(f for f in os.listdir(tdir) if f.lower().startswith(slug.replace('_', '')))
                 skin = cands[0] if cands else None
-            tex = Image.open(os.path.join(tdir, skin)) if skin else None
+            if skin is None:
+                raise SystemExit(f'no skin found for {slug}; pass one explicitly')
+            tex = Image.open(os.path.join(tdir, skin))
             print('skin texture:', skin)
         else:
             tex = Image.open(os.path.join(ROOT, 'src/main/resources/assets/traincraft', g['texture']))

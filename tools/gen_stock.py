@@ -248,7 +248,7 @@ def main():
         with open(dest, 'w') as f:
             f.write(entity_source(cls, rec, ident, eid, fam))
     print(f'wrote {len(plan)} entity classes')
-    merge(plan, names, want)
+    merge(plan, stock, names, want)
     for cls, rec, ident, eid, fam in plan:
         model = MODEL_OVERRIDE.get(cls, rec['model'])
         print(f'{eid} {fam["pkg"]} {ident} {model} skins={len(rec["skins"])}')
@@ -274,7 +274,7 @@ def insert_method_level(src, block):
     return src[:-1].rstrip() + '\n' + block + '    }\n}\n'
 
 
-def merge(plan, names, want):
+def merge(plan, stock, names, want):
     # --- TCEntities.java ---
     p = os.path.join(JAVA, 'entity/TCEntities.java')
     src = open(p).read()
@@ -356,29 +356,40 @@ def merge(plan, names, want):
     with open(p, 'w') as f:
         json.dump(lang, f, indent=2)
         f.write('\n')
-    # --- recipes + egg models ---
-    templates = {}
-    for fam_key, tpl in [('steam', 'locomotive_steam_small'), ('diesel', 'locomotive_diesel_44ton'),
-                         ('passenger', 'passenger_2'), ('freight', 'freight_cart')]:
-        templates[fam_key] = json.load(open(os.path.join(RES, f'data/traincraft/recipe/{tpl}.json')))
+    # --- recipes (converted 1.7.10 getRecipe arrays) + egg models ---
     for cls, rec, ident, eid, fam in plan:
         dest = os.path.join(RES, f'data/traincraft/recipe/{eid}.json')
-        if not os.path.exists(dest):
-            key = fam['pkg'] if fam['pkg'] in templates else ('passenger' if fam['pkg'] == 'passenger' else 'freight')
-            tpl = json.loads(json.dumps(templates['diesel' if fam['pkg'] == 'electric' else key]))
-            if fam['pkg'] == 'electric':
-                for slot in tpl['slots']:
-                    if isinstance(slot, dict) and slot.get('item') == 'traincraft:engine_diesel':
-                        slot['item'] = 'traincraft:battery'
-            tpl['result'] = {'id': f'traincraft:{eid}_spawn_egg', 'count': 1}
-            with open(dest, 'w') as f:
-                json.dump(tpl, f, indent=2)
-                f.write('\n')
+        conv = rec.get('recipe')
+        if conv:
+            slots = [{'item': s[0]} if s else [] for s in conv]
+            counts = [s[1] if s else 1 for s in conv]
+        else:
+            # No 1.7.10 recipe (only IC4 MG, uncraftable there): diesel template.
+            tpl = json.load(open(os.path.join(RES, 'data/traincraft/recipe/locomotive_diesel_44ton.json')))
+            slots, counts = tpl['slots'], tpl.get('counts', [1] * 9)
+        with open(dest, 'w') as f:
+            json.dump({'type': 'traincraft:train_workbench', 'slots': slots, 'counts': counts,
+                       'result': {'id': f'traincraft:{eid}_spawn_egg', 'count': 1}}, f, indent=2)
+            f.write('\n')
         egg = os.path.join(RES, f'assets/traincraft/models/item/{eid}_spawn_egg.json')
         if not os.path.exists(egg):
             with open(egg, 'w') as f:
                 json.dump({'parent': 'minecraft:item/template_spawn_egg'}, f, indent=2)
                 f.write('\n')
+    # Hand-ported stock keeps hand entities but takes converted recipes.
+    for cls, eid in [('EntityLocoSteamSmall', 'locomotive_steam_small'),
+                     ('EntityLocoDiesel44TonSwitcher', 'locomotive_diesel_44ton'),
+                     ('EntityFreightCart', 'freight_cart'),
+                     ('EntityPassenger2', 'passenger_2')]:
+        conv = stock[cls].get('recipe')
+        if not conv:
+            continue
+        slots = [{'item': s[0]} if s else [] for s in conv]
+        counts = [s[1] if s else 1 for s in conv]
+        with open(os.path.join(RES, f'data/traincraft/recipe/{eid}.json'), 'w') as f:
+            json.dump({'type': 'traincraft:train_workbench', 'slots': slots, 'counts': counts,
+                       'result': {'id': f'traincraft:{eid}_spawn_egg', 'count': 1}}, f, indent=2)
+            f.write('\n')
     # --- COMPLETION.md rows ---
     p = os.path.join(ROOT, 'docs/COMPLETION.md')
     src = open(p).read()
