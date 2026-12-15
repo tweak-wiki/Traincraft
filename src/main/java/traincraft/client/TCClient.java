@@ -14,7 +14,7 @@ import org.lwjgl.glfw.GLFW;
 import traincraft.api.AbstractRollingStock;
 import traincraft.network.KeyPressPayload;
 
-/** Driver keys. Bindings match 1.7.10 (H/R/F/O/T/L/M). */
+/** Driver keys. Bindings match 1.7.10 (H/R/F/O/T/L/M/Y/X/C). */
 @OnlyIn(Dist.CLIENT)
 public class TCClient {
 
@@ -32,6 +32,12 @@ public class TCClient {
             "key.traincraft.overspeedOverride", GLFW.GLFW_KEY_L, "key.categories.traincraft");
     public static final KeyMapping MTC_SCREEN =
             new KeyMapping("key.traincraft.showMTCScreen", GLFW.GLFW_KEY_M, "key.categories.traincraft");
+    public static final KeyMapping UP =
+            new KeyMapping("key.traincraft.up", GLFW.GLFW_KEY_Y, "key.categories.traincraft");
+    public static final KeyMapping DOWN =
+            new KeyMapping("key.traincraft.down", GLFW.GLFW_KEY_X, "key.categories.traincraft");
+    public static final KeyMapping IDLE =
+            new KeyMapping("key.traincraft.idle", GLFW.GLFW_KEY_C, "key.categories.traincraft");
 
     public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(HORN);
@@ -41,12 +47,22 @@ public class TCClient {
         event.register(MTC_OVERRIDE);
         event.register(OVERSPEED_OVERRIDE);
         event.register(MTC_SCREEN);
+        event.register(UP);
+        event.register(DOWN);
+        event.register(IDLE);
     }
 
     public static void clientTick(ClientTickEvent.Post event) {
         var minecraft = net.minecraft.client.Minecraft.getInstance();
         var player = minecraft.player;
-        if (player == null || !(player.getVehicle() instanceof AbstractRollingStock stock)) {
+        if (player == null) {
+            return;
+        }
+        var vehicle = player.getVehicle();
+        boolean stock = vehicle instanceof AbstractRollingStock;
+        boolean flyer = vehicle instanceof traincraft.entity.zeppelin.AbstractZeppelin
+                || vehicle instanceof traincraft.entity.digger.EntityRotativeDigger;
+        if (!stock && !flyer) {
             return;
         }
         if (HORN.consumeClick()) {
@@ -67,9 +83,18 @@ public class TCClient {
         if (OVERSPEED_OVERRIDE.consumeClick()) {
             PacketDistributor.sendToServer(new KeyPressPayload(18));
         }
-        if (MTC_SCREEN.consumeClick() && stock.isMtcCapable()
-                && minecraft.screen == null) {
-            minecraft.setScreen(new traincraft.gui.MtcInfoScreen(stock.getId()));
+        if (UP.consumeClick()) {
+            PacketDistributor.sendToServer(new KeyPressPayload(0));
+        }
+        if (DOWN.consumeClick()) {
+            PacketDistributor.sendToServer(new KeyPressPayload(2));
+        }
+        if (IDLE.consumeClick()) {
+            PacketDistributor.sendToServer(new KeyPressPayload(6));
+        }
+        if (MTC_SCREEN.consumeClick() && vehicle instanceof AbstractRollingStock ridden
+                && ridden.isMtcCapable() && minecraft.screen == null) {
+            minecraft.setScreen(new traincraft.gui.MtcInfoScreen(ridden.getId()));
         }
     }
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "neoforge:conditions": [{ "type": "traincraft:zeppelin_enabled" }],
+  "pattern": [
+    "B B",
+    "SES",
+    "POP"
+  ],
+  "key": {
+    "B": { "item": "traincraft:balloon" },
+    "S": { "item": "minecraft:stick" },
+    "E": { "item": "traincraft:engine_steam" },
+    "P": { "item": "traincraft:propeller" },
+    "O": { "item": "minecraft:oak_boat" }
+  },
+  "result": { "id": "traincraft:airship", "count": 1 }
+}

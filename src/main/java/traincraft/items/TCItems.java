@@ -106,6 +106,12 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> WATER_TANK_BUCKETS = ITEMS.register("water_tank_buckets",
         () -> new net.minecraft.world.item.BucketItem(net.minecraft.world.level.material.Fluids.WATER,
             new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> ZEPPELIN = ITEMS.register("zeppelin",
+        () -> new ItemZeppelin(1));
+    public static final DeferredHolder<Item, Item> AIRSHIP = ITEMS.register("airship",
+        () -> new ItemZeppelin(0));
+    public static final DeferredHolder<Item, Item> ROTATIVE_DIGGER = ITEMS.register("rotative_digger",
+        () -> new ItemRotativeDigger());
     public static final DeferredHolder<Item, Item> CONNECTOR = ITEMS.register("connector",
         () -> new ItemConnector());
     public static final DeferredHolder<Item, Item> SKIN_CHANGER = ITEMS.register("skin_changer",

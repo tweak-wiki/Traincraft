@@ -31,6 +31,13 @@ public class ClientMenus {
         return null;
     }
 
+    /** Untyped resolver for non-stock entity menus (zeppelin, digger). */
+    public static net.minecraft.world.entity.Entity entity(RegistryFriendlyByteBuf buf) {
+        int id = buf.readInt();
+        var level = Minecraft.getInstance().level;
+        return level == null ? null : level.getEntity(id);
+    }
+
     public static ContainerLocoMenu loco(int containerId, Inventory inv, RegistryFriendlyByteBuf buf) {
         AbstractRollingStock<?> stock = stock(buf);
         return new ContainerLocoMenu(containerId, inv, stock,

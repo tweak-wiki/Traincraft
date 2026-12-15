@@ -16,8 +16,18 @@
     "hidden": false
   },
   "criteria": {
-    "locked": {
-      "trigger": "minecraft:impossible"
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "traincraft:zeppelin",
+              "traincraft:airship"
+            ]
+          }
+        ]
+      }
     }
   }
 }

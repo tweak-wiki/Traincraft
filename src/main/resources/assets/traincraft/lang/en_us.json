@@ -566,6 +566,9 @@
   "key.traincraft.mtcOverride": "MTC override",
   "key.traincraft.overspeedOverride": "Overspeed override",
   "key.traincraft.showMTCScreen": "MTC train setup",
+  "key.traincraft.up": "Fly up",
+  "key.traincraft.down": "Fly down",
+  "key.traincraft.idle": "Hover",
   "block.traincraft.mtc_transmitter_speed": "MTC Speed Transmitter",
   "block.traincraft.mtc_transmitter_mtc": "MTC Status Transmitter",
   "block.traincraft.ato_stop_transmitter": "ATO Stop Transmitter",
@@ -574,5 +577,11 @@
   "block.traincraft.pdm_radio": "PDM Instruction Radio",
   "screen.traincraft.mtc.id": "Train ID",
   "screen.traincraft.mtc.level": "Train Level",
-  "screen.traincraft.mtc.destination": "Destination"
+  "screen.traincraft.mtc.destination": "Destination",
+  "item.traincraft.zeppelin": "Zeppelin",
+  "item.traincraft.airship": "Airship",
+  "item.traincraft.rotative_digger": "Rotative Digger",
+  "entity.traincraft.zeppelin_one_balloon": "Zeppelin",
+  "entity.traincraft.zeppelin_two_balloons": "Airship",
+  "entity.traincraft.rotative_digger": "Rotative Digger"
 }

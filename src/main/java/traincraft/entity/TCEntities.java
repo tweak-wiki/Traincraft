@@ -1318,4 +1318,22 @@ public class TCEntities {
             .sized(1.1f, 2.1f)
             .clientTrackingRange(10)
             .build("passenger_2_class_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<traincraft.entity.zeppelin.EntityZeppelinOneBalloon>> ZEPPELIN_ONE_BALLOON = ENTITIES.register("zeppelin_one_balloon",
+        () -> EntityType.Builder.of(traincraft.entity.zeppelin.EntityZeppelinOneBalloon::new, MobCategory.MISC)
+            .sized(3.4f, 0.8f)
+            .clientTrackingRange(10)
+            .build("zeppelin_one_balloon"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<traincraft.entity.zeppelin.EntityZeppelinTwoBalloons>> ZEPPELIN_TWO_BALLOONS = ENTITIES.register("zeppelin_two_balloons",
+        () -> EntityType.Builder.of(traincraft.entity.zeppelin.EntityZeppelinTwoBalloons::new, MobCategory.MISC)
+            .sized(2.0f, 0.8f)
+            .clientTrackingRange(10)
+            .build("zeppelin_two_balloons"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<traincraft.entity.digger.EntityRotativeDigger>> ROTATIVE_DIGGER = ENTITIES.register("rotative_digger",
+        () -> EntityType.Builder.of(traincraft.entity.digger.EntityRotativeDigger::new, MobCategory.MISC)
+            .sized(2.0f, 2.0f)
+            .clientTrackingRange(10)
+            .build("rotative_digger"));
 }

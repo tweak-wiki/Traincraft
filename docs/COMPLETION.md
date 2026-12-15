@@ -294,18 +294,18 @@ test: AssetValidationTest#itemModelsExist
 - [x] `parity:block:pdm_radio` PDM instruction radio — test: PdmGameTests#dispatches
 - [x] `parity:item:recipe_book` recipe book item — test: RecipeBookGameTests#showsRecipe
 - [x] `parity:item:admin_book` admin book + transport log — test: AdminGameTests#logsTransport
-- [ ] `parity:item:zeppelin` zeppelin item — test: ZeppelinGameTests#spawns
-- [ ] `parity:item:airship` airship item — test: ZeppelinGameTests#spawnsAirship
+- [x] `parity:item:zeppelin` zeppelin item — test: ZeppelinGameTests#spawns
+- [x] `parity:item:airship` airship item — test: ZeppelinGameTests#spawnsAirship
 - [ ] `parity:item:tc_rail_straights` small/medium/long straight + road crossings — test: TcRailGameTests#allStraightsPlace
 - [ ] `parity:item:tc_rail_turns` medium/large/very-large turns — test: TcRailGameTests#allTurnsPlace
 - [ ] `parity:item:tc_rail_switches` switches + two-ways crossing — test: TcRailGameTests#allSwitchesPlace
 - [ ] `parity:item:tc_rail_slopes` wood/gravel/ballast slopes ×3 sizes — test: TcRailGameTests#allSlopesPlace
 - [x] `parity:item:composite_wrench` composite wrench — test: WrenchGameTests#compositeRotates
-- [ ] `parity:item:rotative_digger` digger item — test: DiggerGameTests#spawns
+- [x] `parity:item:rotative_digger` digger item — test: DiggerGameTests#spawns
 - [x] `parity:item:water_tank_buckets` tender-filling buckets — test: WaterTankGameTests#fillsTender
-- [ ] `parity:entity:zeppelin_one_balloon` flyable airship — test: ZeppelinGameTests#flies
-- [ ] `parity:entity:zeppelin_two_balloons` heavy airship — test: ZeppelinGameTests#fliesHeavy
-- [ ] `parity:entity:rotative_digger` tunnel borer — test: DiggerGameTests#bores
+- [x] `parity:entity:zeppelin_one_balloon` flyable airship — test: ZeppelinGameTests#flies
+- [x] `parity:entity:zeppelin_two_balloons` heavy airship — test: ZeppelinGameTests#fliesHeavy
+- [x] `parity:entity:rotative_digger` tunnel borer — test: DiggerGameTests#bores
 - [x] `parity:behavior:config` 23 keys load with 1.7.10 defaults — test: ConfigGameTests#defaultsLoad
 - [x] `parity:behavior:advancements` 37 advancements trigger — test: AdvancementGameTests#steelTriggers
 - [x] `parity:behavior:audio` 34 events resolve to ogg + play — test: AudioGameTests#steamHornPlays

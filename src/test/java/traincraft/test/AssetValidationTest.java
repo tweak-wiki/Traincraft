@@ -168,7 +168,7 @@ public class AssetValidationTest {
                         problems.add(recipe.getFileName() + " missing tag " + t.group(1));
                     }
                 }
-                Matcher ty = type.matcher(json);
+                Matcher ty = type.matcher(stripConditions(json));
                 while (ty.find()) {
                     if (!recipeTypes.contains("\"" + ty.group(1) + "\"")) {
                         problems.add(recipe.getFileName() + " unknown recipe type " + ty.group(1));
@@ -177,6 +177,26 @@ public class AssetValidationTest {
             }
         }
         assertTrue(problems.isEmpty(), "recipe problems: " + problems);
+    }
+
+    /** Remove neoforge:conditions blocks so condition types are not mistaken for recipe types. */
+    private static String stripConditions(String json) {
+        StringBuilder out = new StringBuilder(json);
+        int start = out.indexOf("\"neoforge:conditions\"");
+        while (start >= 0) {
+            int open = out.indexOf("[", start);
+            int depth = 0;
+            int end = open;
+            for (; end < out.length(); end++) {
+                char c = out.charAt(end);
+                if (c == '[') depth++;
+                if (c == ']') depth--;
+                if (depth == 0) break;
+            }
+            out.delete(start, end + 1);
+            start = out.indexOf("\"neoforge:conditions\"");
+        }
+        return out.toString();
     }
 
     private static boolean tagExists(String tag) {

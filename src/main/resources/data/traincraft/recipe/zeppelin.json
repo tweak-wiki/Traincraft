@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "neoforge:conditions": [{ "type": "traincraft:zeppelin_enabled" }],
+  "pattern": [
+    "BBB",
+    "SES",
+    "POP"
+  ],
+  "key": {
+    "B": { "item": "traincraft:balloon" },
+    "S": { "item": "traincraft:propeller" },
+    "E": { "item": "traincraft:controls" },
+    "P": { "item": "traincraft:engine_electric" },
+    "O": { "item": "traincraft:seats" }
+  },
+  "result": { "id": "traincraft:zeppelin", "count": 1 }
+}

@@ -12,6 +12,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.resources.ResourceLocation;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import traincraft.blocks.TCBlocks;
@@ -53,7 +54,7 @@ public class Traincraft {
         TCMenus.MENUS.register(modEventBus);
         TCRecipes.RECIPE_SERIALIZERS.register(modEventBus);
         TCRecipes.RECIPE_TYPES.register(modEventBus);
-        traincraft.recipe.ModpackCondition.CONDITIONS.register(modEventBus);
+        traincraft.recipe.TCConditions.CONDITIONS.register(modEventBus);
         TCDataComponents.TYPES.register(modEventBus);
         traincraft.sound.TCSounds.register(modEventBus);
         traincraft.network.TCPackets.register(modEventBus);
@@ -109,6 +110,8 @@ public class Traincraft {
         event.register(TCMenus.WORK_MENU.get(), traincraft.gui.WorkScreen::new);
         event.register(TCMenus.BUILDER_MENU.get(), traincraft.gui.BuilderScreen::new);
         event.register(TCMenus.JUKEBOX_MENU.get(), traincraft.gui.JukeboxScreen::new);
+        event.register(TCMenus.ZEPPELIN_MENU.get(), traincraft.gui.FlyerScreen::new);
+        event.register(TCMenus.DIGGER_MENU.get(), traincraft.gui.FlyerScreen::new);
     }
 
     private void registerColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event) {
@@ -125,6 +128,12 @@ public class Traincraft {
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_SMALL.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_44TON.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.FREIGHT_CART.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.ZEPPELIN_ONE_BALLOON.get(),
+                traincraft.client.ClientRenderers::zeppelinOne);
+        event.registerEntityRenderer(TCEntities.ZEPPELIN_TWO_BALLOONS.get(),
+                traincraft.client.ClientRenderers::zeppelinTwo);
+        event.registerEntityRenderer(TCEntities.ROTATIVE_DIGGER.get(),
+                traincraft.client.ClientRenderers::digger);
         event.registerEntityRenderer(TCEntities.PASSENGER_2.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.BOGIE.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_040_VB.get(), TCStockRenderer::new);

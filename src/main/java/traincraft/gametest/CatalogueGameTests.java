@@ -54,12 +54,15 @@ public class CatalogueGameTests {
         return allStock().stream().filter(s -> s.id().startsWith(prefix)).toList();
     }
 
+    private static final java.util.Set<String> FLYERS = java.util.Set.of(
+            "zeppelin_one_balloon", "zeppelin_two_balloons", "rotative_digger");
+
     @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 100, required = true)
     public static void spawnsAll(GameTestHelper helper) {
         TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
         for (Stock stock : allStock()) {
             Entity ent = helper.spawn(stock.type(), new BlockPos(8, 2, 8));
-            if (!(ent instanceof AbstractRollingStock)) {
+            if (!(ent instanceof AbstractRollingStock) && !FLYERS.contains(stock.id())) {
                 helper.fail(stock.id() + " did not spawn rolling stock");
                 return;
             }
@@ -72,7 +75,7 @@ public class CatalogueGameTests {
     public static void mountsAll(GameTestHelper helper) {
         TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
         for (Stock stock : allStock()) {
-            if (stock.id().equals("bogie")) continue; // wheel frame: no seats by design
+            if (stock.id().equals("bogie") || FLYERS.contains(stock.id())) continue;
             Entity ent = helper.spawn(stock.type(), new BlockPos(8, 2, 8));
             Pig pig = helper.spawn(EntityType.PIG, new BlockPos(8, 2, 9));
             if (!pig.startRiding(ent)) {
@@ -88,7 +91,8 @@ public class CatalogueGameTests {
     @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 200, required = true)
     public static void linksAll(GameTestHelper helper) {
         TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
-        List<Stock> linkable = allStock().stream().filter(s -> !s.id().equals("bogie")).toList();
+        List<Stock> linkable = allStock().stream()
+                .filter(s -> !s.id().equals("bogie") && !FLYERS.contains(s.id())).toList();
         for (int i = 0; i + 1 < linkable.size(); i += 2) {
             Stock sa = linkable.get(i);
             Stock sb = linkable.get(i + 1);

@@ -20,8 +20,8 @@ Blocked on `catalogue-port` task 14 (5.0.0 accepted).
 - [x] 12. Advancements mirroring original achievements + tests
 - [x] 13. Spike: MTC networking on 1.21 APIs → task breakdown → implement + tests
 - [x] 14. PDM (Passenger Display Module) + tests
-- [ ] 15. Spike: zeppelins → task breakdown → implement + tests (incl. flip `zeppelin` advancement to the obtain trigger)
-- [ ] 16. Rotative digger + tests
+- [x] 15. Spike: zeppelins → task breakdown → implement + tests (incl. flip `zeppelin` advancement to the obtain trigger)
+- [x] 16. Rotative digger + tests
 - [ ] 17. Village train station + villager + retrogen + tests
 - [x] 18. Sound reintroduction: real `.ogg`s, `sounds.json`, registry,
   dispatch; Layer 0 asserts every event resolves to a file

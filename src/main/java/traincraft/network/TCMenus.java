@@ -51,6 +51,10 @@ public class TCMenus {
             MENUS.register("builder_menu", () -> vehicle(() -> traincraft.client.ClientMenus::builder));
     public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerJukeboxMenu>> JUKEBOX_MENU =
             MENUS.register("jukebox_menu", () -> vehicle(() -> traincraft.client.ClientMenus::jukebox));
+    public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerFlyerMenu>> ZEPPELIN_MENU =
+            MENUS.register("zeppelin_menu", () -> vehicle(() -> traincraft.gui.ContainerFlyerMenu::zeppelin));
+    public static final DeferredHolder<MenuType<?>, MenuType<traincraft.gui.ContainerFlyerMenu>> DIGGER_MENU =
+            MENUS.register("digger_menu", () -> vehicle(() -> traincraft.gui.ContainerFlyerMenu::digger));
     /**
      * The client factory method ref must only resolve on the client; resolving
      * it here would load client classes on the server. The server never calls

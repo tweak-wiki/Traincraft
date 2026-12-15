@@ -104,9 +104,25 @@ public class TCPackets {
     }
 
     private static void handleKeyPress(KeyPressPayload payload, IPayloadContext context) {
-        if (context.player() instanceof net.minecraft.server.level.ServerPlayer player
-                && player.getVehicle() instanceof traincraft.api.AbstractRollingStock<?> stock) {
+        if (!(context.player() instanceof net.minecraft.server.level.ServerPlayer player)) {
+            return;
+        }
+        if (player.getVehicle() instanceof traincraft.api.AbstractRollingStock<?> stock) {
             pressKey(stock, payload.key(), player);
+        } else if (player.getVehicle()
+                instanceof traincraft.entity.zeppelin.AbstractZeppelin zeppelin) {
+            if (payload.key() == 7) {
+                zeppelin.openFlyerMenu(player);
+            } else {
+                zeppelin.pressKey(payload.key());
+            }
+        } else if (player.getVehicle()
+                instanceof traincraft.entity.digger.EntityRotativeDigger digger) {
+            if (payload.key() == 7) {
+                digger.openFlyerMenu(player);
+            } else {
+                digger.pressKey(payload.key());
+            }
         }
     }
 
