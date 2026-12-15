@@ -111,6 +111,7 @@ public class ContainerOpenHearthFurnace extends AbstractContainerMenu {
 
         @Override
         public void onTake(Player player, ItemStack stack) {
+            traincraft.advancement.TCAdvancements.fire(player, stack);
             super.onTake(player, stack);
         }
     }

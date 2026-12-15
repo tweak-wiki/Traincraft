@@ -51,6 +51,7 @@ public class TCGameTests {
         event.register(MenuGameTests.class);
         event.register(CatalogueGameTests.class);
         event.register(ConfigGameTests.class);
+        event.register(AdvancementGameTests.class);
     }
 
     /** Stone pad so rails and machines have support. Coordinates are structure-relative. */

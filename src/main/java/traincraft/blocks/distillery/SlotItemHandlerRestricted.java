@@ -33,4 +33,12 @@ public class SlotItemHandlerRestricted extends SlotItemHandler {
     public boolean mayPickup(net.minecraft.world.entity.player.Player playerIn) {
         return !outputOnly || super.mayPickup(playerIn);
     }
+
+    @Override
+    public void onTake(net.minecraft.world.entity.player.Player player, ItemStack stack) {
+        if (outputOnly) {
+            traincraft.advancement.TCAdvancements.fire(player, stack);
+        }
+        super.onTake(player, stack);
+    }
 }

@@ -58,9 +58,16 @@ public class Traincraft {
             net.neoforged.fml.config.ModConfig.Type.COMMON, traincraft.config.TCConfig.SPEC);
         modEventBus.addListener(TCGameTests::registerTests);
         modEventBus.addListener(TCapabilities::register);
+        modEventBus.addListener((net.neoforged.neoforge.registries.RegisterEvent event) ->
+            event.register(net.minecraft.core.registries.Registries.TRIGGER_TYPE,
+                traincraft.advancement.ObtainTrigger.ID, () -> traincraft.advancement.ObtainTrigger.INSTANCE));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) ->
             traincraft.items.ItemChunkLoaderActivator.releasePlayerChunks(
                 (net.minecraft.server.level.ServerPlayer) event.getEntity()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemCraftedEvent event) ->
+            traincraft.advancement.TCAdvancements.fire(event.getEntity(), event.getCrafting()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemSmeltedEvent event) ->
+            traincraft.advancement.TCAdvancements.fire(event.getEntity(), event.getSmelting()));
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::addCreativeTabContents);

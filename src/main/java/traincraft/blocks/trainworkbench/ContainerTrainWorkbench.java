@@ -47,6 +47,7 @@ public class ContainerTrainWorkbench extends AbstractContainerMenu {
 
             @Override
             public void onTake(Player player, ItemStack taken) {
+                traincraft.advancement.TCAdvancements.fire(player, taken);
                 if (tile != null) {
                     tile.consumeIngredients();
                 }

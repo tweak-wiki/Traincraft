@@ -27,6 +27,7 @@ public class AssemblyOutputSlot extends SlotItemHandler {
 
     @Override
     public void onTake(Player player, ItemStack stack) {
+        traincraft.advancement.TCAdvancements.fire(player, stack);
         onCrafted.run();
         super.onTake(player, stack);
     }

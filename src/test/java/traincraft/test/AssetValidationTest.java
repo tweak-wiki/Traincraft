@@ -314,4 +314,76 @@ public class AssetValidationTest {
         }
         assertTrue(uncovered.isEmpty(), "manifest rows without generated stock: " + uncovered);
     }
+
+    @Test
+    void advancementsValid() throws IOException {
+        // 37 files, parents resolve, titles in lang, item ids have models.
+        Path dir = DATA.resolve("advancement");
+        List<Path> files;
+        try (Stream<Path> s = Files.list(dir)) {
+            files = s.filter(p -> p.toString().endsWith(".json")).toList();
+        }
+        assertTrue(files.size() == 37, "expected 37 advancements, found " + files.size());
+        var lang = JsonParser.parseString(Files.readString(ASSETS.resolve("lang/en_us.json"))).getAsJsonObject();
+        Set<String> keys = new LinkedHashSet<>();
+        for (Path p : files) keys.add(p.getFileName().toString().replace(".json", ""));
+        List<String> bad = new ArrayList<>();
+        for (Path p : files) {
+            String key = p.getFileName().toString().replace(".json", "");
+            JsonObject adv;
+            try {
+                adv = JsonParser.parseString(Files.readString(p)).getAsJsonObject();
+            } catch (Exception e) {
+                bad.add(key + ": bad json");
+                continue;
+            }
+            if (adv.has("parent")) {
+                String parent = adv.get("parent").getAsString();
+                if (!parent.startsWith("traincraft:") || !keys.contains(parent.substring(11))) {
+                    bad.add(key + ": bad parent " + parent);
+                }
+            }
+            if (!lang.has("advancement.traincraft." + key)
+                    || !lang.has("advancement.traincraft." + key + ".desc")) {
+                bad.add(key + ": lang missing");
+            }
+            for (String id : itemIdsIn(adv)) {
+                if (!id.startsWith("traincraft:")) continue;
+                String path = id.substring(11);
+                if (!knownIds().contains(id)) bad.add(key + ": unregistered " + id);
+                if (!Files.exists(ASSETS.resolve("models/item/" + path + ".json"))) {
+                    bad.add(key + ": no model for " + id);
+                }
+            }
+        }
+        assertTrue(bad.isEmpty(), "advancement problems: " + bad);
+    }
+
+    private static Set<String> knownIds() throws IOException {
+        Set<String> ids = new LinkedHashSet<>();
+        for (Reg r : registrations()) ids.add("traincraft:" + r.id());
+        return ids;
+    }
+
+
+    private static List<String> itemIdsIn(JsonObject adv) {
+        List<String> ids = new ArrayList<>();
+        if (adv.has("display")) {
+            var icon = adv.getAsJsonObject("display").getAsJsonObject("icon");
+            if (icon != null && icon.has("id")) ids.add(icon.get("id").getAsString());
+        }
+        if (adv.has("criteria")) {
+            var criteria = adv.getAsJsonObject("criteria");
+            for (String name : criteria.keySet()) {
+                var crit = criteria.getAsJsonObject(name);
+                if (crit.has("conditions") && crit.getAsJsonObject("conditions").has("item")) {
+                    var items = crit.getAsJsonObject("conditions").getAsJsonObject("item");
+                    if (items.has("items")) {
+                        for (var e : items.getAsJsonArray("items")) ids.add(e.getAsString());
+                    }
+                }
+            }
+        }
+        return ids;
+    }
 }

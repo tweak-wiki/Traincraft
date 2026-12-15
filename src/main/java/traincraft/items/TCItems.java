@@ -80,6 +80,7 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> FIREBOX_IRON = registerSimpleItem("firebox_iron");
     public static final DeferredHolder<Item, Item> FRAME_IRON = registerSimpleItem("frame_iron");
     public static final DeferredHolder<Item, Item> FRAME_WOOD = registerSimpleItem("frame_wood");
+    public static final DeferredHolder<Item, Item> GENERATOR = registerSimpleItem("generator");
     public static final DeferredHolder<Item, Item> PISTON = registerSimpleItem("piston");
     public static final DeferredHolder<Item, Item> PROPELLER = registerSimpleItem("propeller");
     public static final DeferredHolder<Item, Item> RAIL_COPPER = registerBlockItem(TCBlocks.RAIL_COPPER);
