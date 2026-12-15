@@ -131,6 +131,25 @@ public class Traincraft {
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_USATCUK.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_USATCUS.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_VB_SHAY.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_BAMBOO.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_CD_742.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_CH_ME_3.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_CLASS_66.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_DD_35_A.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_DELTIC.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_EMDF_3.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_EMDF_7.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_FOLM_1.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_FOLM_1_B.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_GP_7_RED.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_IC_4_DSB_MG.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_KOF_DB.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_MILW_H_1044.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_SD_40.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_SD_70.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_SHUNTER.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_V_60_DB.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.LOCOMOTIVE_DIESEL_W_LS_40.get(), TCStockRenderer::new);
         event.registerBlockEntityRenderer(traincraft.tile.TCTiles.CURVED_RAIL.get(),
             traincraft.renderer.TileTCCurvedRailRenderer::new);
     }

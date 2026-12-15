@@ -17,6 +17,25 @@ import traincraft.entity.rollingstock.EntityPassenger2;
 import traincraft.entity.bogie.EntityBogie;
 import traincraft.entity.LocomotiveSteamSmall;
 import traincraft.entity.LocomotiveDiesel44Ton;
+import traincraft.entity.diesel.LocomotiveDieselWLs40;
+import traincraft.entity.diesel.LocomotiveDieselV60_DB;
+import traincraft.entity.diesel.LocomotiveDieselShunter;
+import traincraft.entity.diesel.LocomotiveDieselSD70;
+import traincraft.entity.diesel.LocomotiveDieselSD40;
+import traincraft.entity.diesel.LocomotiveDieselMILW_H1044;
+import traincraft.entity.diesel.LocomotiveDieselKof_DB;
+import traincraft.entity.diesel.LocomotiveDieselIC4_DSB_MG;
+import traincraft.entity.diesel.LocomotiveDieselGP7Red;
+import traincraft.entity.diesel.LocomotiveDieselFOLM1B;
+import traincraft.entity.diesel.LocomotiveDieselFOLM1;
+import traincraft.entity.diesel.LocomotiveDieselEMDF7;
+import traincraft.entity.diesel.LocomotiveDieselEMDF3;
+import traincraft.entity.diesel.LocomotiveDieselDeltic;
+import traincraft.entity.diesel.LocomotiveDieselDD35A;
+import traincraft.entity.diesel.LocomotiveDieselClass66;
+import traincraft.entity.diesel.LocomotiveDieselChME3;
+import traincraft.entity.diesel.LocomotiveDieselCD742;
+import traincraft.entity.diesel.LocomotiveDieselBamboo;
 import traincraft.entity.steam.LocomotiveSteamVBShay;
 import traincraft.entity.steam.LocomotiveSteamUSATCUS;
 import traincraft.entity.steam.LocomotiveSteamUSATCUK;
@@ -317,4 +336,118 @@ public class TCEntities {
             .sized(1.1f, 2.1f)
             .clientTrackingRange(10)
             .build("locomotive_steam_vb_shay"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselBamboo>> LOCOMOTIVE_DIESEL_BAMBOO = ENTITIES.register("locomotive_diesel_bamboo",
+        () -> EntityType.Builder.of(LocomotiveDieselBamboo::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_bamboo"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselCD742>> LOCOMOTIVE_DIESEL_CD_742 = ENTITIES.register("locomotive_diesel_cd_742",
+        () -> EntityType.Builder.of(LocomotiveDieselCD742::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_cd_742"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselChME3>> LOCOMOTIVE_DIESEL_CH_ME_3 = ENTITIES.register("locomotive_diesel_ch_me_3",
+        () -> EntityType.Builder.of(LocomotiveDieselChME3::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_ch_me_3"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselClass66>> LOCOMOTIVE_DIESEL_CLASS_66 = ENTITIES.register("locomotive_diesel_class_66",
+        () -> EntityType.Builder.of(LocomotiveDieselClass66::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_class_66"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselDD35A>> LOCOMOTIVE_DIESEL_DD_35_A = ENTITIES.register("locomotive_diesel_dd_35_a",
+        () -> EntityType.Builder.of(LocomotiveDieselDD35A::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_dd_35_a"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselDeltic>> LOCOMOTIVE_DIESEL_DELTIC = ENTITIES.register("locomotive_diesel_deltic",
+        () -> EntityType.Builder.of(LocomotiveDieselDeltic::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_deltic"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselEMDF3>> LOCOMOTIVE_DIESEL_EMDF_3 = ENTITIES.register("locomotive_diesel_emdf_3",
+        () -> EntityType.Builder.of(LocomotiveDieselEMDF3::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_emdf_3"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselEMDF7>> LOCOMOTIVE_DIESEL_EMDF_7 = ENTITIES.register("locomotive_diesel_emdf_7",
+        () -> EntityType.Builder.of(LocomotiveDieselEMDF7::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_emdf_7"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselFOLM1>> LOCOMOTIVE_DIESEL_FOLM_1 = ENTITIES.register("locomotive_diesel_folm_1",
+        () -> EntityType.Builder.of(LocomotiveDieselFOLM1::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_folm_1"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselFOLM1B>> LOCOMOTIVE_DIESEL_FOLM_1_B = ENTITIES.register("locomotive_diesel_folm_1_b",
+        () -> EntityType.Builder.of(LocomotiveDieselFOLM1B::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_folm_1_b"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselGP7Red>> LOCOMOTIVE_DIESEL_GP_7_RED = ENTITIES.register("locomotive_diesel_gp_7_red",
+        () -> EntityType.Builder.of(LocomotiveDieselGP7Red::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_gp_7_red"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselIC4_DSB_MG>> LOCOMOTIVE_DIESEL_IC_4_DSB_MG = ENTITIES.register("locomotive_diesel_ic_4_dsb_mg",
+        () -> EntityType.Builder.of(LocomotiveDieselIC4_DSB_MG::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_ic_4_dsb_mg"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselKof_DB>> LOCOMOTIVE_DIESEL_KOF_DB = ENTITIES.register("locomotive_diesel_kof_db",
+        () -> EntityType.Builder.of(LocomotiveDieselKof_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_kof_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselMILW_H1044>> LOCOMOTIVE_DIESEL_MILW_H_1044 = ENTITIES.register("locomotive_diesel_milw_h_1044",
+        () -> EntityType.Builder.of(LocomotiveDieselMILW_H1044::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_milw_h_1044"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselSD40>> LOCOMOTIVE_DIESEL_SD_40 = ENTITIES.register("locomotive_diesel_sd_40",
+        () -> EntityType.Builder.of(LocomotiveDieselSD40::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_sd_40"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselSD70>> LOCOMOTIVE_DIESEL_SD_70 = ENTITIES.register("locomotive_diesel_sd_70",
+        () -> EntityType.Builder.of(LocomotiveDieselSD70::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_sd_70"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselShunter>> LOCOMOTIVE_DIESEL_SHUNTER = ENTITIES.register("locomotive_diesel_shunter",
+        () -> EntityType.Builder.of(LocomotiveDieselShunter::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_shunter"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselV60_DB>> LOCOMOTIVE_DIESEL_V_60_DB = ENTITIES.register("locomotive_diesel_v_60_db",
+        () -> EntityType.Builder.of(LocomotiveDieselV60_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_v_60_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveDieselWLs40>> LOCOMOTIVE_DIESEL_W_LS_40 = ENTITIES.register("locomotive_diesel_w_ls_40",
+        () -> EntityType.Builder.of(LocomotiveDieselWLs40::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_diesel_w_ls_40"));
 }

@@ -371,5 +371,240 @@
   "skins": [
    "passenger3.png"
   ]
+ },
+ "locomotive_diesel_bamboo": {
+  "entity": "EntityLocoDieselBamboo",
+  "model": "ModelBambooTrainEngine",
+  "tmt": "tmt/locomotive_diesel_bamboo.json",
+  "skins": [
+   "loco_bamboo_red.png",
+   "loco_bamboo_blue.png",
+   "loco_bamboo_black.png",
+   "loco_bamboo_yellow.png",
+   "loco_bamboo_magenta.png",
+   "loco_bamboo_cyan.png",
+   "loco_bamboo_pink.png",
+   "loco_bamboo_lightgrey.png",
+   "loco_bamboo_green.png",
+   "loco_bamboo_white.png",
+   "loco_bamboo_lightblue.png",
+   "loco_bamboo_lime.png",
+   "loco_bamboo_brown.png",
+   "loco_bamboo_purple.png",
+   "loco_bamboo_orange.png",
+   "loco_bamboo_grey.png"
+  ]
+ },
+ "locomotive_diesel_cd_742": {
+  "entity": "EntityLocoDieselCD742",
+  "model": "ModelGP40",
+  "tmt": "tmt/locomotive_diesel_cd_742.json",
+  "skins": [
+   "cd742_yellow.png",
+   "cd742_white.png",
+   "cd742_blue.png",
+   "cd742_orange.png",
+   "cd742_lightblue.png"
+  ]
+ },
+ "locomotive_diesel_ch_me_3": {
+  "entity": "EntityLocoDieselChME3",
+  "model": "ModelChME3",
+  "tmt": "tmt/locomotive_diesel_ch_me_3.json",
+  "skins": [
+   "chme3.png"
+  ]
+ },
+ "locomotive_diesel_class_66": {
+  "entity": "EntityLocoDieselClass66",
+  "model": "ModelEWSClass66",
+  "tmt": "tmt/locomotive_diesel_class_66.json",
+  "skins": [
+   "class66_pink.png",
+   "class66_green.png",
+   "class66_red.png"
+  ]
+ },
+ "locomotive_diesel_dd_35_a": {
+  "entity": "EntityLocoDieselDD35A",
+  "model": "ModelDD35A",
+  "tmt": "tmt/locomotive_diesel_dd_35_a.json",
+  "skins": [
+   "dd35a_orange.png",
+   "dd35a_black.png"
+  ]
+ },
+ "locomotive_diesel_deltic": {
+  "entity": "EntityLocoDieselDeltic",
+  "model": "ModelDeltic",
+  "tmt": "tmt/locomotive_diesel_deltic.json",
+  "skins": [
+   "deltic.png"
+  ]
+ },
+ "locomotive_diesel_emdf_3": {
+  "entity": "EntityLocoDieselEMDF3",
+  "model": "ModelEMDF3",
+  "tmt": "tmt/locomotive_diesel_emdf_3.json",
+  "skins": [
+   "emdf3_yellow.png",
+   "emdf3_black.png",
+   "emdf3_orange.png",
+   "emdf3_blue.png",
+   "emdf3_brown.png",
+   "emdf3_green.png",
+   "emdf3_magenta.png"
+  ]
+ },
+ "locomotive_diesel_emdf_7": {
+  "entity": "EntityLocoDieselEMDF7",
+  "model": "ModelEMDF7",
+  "tmt": "tmt/locomotive_diesel_emdf_7.json",
+  "skins": [
+   "emdf7_black.png",
+   "emdf7_lime.png",
+   "emdf7_red.png",
+   "emdf7_brown.png",
+   "emdf7_green.png",
+   "emdf7_orange.png",
+   "emdf7_yellow.png"
+  ]
+ },
+ "locomotive_diesel_folm_1": {
+  "entity": "EntityLocoDieselFOLM1",
+  "model": "ModelFOL_M1",
+  "tmt": "tmt/locomotive_diesel_folm_1.json",
+  "skins": [
+   "fol_m1_grey.png",
+   "fol_m1_blue.png"
+  ]
+ },
+ "locomotive_diesel_folm_1_b": {
+  "entity": "EntityLocoDieselFOLM1B",
+  "model": "ModelFOLM1B",
+  "tmt": "tmt/locomotive_diesel_folm_1_b.json",
+  "skins": [
+   "fol_m1b_grey.png",
+   "fol_m1b_blue.png"
+  ]
+ },
+ "locomotive_diesel_gp_7_red": {
+  "entity": "EntityLocoDieselGP7Red",
+  "model": "ModelGP7",
+  "tmt": "tmt/locomotive_diesel_gp_7_red.json",
+  "skins": [
+   "gp7_red.png",
+   "gp7_blue.png",
+   "gp7_black.png",
+   "gp7_yellow.png",
+   "gp7_magenta.png",
+   "gp7_cyan.png",
+   "gp7_pink.png",
+   "gp7_lightgrey.png",
+   "gp7_green.png",
+   "gp7_white.png",
+   "gp7_lightblue.png",
+   "gp7_lime.png",
+   "gp7_brown.png",
+   "gp7_purple.png",
+   "gp7_orange.png",
+   "gp7_grey.png",
+   "gp7_skin16.png"
+  ]
+ },
+ "locomotive_diesel_ic_4_dsb_mg": {
+  "entity": "EntityLocoDieselIC4_DSB_MG",
+  "model": "ModelLocoDieselIC4_DSB_MG",
+  "tmt": "tmt/locomotive_diesel_ic_4_dsb_mg.json",
+  "skins": [
+   "ic4_dsb_mg_white.png",
+   "ic4_dsb_mg_red.png"
+  ]
+ },
+ "locomotive_diesel_kof_db": {
+  "entity": "EntityLocoDieselKof_DB",
+  "model": "ModelKof",
+  "tmt": "tmt/locomotive_diesel_kof_db.json",
+  "skins": [
+   "locokof_db_red.png",
+   "locokof_db_green.png",
+   "locokof_db_yellow.png",
+   "locokof_db_black.png",
+   "locokof_db_blue.png"
+  ]
+ },
+ "locomotive_diesel_milw_h_1044": {
+  "entity": "EntityLocoDieselMILW_H1044",
+  "model": "ModelMILW_H1044",
+  "tmt": "tmt/locomotive_diesel_milw_h_1044.json",
+  "skins": [
+   "milw_h1044_orange.png",
+   "milw_h1044_yellow.png",
+   "milw_h1044_black.png",
+   "milw_h1044_red.png",
+   "milw_h1044_blue.png",
+   "milw_h1044_grey.png",
+   "milw_h1044_lightblue.png",
+   "milw_h1044_green.png"
+  ]
+ },
+ "locomotive_diesel_sd_40": {
+  "entity": "EntityLocoDieselSD40",
+  "model": "ModelSD40",
+  "tmt": "tmt/locomotive_diesel_sd_40.json",
+  "skins": [
+   "locosd40_red.png",
+   "locosd40_yellow.png",
+   "locosd40_black.png",
+   "locosd40_green.png",
+   "locosd40_orange.png",
+   "locosd40_magenta.png",
+   "locosd40_blue.png",
+   "locosd40_pink.png"
+  ]
+ },
+ "locomotive_diesel_sd_70": {
+  "entity": "EntityLocoDieselSD70",
+  "model": "ModelSD70",
+  "tmt": "tmt/locomotive_diesel_sd_70.json",
+  "skins": [
+   "locosd70_orange.png",
+   "locosd70_yellow.png",
+   "locosd70_red.png",
+   "locosd70_blue.png",
+   "locosd70_magenta.png",
+   "locosd70_black.png",
+   "locosd70_pink.png"
+  ]
+ },
+ "locomotive_diesel_shunter": {
+  "entity": "EntityLocoDieselShunter",
+  "model": "ModelShunter",
+  "tmt": "tmt/locomotive_diesel_shunter.json",
+  "skins": [
+   "shunter_blue.png",
+   "shunter_green.png",
+   "shunter_red.png",
+   "shunter_black.png"
+  ]
+ },
+ "locomotive_diesel_v_60_db": {
+  "entity": "EntityLocoDieselV60_DB",
+  "model": "ModelV60",
+  "tmt": "tmt/locomotive_diesel_v_60_db.json",
+  "skins": [
+   "locov60_db_red.png",
+   "locov60_db_green.png",
+   "locov60_db_yellow.png",
+   "locov60_db_cyan.png"
+  ]
+ },
+ "locomotive_diesel_w_ls_40": {
+  "entity": "EntityLocoDieselWLs40",
+  "model": "ModelWLs40",
+  "tmt": "tmt/locomotive_diesel_w_ls_40.json",
+  "skins": [
+   "wls40.png"
+  ]
  }
 }

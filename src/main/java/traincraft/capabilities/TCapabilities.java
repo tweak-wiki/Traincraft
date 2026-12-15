@@ -203,5 +203,81 @@ public class TCapabilities {
             (e, ctx) -> e.getInventory(null));
         event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_VB_SHAY.get(),
             (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_BAMBOO.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_BAMBOO.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_CD_742.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_CD_742.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_CH_ME_3.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_CH_ME_3.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_CLASS_66.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_CLASS_66.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_DD_35_A.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_DD_35_A.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_DELTIC.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_DELTIC.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_EMDF_3.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_EMDF_3.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_EMDF_7.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_EMDF_7.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_FOLM_1.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_FOLM_1.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_FOLM_1_B.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_FOLM_1_B.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_GP_7_RED.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_GP_7_RED.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_IC_4_DSB_MG.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_IC_4_DSB_MG.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_KOF_DB.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_KOF_DB.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_MILW_H_1044.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_MILW_H_1044.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_SD_40.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_SD_40.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_SD_70.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_SD_70.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_SHUNTER.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_SHUNTER.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_V_60_DB.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_V_60_DB.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_W_LS_40.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_W_LS_40.get(),
+            (e, ctx) -> e.getFluidTank(null));
     }
 }
