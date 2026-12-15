@@ -61,6 +61,9 @@ public class TCGameTests {
         event.register(KeyGameTests.class);
         event.register(MtcGameTests.class);
         event.register(PdmGameTests.class);
+        event.register(WrenchGameTests.class);
+        event.register(WaterTankGameTests.class);
+        event.register(JukeboxGameTests.class);
     }
 
     /** Stone pad so rails and machines have support. Coordinates are structure-relative. */

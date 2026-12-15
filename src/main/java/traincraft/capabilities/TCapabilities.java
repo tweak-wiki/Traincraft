@@ -18,6 +18,9 @@ import traincraft.tile.TCTiles;
 public class TCapabilities {
 
     public static void register(RegisterCapabilitiesEvent event) {
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new BucketFluidHandler(stack),
+            net.minecraft.world.item.Items.WATER_BUCKET, net.minecraft.world.item.Items.BUCKET,
+            net.minecraft.world.item.Items.LAVA_BUCKET, traincraft.items.TCItems.WATER_TANK_BUCKETS.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TCTiles.DISTILLERY.get(),
             (be, side) -> be.getItemHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, TCTiles.DISTILLERY.get(),

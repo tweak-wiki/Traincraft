@@ -98,10 +98,14 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> TRANSMISSION = registerSimpleItem("transmission");
     public static final DeferredHolder<Item, Item> FINE_COPPER_WIRE = registerSimpleItem("fine_copper_wire");
 
-    public static final DeferredHolder<Item, Item> WRENCH = ITEMS.register("wrench",
+    public static final DeferredHolder<Item, Item> COMPOSITE_WRENCH = ITEMS.register("composite_wrench",
         () -> new ItemWrench());
     public static final DeferredHolder<Item, Item> CANISTER = ITEMS.register("canister",
         () -> new ItemCanister());
+    /** Stackable water bucket for tender filling (upstream: stack of 16). */
+    public static final DeferredHolder<Item, Item> WATER_TANK_BUCKETS = ITEMS.register("water_tank_buckets",
+        () -> new net.minecraft.world.item.BucketItem(net.minecraft.world.level.material.Fluids.WATER,
+            new Item.Properties().stacksTo(16)));
     public static final DeferredHolder<Item, Item> CONNECTOR = ITEMS.register("connector",
         () -> new ItemConnector());
     public static final DeferredHolder<Item, Item> SKIN_CHANGER = ITEMS.register("skin_changer",

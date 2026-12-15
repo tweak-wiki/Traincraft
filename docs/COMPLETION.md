@@ -300,9 +300,9 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:item:tc_rail_turns` medium/large/very-large turns — test: TcRailGameTests#allTurnsPlace
 - [ ] `parity:item:tc_rail_switches` switches + two-ways crossing — test: TcRailGameTests#allSwitchesPlace
 - [ ] `parity:item:tc_rail_slopes` wood/gravel/ballast slopes ×3 sizes — test: TcRailGameTests#allSlopesPlace
-- [ ] `parity:item:composite_wrench` composite wrench — test: WrenchGameTests#compositeRotates
+- [x] `parity:item:composite_wrench` composite wrench — test: WrenchGameTests#compositeRotates
 - [ ] `parity:item:rotative_digger` digger item — test: DiggerGameTests#spawns
-- [ ] `parity:item:water_tank_buckets` tender-filling buckets — test: WaterTankGameTests#fillsTender
+- [x] `parity:item:water_tank_buckets` tender-filling buckets — test: WaterTankGameTests#fillsTender
 - [ ] `parity:entity:zeppelin_one_balloon` flyable airship — test: ZeppelinGameTests#flies
 - [ ] `parity:entity:zeppelin_two_balloons` heavy airship — test: ZeppelinGameTests#fliesHeavy
 - [ ] `parity:entity:rotative_digger` tunnel borer — test: DiggerGameTests#bores
@@ -330,11 +330,11 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:behavior:track_detector` detector tracks sense stock class — test: TrackGameTests#detectorSenses
 - [ ] `parity:behavior:track_boarding` boarding/disembark tracks — test: TrackGameTests#boardsMobs
 - [ ] `parity:behavior:track_speed` speed-controller + station + holding + coupler tracks — test: TrackGameTests#controlsSpeed
-- [ ] `parity:behavior:jukebox_stream` jukebox cart streams URL — test: JukeboxGameTests#streamsUrl
+- [x] `parity:behavior:jukebox_stream` jukebox cart streams URL — test: JukeboxGameTests#streamsUrl
 - [ ] `parity:behavior:village_station` village train station + villager — test: WorldgenGameTests#stationGenerates
 - [ ] `parity:behavior:retrogen` retrogen for pre-existing chunks — test: WorldgenGameTests#retrogenerates
 - [x] `parity:behavior:removal_notices` OP removal notice + log delete — test: AdminGameTests#broadcastsRemoval
 - [ ] `parity:behavior:real_speed` km/h display mode — test: ConfigGameTests#realSpeedDisplays
 - [ ] `parity:behavior:modpack_recipes` harder recipe set behind flag — test: ConfigGameTests#modpackDisablesEasy
 - [ ] `parity:behavior:family_toggles` ENABLE_* gates registration — test: ConfigGameTests#familyToggleGates
-- [ ] `parity:behavior:loco_keys` horn/brake/ignition keybind packets — test: KeyGameTests#hornPacketSounds
+- [x] `parity:behavior:loco_keys` horn/brake/ignition keybind packets — test: KeyGameTests#hornPacketSounds

@@ -2,7 +2,7 @@
   "parent": "traincraft:steel",
   "display": {
     "icon": {
-      "id": "traincraft:wrench"
+      "id": "traincraft:composite_wrench"
     },
     "title": {
       "translate": "advancement.traincraft.stake"
@@ -21,7 +21,7 @@
       "conditions": {
         "item": {
           "items": [
-            "traincraft:wrench"
+            "traincraft:composite_wrench"
           ]
         }
       }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    " R ",
+    " R "
+  ],
+  "key": {
+    "S": { "item": "traincraft:steel_ingot" },
+    "R": { "item": "traincraft:fiberglass_plate" }
+  },
+  "result": { "id": "traincraft:composite_wrench", "count": 1 }
+}

@@ -8,7 +8,7 @@
   ],
   "key": {
     "R": {"item": "traincraft:rail_steel"},
-    "W": {"item": "traincraft:wrench"},
+    "W": {"item": "traincraft:composite_wrench"},
     "S": {"item": "minecraft:stick"}
   },
   "result": {

@@ -10,7 +10,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
@@ -24,37 +23,40 @@ public class ItemWrench extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        if (!context.getLevel().isClientSide) {
-            var state = context.getLevel().getBlockState(context.getClickedPos());
-            var block = state.getBlock();
-
-            if (state.hasProperty(BlockStateProperties.AXIS)) {
-                var newAxis = switch (state.getValue(BlockStateProperties.AXIS)) {
-                    case X -> net.minecraft.core.Direction.Axis.Y;
-                    case Y -> net.minecraft.core.Direction.Axis.Z;
-                    case Z -> net.minecraft.core.Direction.Axis.X;
-                };
-                context.getLevel().setBlock(context.getClickedPos(), state.setValue(BlockStateProperties.AXIS, newAxis), 3);
-            } else if (block instanceof RotatedPillarBlock) {
-                var newAxis = switch (state.getValue(RotatedPillarBlock.AXIS)) {
-                    case X -> net.minecraft.core.Direction.Axis.Y;
-                    case Y -> net.minecraft.core.Direction.Axis.Z;
-                    case Z -> net.minecraft.core.Direction.Axis.X;
-                };
-                context.getLevel().setBlock(context.getClickedPos(), state.setValue(RotatedPillarBlock.AXIS, newAxis), 3);
-            } else if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
-                var facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
-                var rotated = switch (facing) {
-                    case NORTH -> net.minecraft.core.Direction.EAST;
-                    case EAST -> net.minecraft.core.Direction.SOUTH;
-                    case SOUTH -> net.minecraft.core.Direction.WEST;
-                    case WEST -> net.minecraft.core.Direction.NORTH;
-                    default -> facing;
-                };
-                context.getLevel().setBlock(context.getClickedPos(), state.setValue(BlockStateProperties.HORIZONTAL_FACING, rotated), 3);
-            }
+        if (context.getLevel().isClientSide) {
+            return InteractionResult.PASS;
         }
-        return InteractionResult.SUCCESS;
+        var level = context.getLevel();
+        var pos = context.getClickedPos();
+        var state = level.getBlockState(pos);
+        // RotatedPillarBlock.AXIS is the same property instance, so one branch covers pillars.
+        if (state.hasProperty(BlockStateProperties.AXIS)) {
+            var rotated = switch (state.getValue(BlockStateProperties.AXIS)) {
+                case X -> net.minecraft.core.Direction.Axis.Y;
+                case Y -> net.minecraft.core.Direction.Axis.Z;
+                case Z -> net.minecraft.core.Direction.Axis.X;
+            };
+            level.setBlock(pos, state.setValue(BlockStateProperties.AXIS, rotated), 3);
+            return InteractionResult.SUCCESS;
+        }
+        if (state.hasProperty(BlockStateProperties.FACING)) {
+            var rotated = state.getValue(BlockStateProperties.FACING).getClockWise();
+            level.setBlock(pos, state.setValue(BlockStateProperties.FACING, rotated), 3);
+            return InteractionResult.SUCCESS;
+        }
+        if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+            var facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            var rotated = switch (facing) {
+                case NORTH -> net.minecraft.core.Direction.EAST;
+                case EAST -> net.minecraft.core.Direction.SOUTH;
+                case SOUTH -> net.minecraft.core.Direction.WEST;
+                case WEST -> net.minecraft.core.Direction.NORTH;
+                default -> facing;
+            };
+            level.setBlock(pos, state.setValue(BlockStateProperties.HORIZONTAL_FACING, rotated), 3);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
     }
 
     @Override

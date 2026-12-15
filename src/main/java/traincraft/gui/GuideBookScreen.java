@@ -121,7 +121,7 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
             case ITEMS:
                 // Add item entries
                 entries.add(new Entry(Component.translatable("item.traincraft.steel_ingot"), TCItems.STEEL_INGOT.get()));
-                entries.add(new Entry(Component.translatable("item.traincraft.wrench"), TCItems.WRENCH.get()));
+                entries.add(new Entry(Component.translatable("item.traincraft.composite_wrench"), TCItems.COMPOSITE_WRENCH.get()));
                 entries.add(new Entry(Component.translatable("item.traincraft.guide"), TCItems.GUIDE.get()));
                 entries.add(new Entry(Component.translatable("item.traincraft.canister"), TCItems.CANISTER.get()));
                 entries.add(new Entry(Component.translatable("item.traincraft.connector"), TCItems.CONNECTOR.get()));

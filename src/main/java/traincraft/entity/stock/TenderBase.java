@@ -58,6 +58,41 @@ public abstract class TenderBase<A extends TenderBase<A>> extends AbstractRollin
     }
 
     @Override
+    public boolean handlePlayerClickWithItem(net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand, net.minecraft.world.item.ItemStack stack,
+            net.minecraft.world.phys.Vec3 hitVector) {
+        // Refill from any fluid container holding water (buckets, tanks, ...).
+        var container = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack);
+        if (container.isPresent()) {
+            int space = this.waterTank.getCapacity() - this.waterTank.getFluidAmount();
+            var simulated = container.get().drain(
+                    new net.neoforged.neoforge.fluids.FluidStack(
+                            net.minecraft.world.level.material.Fluids.WATER, space),
+                    net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE);
+            if (!simulated.isEmpty()
+                    && simulated.getFluid() == net.minecraft.world.level.material.Fluids.WATER) {
+                container.get().drain(simulated,
+                        net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                this.waterTank.fill(simulated,
+                        net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                if (!player.getAbilities().instabuild) {
+                    var drained = container.get().getContainer();
+                    if (stack.getCount() == 1) {
+                        player.setItemInHand(hand, drained);
+                    } else {
+                        stack.shrink(1);
+                        if (!player.getInventory().add(drained)) {
+                            player.drop(drained, false);
+                        }
+                    }
+                }
+                return true;
+            }
+        }
+        return super.handlePlayerClickWithItem(player, hand, stack, hitVector);
+    }
+
+    @Override
     public void linkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
         if (this.next == null && other != this && other.getPrevious() == null) {
             this.setNextRollingStock(other);
