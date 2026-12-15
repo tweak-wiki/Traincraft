@@ -1,0 +1,5824 @@
+{
+ "EntityLocoSteamVBShay": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "vbshay.png",
+    "default"
+   ]
+  ],
+  "model": "ModelVBShay",
+  "offsets": "{0.0f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "32",
+  "accel": "0.5",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{3000, 600}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.050000190734863f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamUSATCUS": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "usatcus.png",
+    "default"
+   ]
+  ],
+  "model": "ModelUSATCUS",
+  "offsets": "{-2.0f, -0.3f, 0.8375f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{1.0f, 1.0f, 1.0f",
+  "topspeed": "75",
+  "accel": "0.35",
+  "brake": "0.975",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamUSATCUK": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "usatcuk.png",
+    "default"
+   ]
+  ],
+  "model": "ModelUSATCUK",
+  "offsets": "{-2.0f, -0.3f, 0.8375f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{1.0f, 1.0f, 1.0f",
+  "topspeed": "75",
+  "accel": "0.35",
+  "brake": "0.975",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamSouthern1102": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "southern1102.png",
+    "default"
+   ]
+  ],
+  "model": "ModelSouthern1102",
+  "offsets": "{-3.5f, 0.0f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{1.0f, 1.0f, 1.0f",
+  "topspeed": "118",
+  "accel": "0.35",
+  "brake": "0.975",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.6999999523162845f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamSnowPlow": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "train_snowplow.png",
+    "default"
+   ]
+  ],
+  "model": "ModelSnowPlow",
+  "offsets": "{-2.0f, -0.62f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "20",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{6850}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.149999976158142f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamSmall": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "loco3_blue.png",
+    "Blue"
+   ],
+   [
+    "loco3_red.png",
+    "Red"
+   ],
+   [
+    "loco3_green.png",
+    "Green"
+   ],
+   [
+    "loco3_yellow.png",
+    "Yellow"
+   ],
+   [
+    "loco3_black.png",
+    "Black"
+   ]
+  ],
+  "model": "ModelLoco3",
+  "offsets": "{-0.99f, 0.0f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "{0.8f, 0.8f, 0.8f",
+  "topspeed": "45",
+  "accel": "0.5",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{5000, 1000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.1000000059604647f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamShay": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "locoshay.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoSteamShay",
+  "offsets": "{-0.4f, -0.050000012f, -0.0f",
+  "rotations": "{0.0f, 180.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "50",
+  "accel": "0.5",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{4000, 800}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamPannier": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "locopannier.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoPannier",
+  "offsets": "{0.15f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 0.9f, 0.9f",
+  "topspeed": "80",
+  "accel": "0.5",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{8000, 1600}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.099999904632568f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamMogulBlue": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "locomogul_blue.png",
+    "Blue"
+   ],
+   [
+    "locomogul_black.png",
+    "Black"
+   ],
+   [
+    "locomogul_brown.png",
+    "Brown"
+   ],
+   [
+    "locomogul_green.png",
+    "Green"
+   ],
+   [
+    "locomogul_red.png",
+    "Red"
+   ],
+   [
+    "locomogul_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelLocoMogul",
+  "offsets": "{-0.6f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "65",
+  "accel": "0.56",
+  "brake": "0.967",
+  "tier": null,
+  "tank": "new int[]{5000, 1000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.5999999761581423f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamMallardA4": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "locoa4_uk_blue.png",
+    "Blue"
+   ],
+   [
+    "locoa4_uk_lime.png",
+    "Lime"
+   ],
+   [
+    "locoa4_uk_black.png",
+    "Black"
+   ],
+   [
+    "locoa4_uk_green.png",
+    "Green"
+   ],
+   [
+    "locoa4_uk_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelA4Locomotive",
+  "offsets": "{-3.0f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.975f, 0.975f, 0.975f",
+  "topspeed": "203",
+  "accel": "0.65",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamMILWClassA": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "locomilw_classa.png",
+    "default"
+   ]
+  ],
+  "model": "ModelMILWClassA",
+  "offsets": "{0.0f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 0.9f, 0.9f",
+  "topspeed": "193",
+  "accel": "0.65",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.100000023841858f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamLSSP7": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "lssp7.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLSSP7",
+  "offsets": "{-1.0f, -0.3f, 0.8f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{1.0f, 1.0f, 1.0f",
+  "topspeed": "45",
+  "accel": "0.5",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{5000, 1000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.1f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamKingClass": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "king_class_locomotive_green.png",
+    "Green"
+   ],
+   [
+    "king_class_locomotive_blue.png",
+    "Blue"
+   ],
+   [
+    "king_class_locomotive_lime.png",
+    "Lime"
+   ]
+  ],
+  "model": "ModelKingClass",
+  "offsets": "{-1.75f, -0.65f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{1.0f, 1.0f, 1.0f",
+  "topspeed": "174",
+  "accel": "0.65",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.750000005960464f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamHeavy": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "heavysteam_black.png",
+    "Black"
+   ],
+   [
+    "heavysteam_brown.png",
+    "Brown"
+   ]
+  ],
+  "model": "ModelHeavySteamLoco",
+  "offsets": "{0.0f, -0.08000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "75",
+  "accel": "0.4",
+  "brake": "0.9",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamHallClass": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "hall_class_locomotive_green.png",
+    "Green"
+   ],
+   [
+    "hall_class_locomotive_red.png",
+    "Red"
+   ],
+   [
+    "hall_class_locomotive_lime.png",
+    "Lime"
+   ]
+  ],
+  "model": "ModelHallClass",
+  "offsets": "{-0.65f, -0.65f, -0.25f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{1.0f, 1.0f, 1.0f",
+  "topspeed": "164",
+  "accel": "0.65",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.350000005960465f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamGS4": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "gs4_engine_orange.png",
+    "Orange"
+   ],
+   [
+    "gs4_engine_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelGS4Loco",
+  "offsets": "{-3.4f, 0.15f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.95f, 0.95f, 0.95f",
+  "topspeed": "180",
+  "accel": "0.6",
+  "brake": "0.95",
+  "tier": null,
+  "tank": "new int[]{8800, 1760}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.240000009536743f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamGLYN042T": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "0-4-2-loco-glyn.png",
+    "default"
+   ]
+  ],
+  "model": "Model042TGLYN",
+  "offsets": "{0.0f, -0.65f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "32",
+  "accel": "0.45",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{3750, 750}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.299999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamFowler": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "loco_fowler.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFowler",
+  "offsets": "{-3.0f, 0.015850008f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{1.0f, 1.0f, 1.0f",
+  "topspeed": "102",
+  "accel": "0.65",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.25f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamForneyRed": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "locoforney_red.png",
+    "Red"
+   ],
+   [
+    "locoforney_grey.png",
+    "Grey"
+   ],
+   [
+    "locoforney_yellow.png",
+    "Yellow"
+   ],
+   [
+    "locoforney_brown.png",
+    "Brown"
+   ],
+   [
+    "locoforney_blue.png",
+    "Blue"
+   ],
+   [
+    "locoforney_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelLocoForney",
+  "offsets": "{-0.5625f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "70",
+  "accel": "0.44",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{8000, 1600}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.8f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamEr_Ussr": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "locoer_ussr.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoEr_Ussr",
+  "offsets": "{-0.75f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "80",
+  "accel": "0.35",
+  "brake": "0.975",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.759999942779541f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamD51Long": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "d51_long_black.png",
+    "Black"
+   ],
+   [
+    "d51_long_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "ModelD51LongStreamlining",
+  "offsets": "{0.0f, 0.0f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "85",
+  "accel": "0.7",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.66f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamD51": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "d51_short_black.png",
+    "Black"
+   ],
+   [
+    "d51_short_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "ModelD51ShortStreamlining",
+  "offsets": "{0.0f, 0.0f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "85",
+  "accel": "0.7",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.66f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamCoranationClass": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "coranationclass.png",
+    "default"
+   ]
+  ],
+  "model": "ModelCoranationClass",
+  "offsets": "{-3.8f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "183",
+  "accel": "0.6",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamClimax": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "loco_climax.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoClimax",
+  "offsets": "{0.0f, -0.68f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "45",
+  "accel": "0.5",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{4000, 800}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.5f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamCherepanov": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "lococherepanov.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoCherepanov",
+  "offsets": "{-0.875f, -0.030000001f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "30",
+  "accel": "0.3",
+  "brake": "0.98",
+  "tier": null,
+  "tank": "new int[]{3000, 600}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.7f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamC62Class": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "c62_engine_black.png",
+    "Black"
+   ],
+   [
+    "c62_engine_red.png",
+    "Red"
+   ]
+  ],
+  "model": "ModelC62Locomotive",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "129",
+  "accel": "0.7",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.66f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamC41_080": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "lococ41_080.png",
+    "default"
+   ]
+  ],
+  "model": "ModelC41_080",
+  "offsets": "{-3.5f, 0.0f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "120",
+  "accel": "0.35",
+  "brake": "0.975",
+  "tier": null,
+  "tank": "new int[]{4000, 800}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.600000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamC41T": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "lococ41t.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoC41T",
+  "offsets": "{-3.5f, 0.0f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "110",
+  "accel": "0.35",
+  "brake": "0.975",
+  "tier": null,
+  "tank": "new int[]{16000, 3200}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.7999999761581424f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamC41": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "lococ41.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoC41",
+  "offsets": "{-3.5f, 0.0f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "120",
+  "accel": "0.35",
+  "brake": "0.975",
+  "tier": null,
+  "tank": "new int[]{4000, 800}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.600000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamBerk765": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "berk765_locomotive.png",
+    "default"
+   ]
+  ],
+  "model": "Model765",
+  "offsets": "{-2.0f, 0.14999998f, 0.0625f",
+  "rotations": "{0.0f, 0.0f, 180.0f",
+  "scale": "{1.0f, 1.0f, 1.0f",
+  "topspeed": "164",
+  "accel": "0.65",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamBerk1225": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "berk1225_locomotive.png",
+    "default"
+   ]
+  ],
+  "model": "Model1225",
+  "offsets": "{-2.0f, 0.14999998f, 0.0625f",
+  "rotations": "{0.0f, 0.0f, 180.0f",
+  "scale": "{1.0f, 1.0f, 1.0f",
+  "topspeed": "164",
+  "accel": "0.65",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamBR80_DB": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "locobr80_db_black.png",
+    "Black"
+   ],
+   [
+    "locobr80_db_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelLocoBR80_DB",
+  "offsets": "{-0.75f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "45",
+  "accel": "0.45",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{7000, 1400}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.300000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamBR01_DB": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "locobr01_db_black.png",
+    "Black"
+   ],
+   [
+    "locobr01_db_grey.png",
+    "Grey"
+   ],
+   [
+    "locobr01_db_lightgrey.png",
+    "LightGrey"
+   ]
+  ],
+  "model": "ModelLocoBR01_DB",
+  "offsets": "{-1.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "130",
+  "accel": "0.6",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{10000, 2000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.500000011920929f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamAlice0_4_0": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "0-4-0-loco-alice.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoAlice040",
+  "offsets": "{0.0f, -0.65f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "32",
+  "accel": "0.5",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{3750, 750}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamAlcoSC4": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "alcosc4.png",
+    "default"
+   ]
+  ],
+  "model": "ModelAlcoSC4",
+  "offsets": "{-3.5f, 0.0f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "120",
+  "accel": "0.35",
+  "brake": "0.975",
+  "tier": null,
+  "tank": "new int[]{4000, 800}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.600000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteamAdler": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "locoadler.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoSteamAdler",
+  "offsets": "{-0.8f, -1.55f, 0.0f",
+  "rotations": "{180.0f, -90.0f, 0.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "65",
+  "accel": "0.5",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{3000, 600}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.5f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteam4_4_0": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "4-4-0-loco_red.png",
+    "Red"
+   ],
+   [
+    "4-4-0-loco_white.png",
+    "White"
+   ],
+   [
+    "4-4-0-loco_blue.png",
+    "Blue"
+   ],
+   [
+    "4-4-0-loco_brown.png",
+    "Brown"
+   ],
+   [
+    "4-4-0-loco_green.png",
+    "Green"
+   ],
+   [
+    "4-4-0-loco_black.png",
+    "Black"
+   ],
+   [
+    "4-4-0-loco_purple.png",
+    "Purple"
+   ]
+  ],
+  "model": "ModelLoco",
+  "offsets": "{-0.5625f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "50",
+  "accel": "0.65",
+  "brake": "0.95",
+  "tier": null,
+  "tank": "new int[]{5000, 1000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteam262T": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "262t.png",
+    "default"
+   ]
+  ],
+  "model": "ModelT262",
+  "offsets": "{0.0f, -0.65f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "70",
+  "accel": "0.5",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{4250, 850}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.200000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoSteam040VB": {
+  "super": "SteamTrain",
+  "skins": [
+   [
+    "loco040vb.png",
+    "default"
+   ]
+  ],
+  "model": "ModelVB040",
+  "offsets": "{0.0f, -0.65f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "32",
+  "accel": "0.5",
+  "brake": "0.968",
+  "tier": null,
+  "tank": "new int[]{2500, 500}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.6f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricVL10": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "vl10.png",
+    "default"
+   ]
+  ],
+  "model": "ModelVL10",
+  "offsets": "{-1.2f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "100",
+  "accel": "1.1",
+  "brake": "0.956",
+  "tier": null,
+  "tank": "new int[]{2250}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.5000000476837156f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricTramWood": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "tram.png",
+    "default"
+   ]
+  ],
+  "model": "ModelTram",
+  "offsets": "{-0.8f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "55",
+  "accel": "0.5",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{2250}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.399999976158142f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricTramNY": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "locotramny.png",
+    "default"
+   ]
+  ],
+  "model": "ModelTramNY",
+  "offsets": "{-1.5f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "89",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{2250}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.399999976158142f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricMinetrain": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "locominetrain.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoMinetrain",
+  "offsets": "{-0.8f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "40",
+  "accel": "0.5",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{2250}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.059999942779541f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricICE1": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "ice1_engine_white.png",
+    "White"
+   ],
+   [
+    "ice1_engine_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelICE1",
+  "offsets": "{0.0f, -0.68f, 0.1f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.8f, 1.0f, 0.8f",
+  "topspeed": "280",
+  "accel": "1.5",
+  "brake": "0.98",
+  "tier": null,
+  "tank": "new int[]{2250}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.120000004768372f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricHighSpeedZeroED": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "locohighspeedzeroed.png",
+    "default"
+   ]
+  ],
+  "model": "ModelLocoHighSpeedZeroED",
+  "offsets": "{-1.7f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "240",
+  "accel": "1.4",
+  "brake": "0.98",
+  "tier": null,
+  "tank": "new int[]{2250}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.520000004768372f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricE10_DB": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "locoe10_db_blue.png",
+    "Blue"
+   ],
+   [
+    "locoe10_db_red.png",
+    "Red"
+   ],
+   [
+    "locoe10_db_grey.png",
+    "Grey"
+   ],
+   [
+    "locoe10_db_brown.png",
+    "Brown"
+   ],
+   [
+    "locoe10_db_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelE10DB",
+  "offsets": "{-1.7f, -0.55f, 0.0f",
+  "rotations": "{0.0f, 0.0f, 180.0f",
+  "scale": "{0.9f, 0.9f, 0.9f",
+  "topspeed": "150",
+  "accel": "0.66",
+  "brake": "0.96",
+  "tier": null,
+  "tank": "new int[]{8000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.8f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricE103": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "e103_red.png",
+    "Red"
+   ],
+   [
+    "e103_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelE103",
+  "offsets": "{-2.0f, -0.55f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "200",
+  "accel": "0.66",
+  "brake": "0.96",
+  "tier": null,
+  "tank": "new int[]{8000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.590000009536743f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricClass85": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "class85_blue.png",
+    "Blue"
+   ],
+   [
+    "class85_red.png",
+    "Red"
+   ]
+  ],
+  "model": "ModelClass85",
+  "offsets": "{-3.0f, -1.15f, 0.0f",
+  "rotations": "{0.0f, 90.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "160",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{2250}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.120000004768372f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricCD151": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "cd151_blue.png",
+    "Blue"
+   ],
+   [
+    "cd151_yellow.png",
+    "Yellow"
+   ],
+   [
+    "cd151_red.png",
+    "Red"
+   ],
+   [
+    "cd151_green.png",
+    "Green"
+   ],
+   [
+    "cd151_cyan.png",
+    "Cyan"
+   ],
+   [
+    "cd151_brown.png",
+    "Brown"
+   ],
+   [
+    "cd151_orange.png",
+    "Orange"
+   ],
+   [
+    "cd151_purple.png",
+    "Purple"
+   ],
+   [
+    "cd151_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelLocoCD151",
+  "offsets": "{-2.0f, -0.68f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "160",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{6850}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.949999988079071f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricBR_E69": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "locobr_e69_green.png",
+    "Green"
+   ],
+   [
+    "locobr_e69_red.png",
+    "Red"
+   ],
+   [
+    "locobr_e69_black.png",
+    "Black"
+   ],
+   [
+    "locobr_e69_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "ModelBR_E69",
+  "offsets": "{0.0f, -0.08000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "50",
+  "accel": "0.9",
+  "brake": "0.946",
+  "tier": null,
+  "tank": "new int[]{2250}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.0999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricBR185": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "br185_engine_red.png",
+    "Red"
+   ],
+   [
+    "br185_engine_blue.png",
+    "Blue"
+   ],
+   [
+    "br185_engine_magenta.png",
+    "Magenta"
+   ],
+   [
+    "br185_engine_cyan.png",
+    "Cyan"
+   ],
+   [
+    "br185_engine_grey.png",
+    "Grey"
+   ],
+   [
+    "br185_engine_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "br185_engine_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "br185_engine_orange.png",
+    "Orange"
+   ],
+   [
+    "br185_engine_pink.png",
+    "Pink"
+   ],
+   [
+    "br185_engine_purple.png",
+    "Purple"
+   ],
+   [
+    "br185_engine_white.png",
+    "White"
+   ],
+   [
+    "br185_engine_yellow.png",
+    "Yellow"
+   ],
+   [
+    "br185_engine_black.png",
+    "Black"
+   ]
+  ],
+  "model": null,
+  "offsets": "{-2.0f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "160",
+  "accel": "0.9",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{2250}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.399999976158142f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoElectricBP4": {
+  "super": "ElectricTrain",
+  "skins": [
+   [
+    "bp4_green.png",
+    "Green"
+   ],
+   [
+    "bp4_purple.png",
+    "Purple"
+   ]
+  ],
+  "model": "ModelBP4",
+  "offsets": "{-2.2f, -0.65f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "105",
+  "accel": "0.8",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{8650}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.649999976158142f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselWLs40": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "wls40.png",
+    "default"
+   ]
+  ],
+  "model": "ModelWLs40",
+  "offsets": "{0.0f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "17",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{3000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselV60_DB": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "locov60_db_red.png",
+    "Red"
+   ],
+   [
+    "locov60_db_green.png",
+    "Green"
+   ],
+   [
+    "locov60_db_yellow.png",
+    "Yellow"
+   ],
+   [
+    "locov60_db_cyan.png",
+    "Cyan"
+   ]
+  ],
+  "model": "ModelV60",
+  "offsets": "{-0.75f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "60",
+  "accel": "0.66",
+  "brake": "0.96",
+  "tier": null,
+  "tank": "new int[]{8000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.099999904632568f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselShunter": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "shunter_blue.png",
+    "Blue"
+   ],
+   [
+    "shunter_green.png",
+    "Green"
+   ],
+   [
+    "shunter_red.png",
+    "Red"
+   ],
+   [
+    "shunter_black.png",
+    "Black"
+   ]
+  ],
+  "model": "ModelShunter",
+  "offsets": "{-1.2f, -0.048999995f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "32",
+  "accel": "0.6",
+  "brake": "0.94",
+  "tier": null,
+  "tank": "new int[]{8000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.780000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselSD70": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "locosd70_orange.png",
+    "Orange"
+   ],
+   [
+    "locosd70_yellow.png",
+    "Yellow"
+   ],
+   [
+    "locosd70_red.png",
+    "Red"
+   ],
+   [
+    "locosd70_blue.png",
+    "Blue"
+   ],
+   [
+    "locosd70_magenta.png",
+    "Magenta"
+   ],
+   [
+    "locosd70_black.png",
+    "Black"
+   ],
+   [
+    "locosd70_pink.png",
+    "Pink"
+   ]
+  ],
+  "model": "ModelSD70",
+  "offsets": "{-1.2f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "120",
+  "accel": "0.8",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{20000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.7000000953674315f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselSD40": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "locosd40_red.png",
+    "Red"
+   ],
+   [
+    "locosd40_yellow.png",
+    "Yellow"
+   ],
+   [
+    "locosd40_black.png",
+    "Black"
+   ],
+   [
+    "locosd40_green.png",
+    "Green"
+   ],
+   [
+    "locosd40_orange.png",
+    "Orange"
+   ],
+   [
+    "locosd40_magenta.png",
+    "Magenta"
+   ],
+   [
+    "locosd40_blue.png",
+    "Blue"
+   ],
+   [
+    "locosd40_pink.png",
+    "Pink"
+   ]
+  ],
+  "model": "ModelSD40",
+  "offsets": "{-1.2f, -0.030000001f, 0.0f",
+  "rotations": "{180.0f, 90.0f, 0.0f",
+  "scale": "{-1.0f, -1.0f, 1.0f",
+  "topspeed": "105",
+  "accel": "0.8",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{20000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.7000000953674315f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselMILW_H1044": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "milw_h1044_orange.png",
+    "Orange"
+   ],
+   [
+    "milw_h1044_yellow.png",
+    "Yellow"
+   ],
+   [
+    "milw_h1044_black.png",
+    "Black"
+   ],
+   [
+    "milw_h1044_red.png",
+    "Red"
+   ],
+   [
+    "milw_h1044_blue.png",
+    "Blue"
+   ],
+   [
+    "milw_h1044_grey.png",
+    "Grey"
+   ],
+   [
+    "milw_h1044_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "milw_h1044_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelMILW_H1044",
+  "offsets": "{0.0f, -0.56f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "97",
+  "accel": "0.66",
+  "brake": "0.96",
+  "tier": null,
+  "tank": "new int[]{8000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.000000023841858f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselKof_DB": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "locokof_db_red.png",
+    "Red"
+   ],
+   [
+    "locokof_db_green.png",
+    "Green"
+   ],
+   [
+    "locokof_db_yellow.png",
+    "Yellow"
+   ],
+   [
+    "locokof_db_black.png",
+    "Black"
+   ],
+   [
+    "locokof_db_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelKof",
+  "offsets": "{-1.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "45",
+  "accel": "0.66",
+  "brake": "0.96",
+  "tier": null,
+  "tank": "new int[]{5000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.800000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselIC4_DSB_MG": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "ic4_dsb_mg_white.png",
+    "White"
+   ],
+   [
+    "ic4_dsb_mg_red.png",
+    "Red"
+   ]
+  ],
+  "model": "ModelLocoDieselIC4_DSB_MG",
+  "offsets": "{-0.8f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "200",
+  "accel": "0.8",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{20000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.200000002980232f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselGP7Red": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "gp7_red.png",
+    "Red"
+   ],
+   [
+    "gp7_blue.png",
+    "Blue"
+   ],
+   [
+    "gp7_black.png",
+    "Black"
+   ],
+   [
+    "gp7_yellow.png",
+    "Yellow"
+   ],
+   [
+    "gp7_magenta.png",
+    "Magenta"
+   ],
+   [
+    "gp7_cyan.png",
+    "Cyan"
+   ],
+   [
+    "gp7_pink.png",
+    "Pink"
+   ],
+   [
+    "gp7_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "gp7_green.png",
+    "Green"
+   ],
+   [
+    "gp7_white.png",
+    "White"
+   ],
+   [
+    "gp7_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "gp7_lime.png",
+    "Lime"
+   ],
+   [
+    "gp7_brown.png",
+    "Brown"
+   ],
+   [
+    "gp7_purple.png",
+    "Purple"
+   ],
+   [
+    "gp7_orange.png",
+    "Orange"
+   ],
+   [
+    "gp7_grey.png",
+    "Grey"
+   ],
+   [
+    "gp7_skin16.png",
+    "Skin16"
+   ]
+  ],
+  "model": "ModelGP7",
+  "offsets": "{-0.8f, -0.030000001f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "105",
+  "accel": "0.74",
+  "brake": "0.96",
+  "tier": null,
+  "tank": "new int[]{20000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.6799999713897704f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselFOLM1B": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "fol_m1b_grey.png",
+    "Grey"
+   ],
+   [
+    "fol_m1b_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelFOLM1B",
+  "offsets": "{-2.2f, -0.55f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "110",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{15000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.8f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselFOLM1": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "fol_m1_grey.png",
+    "Grey"
+   ],
+   [
+    "fol_m1_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelFOL_M1",
+  "offsets": "{-2.8f, -0.55f, 0.9f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "110",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{15000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.9f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselEMDF7": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "emdf7_black.png",
+    "Black"
+   ],
+   [
+    "emdf7_lime.png",
+    "Lime"
+   ],
+   [
+    "emdf7_red.png",
+    "Red"
+   ],
+   [
+    "emdf7_brown.png",
+    "Brown"
+   ],
+   [
+    "emdf7_green.png",
+    "Green"
+   ],
+   [
+    "emdf7_orange.png",
+    "Orange"
+   ],
+   [
+    "emdf7_yellow.png",
+    "Yellow"
+   ]
+  ],
+  "model": "ModelEMDF7",
+  "offsets": "{-2.2f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "150",
+  "accel": "0.8",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{12000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.4f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselEMDF3": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "emdf3_yellow.png",
+    "Yellow"
+   ],
+   [
+    "emdf3_black.png",
+    "Black"
+   ],
+   [
+    "emdf3_orange.png",
+    "Orange"
+   ],
+   [
+    "emdf3_blue.png",
+    "Blue"
+   ],
+   [
+    "emdf3_brown.png",
+    "Brown"
+   ],
+   [
+    "emdf3_green.png",
+    "Green"
+   ],
+   [
+    "emdf3_magenta.png",
+    "Magenta"
+   ]
+  ],
+  "model": "ModelEMDF3",
+  "offsets": "{-2.2f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "166",
+  "accel": "0.8",
+  "brake": "0.97",
+  "tier": null,
+  "tank": "new int[]{12000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.25f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselDeltic": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "deltic.png",
+    "default"
+   ]
+  ],
+  "model": "ModelDeltic",
+  "offsets": "{-2.25f, -1.3f, 0.0f",
+  "rotations": "{0.0f, 90.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "161",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{6400}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.7f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselDD35A": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "dd35a_orange.png",
+    "Orange"
+   ],
+   [
+    "dd35a_black.png",
+    "Black"
+   ]
+  ],
+  "model": "ModelDD35A",
+  "offsets": "{-5.0f, -0.68f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "145",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{6850}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.349999904632568f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselClass66": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "class66_pink.png",
+    "Pink"
+   ],
+   [
+    "class66_green.png",
+    "Green"
+   ],
+   [
+    "class66_red.png",
+    "Red"
+   ]
+  ],
+  "model": "ModelEWSClass66",
+  "offsets": "{-3.0f, -1.15f, 0.0f",
+  "rotations": "{0.0f, 90.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "121",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{6400}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.5f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselChME3": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "chme3.png",
+    "default"
+   ]
+  ],
+  "model": "ModelChME3",
+  "offsets": "{-0.5f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "95",
+  "accel": "0.66",
+  "brake": "0.96",
+  "tier": null,
+  "tank": "new int[]{5000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.2f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselCD742": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "cd742_yellow.png",
+    "Yellow"
+   ],
+   [
+    "cd742_white.png",
+    "White"
+   ],
+   [
+    "cd742_blue.png",
+    "Blue"
+   ],
+   [
+    "cd742_orange.png",
+    "Orange"
+   ],
+   [
+    "cd742_lightblue.png",
+    "LightBlue"
+   ]
+  ],
+  "model": "ModelGP40",
+  "offsets": "{-0.8f, -1.25f, 0.0f",
+  "rotations": "{180.0f, 180.0f, 0.0f",
+  "scale": "{0.8f, 0.8f, 0.8f",
+  "topspeed": "90",
+  "accel": "0.8",
+  "brake": "0.966",
+  "tier": null,
+  "tank": "new int[]{10000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.700000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDieselBamboo": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "loco_bamboo_red.png",
+    "Red"
+   ],
+   [
+    "loco_bamboo_blue.png",
+    "Blue"
+   ],
+   [
+    "loco_bamboo_black.png",
+    "Black"
+   ],
+   [
+    "loco_bamboo_yellow.png",
+    "Yellow"
+   ],
+   [
+    "loco_bamboo_magenta.png",
+    "Magenta"
+   ],
+   [
+    "loco_bamboo_cyan.png",
+    "Cyan"
+   ],
+   [
+    "loco_bamboo_pink.png",
+    "Pink"
+   ],
+   [
+    "loco_bamboo_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "loco_bamboo_green.png",
+    "Green"
+   ],
+   [
+    "loco_bamboo_white.png",
+    "White"
+   ],
+   [
+    "loco_bamboo_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "loco_bamboo_lime.png",
+    "Lime"
+   ],
+   [
+    "loco_bamboo_brown.png",
+    "Brown"
+   ],
+   [
+    "loco_bamboo_purple.png",
+    "Purple"
+   ],
+   [
+    "loco_bamboo_orange.png",
+    "Orange"
+   ],
+   [
+    "loco_bamboo_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "ModelBambooTrainEngine",
+  "offsets": "{-1.0f, -0.5f, 0.0f",
+  "rotations": "{180.0f, 180.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "20",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{3000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.600000023841858f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityLocoDiesel44TonSwitcher": {
+  "super": "DieselTrain",
+  "skins": [
+   [
+    "loco_44tonswitcher_black.png",
+    "Black"
+   ],
+   [
+    "loco_44tonswitcher_cyan.png",
+    "Cyan"
+   ]
+  ],
+  "model": "ModelLoco44TonSwitcher",
+  "offsets": "{-2.75f, -0.07499999f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "56",
+  "accel": "0.7",
+  "brake": "0.965",
+  "tier": null,
+  "tank": "new int[]{6850}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.75f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityWorkCart": {
+  "super": "AbstractWorkCart",
+  "skins": [
+   [
+    "workcart.png",
+    "default"
+   ]
+  ],
+  "model": "ModelWorkCart",
+  "offsets": "{0.0f, -0.08000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerRheingoldDining2": {
+  "super": "AbstractWorkCart",
+  "skins": [
+   [
+    "rheingold_passenger_dining2_blue.png",
+    "Blue"
+   ],
+   [
+    "rheingold_passenger_dining2_red.png",
+    "Red"
+   ],
+   [
+    "rheingold_passenger_dining2_green.png",
+    "Green"
+   ],
+   [
+    "rheingold_passenger_dining2_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "rheingold_passenger_dining2_magenta.png",
+    "Magenta"
+   ],
+   [
+    "rheingold_passenger_dining2_lime.png",
+    "Lime"
+   ]
+  ],
+  "model": "ModelRheingoldPassenger_Dining2",
+  "offsets": "{0.05f, -0.65f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.739999771118164f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerRheingoldDining1": {
+  "super": "AbstractWorkCart",
+  "skins": [
+   [
+    "rheingold_passenger_dining1_blue.png",
+    "Blue"
+   ],
+   [
+    "rheingold_passenger_dining1_red.png",
+    "Red"
+   ],
+   [
+    "rheingold_passenger_dining1_green.png",
+    "Green"
+   ],
+   [
+    "rheingold_passenger_dining1_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "rheingold_passenger_dining1_magenta.png",
+    "Magenta"
+   ],
+   [
+    "rheingold_passenger_dining1_lime.png",
+    "Lime"
+   ]
+  ],
+  "model": "ModelRheingoldPassenger_Dining1",
+  "offsets": "{1.7f, -0.65f, -0.6f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{0.550000011920929f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityMailWagen_DB": {
+  "super": "AbstractWorkCart",
+  "skins": [
+   [
+    "mailwagen_db.png",
+    "default"
+   ]
+  ],
+  "model": "ModelMailWagen",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityGWRBrakeVan": {
+  "super": "AbstractWorkCart",
+  "skins": [
+   [
+    "gwrbrakevan.png",
+    "default"
+   ]
+  ],
+  "model": "ModelGWRBrakeVan",
+  "offsets": "{0.0f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.800000190734863f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityCabooseWorkCart": {
+  "super": "AbstractWorkCart",
+  "skins": [
+   [
+    "workcaboose.png",
+    "default"
+   ]
+  ],
+  "model": "ModelWorkCaboose",
+  "offsets": "{0.0f, -0.18f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.9000000953674316f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityCabooseLoggingPRR": {
+  "super": "AbstractWorkCart",
+  "skins": [
+   [
+    "prrcaboose_red.png",
+    "Red"
+   ],
+   [
+    "prrcaboose_blue.png",
+    "Blue"
+   ],
+   [
+    "prrcaboose_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelPRRCaboose",
+  "offsets": "{0.0f, -0.120000005f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityCabooseLogging": {
+  "super": "AbstractWorkCart",
+  "skins": [
+   [
+    "cablogging_red.png",
+    "Red"
+   ],
+   [
+    "cablogging_cyan.png",
+    "Cyan"
+   ],
+   [
+    "cablogging_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "ModelCabooseLogging",
+  "offsets": "{0.0f, -0.050000012f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTender_Southern1102": {
+  "super": "Tender",
+  "skins": [
+   [
+    "southern1102tender.png",
+    "default"
+   ]
+  ],
+  "model": "ModelSouthern1102Tender",
+  "offsets": "{-5.25f, 0.0f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{16000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTender_C41": {
+  "super": "Tender",
+  "skins": [
+   [
+    "c41tender.png",
+    "default"
+   ]
+  ],
+  "model": "ModelTenderC41",
+  "offsets": "{0.1f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{16000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.5f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderSmall": {
+  "super": "Tender",
+  "skins": [
+   [
+    "tender2_black.png",
+    "Black"
+   ],
+   [
+    "tender2_red.png",
+    "Red"
+   ],
+   [
+    "tender2_blue.png",
+    "Blue"
+   ],
+   [
+    "tender2_green.png",
+    "Green"
+   ],
+   [
+    "tender2_yellow.png",
+    "Yellow"
+   ]
+  ],
+  "model": "ModelTender",
+  "offsets": "{0.0f, 0.0f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "{0.75f, 0.75f, 0.75f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{5000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{1.600000023841858f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderMILW": {
+  "super": "Tender",
+  "skins": [
+   [
+    "milw_tender.png",
+    "default"
+   ]
+  ],
+  "model": "ModelMILWTender",
+  "offsets": "{0.15f, -0.555f, 0.025f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 0.9f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{16000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderHeavy": {
+  "super": "Tender",
+  "skins": [
+   [
+    "heavytender_black.png",
+    "Black"
+   ],
+   [
+    "heavytender_brown.png",
+    "Brown"
+   ]
+  ],
+  "model": "ModelTenderHeavy",
+  "offsets": "{0.0f, -0.099999994f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{14000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.5999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderGS4": {
+  "super": "Tender",
+  "skins": [
+   [
+    "gs4_tender_orange.png",
+    "Orange"
+   ],
+   [
+    "gs4_tender_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelGS4Tender",
+  "offsets": "{0.0f, -0.65f, -0.05f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.8f, 1.0f, 0.8f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{18000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.199999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderFowler4F": {
+  "super": "Tender",
+  "skins": [
+   [
+    "fowler_4f_tender.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFowler4FTender",
+  "offsets": "{-5.25f, 0.015850008f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{15000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderEr_Ussr": {
+  "super": "Tender",
+  "skins": [
+   [
+    "tenderer_ussr.png",
+    "default"
+   ]
+  ],
+  "model": "ModelTenderEr_Ussr",
+  "offsets": "{0.06f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{16000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.3399999141693115f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderD51": {
+  "super": "Tender",
+  "skins": [
+   [
+    "d51_tender.png",
+    "default"
+   ]
+  ],
+  "model": "ModelD51Tender",
+  "offsets": "{-3.0f, -0.85f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{14000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderCoranationClass": {
+  "super": "Tender",
+  "skins": [
+   [
+    "coranationclasstender.png",
+    "default"
+   ]
+  ],
+  "model": "ModelCoranationClassTender",
+  "offsets": "{0.0f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{20000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderC62Class": {
+  "super": "Tender",
+  "skins": [
+   [
+    "c62_tender_black.png",
+    "Black"
+   ],
+   [
+    "c62_tender_red.png",
+    "Red"
+   ]
+  ],
+  "model": "ModelC62Tender",
+  "offsets": "{0.0f, -0.08000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{14000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderBerk1225": {
+  "super": "Tender",
+  "skins": [
+   [
+    "berkshire_tender_black.png",
+    "Black"
+   ],
+   [
+    "berkshire_tender_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "Model1225Tender",
+  "offsets": "{2.75f, 0.14999998f, 0.0625f",
+  "rotations": "{0.0f, 0.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{15000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.75f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderBR01_DB": {
+  "super": "Tender",
+  "skins": [
+   [
+    "tenderbr01_db.png",
+    "default"
+   ]
+  ],
+  "model": "ModelTenderBR01_DB",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{20000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderAdler": {
+  "super": "Tender",
+  "skins": [
+   [
+    "tender_adler.png",
+    "default"
+   ]
+  ],
+  "model": "ModelTenderAdler",
+  "offsets": "{0.0f, -1.55f, 0.0f",
+  "rotations": "{180.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{4000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{1.100000023841858f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTenderA4": {
+  "super": "Tender",
+  "skins": [
+   [
+    "tendera4_uk_blue.png",
+    "Blue"
+   ],
+   [
+    "tendera4_uk_lime.png",
+    "Lime"
+   ],
+   [
+    "tendera4_uk_black.png",
+    "Black"
+   ],
+   [
+    "tendera4_uk_green.png",
+    "Green"
+   ],
+   [
+    "tendera4_uk_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelTenderA4",
+  "offsets": "{-0.2f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{6000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.199999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTender4_4_0": {
+  "super": "Tender",
+  "skins": [
+   [
+    "4-4-0-loco_tender_black.png",
+    "Black"
+   ],
+   [
+    "4-4-0-loco_tender_white.png",
+    "White"
+   ],
+   [
+    "4-4-0-loco_tender_brown.png",
+    "Brown"
+   ],
+   [
+    "4-4-0-loco_tender_blue.png",
+    "Blue"
+   ],
+   [
+    "4-4-0-loco_tender_green.png",
+    "Green"
+   ],
+   [
+    "4-4-0-loco_tender_red.png",
+    "Red"
+   ],
+   [
+    "4-4-0-loco_tender_purple.png",
+    "Purple"
+   ]
+  ],
+  "model": "ModelNormalSteamTender",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{8000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.299999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTender4000": {
+  "super": "Tender",
+  "skins": [
+   [
+    "gwr_tender_green.png",
+    "Green"
+   ],
+   [
+    "gwr_tender_blue.png",
+    "Blue"
+   ],
+   [
+    "gwr_tender_red.png",
+    "Red"
+   ],
+   [
+    "gwr_tender_lime.png",
+    "Lime"
+   ]
+  ],
+  "model": "Model4000GallonTender",
+  "offsets": "{-4.0f, -0.65f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{15000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTankWagon_DB": {
+  "super": "LiquidTank",
+  "skins": [
+   [
+    "tankwagon_db_blue.png",
+    "Blue"
+   ],
+   [
+    "tankwagon_db_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelTankWagon_DB",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{50000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTankWagonUS": {
+  "super": "LiquidTank",
+  "skins": [
+   [
+    "tankwagonus_black.png",
+    "Black"
+   ],
+   [
+    "tankwagonus_pink.png",
+    "Pink"
+   ],
+   [
+    "tankwagonus_grey.png",
+    "Grey"
+   ],
+   [
+    "tankwagonus_white.png",
+    "White"
+   ],
+   [
+    "tankwagonus_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "tankwagonus_yellow.png",
+    "Yellow"
+   ],
+   [
+    "tankwagonus_green.png",
+    "Green"
+   ],
+   [
+    "tankwagonus_purple.png",
+    "Purple"
+   ],
+   [
+    "tankwagonus_red.png",
+    "Red"
+   ],
+   [
+    "tankwagonus_brown.png",
+    "Brown"
+   ]
+  ],
+  "model": "ModelTankWagonUS",
+  "offsets": "{0.0f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{70000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTankWagonThreeDome": {
+  "super": "LiquidTank",
+  "skins": [
+   [
+    "tanker_three_dome_green.png",
+    "Green"
+   ],
+   [
+    "tanker_three_dome_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelTankWagonThreeDome",
+  "offsets": "{0.0f, -0.67f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{90000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTankWagon2": {
+  "super": "LiquidTank",
+  "skins": [
+   [
+    "tankwagon2.png",
+    "default"
+   ]
+  ],
+  "model": "ModelTankWagon2",
+  "offsets": "{0.0f, -0.18f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{40000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.0799999237060547f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTankWagon": {
+  "super": "LiquidTank",
+  "skins": [
+   [
+    "tankwagon.png",
+    "default"
+   ]
+  ],
+  "model": "ModelTankWagon",
+  "offsets": "{0.0f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{40000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.4000000953674316f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTankLava": {
+  "super": "LiquidTank",
+  "skins": [
+   [
+    "lavacar_empty.png",
+    "Empty"
+   ],
+   [
+    "lavacar_full.png",
+    "Full"
+   ]
+  ],
+  "model": "ModelWatertransp",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{30000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.700000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityBUnitEMDF7": {
+  "super": "LiquidTank",
+  "skins": [
+   [
+    "emdf7b_black.png",
+    "Black"
+   ],
+   [
+    "emdf7b_lime.png",
+    "Lime"
+   ],
+   [
+    "emdf7b_red.png",
+    "Red"
+   ],
+   [
+    "emdf7b_brown.png",
+    "Brown"
+   ],
+   [
+    "emdf7b_green.png",
+    "Green"
+   ],
+   [
+    "emdf7b_orange.png",
+    "Orange"
+   ],
+   [
+    "emdf7b_yellow.png",
+    "Yellow"
+   ]
+  ],
+  "model": "ModelEMDF7B",
+  "offsets": "{0.0f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{12000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityBUnitEMDF3": {
+  "super": "LiquidTank",
+  "skins": [
+   [
+    "emdf3b_yellow.png",
+    "Yellow"
+   ],
+   [
+    "emdf3b_black.png",
+    "Black"
+   ],
+   [
+    "emdf3b_orange.png",
+    "Orange"
+   ],
+   [
+    "emdf3b_blue.png",
+    "Blue"
+   ],
+   [
+    "emdf3b_brown.png",
+    "Brown"
+   ],
+   [
+    "emdf3b_green.png",
+    "Green"
+   ],
+   [
+    "emdf3b_magenta.png",
+    "Magenta"
+   ]
+  ],
+  "model": "ModelEMDF3B",
+  "offsets": "{0.0f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{12000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityBUnitDD35": {
+  "super": "LiquidTank",
+  "skins": [
+   [
+    "dd35b_orange.png",
+    "Orange"
+   ],
+   [
+    "dd35b_black.png",
+    "Black"
+   ]
+  ],
+  "model": "ModelDD35B",
+  "offsets": "{0.0f, -0.68f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": "new int[]{12000}",
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityTracksBuilder": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "builder2.png",
+    "default"
+   ]
+  ],
+  "model": "ModelBuilder",
+  "offsets": "{0.0f, -0.08000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.199999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPropagandaUSSR": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "propaganda_ussr_blue.png",
+    "Blue"
+   ],
+   [
+    "propaganda_ussr_white.png",
+    "White"
+   ],
+   [
+    "propaganda_ussr_red.png",
+    "Red"
+   ]
+  ],
+  "model": "ModelPropagandaCar",
+  "offsets": "{1.1f, -0.7f, -0.1f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPropagandaUS": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "propaganda_us_blue.png",
+    "Blue"
+   ],
+   [
+    "propaganda_us_white.png",
+    "White"
+   ],
+   [
+    "propaganda_us_red.png",
+    "Red"
+   ]
+  ],
+  "model": "ModelPropagandaCar",
+  "offsets": "{1.1f, -0.7f, -0.1f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPropagandaJapan": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "propaganda_japan_red.png",
+    "Red"
+   ],
+   [
+    "propaganda_japan_white.png",
+    "White"
+   ],
+   [
+    "propaganda_japan_yellow.png",
+    "Yellow"
+   ]
+  ],
+  "model": "ModelPropagandaCar",
+  "offsets": "{1.1f, -0.7f, -0.1f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPropagandaBritain": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "propaganda_britain_blue.png",
+    "Blue"
+   ],
+   [
+    "propaganda_britain_white.png",
+    "White"
+   ],
+   [
+    "propaganda_britain_yellow.png",
+    "Yellow"
+   ]
+  ],
+  "model": "ModelPropagandaCar",
+  "offsets": "{1.1f, -0.7f, -0.1f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityJukeBoxCart": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "jukebox.png",
+    "default"
+   ]
+  ],
+  "model": "ModelJukeBox",
+  "offsets": "{0.0f, -0.08000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.700000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityStockCarDRWG": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "drwgstockcar.png",
+    "default"
+   ]
+  ],
+  "model": "ModelDRWGStockCar",
+  "offsets": "{1.0f, -0.099999994f, 0.0f",
+  "rotations": "{0.0f, 0.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.299999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityStockCar": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "stockcar_blue.png",
+    "Blue"
+   ],
+   [
+    "stockcar_red.png",
+    "Red"
+   ],
+   [
+    "stockcar_yellow.png",
+    "Yellow"
+   ],
+   [
+    "stockcar_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelStockCar",
+  "offsets": "{-0.0f, -0.18f, 0.0f",
+  "rotations": "{0.0f, 0.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.9000000953674316f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassenger_2class_DB": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "passenger_2class_db_green.png",
+    "Green"
+   ],
+   [
+    "passenger_2class_db_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "ModelPassenger_2class_DB",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassenger_1class_DB": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "passenger_1class_db.png",
+    "default"
+   ]
+  ],
+  "model": "ModelPassenger_1class_DB",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerTramNY": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "locotramny.png",
+    "default"
+   ]
+  ],
+  "model": "ModelTramNY",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerRheingoldPanorama": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "rheingold_passenger_panorama_blue.png",
+    "Blue"
+   ],
+   [
+    "rheingold_passenger_panorama_red.png",
+    "Red"
+   ]
+  ],
+  "model": "ModelRheingoldPassenger_Panorama",
+  "offsets": "{-0.1f, -0.65f, 0.1f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.900000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerRheingold": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "rheingold_passenger_blue.png",
+    "Blue"
+   ],
+   [
+    "rheingold_passenger_red.png",
+    "Red"
+   ],
+   [
+    "rheingold_passenger_green.png",
+    "Green"
+   ],
+   [
+    "rheingold_passenger_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "rheingold_passenger_magenta.png",
+    "Magenta"
+   ],
+   [
+    "rheingold_passenger_lime.png",
+    "Lime"
+   ],
+   [
+    "rheingold_passenger_brown.png",
+    "Brown"
+   ]
+  ],
+  "model": "ModelRheingoldPassenger",
+  "offsets": "{1.55f, -0.65f, -0.6f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.880000114440918f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerMILWTail": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "milw_passenger_tail.png",
+    "default"
+   ]
+  ],
+  "model": "ModelMILWTail",
+  "offsets": "{0.1f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 0.9f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerMILW": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "milw_passenger.png",
+    "default"
+   ]
+  ],
+  "model": "ModelMILWPassenger",
+  "offsets": "{-0.1f, -0.5f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 0.9f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerICE_Restaurant": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "ice1_restaurant_white.png",
+    "White"
+   ],
+   [
+    "ice1_restaurant_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelICE1Restaurant",
+  "offsets": "{0.0f, -0.68f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.8f, 1.0f, 0.8f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerICE_2class": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "ice1_2nd_class_white.png",
+    "White"
+   ],
+   [
+    "ice1_2nd_class_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelICE1Passenger",
+  "offsets": "{0.0f, -0.68f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.8f, 1.0f, 0.8f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerICE_1class": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "ice1_1st_class_white.png",
+    "White"
+   ],
+   [
+    "ice1_1st_class_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelICE1Passenger",
+  "offsets": "{0.0f, -0.68f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.8f, 1.0f, 0.8f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerHighSpeedCarZeroED": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "passengerhighspeedcarzeroed.png",
+    "default"
+   ]
+  ],
+  "model": "ModelPassengerHighSpeedCarZeroED",
+  "offsets": "{0.0f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.340000152587891f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerGS4_Tail": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "gs4_tail_orange.png",
+    "Orange"
+   ],
+   [
+    "gs4_tail_white.png",
+    "White"
+   ],
+   [
+    "gs4_tail_yellow.png",
+    "Yellow"
+   ],
+   [
+    "gs4_tail_brown.png",
+    "Brown"
+   ],
+   [
+    "gs4_tail_lime.png",
+    "Lime"
+   ],
+   [
+    "gs4_tail_red.png",
+    "Red"
+   ],
+   [
+    "gs4_tail_grey.png",
+    "Grey"
+   ],
+   [
+    "gs4_tail_green.png",
+    "Green"
+   ],
+   [
+    "gs4_tail_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "gs4_tail_black.png",
+    "Black"
+   ],
+   [
+    "gs4_tail_lightblue.png",
+    "LightBlue"
+   ]
+  ],
+  "model": "ModelGS4Tail",
+  "offsets": "{-0.2f, -0.525f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.8f, 1.0f, 0.8f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.599999904632568f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerGS4_Observatory": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "gs4_tavern_orange.png",
+    "Orange"
+   ],
+   [
+    "gs4_tavern_white.png",
+    "White"
+   ],
+   [
+    "gs4_tavern_yellow.png",
+    "Yellow"
+   ],
+   [
+    "gs4_tavern_brown.png",
+    "Brown"
+   ],
+   [
+    "gs4_tavern_lime.png",
+    "Lime"
+   ],
+   [
+    "gs4_tavern_red.png",
+    "Red"
+   ],
+   [
+    "gs4_tavern_grey.png",
+    "Grey"
+   ],
+   [
+    "gs4_tavern_green.png",
+    "Green"
+   ],
+   [
+    "gs4_tavern_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "gs4_tavern_black.png",
+    "Black"
+   ],
+   [
+    "gs4_tavern_lightblue.png",
+    "LightBlue"
+   ]
+  ],
+  "model": "ModelGS4Tavern",
+  "offsets": "{0.0f, -0.525f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.8f, 1.0f, 0.8f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerGS4": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "gs4_passenger_orange.png",
+    "Orange"
+   ],
+   [
+    "gs4_passenger_white.png",
+    "White"
+   ],
+   [
+    "gs4_passenger_yellow.png",
+    "Yellow"
+   ],
+   [
+    "gs4_passenger_brown.png",
+    "Brown"
+   ],
+   [
+    "gs4_passenger_green.png",
+    "Green"
+   ],
+   [
+    "gs4_passenger_lime.png",
+    "Lime"
+   ],
+   [
+    "gs4_passenger_red.png",
+    "Red"
+   ],
+   [
+    "gs4_passenger_grey.png",
+    "Grey"
+   ],
+   [
+    "gs4_passenger_green.png",
+    "Green"
+   ],
+   [
+    "gs4_passenger_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "gs4_passenger_blue.png",
+    "Blue"
+   ],
+   [
+    "gs4_passenger_black.png",
+    "Black"
+   ],
+   [
+    "gs4_passenger_lightblue.png",
+    "LightBlue"
+   ]
+  ],
+  "model": "ModelGS4Passenger",
+  "offsets": "{0.0f, 0.03f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.8f, 1.0f, 0.8f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerDenverRioGrandeCombo": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "drg_combo_yellow.png",
+    "Yellow"
+   ],
+   [
+    "drg_combo_red.png",
+    "Red"
+   ],
+   [
+    "drg_combo_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelDRGCombo",
+  "offsets": "{0.0f, -0.64f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.300000190734863f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerDenverRioGrande": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "drg_passenger_yellow.png",
+    "Yellow"
+   ],
+   [
+    "drg_passenger_red.png",
+    "Red"
+   ],
+   [
+    "drg_passenger_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelDRGPassenger",
+  "offsets": "{0.0f, -0.64f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.300000190734863f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerDBOriental": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "passenger_db_oriental_yellow.png",
+    "Yellow"
+   ],
+   [
+    "passenger_db_oriental_blue.png",
+    "Blue"
+   ],
+   [
+    "passenger_db_oriental_white.png",
+    "White"
+   ],
+   [
+    "passenger_db_oriental_green.png",
+    "Green"
+   ],
+   [
+    "passenger_db_oriental_purple.png",
+    "Purple"
+   ],
+   [
+    "passenger_db_oriental_red.png",
+    "Red"
+   ]
+  ],
+  "model": "ModelPassenger_DB_oriental",
+  "offsets": "{0.0f, -0.08000001f, 0.0f",
+  "rotations": "{180.0f, 0.0f, 0.0f",
+  "scale": "{-1.0f, -1.0f, 1.0f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.5f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerBamboo": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "passenger_bamboo_red.png",
+    "Red"
+   ],
+   [
+    "passenger_bamboo_blue.png",
+    "Blue"
+   ],
+   [
+    "passenger_bamboo_black.png",
+    "Black"
+   ],
+   [
+    "passenger_bamboo_yellow.png",
+    "Yellow"
+   ],
+   [
+    "passenger_bamboo_magenta.png",
+    "Magenta"
+   ],
+   [
+    "passenger_bamboo_cyan.png",
+    "Cyan"
+   ],
+   [
+    "passenger_bamboo_pink.png",
+    "Pink"
+   ],
+   [
+    "passenger_bamboo_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "passenger_bamboo_green.png",
+    "Green"
+   ],
+   [
+    "passenger_bamboo_white.png",
+    "White"
+   ],
+   [
+    "passenger_bamboo_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "passenger_bamboo_lime.png",
+    "Lime"
+   ],
+   [
+    "passenger_bamboo_brown.png",
+    "Brown"
+   ],
+   [
+    "passenger_bamboo_purple.png",
+    "Purple"
+   ],
+   [
+    "passenger_bamboo_orange.png",
+    "Orange"
+   ],
+   [
+    "passenger_bamboo_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "ModelBambooTrainPassenger",
+  "offsets": "{0.1f, -0.5f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.0999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerAdler": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "passengeradler.png",
+    "default"
+   ]
+  ],
+  "model": "ModelPassengerAdler",
+  "offsets": "{0.0f, -1.54f, 0.0f",
+  "rotations": "{180.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.0999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassenger7": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "passenger7.png",
+    "default"
+   ]
+  ],
+  "model": "ModelPassenger7",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassenger5": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "passenger5_green.png",
+    "Green"
+   ],
+   [
+    "passenger5_yellow.png",
+    "Yellow"
+   ]
+  ],
+  "model": "ModelPassenger5",
+  "offsets": "{0.0f, -0.18f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassenger2": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "passenger3.png",
+    "default"
+   ]
+  ],
+  "model": "ModelPassenger2",
+  "offsets": "{0.0f, -0.18f, -0.1f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.4000000953674316f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFlatCartUS": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "flatcartus.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFlatCarUS",
+  "offsets": "{0.0f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.4800000190734863f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFlatCartSU": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "flatcarsu.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFlatCarSU",
+  "offsets": "{0.0f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.4000000953674316f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFlatCart": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "flatcart.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFlatCar",
+  "offsets": "{0.0f, -0.18f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFlatCar_DB": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "flatcar_db_red.png",
+    "Red"
+   ],
+   [
+    "flatcar_db_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelFlatCar_DB",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityCaboose3": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "caboose3.png",
+    "default"
+   ]
+  ],
+  "model": "ModelCaboose3",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.5999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityCaboose": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "caboose.png",
+    "default"
+   ]
+  ],
+  "model": "ModelCaboose",
+  "offsets": "{0.0f, -0.18f, 0.0f",
+  "rotations": "null",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.5999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightWood2": {
+  "super": "Freight",
+  "skins": [
+   [
+    "flatcartwood2.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFreightWood",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "2",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.799999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightWood": {
+  "super": "Freight",
+  "skins": [
+   [
+    "wood_full.png",
+    "default"
+   ]
+  ],
+  "model": "ModelWood",
+  "offsets": "{0.0f, -0.08000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "3",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.700000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightWellcar": {
+  "super": "Freight",
+  "skins": [
+   [
+    "wellcar_blue.png",
+    "Blue"
+   ],
+   [
+    "wellcar_red.png",
+    "Red"
+   ],
+   [
+    "wellcar_green.png",
+    "Green"
+   ],
+   [
+    "wellcar_black.png",
+    "Black"
+   ],
+   [
+    "wellcar_grey.png",
+    "Grey"
+   ],
+   [
+    "wellcar_cyan.png",
+    "Cyan"
+   ],
+   [
+    "wellcar_brown.png",
+    "Brown"
+   ],
+   [
+    "wellcar_lime.png",
+    "Lime"
+   ],
+   [
+    "wellcar_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "wellcar_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "wellcar_magenta.png",
+    "Magenta"
+   ],
+   [
+    "wellcar_orange.png",
+    "Orange"
+   ],
+   [
+    "wellcar_pink.png",
+    "Pink"
+   ],
+   [
+    "wellcar_purple.png",
+    "Purple"
+   ],
+   [
+    "wellcar_white.png",
+    "White"
+   ],
+   [
+    "wellcar_yellow.png",
+    "Yellow"
+   ]
+  ],
+  "model": "ModelWellcar",
+  "offsets": "{0.0f, -0.5f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "6",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightWagenDB": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freightwagen_db_red.png",
+    "Red"
+   ],
+   [
+    "freightwagen_db_green.png",
+    "Green"
+   ],
+   [
+    "freightwagen_db_yellow.png",
+    "Yellow"
+   ],
+   [
+    "freightwagen_db_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelFreightWagenDB",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "6",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightTrailer": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freighttrailer_blue.png",
+    "Blue"
+   ],
+   [
+    "freighttrailer_yellow.png",
+    "Yellow"
+   ],
+   [
+    "freighttrailer_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "freighttrailer_red.png",
+    "Red"
+   ],
+   [
+    "freighttrailer_grey.png",
+    "Grey"
+   ],
+   [
+    "freighttrailer_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "freighttrailer_magenta.png",
+    "Magenta"
+   ],
+   [
+    "freighttrailer_orange.png",
+    "Orange"
+   ],
+   [
+    "freighttrailer_pink.png",
+    "Pink"
+   ],
+   [
+    "freighttrailer_purple.png",
+    "Purple"
+   ],
+   [
+    "freighttrailer_lime.png",
+    "Lime"
+   ],
+   [
+    "freighttrailer_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelFreightTrailer",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "6",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightSlateWagon": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freightslatewagon.png",
+    "default"
+   ]
+  ],
+  "model": "ModelSlateWagon",
+  "offsets": "{0.0f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{1.5f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightShortCoveredHopper": {
+  "super": "Freight",
+  "skins": [
+   [
+    "shortcoveredhopper_grey.png",
+    "Grey"
+   ],
+   [
+    "shortcoveredhopper_orange.png",
+    "Orange"
+   ],
+   [
+    "shortcoveredhopper_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "shortcoveredhopper_lime.png",
+    "Lime"
+   ],
+   [
+    "shortcoveredhopper_blue.png",
+    "Blue"
+   ],
+   [
+    "shortcoveredhopper_yellow.png",
+    "Yellow"
+   ]
+  ],
+  "model": "ModelShortCoveredHopper",
+  "offsets": "{-2.2f, -0.25f, 0.7f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightOpenWagon": {
+  "super": "Freight",
+  "skins": [
+   [
+    "openwagon.png",
+    "default"
+   ]
+  ],
+  "model": "ModelOpenWagon",
+  "offsets": "{0.0f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.4000000953674316f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightOpen2": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freightopen2.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFreightOpen2",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "2",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.640000104904175f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightMinetrain": {
+  "super": "Freight",
+  "skins": [
+   [
+    "minetrain.png",
+    "default"
+   ]
+  ],
+  "model": "ModelMinetrain",
+  "offsets": "{0.0f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "2",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{1.399999976158142f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightLongCoveredHopper": {
+  "super": "Freight",
+  "skins": [
+   [
+    "longcoveredhopper_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "longcoveredhopper_grey.png",
+    "Grey"
+   ],
+   [
+    "longcoveredhopper_pink.png",
+    "Pink"
+   ],
+   [
+    "longcoveredhopper_white.png",
+    "White"
+   ],
+   [
+    "longcoveredhopper_green.png",
+    "Green"
+   ],
+   [
+    "longcoveredhopper_orange.png",
+    "Orange"
+   ],
+   [
+    "longcoveredhopper_lime.png",
+    "Lime"
+   ]
+  ],
+  "model": "ModelLongCoveredHopper",
+  "offsets": "{-1.0f, -0.25f, 0.65f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "6",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.099999904632568f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightKClassRailBox": {
+  "super": "Freight",
+  "skins": [
+   [
+    "kclassrailbox_yellow.png",
+    "Yellow"
+   ],
+   [
+    "kclassrailbox_orange.png",
+    "Orange"
+   ]
+  ],
+  "model": "ModelKClassRailBox",
+  "offsets": "{-1.5f, -0.6f, 0.125f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.450000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightIceWagon": {
+  "super": "Freight",
+  "skins": [
+   [
+    "icewagon.png",
+    "default"
+   ]
+  ],
+  "model": "ModelIceWagon",
+  "offsets": "{0.0f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{1.5f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightHopperUS": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freighthopperus_brown.png",
+    "Brown"
+   ],
+   [
+    "freighthopperus_grey.png",
+    "Grey"
+   ],
+   [
+    "freighthopperus_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "freighthopperus_blue.png",
+    "Blue"
+   ],
+   [
+    "freighthopperus_red.png",
+    "Red"
+   ],
+   [
+    "freighthopperus_yellow.png",
+    "Yellow"
+   ],
+   [
+    "freighthopperus_black.png",
+    "Black"
+   ],
+   [
+    "freighthopperus_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "freighthopperus_purple.png",
+    "Purple"
+   ],
+   [
+    "freighthopperus_green.png",
+    "Green"
+   ],
+   [
+    "freighthopperus_magenta.png",
+    "Magenta"
+   ],
+   [
+    "freighthopperus_orange.png",
+    "Orange"
+   ],
+   [
+    "freighthopperus_lime.png",
+    "Lime"
+   ]
+  ],
+  "model": "ModelFreightHopper",
+  "offsets": "{0.0f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "3",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightHeavyweightBaggage": {
+  "super": "Freight",
+  "skins": [
+   [
+    "heavyweightboxcar_red.png",
+    "Red"
+   ],
+   [
+    "heavyweightboxcar_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "ModelHeavyweightBaggage",
+  "offsets": "{0.0f, -0.6f, -0.05f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{10.0f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightHeavyweight": {
+  "super": "Freight",
+  "skins": [
+   [
+    "heavyweight_mailcar.png",
+    "default"
+   ]
+  ],
+  "model": "ModelHeavyweight",
+  "offsets": "{0.1f, -0.68f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "3",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.400000095367432f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightGrain": {
+  "super": "Freight",
+  "skins": [
+   [
+    "hopper.png",
+    "default"
+   ]
+  ],
+  "model": "ModelGrain",
+  "offsets": "{0.0f, -0.08000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.5999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightGondola_DB": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freightgondola_db_red.png",
+    "Red"
+   ],
+   [
+    "freightgondola_db_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelFreightGondola_DB",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "5",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightGermanPost": {
+  "super": "Freight",
+  "skins": [
+   [
+    "german_post_yellow.png",
+    "Yellow"
+   ],
+   [
+    "german_post_red.png",
+    "Red"
+   ],
+   [
+    "german_post_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelGermanPost",
+  "offsets": "{-1.0f, -0.65f, -0.075f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.909999847412109f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightGTNG": {
+  "super": "Freight",
+  "skins": [
+   [
+    "gtngorewagon.png",
+    "default"
+   ]
+  ],
+  "model": "ModelGTNG",
+  "offsets": "{0.0f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 0.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "2",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.050000190734863f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightGS4_Baggage": {
+  "super": "Freight",
+  "skins": [
+   [
+    "gs4_baggage_orange.png",
+    "Orange"
+   ],
+   [
+    "gs4_baggage_white.png",
+    "White"
+   ],
+   [
+    "gs4_baggage_yellow.png",
+    "Yellow"
+   ],
+   [
+    "gs4_baggage_brown.png",
+    "Brown"
+   ],
+   [
+    "gs4_baggage_lime.png",
+    "Lime"
+   ],
+   [
+    "gs4_baggage_red.png",
+    "Red"
+   ],
+   [
+    "gs4_baggage_grey.png",
+    "Grey"
+   ],
+   [
+    "gs4_baggage_green.png",
+    "Green"
+   ],
+   [
+    "gs4_baggage_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "gs4_baggage_black.png",
+    "Black"
+   ],
+   [
+    "gs4_baggage_lightblue.png",
+    "LightBlue"
+   ]
+  ],
+  "model": "ModelGS4Baggage",
+  "offsets": "{0.0f, -0.525f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.8f, 1.0f, 0.8f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "5",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.199999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightDepressedFlatbed": {
+  "super": "Freight",
+  "skins": [
+   [
+    "depressed_flatbed_black.png",
+    "Black"
+   ],
+   [
+    "depressed_flatbed_grey.png",
+    "Grey"
+   ],
+   [
+    "depressed_flatbed_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "depressed_flatbed_yellow.png",
+    "Yellow"
+   ]
+  ],
+  "model": "ModelDepressedFlatbed",
+  "offsets": "{-0.1f, -0.65f, -0.075f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{7.599999904632568f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightDenverRioGrande": {
+  "super": "Freight",
+  "skins": [
+   [
+    "drg_baggage_yellow.png",
+    "Yellow"
+   ],
+   [
+    "drg_baggage_red.png",
+    "Red"
+   ],
+   [
+    "drg_baggage_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelDRGBaggage",
+  "offsets": "{0.0f, -0.64f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "6",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.300000190734863f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightClosed": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freightclosed.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFreightClosed",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.640000104904175f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightCenterbeam_Wood_2": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freight_centerbeam_wood_2_brown.png",
+    "Brown"
+   ],
+   [
+    "freight_centerbeam_wood_2_yellow.png",
+    "Yellow"
+   ],
+   [
+    "freight_centerbeam_wood_2_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelFreightCenterBeam_Wood_2",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "6",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightCenterbeam_Wood_1": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freight_centerbeam_wood_1_brown.png",
+    "Brown"
+   ],
+   [
+    "freight_centerbeam_wood_1_blue.png",
+    "Blue"
+   ],
+   [
+    "freight_centerbeam_wood_1_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelFreightCenterBeam_Wood_1",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "6",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightCenterbeam_Empty": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freight_centerbeam_empty_grey.png",
+    "Grey"
+   ],
+   [
+    "freight_centerbeam_empty_lightgrey.png",
+    "LightGrey"
+   ]
+  ],
+  "model": "ModelFreightCenterBeam_Empty",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0.0f, -90.0f, 0.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "6",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.200000047683716f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightCartUS": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freightcartus_brown.png",
+    "Brown"
+   ],
+   [
+    "freightcartus_yellow.png",
+    "Yellow"
+   ],
+   [
+    "freightcartus_black.png",
+    "Black"
+   ],
+   [
+    "freightcartus_blue.png",
+    "Blue"
+   ],
+   [
+    "freightcartus_cyan.png",
+    "Cyan"
+   ],
+   [
+    "freightcartus_green.png",
+    "Green"
+   ],
+   [
+    "freightcartus_grey.png",
+    "Grey"
+   ],
+   [
+    "freightcartus_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "freightcartus_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "freightcartus_lime.png",
+    "Lime"
+   ],
+   [
+    "freightcartus_magenta.png",
+    "Magenta"
+   ],
+   [
+    "freightcartus_orange.png",
+    "Orange"
+   ],
+   [
+    "freightcartus_pink.png",
+    "Pink"
+   ],
+   [
+    "freightcartus_purple.png",
+    "Purple"
+   ],
+   [
+    "freightcartus_red.png",
+    "Red"
+   ],
+   [
+    "freightcartus_white.png",
+    "White"
+   ]
+  ],
+  "model": "ModelFreightCartUS",
+  "offsets": "{0.0f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.119999885559082f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightCartSmall": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freightcartsmall.png",
+    "default"
+   ]
+  ],
+  "model": "ModelSmallFreightCart",
+  "offsets": "{0.0f, -0.3f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.9000000953674316f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightCartL": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freightcarl_red.png",
+    "Red"
+   ],
+   [
+    "freightcarl_blue.png",
+    "Blue"
+   ]
+  ],
+  "model": "ModelFreightCarL",
+  "offsets": "{0.0f, -0.7f, 0.825f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "3",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.699999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightCart2": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freightcart2.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFreightCart2",
+  "offsets": "{0.0f, -0.18f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.940000057220459f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightCart": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freightcart.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFreightCart2",
+  "offsets": "{0.0f, -0.18f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{2.940000057220459f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightBamboo": {
+  "super": "Freight",
+  "skins": [
+   [
+    "bamboo_freight_red.png",
+    "Red"
+   ],
+   [
+    "bamboo_freight_blue.png",
+    "Blue"
+   ],
+   [
+    "bamboo_freight_black.png",
+    "Black"
+   ],
+   [
+    "bamboo_freight_yellow.png",
+    "Yellow"
+   ],
+   [
+    "bamboo_freight_magenta.png",
+    "Magenta"
+   ],
+   [
+    "bamboo_freight_cyan.png",
+    "Cyan"
+   ],
+   [
+    "bamboo_freight_pink.png",
+    "Pink"
+   ],
+   [
+    "bamboo_freight_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "bamboo_freight_green.png",
+    "Green"
+   ],
+   [
+    "bamboo_freight_white.png",
+    "White"
+   ],
+   [
+    "bamboo_freight_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "bamboo_freight_lime.png",
+    "Lime"
+   ],
+   [
+    "bamboo_freight_brown.png",
+    "Brown"
+   ],
+   [
+    "bamboo_freight_purple.png",
+    "Purple"
+   ],
+   [
+    "bamboo_freight_orange.png",
+    "Orange"
+   ],
+   [
+    "bamboo_freight_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "ModelBambooTrainCargo",
+  "offsets": "{0.1f, -0.5f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.0999999046325684f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightBaggageMILW": {
+  "super": "Freight",
+  "skins": [
+   [
+    "milw_baggage.png",
+    "default"
+   ]
+  ],
+  "model": "ModelMILWBaggage",
+  "offsets": "{0.1f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 0.9f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "6",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.349999904632568f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreightASTFAutorack": {
+  "super": "Freight",
+  "skins": [
+   [
+    "astf_autorack.png",
+    "default"
+   ]
+  ],
+  "model": "ModelASTFAutorack",
+  "offsets": "{-1.0f, -0.7f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{8.699999809265137f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFreight100TonHopper": {
+  "super": "Freight",
+  "skins": [
+   [
+    "freight_100tonhopper_red.png",
+    "Red"
+   ],
+   [
+    "freight_100tonhopper_black.png",
+    "Black"
+   ],
+   [
+    "freight_100tonhopper_blue.png",
+    "Blue"
+   ],
+   [
+    "freight_100tonhopper_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "Model100TonHopper",
+  "offsets": "{-0.1f, -0.5f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "6",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{5.800000190734863f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFlatCartWoodUS": {
+  "super": "Freight",
+  "skins": [
+   [
+    "flatcartwoodus.png",
+    "default"
+   ]
+  ],
+  "model": "ModelFlatCarWoodUS",
+  "offsets": "{0.0f, -0.030000001f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "3",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.4800000190734863f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFlatCarRails_DB": {
+  "super": "Freight",
+  "skins": [
+   [
+    "flatcarrails_db_red.png",
+    "Red"
+   ],
+   [
+    "flatcarrails_db_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelFlatCarRails_DB",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "4",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityFlatCarLogs_DB": {
+  "super": "Freight",
+  "skins": [
+   [
+    "flatcarlogs_db_red.png",
+    "Red"
+   ],
+   [
+    "flatcarlogs_db_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelFlatCarLogs_DB",
+  "offsets": "{0.0f, -0.060000002f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "5",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.680000066757202f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityBulkheadFlatCart": {
+  "super": "Freight",
+  "skins": [
+   [
+    "bulkheadflat_brown.png",
+    "Brown"
+   ],
+   [
+    "bulkheadflat_yellow.png",
+    "Yellow"
+   ],
+   [
+    "bulkheadflat_green.png",
+    "Green"
+   ]
+  ],
+  "model": "ModelBulkheadFlat",
+  "offsets": "{0.0f, -0.6f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "{0.9f, 1.0f, 0.9f",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "3",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{4.599999904632568f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityBoxCartUS": {
+  "super": "Freight",
+  "skins": [
+   [
+    "boxcartus_brown.png",
+    "Brown"
+   ],
+   [
+    "boxcartus_red.png",
+    "Red"
+   ],
+   [
+    "boxcartus_blue.png",
+    "Blue"
+   ],
+   [
+    "boxcartus_black.png",
+    "Black"
+   ],
+   [
+    "boxcartus_yellow.png",
+    "Yellow"
+   ],
+   [
+    "boxcartus_magenta.png",
+    "Magenta"
+   ],
+   [
+    "boxcartus_cyan.png",
+    "Cyan"
+   ],
+   [
+    "boxcartus_pink.png",
+    "Pink"
+   ],
+   [
+    "boxcartus_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "boxcartus_green.png",
+    "Green"
+   ],
+   [
+    "boxcartus_white.png",
+    "White"
+   ],
+   [
+    "boxcartus_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "boxcartus_lime.png",
+    "Lime"
+   ],
+   [
+    "boxcartus_purple.png",
+    "Purple"
+   ],
+   [
+    "boxcartus_orange.png",
+    "Orange"
+   ],
+   [
+    "boxcartus_grey.png",
+    "Grey"
+   ]
+  ],
+  "model": "ModelBoxCartUS",
+  "offsets": "{0.0f, -0.050000012f, 0.0f",
+  "rotations": "{0f,180f,180f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "5",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{3.299999952316284f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityBoxCartPRR": {
+  "super": "Freight",
+  "skins": [
+   [
+    "prr_x31a.png",
+    "default"
+   ]
+  ],
+  "model": "ModelPRRX31Wagon",
+  "offsets": "{0.0f, -0.120000005f, 0.0f",
+  "rotations": "{0.0f, 180.0f, 180.0f",
+  "scale": "null",
+  "topspeed": "0",
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "5",
+  "riders": "new float[][]{{0,1.2f, 0f}}",
+  "hitbox": "new float[]{6.099999904632568f,2.1f,1.1f}",
+  "mass": null
+ },
+ "EntityPassengerCar1": {
+  "super": "EntityRollingStock",
+  "skins": [
+   [
+    "passenger_red.png",
+    "Red"
+   ],
+   [
+    "passenger_blue.png",
+    "Blue"
+   ],
+   [
+    "passenger_green.png",
+    "Green"
+   ],
+   [
+    "passenger_white.png",
+    "White"
+   ],
+   [
+    "passenger_black.png",
+    "Black"
+   ],
+   [
+    "passenger_cyan.png",
+    "Cyan"
+   ],
+   [
+    "passenger_orange.png",
+    "Orange"
+   ],
+   [
+    "passenger_grey.png",
+    "Grey"
+   ],
+   [
+    "passenger_lightgrey.png",
+    "LightGrey"
+   ],
+   [
+    "passenger_brown.png",
+    "Brown"
+   ],
+   [
+    "passenger_pink.png",
+    "Pink"
+   ],
+   [
+    "passenger_purple.png",
+    "Purple"
+   ],
+   [
+    "passenger_lime.png",
+    "Lime"
+   ],
+   [
+    "passenger_magenta.png",
+    "Magenta"
+   ],
+   [
+    "passenger_lightblue.png",
+    "LightBlue"
+   ],
+   [
+    "passenger_yellow.png",
+    "Yellow"
+   ],
+   [
+    "passenger_skin17.png",
+    "Skin"
+   ],
+   [
+    "passenger_skin19.png",
+    "Skin19"
+   ]
+  ],
+  "model": "ModelPassenger6",
+  "offsets": null,
+  "rotations": null,
+  "scale": null,
+  "topspeed": null,
+  "accel": null,
+  "brake": null,
+  "tier": null,
+  "tank": null,
+  "rows": "0",
+  "riders": "new float[][]{{1f,0.5f, 0.2f}}",
+  "hitbox": null,
+  "mass": null
+ }
+}

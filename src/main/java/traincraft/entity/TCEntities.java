@@ -17,6 +17,44 @@ import traincraft.entity.rollingstock.EntityPassenger2;
 import traincraft.entity.bogie.EntityBogie;
 import traincraft.entity.LocomotiveSteamSmall;
 import traincraft.entity.LocomotiveDiesel44Ton;
+import traincraft.entity.steam.LocomotiveSteamVBShay;
+import traincraft.entity.steam.LocomotiveSteamUSATCUS;
+import traincraft.entity.steam.LocomotiveSteamUSATCUK;
+import traincraft.entity.steam.LocomotiveSteamSouthern1102;
+import traincraft.entity.steam.LocomotiveSteamSnowPlow;
+import traincraft.entity.steam.LocomotiveSteamShay;
+import traincraft.entity.steam.LocomotiveSteamPannier;
+import traincraft.entity.steam.LocomotiveSteamMogulBlue;
+import traincraft.entity.steam.LocomotiveSteamMallardA4;
+import traincraft.entity.steam.LocomotiveSteamMILWClassA;
+import traincraft.entity.steam.LocomotiveSteamLSSP7;
+import traincraft.entity.steam.LocomotiveSteamKingClass;
+import traincraft.entity.steam.LocomotiveSteamHeavy;
+import traincraft.entity.steam.LocomotiveSteamHallClass;
+import traincraft.entity.steam.LocomotiveSteamGS4;
+import traincraft.entity.steam.LocomotiveSteamGLYN042T;
+import traincraft.entity.steam.LocomotiveSteamFowler;
+import traincraft.entity.steam.LocomotiveSteamForneyRed;
+import traincraft.entity.steam.LocomotiveSteamEr_Ussr;
+import traincraft.entity.steam.LocomotiveSteamD51Long;
+import traincraft.entity.steam.LocomotiveSteamD51;
+import traincraft.entity.steam.LocomotiveSteamCoranationClass;
+import traincraft.entity.steam.LocomotiveSteamClimax;
+import traincraft.entity.steam.LocomotiveSteamCherepanov;
+import traincraft.entity.steam.LocomotiveSteamC62Class;
+import traincraft.entity.steam.LocomotiveSteamC41_080;
+import traincraft.entity.steam.LocomotiveSteamC41T;
+import traincraft.entity.steam.LocomotiveSteamC41;
+import traincraft.entity.steam.LocomotiveSteamBerk765;
+import traincraft.entity.steam.LocomotiveSteamBerk1225;
+import traincraft.entity.steam.LocomotiveSteamBR80_DB;
+import traincraft.entity.steam.LocomotiveSteamBR01_DB;
+import traincraft.entity.steam.LocomotiveSteamAlice0_4_0;
+import traincraft.entity.steam.LocomotiveSteamAlcoSC4;
+import traincraft.entity.steam.LocomotiveSteamAdler;
+import traincraft.entity.steam.LocomotiveSteam4_4_0;
+import traincraft.entity.steam.LocomotiveSteam262T;
+import traincraft.entity.steam.LocomotiveSteam040VB;
 
 public class TCEntities {
 
@@ -51,4 +89,232 @@ public class TCEntities {
             .sized(0.98f, 0.98f)
             .clientTrackingRange(10)
             .build("locomotive_diesel_44ton"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteam040VB>> LOCOMOTIVE_STEAM_040_VB = ENTITIES.register("locomotive_steam_040_vb",
+        () -> EntityType.Builder.of(LocomotiveSteam040VB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_040_vb"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteam262T>> LOCOMOTIVE_STEAM_262_T = ENTITIES.register("locomotive_steam_262_t",
+        () -> EntityType.Builder.of(LocomotiveSteam262T::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_262_t"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteam4_4_0>> LOCOMOTIVE_STEAM_4_4_0 = ENTITIES.register("locomotive_steam_4_4_0",
+        () -> EntityType.Builder.of(LocomotiveSteam4_4_0::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_4_4_0"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamAdler>> LOCOMOTIVE_STEAM_ADLER = ENTITIES.register("locomotive_steam_adler",
+        () -> EntityType.Builder.of(LocomotiveSteamAdler::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_adler"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamAlcoSC4>> LOCOMOTIVE_STEAM_ALCO_SC_4 = ENTITIES.register("locomotive_steam_alco_sc_4",
+        () -> EntityType.Builder.of(LocomotiveSteamAlcoSC4::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_alco_sc_4"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamAlice0_4_0>> LOCOMOTIVE_STEAM_ALICE_0_4_0 = ENTITIES.register("locomotive_steam_alice_0_4_0",
+        () -> EntityType.Builder.of(LocomotiveSteamAlice0_4_0::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_alice_0_4_0"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamBR01_DB>> LOCOMOTIVE_STEAM_BR_01_DB = ENTITIES.register("locomotive_steam_br_01_db",
+        () -> EntityType.Builder.of(LocomotiveSteamBR01_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_br_01_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamBR80_DB>> LOCOMOTIVE_STEAM_BR_80_DB = ENTITIES.register("locomotive_steam_br_80_db",
+        () -> EntityType.Builder.of(LocomotiveSteamBR80_DB::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_br_80_db"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamBerk1225>> LOCOMOTIVE_STEAM_BERK_1225 = ENTITIES.register("locomotive_steam_berk_1225",
+        () -> EntityType.Builder.of(LocomotiveSteamBerk1225::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_berk_1225"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamBerk765>> LOCOMOTIVE_STEAM_BERK_765 = ENTITIES.register("locomotive_steam_berk_765",
+        () -> EntityType.Builder.of(LocomotiveSteamBerk765::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_berk_765"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamC41>> LOCOMOTIVE_STEAM_C_41 = ENTITIES.register("locomotive_steam_c_41",
+        () -> EntityType.Builder.of(LocomotiveSteamC41::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_c_41"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamC41T>> LOCOMOTIVE_STEAM_C_41_T = ENTITIES.register("locomotive_steam_c_41_t",
+        () -> EntityType.Builder.of(LocomotiveSteamC41T::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_c_41_t"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamC41_080>> LOCOMOTIVE_STEAM_C_41_080 = ENTITIES.register("locomotive_steam_c_41_080",
+        () -> EntityType.Builder.of(LocomotiveSteamC41_080::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_c_41_080"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamC62Class>> LOCOMOTIVE_STEAM_C_62_CLASS = ENTITIES.register("locomotive_steam_c_62_class",
+        () -> EntityType.Builder.of(LocomotiveSteamC62Class::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_c_62_class"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamCherepanov>> LOCOMOTIVE_STEAM_CHEREPANOV = ENTITIES.register("locomotive_steam_cherepanov",
+        () -> EntityType.Builder.of(LocomotiveSteamCherepanov::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_cherepanov"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamClimax>> LOCOMOTIVE_STEAM_CLIMAX = ENTITIES.register("locomotive_steam_climax",
+        () -> EntityType.Builder.of(LocomotiveSteamClimax::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_climax"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamCoranationClass>> LOCOMOTIVE_STEAM_CORANATION_CLASS = ENTITIES.register("locomotive_steam_coranation_class",
+        () -> EntityType.Builder.of(LocomotiveSteamCoranationClass::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_coranation_class"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamD51>> LOCOMOTIVE_STEAM_D_51 = ENTITIES.register("locomotive_steam_d_51",
+        () -> EntityType.Builder.of(LocomotiveSteamD51::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_d_51"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamD51Long>> LOCOMOTIVE_STEAM_D_51_LONG = ENTITIES.register("locomotive_steam_d_51_long",
+        () -> EntityType.Builder.of(LocomotiveSteamD51Long::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_d_51_long"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamEr_Ussr>> LOCOMOTIVE_STEAM_ER_USSR = ENTITIES.register("locomotive_steam_er_ussr",
+        () -> EntityType.Builder.of(LocomotiveSteamEr_Ussr::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_er_ussr"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamForneyRed>> LOCOMOTIVE_STEAM_FORNEY_RED = ENTITIES.register("locomotive_steam_forney_red",
+        () -> EntityType.Builder.of(LocomotiveSteamForneyRed::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_forney_red"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamFowler>> LOCOMOTIVE_STEAM_FOWLER = ENTITIES.register("locomotive_steam_fowler",
+        () -> EntityType.Builder.of(LocomotiveSteamFowler::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_fowler"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamGLYN042T>> LOCOMOTIVE_STEAM_GLYN_042_T = ENTITIES.register("locomotive_steam_glyn_042_t",
+        () -> EntityType.Builder.of(LocomotiveSteamGLYN042T::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_glyn_042_t"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamGS4>> LOCOMOTIVE_STEAM_GS_4 = ENTITIES.register("locomotive_steam_gs_4",
+        () -> EntityType.Builder.of(LocomotiveSteamGS4::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_gs_4"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamHallClass>> LOCOMOTIVE_STEAM_HALL_CLASS = ENTITIES.register("locomotive_steam_hall_class",
+        () -> EntityType.Builder.of(LocomotiveSteamHallClass::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_hall_class"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamHeavy>> LOCOMOTIVE_STEAM_HEAVY = ENTITIES.register("locomotive_steam_heavy",
+        () -> EntityType.Builder.of(LocomotiveSteamHeavy::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_heavy"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamKingClass>> LOCOMOTIVE_STEAM_KING_CLASS = ENTITIES.register("locomotive_steam_king_class",
+        () -> EntityType.Builder.of(LocomotiveSteamKingClass::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_king_class"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamLSSP7>> LOCOMOTIVE_STEAM_LSSP_7 = ENTITIES.register("locomotive_steam_lssp_7",
+        () -> EntityType.Builder.of(LocomotiveSteamLSSP7::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_lssp_7"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamMILWClassA>> LOCOMOTIVE_STEAM_MILW_CLASS_A = ENTITIES.register("locomotive_steam_milw_class_a",
+        () -> EntityType.Builder.of(LocomotiveSteamMILWClassA::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_milw_class_a"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamMallardA4>> LOCOMOTIVE_STEAM_MALLARD_A_4 = ENTITIES.register("locomotive_steam_mallard_a_4",
+        () -> EntityType.Builder.of(LocomotiveSteamMallardA4::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_mallard_a_4"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamMogulBlue>> LOCOMOTIVE_STEAM_MOGUL_BLUE = ENTITIES.register("locomotive_steam_mogul_blue",
+        () -> EntityType.Builder.of(LocomotiveSteamMogulBlue::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_mogul_blue"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamPannier>> LOCOMOTIVE_STEAM_PANNIER = ENTITIES.register("locomotive_steam_pannier",
+        () -> EntityType.Builder.of(LocomotiveSteamPannier::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_pannier"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamShay>> LOCOMOTIVE_STEAM_SHAY = ENTITIES.register("locomotive_steam_shay",
+        () -> EntityType.Builder.of(LocomotiveSteamShay::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_shay"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamSnowPlow>> LOCOMOTIVE_STEAM_SNOW_PLOW = ENTITIES.register("locomotive_steam_snow_plow",
+        () -> EntityType.Builder.of(LocomotiveSteamSnowPlow::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_snow_plow"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamSouthern1102>> LOCOMOTIVE_STEAM_SOUTHERN_1102 = ENTITIES.register("locomotive_steam_southern_1102",
+        () -> EntityType.Builder.of(LocomotiveSteamSouthern1102::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_southern_1102"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamUSATCUK>> LOCOMOTIVE_STEAM_USATCUK = ENTITIES.register("locomotive_steam_usatcuk",
+        () -> EntityType.Builder.of(LocomotiveSteamUSATCUK::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_usatcuk"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamUSATCUS>> LOCOMOTIVE_STEAM_USATCUS = ENTITIES.register("locomotive_steam_usatcus",
+        () -> EntityType.Builder.of(LocomotiveSteamUSATCUS::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_usatcus"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LocomotiveSteamVBShay>> LOCOMOTIVE_STEAM_VB_SHAY = ENTITIES.register("locomotive_steam_vb_shay",
+        () -> EntityType.Builder.of(LocomotiveSteamVBShay::new, MobCategory.MISC)
+            .sized(1.1f, 2.1f)
+            .clientTrackingRange(10)
+            .build("locomotive_steam_vb_shay"));
 }

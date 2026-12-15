@@ -76,6 +76,44 @@ test: AssetValidationTest#itemModelsExist
 - [x] `entity:traincraft:freight_cart` — test: FreightGameTests#chestOpens — eyeball: PENDING
 - [x] `entity:traincraft:passenger_2` — test: PassengerGameTests#mounts — eyeball: PENDING
 - [x] `entity:traincraft:bogie` — test: BogieGameTests#followsTrain — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_vb_shay` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_usatcus` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_usatcuk` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_southern_1102` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_snow_plow` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_shay` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_pannier` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_mogul_blue` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_mallard_a_4` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_milw_class_a` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_lssp_7` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_king_class` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_heavy` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_hall_class` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_gs_4` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_glyn_042_t` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_fowler` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_forney_red` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_er_ussr` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_d_51_long` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_d_51` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_coranation_class` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_climax` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_cherepanov` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_c_62_class` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_c_41_080` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_c_41_t` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_c_41` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_berk_765` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_berk_1225` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_br_80_db` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_br_01_db` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_alice_0_4_0` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_alco_sc_4` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_adler` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_4_4_0` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_262_t` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
+- [x] `entity:traincraft:locomotive_steam_040_vb` — test: CatalogueGameTests#spawnsAll — eyeball: PENDING
 
 ## Behaviors
 

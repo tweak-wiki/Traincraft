@@ -123,4 +123,118 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> LOCOMOTIVE_DIESEL_44TON_SPAWN_EGG = ITEMS.register("locomotive_diesel_44ton_spawn_egg",
         () -> new RollingStockSpawnEggItem(
             TCEntities.LOCOMOTIVE_DIESEL_44TON, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_040_VB_SPAWN_EGG = ITEMS.register("locomotive_steam_040_vb_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_040_VB, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_262_T_SPAWN_EGG = ITEMS.register("locomotive_steam_262_t_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_262_T, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_4_4_0_SPAWN_EGG = ITEMS.register("locomotive_steam_4_4_0_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_4_4_0, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_ADLER_SPAWN_EGG = ITEMS.register("locomotive_steam_adler_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_ADLER, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_ALCO_SC_4_SPAWN_EGG = ITEMS.register("locomotive_steam_alco_sc_4_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_ALCO_SC_4, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_ALICE_0_4_0_SPAWN_EGG = ITEMS.register("locomotive_steam_alice_0_4_0_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_ALICE_0_4_0, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_BR_01_DB_SPAWN_EGG = ITEMS.register("locomotive_steam_br_01_db_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_BR_01_DB, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_BR_80_DB_SPAWN_EGG = ITEMS.register("locomotive_steam_br_80_db_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_BR_80_DB, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_BERK_1225_SPAWN_EGG = ITEMS.register("locomotive_steam_berk_1225_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_BERK_1225, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_BERK_765_SPAWN_EGG = ITEMS.register("locomotive_steam_berk_765_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_BERK_765, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_C_41_SPAWN_EGG = ITEMS.register("locomotive_steam_c_41_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_C_41, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_C_41_T_SPAWN_EGG = ITEMS.register("locomotive_steam_c_41_t_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_C_41_T, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_C_41_080_SPAWN_EGG = ITEMS.register("locomotive_steam_c_41_080_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_C_41_080, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_C_62_CLASS_SPAWN_EGG = ITEMS.register("locomotive_steam_c_62_class_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_C_62_CLASS, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_CHEREPANOV_SPAWN_EGG = ITEMS.register("locomotive_steam_cherepanov_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_CHEREPANOV, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_CLIMAX_SPAWN_EGG = ITEMS.register("locomotive_steam_climax_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_CLIMAX, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_CORANATION_CLASS_SPAWN_EGG = ITEMS.register("locomotive_steam_coranation_class_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_CORANATION_CLASS, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_D_51_SPAWN_EGG = ITEMS.register("locomotive_steam_d_51_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_D_51, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_D_51_LONG_SPAWN_EGG = ITEMS.register("locomotive_steam_d_51_long_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_D_51_LONG, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_ER_USSR_SPAWN_EGG = ITEMS.register("locomotive_steam_er_ussr_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_ER_USSR, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_FORNEY_RED_SPAWN_EGG = ITEMS.register("locomotive_steam_forney_red_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_FORNEY_RED, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_FOWLER_SPAWN_EGG = ITEMS.register("locomotive_steam_fowler_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_FOWLER, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_GLYN_042_T_SPAWN_EGG = ITEMS.register("locomotive_steam_glyn_042_t_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_GLYN_042_T, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_GS_4_SPAWN_EGG = ITEMS.register("locomotive_steam_gs_4_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_GS_4, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_HALL_CLASS_SPAWN_EGG = ITEMS.register("locomotive_steam_hall_class_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_HALL_CLASS, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_HEAVY_SPAWN_EGG = ITEMS.register("locomotive_steam_heavy_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_HEAVY, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_KING_CLASS_SPAWN_EGG = ITEMS.register("locomotive_steam_king_class_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_KING_CLASS, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_LSSP_7_SPAWN_EGG = ITEMS.register("locomotive_steam_lssp_7_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_LSSP_7, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_MILW_CLASS_A_SPAWN_EGG = ITEMS.register("locomotive_steam_milw_class_a_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_MILW_CLASS_A, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_MALLARD_A_4_SPAWN_EGG = ITEMS.register("locomotive_steam_mallard_a_4_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_MALLARD_A_4, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_MOGUL_BLUE_SPAWN_EGG = ITEMS.register("locomotive_steam_mogul_blue_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_MOGUL_BLUE, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_PANNIER_SPAWN_EGG = ITEMS.register("locomotive_steam_pannier_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_PANNIER, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_SHAY_SPAWN_EGG = ITEMS.register("locomotive_steam_shay_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_SHAY, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_SNOW_PLOW_SPAWN_EGG = ITEMS.register("locomotive_steam_snow_plow_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_SNOW_PLOW, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_SOUTHERN_1102_SPAWN_EGG = ITEMS.register("locomotive_steam_southern_1102_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_SOUTHERN_1102, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_USATCUK_SPAWN_EGG = ITEMS.register("locomotive_steam_usatcuk_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_USATCUK, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_USATCUS_SPAWN_EGG = ITEMS.register("locomotive_steam_usatcus_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_USATCUS, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_VB_SHAY_SPAWN_EGG = ITEMS.register("locomotive_steam_vb_shay_spawn_egg",
+        () -> new RollingStockSpawnEggItem(
+            TCEntities.LOCOMOTIVE_STEAM_VB_SHAY, new Item.Properties()));
 }

@@ -1,0 +1,375 @@
+{
+ "locomotive_steam_040_vb": {
+  "entity": "EntityLocoSteam040VB",
+  "model": "ModelVB040",
+  "tmt": "tmt/locomotive_steam_040_vb.json",
+  "skins": [
+   "loco040vb.png"
+  ]
+ },
+ "locomotive_steam_262_t": {
+  "entity": "EntityLocoSteam262T",
+  "model": "ModelT262",
+  "tmt": "tmt/locomotive_steam_262_t.json",
+  "skins": [
+   "262t.png"
+  ]
+ },
+ "locomotive_steam_4_4_0": {
+  "entity": "EntityLocoSteam4_4_0",
+  "model": "ModelLoco",
+  "tmt": "tmt/locomotive_steam_4_4_0.json",
+  "skins": [
+   "4-4-0-loco_red.png",
+   "4-4-0-loco_white.png",
+   "4-4-0-loco_blue.png",
+   "4-4-0-loco_brown.png",
+   "4-4-0-loco_green.png",
+   "4-4-0-loco_black.png",
+   "4-4-0-loco_purple.png"
+  ]
+ },
+ "locomotive_steam_adler": {
+  "entity": "EntityLocoSteamAdler",
+  "model": "ModelLocoSteamAdler",
+  "tmt": "tmt/locomotive_steam_adler.json",
+  "skins": [
+   "locoadler.png"
+  ]
+ },
+ "locomotive_steam_alco_sc_4": {
+  "entity": "EntityLocoSteamAlcoSC4",
+  "model": "ModelAlcoSC4",
+  "tmt": "tmt/locomotive_steam_alco_sc_4.json",
+  "skins": [
+   "alcosc4.png"
+  ]
+ },
+ "locomotive_steam_alice_0_4_0": {
+  "entity": "EntityLocoSteamAlice0_4_0",
+  "model": "ModelLocoAlice040",
+  "tmt": "tmt/locomotive_steam_alice_0_4_0.json",
+  "skins": [
+   "0-4-0-loco-alice.png"
+  ]
+ },
+ "locomotive_steam_br_01_db": {
+  "entity": "EntityLocoSteamBR01_DB",
+  "model": "ModelLocoBR01_DB",
+  "tmt": "tmt/locomotive_steam_br_01_db.json",
+  "skins": [
+   "locobr01_db_black.png",
+   "locobr01_db_grey.png",
+   "locobr01_db_lightgrey.png"
+  ]
+ },
+ "locomotive_steam_br_80_db": {
+  "entity": "EntityLocoSteamBR80_DB",
+  "model": "ModelLocoBR80_DB",
+  "tmt": "tmt/locomotive_steam_br_80_db.json",
+  "skins": [
+   "locobr80_db_black.png",
+   "locobr80_db_green.png"
+  ]
+ },
+ "locomotive_steam_berk_1225": {
+  "entity": "EntityLocoSteamBerk1225",
+  "model": "Model1225",
+  "tmt": "tmt/locomotive_steam_berk_1225.json",
+  "skins": [
+   "berk1225_locomotive.png"
+  ]
+ },
+ "locomotive_steam_berk_765": {
+  "entity": "EntityLocoSteamBerk765",
+  "model": "Model765",
+  "tmt": "tmt/locomotive_steam_berk_765.json",
+  "skins": [
+   "berk765_locomotive.png"
+  ]
+ },
+ "locomotive_steam_c_41": {
+  "entity": "EntityLocoSteamC41",
+  "model": "ModelLocoC41",
+  "tmt": "tmt/locomotive_steam_c_41.json",
+  "skins": [
+   "lococ41.png"
+  ]
+ },
+ "locomotive_steam_c_41_t": {
+  "entity": "EntityLocoSteamC41T",
+  "model": "ModelLocoC41T",
+  "tmt": "tmt/locomotive_steam_c_41_t.json",
+  "skins": [
+   "lococ41t.png"
+  ]
+ },
+ "locomotive_steam_c_41_080": {
+  "entity": "EntityLocoSteamC41_080",
+  "model": "ModelC41_080",
+  "tmt": "tmt/locomotive_steam_c_41_080.json",
+  "skins": [
+   "lococ41_080.png"
+  ]
+ },
+ "locomotive_steam_c_62_class": {
+  "entity": "EntityLocoSteamC62Class",
+  "model": "ModelC62Locomotive",
+  "tmt": "tmt/locomotive_steam_c_62_class.json",
+  "skins": [
+   "c62_engine_black.png",
+   "c62_engine_red.png"
+  ]
+ },
+ "locomotive_steam_cherepanov": {
+  "entity": "EntityLocoSteamCherepanov",
+  "model": "ModelLocoCherepanov",
+  "tmt": "tmt/locomotive_steam_cherepanov.json",
+  "skins": [
+   "lococherepanov.png"
+  ]
+ },
+ "locomotive_steam_climax": {
+  "entity": "EntityLocoSteamClimax",
+  "model": "ModelLocoClimax",
+  "tmt": "tmt/locomotive_steam_climax.json",
+  "skins": [
+   "loco_climax.png"
+  ]
+ },
+ "locomotive_steam_coranation_class": {
+  "entity": "EntityLocoSteamCoranationClass",
+  "model": "ModelCoranationClass",
+  "tmt": "tmt/locomotive_steam_coranation_class.json",
+  "skins": [
+   "coranationclass.png"
+  ]
+ },
+ "locomotive_steam_d_51": {
+  "entity": "EntityLocoSteamD51",
+  "model": "ModelD51ShortStreamlining",
+  "tmt": "tmt/locomotive_steam_d_51.json",
+  "skins": [
+   "d51_short_black.png",
+   "d51_short_grey.png"
+  ]
+ },
+ "locomotive_steam_d_51_long": {
+  "entity": "EntityLocoSteamD51Long",
+  "model": "ModelD51LongStreamlining",
+  "tmt": "tmt/locomotive_steam_d_51_long.json",
+  "skins": [
+   "d51_long_black.png",
+   "d51_long_grey.png"
+  ]
+ },
+ "locomotive_steam_er_ussr": {
+  "entity": "EntityLocoSteamEr_Ussr",
+  "model": "ModelLocoEr_Ussr",
+  "tmt": "tmt/locomotive_steam_er_ussr.json",
+  "skins": [
+   "locoer_ussr.png"
+  ]
+ },
+ "locomotive_steam_forney_red": {
+  "entity": "EntityLocoSteamForneyRed",
+  "model": "ModelLocoForney",
+  "tmt": "tmt/locomotive_steam_forney_red.json",
+  "skins": [
+   "locoforney_red.png",
+   "locoforney_grey.png",
+   "locoforney_yellow.png",
+   "locoforney_brown.png",
+   "locoforney_blue.png",
+   "locoforney_green.png"
+  ]
+ },
+ "locomotive_steam_fowler": {
+  "entity": "EntityLocoSteamFowler",
+  "model": "ModelFowler",
+  "tmt": "tmt/locomotive_steam_fowler.json",
+  "skins": [
+   "loco_fowler.png"
+  ]
+ },
+ "locomotive_steam_glyn_042_t": {
+  "entity": "EntityLocoSteamGLYN042T",
+  "model": "Model042TGLYN",
+  "tmt": "tmt/locomotive_steam_glyn_042_t.json",
+  "skins": [
+   "0-4-2-loco-glyn.png"
+  ]
+ },
+ "locomotive_steam_gs_4": {
+  "entity": "EntityLocoSteamGS4",
+  "model": "ModelGS4Loco",
+  "tmt": "tmt/locomotive_steam_gs_4.json",
+  "skins": [
+   "gs4_engine_orange.png",
+   "gs4_engine_white.png"
+  ]
+ },
+ "locomotive_steam_hall_class": {
+  "entity": "EntityLocoSteamHallClass",
+  "model": "ModelHallClass",
+  "tmt": "tmt/locomotive_steam_hall_class.json",
+  "skins": [
+   "hall_class_locomotive_green.png",
+   "hall_class_locomotive_red.png",
+   "hall_class_locomotive_lime.png"
+  ]
+ },
+ "locomotive_steam_heavy": {
+  "entity": "EntityLocoSteamHeavy",
+  "model": "ModelHeavySteamLoco",
+  "tmt": "tmt/locomotive_steam_heavy.json",
+  "skins": [
+   "heavysteam_black.png",
+   "heavysteam_brown.png"
+  ]
+ },
+ "locomotive_steam_king_class": {
+  "entity": "EntityLocoSteamKingClass",
+  "model": "ModelKingClass",
+  "tmt": "tmt/locomotive_steam_king_class.json",
+  "skins": [
+   "king_class_locomotive_green.png",
+   "king_class_locomotive_blue.png",
+   "king_class_locomotive_lime.png"
+  ]
+ },
+ "locomotive_steam_lssp_7": {
+  "entity": "EntityLocoSteamLSSP7",
+  "model": "ModelLSSP7",
+  "tmt": "tmt/locomotive_steam_lssp_7.json",
+  "skins": [
+   "lssp7.png"
+  ]
+ },
+ "locomotive_steam_milw_class_a": {
+  "entity": "EntityLocoSteamMILWClassA",
+  "model": "ModelMILWClassA",
+  "tmt": "tmt/locomotive_steam_milw_class_a.json",
+  "skins": [
+   "locomilw_classa.png"
+  ]
+ },
+ "locomotive_steam_mallard_a_4": {
+  "entity": "EntityLocoSteamMallardA4",
+  "model": "ModelA4Locomotive",
+  "tmt": "tmt/locomotive_steam_mallard_a_4.json",
+  "skins": [
+   "locoa4_uk_blue.png",
+   "locoa4_uk_lime.png",
+   "locoa4_uk_black.png",
+   "locoa4_uk_green.png",
+   "locoa4_uk_white.png"
+  ]
+ },
+ "locomotive_steam_mogul_blue": {
+  "entity": "EntityLocoSteamMogulBlue",
+  "model": "ModelLocoMogul",
+  "tmt": "tmt/locomotive_steam_mogul_blue.json",
+  "skins": [
+   "locomogul_blue.png",
+   "locomogul_black.png",
+   "locomogul_brown.png",
+   "locomogul_green.png",
+   "locomogul_red.png",
+   "locomogul_white.png"
+  ]
+ },
+ "locomotive_steam_pannier": {
+  "entity": "EntityLocoSteamPannier",
+  "model": "ModelLocoPannier",
+  "tmt": "tmt/locomotive_steam_pannier.json",
+  "skins": [
+   "locopannier.png"
+  ]
+ },
+ "locomotive_steam_shay": {
+  "entity": "EntityLocoSteamShay",
+  "model": "ModelLocoSteamShay",
+  "tmt": "tmt/locomotive_steam_shay.json",
+  "skins": [
+   "locoshay.png"
+  ]
+ },
+ "locomotive_steam_snow_plow": {
+  "entity": "EntityLocoSteamSnowPlow",
+  "model": "ModelSnowPlow",
+  "tmt": "tmt/locomotive_steam_snow_plow.json",
+  "skins": [
+   "train_snowplow.png"
+  ]
+ },
+ "locomotive_steam_southern_1102": {
+  "entity": "EntityLocoSteamSouthern1102",
+  "model": "ModelSouthern1102",
+  "tmt": "tmt/locomotive_steam_southern_1102.json",
+  "skins": [
+   "southern1102.png"
+  ]
+ },
+ "locomotive_steam_usatcuk": {
+  "entity": "EntityLocoSteamUSATCUK",
+  "model": "ModelUSATCUK",
+  "tmt": "tmt/locomotive_steam_usatcuk.json",
+  "skins": [
+   "usatcuk.png"
+  ]
+ },
+ "locomotive_steam_usatcus": {
+  "entity": "EntityLocoSteamUSATCUS",
+  "model": "ModelUSATCUS",
+  "tmt": "tmt/locomotive_steam_usatcus.json",
+  "skins": [
+   "usatcus.png"
+  ]
+ },
+ "locomotive_steam_vb_shay": {
+  "entity": "EntityLocoSteamVBShay",
+  "model": "ModelVBShay",
+  "tmt": "tmt/locomotive_steam_vb_shay.json",
+  "skins": [
+   "vbshay.png"
+  ]
+ },
+ "locomotive_steam_small": {
+  "entity": "EntityLocoSteamSmall",
+  "model": "ModelLoco3",
+  "tmt": "tmt/loco3.json",
+  "skins": [
+   "loco3_blue.png",
+   "loco3_red.png",
+   "loco3_green.png",
+   "loco3_yellow.png",
+   "loco3_black.png"
+  ]
+ },
+ "locomotive_diesel_44ton": {
+  "entity": "EntityLocoDiesel44TonSwitcher",
+  "model": "ModelLoco44TonSwitcher",
+  "tmt": "tmt/locomotive_diesel_44ton.json",
+  "skins": [
+   "loco_44tonswitcher_black.png",
+   "loco_44tonswitcher_cyan.png"
+  ]
+ },
+ "freight_cart": {
+  "entity": "EntityFreightCart",
+  "model": "ModelFreightCart2",
+  "tmt": "tmt/freight_cart.json",
+  "skins": [
+   "freightcart.png"
+  ]
+ },
+ "passenger_2": {
+  "entity": "EntityPassenger2",
+  "model": "ModelPassenger2",
+  "tmt": "tmt/passenger_2.json",
+  "skins": [
+   "passenger3.png"
+  ]
+ }
+}

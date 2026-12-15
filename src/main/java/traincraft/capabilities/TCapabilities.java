@@ -51,5 +51,157 @@ public class TCapabilities {
             (e, ctx) -> e.getInventory(null));
         event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_DIESEL_44TON.get(),
             (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_040_VB.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_040_VB.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_262_T.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_262_T.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_4_4_0.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_4_4_0.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_ADLER.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_ADLER.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_ALCO_SC_4.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_ALCO_SC_4.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_ALICE_0_4_0.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_ALICE_0_4_0.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_BR_01_DB.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_BR_01_DB.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_BR_80_DB.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_BR_80_DB.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_BERK_1225.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_BERK_1225.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_BERK_765.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_BERK_765.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_C_41.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_C_41.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_C_41_T.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_C_41_T.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_C_41_080.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_C_41_080.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_C_62_CLASS.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_C_62_CLASS.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_CHEREPANOV.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_CHEREPANOV.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_CLIMAX.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_CLIMAX.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_CORANATION_CLASS.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_CORANATION_CLASS.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_D_51.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_D_51.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_D_51_LONG.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_D_51_LONG.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_ER_USSR.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_ER_USSR.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_FORNEY_RED.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_FORNEY_RED.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_FOWLER.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_FOWLER.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_GLYN_042_T.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_GLYN_042_T.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_GS_4.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_GS_4.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_HALL_CLASS.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_HALL_CLASS.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_HEAVY.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_HEAVY.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_KING_CLASS.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_KING_CLASS.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_LSSP_7.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_LSSP_7.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_MILW_CLASS_A.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_MILW_CLASS_A.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_MALLARD_A_4.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_MALLARD_A_4.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_MOGUL_BLUE.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_MOGUL_BLUE.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_PANNIER.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_PANNIER.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_SHAY.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_SHAY.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_SNOW_PLOW.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_SNOW_PLOW.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_SOUTHERN_1102.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_SOUTHERN_1102.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_USATCUK.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_USATCUK.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_USATCUS.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_USATCUS.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_VB_SHAY.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.LOCOMOTIVE_STEAM_VB_SHAY.get(),
+            (e, ctx) -> e.getFluidTank(null));
     }
 }
