@@ -12,7 +12,7 @@ fails the build on any row without one. `release` is `5.0.0` unless marked `pari
 - [x] `block:traincraft:lantern` — test: AssetValidationTest#blockstatesExist
 - [x] `block:traincraft:bridge_pillar` — test: AssetValidationTest#blockstatesExist
 - [x] `block:traincraft:stopper` — test: AssetValidationTest#blockstatesExist
-- [x] `block:traincraft:distillery` — test: DistilleryGameTests#processesToFluid
+- [x] `block:traincraft:distillery` — test: DistilleryGameTests#dieselFirst
 - [x] `block:traincraft:assembly_table_i` — test: AssemblyGameTests#tierOneCrafts
 - [x] `block:traincraft:assembly_table_ii` — test: AssemblyGameTests#tierTwoCrafts
 - [x] `block:traincraft:assembly_table_iii` — test: AssemblyGameTests#tierThreeCrafts
@@ -311,7 +311,7 @@ test: AssetValidationTest#itemModelsExist
 - [x] `parity:behavior:config` 23 keys load with 1.7.10 defaults — test: ConfigGameTests#defaultsLoad
 - [ ] `parity:behavior:advancements` 37 advancements trigger — test: AdvancementGameTests#steelTriggers
 - [x] `parity:behavior:audio` 34 events resolve to ogg + play — test: AudioGameTests#steamHornPlays
-- [ ] `parity:behavior:fuel_chain` distillery diesel-first, refined-from-diesel — test: DistilleryGameTests#dieselFirst
+- [x] `parity:behavior:fuel_chain` distillery diesel-first, refined-from-diesel — test: DistilleryGameTests#dieselFirst
 - [ ] `parity:behavior:lantern_switch` lantern toggles — test: LanternGameTests#toggles
 - [ ] `parity:behavior:switch_throw` switch stand throws adjacent rail — test: SwitchGameTests#throwsRail
 - [ ] `parity:behavior:signal_scan` signal aspect follows track state — test: SignalGameTests#aspectChanges

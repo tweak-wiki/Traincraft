@@ -1,0 +1,16 @@
+{
+  "type": "traincraft:distillery",
+  "input": {
+    "tag": "minecraft:leaves"
+  },
+  "output": {
+    "id": "traincraft:plastic",
+    "count": 2
+  },
+  "byproduct_chance": 6,
+  "fluid_output": {
+    "id": "traincraft:diesel",
+    "amount": 100
+  },
+  "burn_time": 400
+}

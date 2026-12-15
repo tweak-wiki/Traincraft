@@ -180,6 +180,8 @@ public class AssetValidationTest {
     }
 
     private static boolean tagExists(String tag) {
+        // Vanilla tags are Minecraft's contract; only mod tags need local definitions.
+        if (tag.startsWith("minecraft:")) return true;
         String[] parts = tag.split(":", 2);
         String path = parts[1] + ".json";
         return Files.exists(RES.resolve("data/" + parts[0] + "/tags/item/" + path))

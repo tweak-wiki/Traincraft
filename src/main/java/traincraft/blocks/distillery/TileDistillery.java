@@ -46,6 +46,8 @@ public class TileDistillery extends BlockEntity implements MenuProvider {
     private int recipeBurnTime = 0;
     private int maxRecipeBurnTime = 0;
     private ItemStack lastRecipeInput = ItemStack.EMPTY;
+    private FluidStack lastTankFluid = FluidStack.EMPTY;
+    private int lastTankAmount = 0;
     private @Nullable DistilleryRecipe cachedRecipe = null;
     private @Nullable DistilleryRecipe currentRecipe = null;
 
@@ -123,16 +125,24 @@ public class TileDistillery extends BlockEntity implements MenuProvider {
     private void tryStartRecipe() {
         if (level == null) return;
         ItemStack input = itemHandler.getStackInSlot(INPUT_SLOT);
-        if (input.isEmpty()) return;
-        if (!ItemStack.isSameItemSameComponents(input, lastRecipeInput)) {
+        FluidStack tankFluid = fluidTank.getFluid();
+        if (input.isEmpty() && tankFluid.isEmpty()) return;
+        if (!ItemStack.isSameItemSameComponents(input, lastRecipeInput)
+                || tankFluid.getFluid() != lastTankFluid.getFluid()
+                || tankFluid.getAmount() != lastTankAmount) {
             lastRecipeInput = input.copy();
-            cachedRecipe = findRecipe(input);
+            lastTankFluid = tankFluid.copy();
+            lastTankAmount = tankFluid.getAmount();
+            cachedRecipe = findRecipe(input, tankFluid);
         }
         DistilleryRecipe recipe = cachedRecipe;
         if (recipe == null) return;
-        // Reserve inputs now; output and fluid pay out at completion.
-        input.shrink(1);
-        itemHandler.setStackInSlot(INPUT_SLOT, input);
+        if (recipe.needsItem() && input.isEmpty()) return;
+        // Reserve item inputs now; fluid drains and all outputs pay at completion.
+        if (recipe.needsItem()) {
+            input.shrink(recipe.getInputAmount());
+            itemHandler.setStackInSlot(INPUT_SLOT, input);
+        }
         this.currentRecipe = recipe;
         this.recipeBurnTime = recipe.getBurnTime();
         this.maxRecipeBurnTime = recipe.getBurnTime();
@@ -150,23 +160,39 @@ public class TileDistillery extends BlockEntity implements MenuProvider {
         DistilleryRecipe recipe = currentRecipe;
         currentRecipe = null;
         if (recipe == null || level == null) return true;
-        ItemStack output = recipe.getResultItem(level.registryAccess());
-        ItemStack currentOutput = itemHandler.getStackInSlot(OUTPUT_SLOT);
+        // Single tank: verify the input survives AND the output fits the
+        // post-drain tank before moving anything, so retries never void fluid.
+        // Refining therefore runs in exact input-amount batches (250 mB diesel).
+        FluidStack fluidInput = recipe.getFluidInput();
+        FluidStack tankNow = fluidTank.getFluid();
+        int need = (fluidInput == null || fluidInput.isEmpty()) ? 0 : fluidInput.getAmount();
+        boolean inputOk = need == 0 || (!tankNow.isEmpty() && tankNow.getFluid() == fluidInput.getFluid()
+                && tankNow.getAmount() >= need);
+        int afterDrain = tankNow.getAmount() - (need == 0 ? 0 : need);
         FluidStack fluidOutput = recipe.getFluidOutput();
-        boolean itemBlocked = !currentOutput.isEmpty() && !ItemStack.isSameItem(currentOutput, output)
-            || currentOutput.getCount() + output.getCount() > output.getMaxStackSize();
-        boolean fluidBlocked = fluidOutput != null && !fluidOutput.isEmpty()
-            && ((!fluidTank.isEmpty() && !fluidTank.getFluid().isFluidEqual(fluidOutput))
-                || fluidTank.getFluidAmount() + fluidOutput.getAmount() > fluidTank.getCapacity());
-        if (itemBlocked || fluidBlocked) {
-            currentRecipe = recipe;
-            recipeBurnTime = 20;
-            return false;
+        boolean outputFits = fluidOutput == null || fluidOutput.isEmpty()
+                || (afterDrain == 0 && fluidOutput.getAmount() <= fluidTank.getCapacity())
+                || (afterDrain > 0 && tankNow.getFluid() == fluidOutput.getFluid()
+                        && afterDrain + fluidOutput.getAmount() <= fluidTank.getCapacity());
+        ItemStack output = recipe.getResultItem(level.registryAccess());
+        boolean paysItem = !output.isEmpty()
+                && level.random.nextInt(recipe.getByproductChance()) == 0;
+        ItemStack currentOutput = itemHandler.getStackInSlot(OUTPUT_SLOT);
+        boolean itemBlocked = paysItem && (!currentOutput.isEmpty()
+                && !ItemStack.isSameItem(currentOutput, output)
+                || currentOutput.getCount() + output.getCount() > output.getMaxStackSize());
+        if (!inputOk || !outputFits || itemBlocked) {
+            return retry(recipe);
         }
-        if (currentOutput.isEmpty()) {
-            itemHandler.setStackInSlot(OUTPUT_SLOT, output.copy());
-        } else {
-            currentOutput.grow(output.getCount());
+        if (need > 0) {
+            fluidTank.drain(need, IFluidHandler.FluidAction.EXECUTE);
+        }
+        if (paysItem) {
+            if (currentOutput.isEmpty()) {
+                itemHandler.setStackInSlot(OUTPUT_SLOT, output.copy());
+            } else {
+                currentOutput.grow(output.getCount());
+            }
         }
         if (fluidOutput != null && !fluidOutput.isEmpty()) {
             fluidTank.fill(fluidOutput, IFluidHandler.FluidAction.EXECUTE);
@@ -175,9 +201,15 @@ public class TileDistillery extends BlockEntity implements MenuProvider {
         return true;
     }
 
-    private @Nullable DistilleryRecipe findRecipe(ItemStack input) {
+    private boolean retry(DistilleryRecipe recipe) {
+        currentRecipe = recipe;
+        recipeBurnTime = 20;
+        return false;
+    }
+
+    private @Nullable DistilleryRecipe findRecipe(ItemStack input, FluidStack tank) {
         for (RecipeHolder<DistilleryRecipe> holder : level.getRecipeManager().getAllRecipesFor(DistilleryRecipe.Type.INSTANCE)) {
-            if (holder.value().matches(input, level)) return holder.value();
+            if (holder.value().matches(input, tank, level)) return holder.value();
         }
         return null;
     }

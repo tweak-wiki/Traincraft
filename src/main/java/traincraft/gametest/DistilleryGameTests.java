@@ -30,19 +30,38 @@ public class DistilleryGameTests {
     }
 
     @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 1000, required = true)
-    public static void processesToFluid(GameTestHelper helper) {
+    public static void dieselFirst(GameTestHelper helper) {
         TileDistillery be = place(helper);
         if (be == null) {
             helper.fail("distillery block entity missing");
             return;
         }
-        be.getItemHandler().insertItem(TileDistillery.INPUT_SLOT, new ItemStack(TCItems.OIL_SAND.get(), 1), false);
+        be.getItemHandler().insertItem(TileDistillery.INPUT_SLOT, new ItemStack(TCItems.OIL_SAND.get(), 2), false);
+        be.getItemHandler().insertItem(TileDistillery.BURN_SLOT, new ItemStack(Items.COAL, 4), false);
+        helper.succeedWhen(() -> {
+            boolean enough = be.getFluidTank().getFluidAmount() >= 250;
+            boolean right = be.getFluidTank().getFluid().getFluid() == TCLiquids.DIESEL.get();
+            if (!enough || !right) {
+                helper.fail("distillery has not produced diesel yet");
+            }
+        });
+    }
+
+    @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 1000, required = true)
+    public static void refinedSecond(GameTestHelper helper) {
+        TileDistillery be = place(helper);
+        if (be == null) {
+            helper.fail("distillery block entity missing");
+            return;
+        }
+        be.getFluidTank().fill(new FluidStack(TCLiquids.DIESEL.get(), 250),
+            IFluidHandler.FluidAction.EXECUTE);
         be.getItemHandler().insertItem(TileDistillery.BURN_SLOT, new ItemStack(Items.COAL, 4), false);
         helper.succeedWhen(() -> {
             boolean enough = be.getFluidTank().getFluidAmount() >= 250;
             boolean right = be.getFluidTank().getFluid().getFluid() == TCLiquids.REFINED_FUEL.get();
             if (!enough || !right) {
-                helper.fail("distillery has not produced refined fuel yet");
+                helper.fail("distillery has not refined diesel yet");
             }
         });
     }

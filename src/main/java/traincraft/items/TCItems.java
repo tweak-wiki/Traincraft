@@ -106,7 +106,6 @@ public class TCItems {
         () -> new ItemChunkLoaderActivator());
     public static final DeferredHolder<Item, Item> TRACK_LAYER = ITEMS.register("track_layer",
         () -> new ItemTrackLayer());
-    public static final DeferredHolder<Item, Item> FUEL = registerSimpleItem("fuel");
     public static final DeferredHolder<Item, Item> ATO_CARD = ITEMS.register("ato_card",
         () -> new ItemATOCard());
     public static final DeferredHolder<Item, Item> WIRELESS_TRANSMITTER = ITEMS.register("wireless_transmitter",

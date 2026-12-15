@@ -27,20 +27,48 @@ public class DistilleryRecipe implements Recipe<RecipeInput> {
     private final Ingredient input;
     private final int inputAmount;
     private final ItemStack output;
+    private final int byproductChance;
+    @Nullable
+    private final FluidStack fluidInput;
     @Nullable
     private final FluidStack fluidOutput;
     private final int burnTime;
 
-    public DistilleryRecipe(Ingredient input, int inputAmount, ItemStack output, @Nullable FluidStack fluidOutput, int burnTime) {
+    public DistilleryRecipe(Ingredient input, int inputAmount, ItemStack output, int byproductChance,
+                            @Nullable FluidStack fluidInput, @Nullable FluidStack fluidOutput, int burnTime) {
         this.input = input;
         this.inputAmount = inputAmount;
         this.output = output;
+        this.byproductChance = byproductChance;
+        this.fluidInput = fluidInput;
         this.fluidOutput = fluidOutput;
         this.burnTime = burnTime;
     }
 
-    public boolean matches(ItemStack stack, Level level) {
-        return this.input.test(stack) && stack.getCount() >= this.inputAmount;
+    public boolean matches(ItemStack stack, FluidStack tank, Level level) {
+        boolean itemOk = this.input.isEmpty()
+                || (this.input.test(stack) && stack.getCount() >= this.inputAmount);
+        boolean fluidOk = this.fluidInput == null || this.fluidInput.isEmpty()
+                || (!tank.isEmpty() && tank.getFluid() == this.fluidInput.getFluid()
+                        && tank.getAmount() >= this.fluidInput.getAmount());
+        return itemOk && fluidOk;
+    }
+
+    public boolean needsItem() {
+        return !this.input.isEmpty();
+    }
+
+    public int getInputAmount() {
+        return this.inputAmount;
+    }
+
+    public int getByproductChance() {
+        return this.byproductChance;
+    }
+
+    @Nullable
+    public FluidStack getFluidInput() {
+        return this.fluidInput;
     }
 
     @Nullable
@@ -100,22 +128,41 @@ public class DistilleryRecipe implements Recipe<RecipeInput> {
         public static final Serializer INSTANCE = new Serializer();
 
         private static final MapCodec<DistilleryRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Ingredient.CODEC.fieldOf("input").forGetter((DistilleryRecipe r) -> r.input),
+            Ingredient.CODEC.optionalFieldOf("input", Ingredient.EMPTY).forGetter((DistilleryRecipe r) -> r.input),
             com.mojang.serialization.Codec.INT.fieldOf("input_amount").orElse(1).forGetter((DistilleryRecipe r) -> r.inputAmount),
             ItemStack.CODEC.fieldOf("output").forGetter((DistilleryRecipe r) -> r.output),
+            com.mojang.serialization.Codec.INT.fieldOf("byproduct_chance").orElse(1).forGetter((DistilleryRecipe r) -> r.byproductChance),
+            FluidStack.CODEC.optionalFieldOf("fluid_input").forGetter((DistilleryRecipe r) -> java.util.Optional.ofNullable(r.fluidInput)),
             FluidStack.CODEC.optionalFieldOf("fluid_output").forGetter((DistilleryRecipe r) -> java.util.Optional.ofNullable(r.fluidOutput)),
             com.mojang.serialization.Codec.INT.fieldOf("burn_time").orElse(200).forGetter((DistilleryRecipe r) -> r.burnTime)
-        ).apply(instance, (input, inputAmount, output, fluidOutput, burnTime) ->
-            new DistilleryRecipe(input, inputAmount, output, fluidOutput.orElse(null), burnTime)));
+        ).apply(instance, (input, inputAmount, output, byproductChance, fluidInput, fluidOutput, burnTime) ->
+            new DistilleryRecipe(input, inputAmount, output, byproductChance, fluidInput.orElse(null), fluidOutput.orElse(null), burnTime)));
 
-        private static final StreamCodec<RegistryFriendlyByteBuf, DistilleryRecipe> STREAM_CODEC = StreamCodec.composite(
-            Ingredient.CONTENTS_STREAM_CODEC, (DistilleryRecipe r) -> r.input,
-            ByteBufCodecs.INT, (DistilleryRecipe r) -> r.inputAmount,
-            ItemStack.STREAM_CODEC, (DistilleryRecipe r) -> r.output,
-            FluidStack.OPTIONAL_STREAM_CODEC, (DistilleryRecipe r) -> r.fluidOutput,
-            ByteBufCodecs.INT, (DistilleryRecipe r) -> r.burnTime,
-            DistilleryRecipe::new
-        );
+        private static final StreamCodec<RegistryFriendlyByteBuf, DistilleryRecipe> STREAM_CODEC =
+                new StreamCodec<>() {
+                    @Override
+                    public DistilleryRecipe decode(RegistryFriendlyByteBuf buf) {
+                        return new DistilleryRecipe(
+                                Ingredient.CONTENTS_STREAM_CODEC.decode(buf),
+                                ByteBufCodecs.INT.decode(buf),
+                                ItemStack.STREAM_CODEC.decode(buf),
+                                ByteBufCodecs.INT.decode(buf),
+                                FluidStack.OPTIONAL_STREAM_CODEC.decode(buf),
+                                FluidStack.OPTIONAL_STREAM_CODEC.decode(buf),
+                                ByteBufCodecs.INT.decode(buf));
+                    }
+
+                    @Override
+                    public void encode(RegistryFriendlyByteBuf buf, DistilleryRecipe recipe) {
+                        Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.input);
+                        ByteBufCodecs.INT.encode(buf, recipe.inputAmount);
+                        ItemStack.STREAM_CODEC.encode(buf, recipe.output);
+                        ByteBufCodecs.INT.encode(buf, recipe.byproductChance);
+                        FluidStack.OPTIONAL_STREAM_CODEC.encode(buf, recipe.fluidInput);
+                        FluidStack.OPTIONAL_STREAM_CODEC.encode(buf, recipe.fluidOutput);
+                        ByteBufCodecs.INT.encode(buf, recipe.burnTime);
+                    }
+                };
 
         private Serializer() {}
 

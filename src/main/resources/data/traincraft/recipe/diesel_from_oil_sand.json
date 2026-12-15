@@ -5,12 +5,13 @@
   },
   "input_amount": 2,
   "output": {
-    "id": "traincraft:fuel",
-    "count": 2
+    "id": "traincraft:plastic",
+    "count": 1
   },
-  "burn_time": 600,
+  "byproduct_chance": 1,
   "fluid_output": {
     "id": "traincraft:diesel",
-    "amount": 125
-  }
+    "amount": 250
+  },
+  "burn_time": 600
 }

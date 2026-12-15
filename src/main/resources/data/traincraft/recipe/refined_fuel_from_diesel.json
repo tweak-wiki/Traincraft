@@ -1,0 +1,17 @@
+{
+  "type": "traincraft:distillery",
+  "output": {
+    "id": "traincraft:plastic",
+    "count": 2
+  },
+  "byproduct_chance": 1,
+  "fluid_input": {
+    "id": "traincraft:diesel",
+    "amount": 250
+  },
+  "fluid_output": {
+    "id": "traincraft:refined_fuel",
+    "amount": 250
+  },
+  "burn_time": 400
+}

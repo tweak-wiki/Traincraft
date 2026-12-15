@@ -5,6 +5,7 @@
 package traincraft.compat.jei.categories;
 
 import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -68,11 +69,21 @@ public class DistilleryRecipeCategory implements IRecipeCategory<DistilleryRecip
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, DistilleryRecipe recipe, IFocusGroup focuses) {
         // Add input slot
-        builder.addSlot(RecipeIngredientRole.INPUT, 30, 20)
-            .addIngredients(recipe.getIngredients().get(0));
-        
+        if (!recipe.getIngredients().get(0).isEmpty()) {
+            builder.addSlot(RecipeIngredientRole.INPUT, 30, 20)
+                .addIngredients(recipe.getIngredients().get(0));
+        }
+        if (recipe.getFluidInput() != null && !recipe.getFluidInput().isEmpty()) {
+            builder.addSlot(RecipeIngredientRole.INPUT, 30, 38)
+                .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getFluidInput());
+        }
+
         // Add output slot
         builder.addSlot(RecipeIngredientRole.OUTPUT, 90, 20)
             .addIngredient(VanillaTypes.ITEM_STACK, recipe.getResultItem(null));
+        if (recipe.getFluidOutput() != null && !recipe.getFluidOutput().isEmpty()) {
+            builder.addSlot(RecipeIngredientRole.OUTPUT, 90, 38)
+                .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getFluidOutput());
+        }
     }
 }

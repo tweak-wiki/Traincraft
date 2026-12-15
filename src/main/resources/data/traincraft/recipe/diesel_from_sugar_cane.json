@@ -1,0 +1,16 @@
+{
+  "type": "traincraft:distillery",
+  "input": {
+    "item": "minecraft:sugar_cane"
+  },
+  "output": {
+    "id": "traincraft:plastic",
+    "count": 1
+  },
+  "byproduct_chance": 4,
+  "fluid_output": {
+    "id": "traincraft:diesel",
+    "amount": 100
+  },
+  "burn_time": 400
+}
