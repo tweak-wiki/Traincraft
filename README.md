@@ -98,7 +98,7 @@ The port has achieved approximately **95% feature parity** with the original 1.1
 
 ## What's New (Recent Commits)
 
-### 5.0.0-alpha3 / Current Development
+### 5.0.0
 - **Full stock catalogue**: all 185 ridable 1.7.10 stock as entities with converted models, original skins, parity stats, and converted recipes (steam/diesel/electric/tender/freight/tank/passenger/cart families).
 - **Selection workbench**: 1.7.10-faithful crafting — select stock from the list; many stock share materials, so the selection (not the grid) picks the output. Recipes carry per-slot counts.
 - **Electric traction**: electrics run on an internal FE battery that charges from adjacent FE blocks (no catenary in 5.0.0).
@@ -121,7 +121,7 @@ The port has achieved approximately **95% feature parity** with the original 1.1
 - **Guide Book**: In-game documentation (`GuideBookScreen` + `ItemGuide` + `ContainerGuideBook`).
 - **Recipe data generation**: Automated JSON generation for Train Workbench, Assembly Table, Distillery, and standard furnace recipes.
 
-## Playing the Mod (alpha3 controls)
+## Playing the Mod
 
 | Action | How |
 |--------|-----|

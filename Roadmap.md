@@ -2,7 +2,7 @@
 
 This file tracks the development progress of the NeoForge 1.21.1 rewrite.
 
-## Current Status: 5.0.0-alpha3 (in development — planning now lives in `openspec/`, this file is history)
+## Current Status: 5.0.0 (stable — planning now lives in `openspec/`, this file is history)
 
 ### Shipped in 5.0.0-alpha3
 

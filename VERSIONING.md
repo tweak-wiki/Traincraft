@@ -9,15 +9,15 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 |---------|-----------|----------|--------|-------|
 | 4.4.1 | 1.7.10 | Forge | Legacy | Last 1.7.10 release — parity target |
 | 4.4.1_022 | 1.12.2 | Forge | Legacy | Incomplete — unique additions are the `extended` endpoint |
-| **5.0.0-alpha3** | **1.21.1** | **21.1.2** | **In Development** | NeoForge rewrite, harness phase |
+| **5.0.0** | **1.21.1** | **21.1.2** | **Stable** | Full 1.7.10 stock catalogue on NeoForge |
 
 ## Release Plan (see `openspec/`)
 
-### 5.0.0-alpha3: Harness + perf (current)
+### 5.0.0-alpha3: Harness + perf (done)
 - Test harness (Layer 0 + Layer 1), CI gate on `mise run check`
 - Foundation cleanup, perf pass, code-quality gates
 
-### 5.0.0 stable: Catalogue
+### 5.0.0 stable: Catalogue (shipped)
 - Full 1.7.10 stock catalogue ported, every stock tested + eyeballed
 - Electric stock on internal FE (catenary in parity)
 
@@ -40,5 +40,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.0.0-alpha3-1.21.1.jar
+Traincraft-5.0.0-1.21.1.jar
 ```

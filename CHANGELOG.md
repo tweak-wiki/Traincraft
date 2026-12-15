@@ -1,6 +1,6 @@
 # Changelog
 
-## 5.0.0-alpha3 (in development)
+## 5.0.0
 
 ### Added
 - Full 1.7.10 stock catalogue: 185 ridable entities (39 steam, 20 diesel, 13 electric, 17 tenders, 42 freight, 9 tanks, 25 passenger, 20 carts) with exact converted TMT geometry, original skins, parity stats, and converted workbench recipes.
