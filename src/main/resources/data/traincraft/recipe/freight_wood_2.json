@@ -1,0 +1,39 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:oak_planks"
+    },
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:frame_iron"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    [],
+    [],
+    [],
+    [],
+    {
+      "item": "minecraft:oak_log"
+    }
+  ],
+  "counts": [
+    3,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:freight_wood_2_spawn_egg",
+    "count": 1
+  }
+}

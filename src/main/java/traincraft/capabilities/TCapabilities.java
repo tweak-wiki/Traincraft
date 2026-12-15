@@ -339,5 +339,105 @@ public class TCapabilities {
             (e, ctx) -> e.getFluidTank(null));
         event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TENDER_SOUTHERN_1102.get(),
             (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_BOX_CART_PRR.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_BOX_CART_US.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_BULKHEAD_FLAT_CART.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_FLAT_CAR_LOGS_DB.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_FLAT_CAR_RAILS_DB.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_FLAT_CART_WOOD_US.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_100_TON_HOPPER.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_ASTF_AUTORACK.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_BAGGAGE_MILW.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_BAMBOO.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_CART_2.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_CART_L.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_CART_SMALL.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_CART_US.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_CENTERBEAM_EMPTY.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_CENTERBEAM_WOOD_1.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_CENTERBEAM_WOOD_2.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_CLOSED.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_DENVER_RIO_GRANDE.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_DEPRESSED_FLATBED.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_GS_4_BAGGAGE.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_GTNG.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_GERMAN_POST.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_GONDOLA_DB.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_GRAIN.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_HEAVYWEIGHT.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_HEAVYWEIGHT_BAGGAGE.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_HOPPER_US.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_ICE_WAGON.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_K_CLASS_RAIL_BOX.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_LONG_COVERED_HOPPER.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_MINETRAIN.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_OPEN_2.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_OPEN_WAGON.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_SHORT_COVERED_HOPPER.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_SLATE_WAGON.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_TRAILER.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_WAGEN_DB.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_WELLCAR.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_WOOD.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.FREIGHT_WOOD_2.get(),
+            (e, ctx) -> e.getInventory(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TANK_DD_35.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TANK_EMDF_3.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TANK_EMDF_7.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TANK_LAVA.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TANK_WAGON.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TANK_WAGON_2.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TANK_WAGON_THREE_DOME.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TANK_WAGON_US.get(),
+            (e, ctx) -> e.getFluidTank(null));
+        event.registerEntity(Capabilities.FluidHandler.ENTITY, TCEntities.TANK_WAGON_DB.get(),
+            (e, ctx) -> e.getFluidTank(null));
     }
 }

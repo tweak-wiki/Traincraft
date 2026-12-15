@@ -1,0 +1,39 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    [],
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:steel_frame"
+    },
+    [],
+    [],
+    [],
+    {
+      "item": "traincraft:engine_electric"
+    },
+    {
+      "item": "traincraft:engine_diesel"
+    },
+    {
+      "item": "traincraft:engine_electric"
+    }
+  ],
+  "counts": [
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    4,
+    6,
+    4
+  ],
+  "result": {
+    "id": "traincraft:tank_emdf_7_spawn_egg",
+    "count": 1
+  }
+}

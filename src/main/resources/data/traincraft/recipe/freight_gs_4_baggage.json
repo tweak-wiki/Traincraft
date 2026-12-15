@@ -1,0 +1,35 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    [],
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:steel_frame"
+    },
+    [],
+    [],
+    [],
+    [],
+    [],
+    {
+      "item": "minecraft:chest"
+    }
+  ],
+  "counts": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+  ],
+  "result": {
+    "id": "traincraft:freight_gs_4_baggage_spawn_egg",
+    "count": 1
+  }
+}

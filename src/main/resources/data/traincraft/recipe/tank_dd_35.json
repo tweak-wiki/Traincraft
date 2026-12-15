@@ -1,0 +1,45 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    [],
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:steel_frame"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "traincraft:steel_chimney"
+    },
+    {
+      "item": "traincraft:steel_cabin"
+    },
+    {
+      "item": "traincraft:engine_electric"
+    },
+    {
+      "item": "traincraft:engine_diesel"
+    },
+    {
+      "item": "traincraft:engine_electric"
+    }
+  ],
+  "counts": [
+    1,
+    8,
+    3,
+    2,
+    2,
+    1,
+    8,
+    11,
+    4
+  ],
+  "result": {
+    "id": "traincraft:tank_dd_35_spawn_egg",
+    "count": 1
+  }
+}

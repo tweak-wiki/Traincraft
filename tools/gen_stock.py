@@ -88,6 +88,8 @@ def class_id(cls, rec):
         name = re.sub(r'(Cart|Car|Wagon|Van)$', '', name)
     if fam['prefix'] == 'passenger_':
         name = name[len('Passenger'):] if name.startswith('Passenger') else name
+    if fam['prefix'] == 'tank_' and name.startswith('Tank') and name != 'Tank':
+        name = name[len('Tank'):]
     ident = re.sub(r'\W', '', fam['cls_prefix'] + name)
     return ident, fam['prefix'] + snake(name)
 

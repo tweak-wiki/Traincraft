@@ -1,0 +1,37 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    [],
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:steel_frame"
+    },
+    [],
+    [],
+    {
+      "item": "traincraft:steel_cabin"
+    },
+    [],
+    [],
+    {
+      "item": "minecraft:chest"
+    }
+  ],
+  "counts": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": {
+    "id": "traincraft:freight_german_post_spawn_egg",
+    "count": 1
+  }
+}

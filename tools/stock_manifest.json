@@ -898,5 +898,560 @@
   "skins": [
    "southern1102tender.png"
   ]
+ },
+ "freight_box_cart_prr": {
+  "entity": "EntityBoxCartPRR",
+  "model": "ModelPRRX31Wagon",
+  "tmt": "tmt/freight_box_cart_prr.json",
+  "skins": [
+   "prr_x31a.png"
+  ]
+ },
+ "freight_box_cart_us": {
+  "entity": "EntityBoxCartUS",
+  "model": "ModelBoxCartUS",
+  "tmt": "tmt/freight_box_cart_us.json",
+  "skins": [
+   "boxcartus_brown.png",
+   "boxcartus_red.png",
+   "boxcartus_blue.png",
+   "boxcartus_black.png",
+   "boxcartus_yellow.png",
+   "boxcartus_magenta.png",
+   "boxcartus_cyan.png",
+   "boxcartus_pink.png",
+   "boxcartus_lightgrey.png",
+   "boxcartus_green.png",
+   "boxcartus_white.png",
+   "boxcartus_lightblue.png",
+   "boxcartus_lime.png",
+   "boxcartus_purple.png",
+   "boxcartus_orange.png",
+   "boxcartus_grey.png"
+  ]
+ },
+ "freight_bulkhead_flat_cart": {
+  "entity": "EntityBulkheadFlatCart",
+  "model": "ModelBulkheadFlat",
+  "tmt": "tmt/freight_bulkhead_flat_cart.json",
+  "skins": [
+   "bulkheadflat_brown.png",
+   "bulkheadflat_yellow.png",
+   "bulkheadflat_green.png"
+  ]
+ },
+ "freight_flat_car_logs_db": {
+  "entity": "EntityFlatCarLogs_DB",
+  "model": "ModelFlatCarLogs_DB",
+  "tmt": "tmt/freight_flat_car_logs_db.json",
+  "skins": [
+   "flatcarlogs_db_red.png",
+   "flatcarlogs_db_green.png"
+  ]
+ },
+ "freight_flat_car_rails_db": {
+  "entity": "EntityFlatCarRails_DB",
+  "model": "ModelFlatCarRails_DB",
+  "tmt": "tmt/freight_flat_car_rails_db.json",
+  "skins": [
+   "flatcarrails_db_red.png",
+   "flatcarrails_db_green.png"
+  ]
+ },
+ "freight_flat_cart_wood_us": {
+  "entity": "EntityFlatCartWoodUS",
+  "model": "ModelFlatCarWoodUS",
+  "tmt": "tmt/freight_flat_cart_wood_us.json",
+  "skins": [
+   "flatcartwoodus.png"
+  ]
+ },
+ "freight_100_ton_hopper": {
+  "entity": "EntityFreight100TonHopper",
+  "model": "Model100TonHopper",
+  "tmt": "tmt/freight_100_ton_hopper.json",
+  "skins": [
+   "freight_100tonhopper_red.png",
+   "freight_100tonhopper_black.png",
+   "freight_100tonhopper_blue.png",
+   "freight_100tonhopper_grey.png"
+  ]
+ },
+ "freight_astf_autorack": {
+  "entity": "EntityFreightASTFAutorack",
+  "model": "ModelASTFAutorack",
+  "tmt": "tmt/freight_astf_autorack.json",
+  "skins": [
+   "astf_autorack.png"
+  ]
+ },
+ "freight_baggage_milw": {
+  "entity": "EntityFreightBaggageMILW",
+  "model": "ModelMILWBaggage",
+  "tmt": "tmt/freight_baggage_milw.json",
+  "skins": [
+   "milw_baggage.png"
+  ]
+ },
+ "freight_bamboo": {
+  "entity": "EntityFreightBamboo",
+  "model": "ModelBambooTrainCargo",
+  "tmt": "tmt/freight_bamboo.json",
+  "skins": [
+   "bamboo_freight_red.png",
+   "bamboo_freight_blue.png",
+   "bamboo_freight_black.png",
+   "bamboo_freight_yellow.png",
+   "bamboo_freight_magenta.png",
+   "bamboo_freight_cyan.png",
+   "bamboo_freight_pink.png",
+   "bamboo_freight_lightgrey.png",
+   "bamboo_freight_green.png",
+   "bamboo_freight_white.png",
+   "bamboo_freight_lightblue.png",
+   "bamboo_freight_lime.png",
+   "bamboo_freight_brown.png",
+   "bamboo_freight_purple.png",
+   "bamboo_freight_orange.png",
+   "bamboo_freight_grey.png"
+  ]
+ },
+ "freight_cart_2": {
+  "entity": "EntityFreightCart2",
+  "model": "ModelFreightCart2",
+  "tmt": "tmt/freight_cart_2.json",
+  "skins": [
+   "freightcart2.png"
+  ]
+ },
+ "freight_cart_l": {
+  "entity": "EntityFreightCartL",
+  "model": "ModelFreightCarL",
+  "tmt": "tmt/freight_cart_l.json",
+  "skins": [
+   "freightcarl_red.png",
+   "freightcarl_blue.png"
+  ]
+ },
+ "freight_cart_small": {
+  "entity": "EntityFreightCartSmall",
+  "model": "ModelSmallFreightCart",
+  "tmt": "tmt/freight_cart_small.json",
+  "skins": [
+   "freightcartsmall.png"
+  ]
+ },
+ "freight_cart_us": {
+  "entity": "EntityFreightCartUS",
+  "model": "ModelFreightCartUS",
+  "tmt": "tmt/freight_cart_us.json",
+  "skins": [
+   "freightcartus_brown.png",
+   "freightcartus_yellow.png",
+   "freightcartus_black.png",
+   "freightcartus_blue.png",
+   "freightcartus_cyan.png",
+   "freightcartus_green.png",
+   "freightcartus_grey.png",
+   "freightcartus_lightblue.png",
+   "freightcartus_lightgrey.png",
+   "freightcartus_lime.png",
+   "freightcartus_magenta.png",
+   "freightcartus_orange.png",
+   "freightcartus_pink.png",
+   "freightcartus_purple.png",
+   "freightcartus_red.png",
+   "freightcartus_white.png"
+  ]
+ },
+ "freight_centerbeam_empty": {
+  "entity": "EntityFreightCenterbeam_Empty",
+  "model": "ModelFreightCenterBeam_Empty",
+  "tmt": "tmt/freight_centerbeam_empty.json",
+  "skins": [
+   "freight_centerbeam_empty_grey.png",
+   "freight_centerbeam_empty_lightgrey.png"
+  ]
+ },
+ "freight_centerbeam_wood_1": {
+  "entity": "EntityFreightCenterbeam_Wood_1",
+  "model": "ModelFreightCenterBeam_Wood_1",
+  "tmt": "tmt/freight_centerbeam_wood_1.json",
+  "skins": [
+   "freight_centerbeam_wood_1_brown.png",
+   "freight_centerbeam_wood_1_blue.png",
+   "freight_centerbeam_wood_1_white.png"
+  ]
+ },
+ "freight_centerbeam_wood_2": {
+  "entity": "EntityFreightCenterbeam_Wood_2",
+  "model": "ModelFreightCenterBeam_Wood_2",
+  "tmt": "tmt/freight_centerbeam_wood_2.json",
+  "skins": [
+   "freight_centerbeam_wood_2_brown.png",
+   "freight_centerbeam_wood_2_yellow.png",
+   "freight_centerbeam_wood_2_white.png"
+  ]
+ },
+ "freight_closed": {
+  "entity": "EntityFreightClosed",
+  "model": "ModelFreightClosed",
+  "tmt": "tmt/freight_closed.json",
+  "skins": [
+   "freightclosed.png"
+  ]
+ },
+ "freight_denver_rio_grande": {
+  "entity": "EntityFreightDenverRioGrande",
+  "model": "ModelDRGBaggage",
+  "tmt": "tmt/freight_denver_rio_grande.json",
+  "skins": [
+   "drg_baggage_yellow.png",
+   "drg_baggage_red.png",
+   "drg_baggage_green.png"
+  ]
+ },
+ "freight_depressed_flatbed": {
+  "entity": "EntityFreightDepressedFlatbed",
+  "model": "ModelDepressedFlatbed",
+  "tmt": "tmt/freight_depressed_flatbed.json",
+  "skins": [
+   "depressed_flatbed_black.png",
+   "depressed_flatbed_grey.png",
+   "depressed_flatbed_lightgrey.png",
+   "depressed_flatbed_yellow.png"
+  ]
+ },
+ "freight_gs_4_baggage": {
+  "entity": "EntityFreightGS4_Baggage",
+  "model": "ModelGS4Baggage",
+  "tmt": "tmt/freight_gs_4_baggage.json",
+  "skins": [
+   "gs4_baggage_orange.png",
+   "gs4_baggage_white.png",
+   "gs4_baggage_yellow.png",
+   "gs4_baggage_brown.png",
+   "gs4_baggage_lime.png",
+   "gs4_baggage_red.png",
+   "gs4_baggage_grey.png",
+   "gs4_baggage_green.png",
+   "gs4_baggage_lightgrey.png",
+   "gs4_baggage_black.png",
+   "gs4_baggage_lightblue.png"
+  ]
+ },
+ "freight_gtng": {
+  "entity": "EntityFreightGTNG",
+  "model": "ModelGTNG",
+  "tmt": "tmt/freight_gtng.json",
+  "skins": [
+   "gtngorewagon.png"
+  ]
+ },
+ "freight_german_post": {
+  "entity": "EntityFreightGermanPost",
+  "model": "ModelGermanPost",
+  "tmt": "tmt/freight_german_post.json",
+  "skins": [
+   "german_post_yellow.png",
+   "german_post_red.png",
+   "german_post_blue.png"
+  ]
+ },
+ "freight_gondola_db": {
+  "entity": "EntityFreightGondola_DB",
+  "model": "ModelFreightGondola_DB",
+  "tmt": "tmt/freight_gondola_db.json",
+  "skins": [
+   "freightgondola_db_red.png",
+   "freightgondola_db_green.png"
+  ]
+ },
+ "freight_grain": {
+  "entity": "EntityFreightGrain",
+  "model": "ModelGrain",
+  "tmt": "tmt/freight_grain.json",
+  "skins": [
+   "hopper.png"
+  ]
+ },
+ "freight_heavyweight": {
+  "entity": "EntityFreightHeavyweight",
+  "model": "ModelHeavyweight",
+  "tmt": "tmt/freight_heavyweight.json",
+  "skins": [
+   "heavyweight_mailcar.png"
+  ]
+ },
+ "freight_heavyweight_baggage": {
+  "entity": "EntityFreightHeavyweightBaggage",
+  "model": "ModelHeavyweightBaggage",
+  "tmt": "tmt/freight_heavyweight_baggage.json",
+  "skins": [
+   "heavyweightboxcar_red.png",
+   "heavyweightboxcar_grey.png"
+  ]
+ },
+ "freight_hopper_us": {
+  "entity": "EntityFreightHopperUS",
+  "model": "ModelFreightHopper",
+  "tmt": "tmt/freight_hopper_us.json",
+  "skins": [
+   "freighthopperus_brown.png",
+   "freighthopperus_grey.png",
+   "freighthopperus_lightgrey.png",
+   "freighthopperus_blue.png",
+   "freighthopperus_red.png",
+   "freighthopperus_yellow.png",
+   "freighthopperus_black.png",
+   "freighthopperus_lightblue.png",
+   "freighthopperus_purple.png",
+   "freighthopperus_green.png",
+   "freighthopperus_magenta.png",
+   "freighthopperus_orange.png",
+   "freighthopperus_lime.png"
+  ]
+ },
+ "freight_ice_wagon": {
+  "entity": "EntityFreightIceWagon",
+  "model": "ModelIceWagon",
+  "tmt": "tmt/freight_ice_wagon.json",
+  "skins": [
+   "icewagon.png"
+  ]
+ },
+ "freight_k_class_rail_box": {
+  "entity": "EntityFreightKClassRailBox",
+  "model": "ModelKClassRailBox",
+  "tmt": "tmt/freight_k_class_rail_box.json",
+  "skins": [
+   "kclassrailbox_yellow.png",
+   "kclassrailbox_orange.png"
+  ]
+ },
+ "freight_long_covered_hopper": {
+  "entity": "EntityFreightLongCoveredHopper",
+  "model": "ModelLongCoveredHopper",
+  "tmt": "tmt/freight_long_covered_hopper.json",
+  "skins": [
+   "longcoveredhopper_lightgrey.png",
+   "longcoveredhopper_grey.png",
+   "longcoveredhopper_pink.png",
+   "longcoveredhopper_white.png",
+   "longcoveredhopper_green.png",
+   "longcoveredhopper_orange.png",
+   "longcoveredhopper_lime.png"
+  ]
+ },
+ "freight_minetrain": {
+  "entity": "EntityFreightMinetrain",
+  "model": "ModelMinetrain",
+  "tmt": "tmt/freight_minetrain.json",
+  "skins": [
+   "minetrain.png"
+  ]
+ },
+ "freight_open_2": {
+  "entity": "EntityFreightOpen2",
+  "model": "ModelFreightOpen2",
+  "tmt": "tmt/freight_open_2.json",
+  "skins": [
+   "freightopen2.png"
+  ]
+ },
+ "freight_open_wagon": {
+  "entity": "EntityFreightOpenWagon",
+  "model": "ModelOpenWagon",
+  "tmt": "tmt/freight_open_wagon.json",
+  "skins": [
+   "openwagon.png"
+  ]
+ },
+ "freight_short_covered_hopper": {
+  "entity": "EntityFreightShortCoveredHopper",
+  "model": "ModelShortCoveredHopper",
+  "tmt": "tmt/freight_short_covered_hopper.json",
+  "skins": [
+   "shortcoveredhopper_grey.png",
+   "shortcoveredhopper_orange.png",
+   "shortcoveredhopper_lightblue.png",
+   "shortcoveredhopper_lime.png",
+   "shortcoveredhopper_blue.png",
+   "shortcoveredhopper_yellow.png"
+  ]
+ },
+ "freight_slate_wagon": {
+  "entity": "EntityFreightSlateWagon",
+  "model": "ModelSlateWagon",
+  "tmt": "tmt/freight_slate_wagon.json",
+  "skins": [
+   "freightslatewagon.png"
+  ]
+ },
+ "freight_trailer": {
+  "entity": "EntityFreightTrailer",
+  "model": "ModelFreightTrailer",
+  "tmt": "tmt/freight_trailer.json",
+  "skins": [
+   "freighttrailer_blue.png",
+   "freighttrailer_yellow.png",
+   "freighttrailer_lightblue.png",
+   "freighttrailer_red.png",
+   "freighttrailer_grey.png",
+   "freighttrailer_lightgrey.png",
+   "freighttrailer_magenta.png",
+   "freighttrailer_orange.png",
+   "freighttrailer_pink.png",
+   "freighttrailer_purple.png",
+   "freighttrailer_lime.png",
+   "freighttrailer_white.png"
+  ]
+ },
+ "freight_wagen_db": {
+  "entity": "EntityFreightWagenDB",
+  "model": "ModelFreightWagenDB",
+  "tmt": "tmt/freight_wagen_db.json",
+  "skins": [
+   "freightwagen_db_red.png",
+   "freightwagen_db_green.png",
+   "freightwagen_db_yellow.png",
+   "freightwagen_db_blue.png"
+  ]
+ },
+ "freight_wellcar": {
+  "entity": "EntityFreightWellcar",
+  "model": "ModelWellcar",
+  "tmt": "tmt/freight_wellcar.json",
+  "skins": [
+   "wellcar_blue.png",
+   "wellcar_red.png",
+   "wellcar_green.png",
+   "wellcar_black.png",
+   "wellcar_grey.png",
+   "wellcar_cyan.png",
+   "wellcar_brown.png",
+   "wellcar_lime.png",
+   "wellcar_lightblue.png",
+   "wellcar_lightgrey.png",
+   "wellcar_magenta.png",
+   "wellcar_orange.png",
+   "wellcar_pink.png",
+   "wellcar_purple.png",
+   "wellcar_white.png",
+   "wellcar_yellow.png"
+  ]
+ },
+ "freight_wood": {
+  "entity": "EntityFreightWood",
+  "model": "ModelWood",
+  "tmt": "tmt/freight_wood.json",
+  "skins": [
+   "wood_full.png"
+  ]
+ },
+ "freight_wood_2": {
+  "entity": "EntityFreightWood2",
+  "model": "ModelFreightWood",
+  "tmt": "tmt/freight_wood_2.json",
+  "skins": [
+   "flatcartwood2.png"
+  ]
+ },
+ "tank_dd_35": {
+  "entity": "EntityBUnitDD35",
+  "model": "ModelDD35B",
+  "tmt": "tmt/tank_dd_35.json",
+  "skins": [
+   "dd35b_orange.png",
+   "dd35b_black.png"
+  ]
+ },
+ "tank_emdf_3": {
+  "entity": "EntityBUnitEMDF3",
+  "model": "ModelEMDF3B",
+  "tmt": "tmt/tank_emdf_3.json",
+  "skins": [
+   "emdf3b_yellow.png",
+   "emdf3b_black.png",
+   "emdf3b_orange.png",
+   "emdf3b_blue.png",
+   "emdf3b_brown.png",
+   "emdf3b_green.png",
+   "emdf3b_magenta.png"
+  ]
+ },
+ "tank_emdf_7": {
+  "entity": "EntityBUnitEMDF7",
+  "model": "ModelEMDF7B",
+  "tmt": "tmt/tank_emdf_7.json",
+  "skins": [
+   "emdf7b_black.png",
+   "emdf7b_lime.png",
+   "emdf7b_red.png",
+   "emdf7b_brown.png",
+   "emdf7b_green.png",
+   "emdf7b_orange.png",
+   "emdf7b_yellow.png"
+  ]
+ },
+ "tank_lava": {
+  "entity": "EntityTankLava",
+  "model": "ModelWatertransp",
+  "tmt": "tmt/tank_lava.json",
+  "skins": [
+   "lavacar_empty.png",
+   "lavacar_full.png"
+  ]
+ },
+ "tank_wagon": {
+  "entity": "EntityTankWagon",
+  "model": "ModelTankWagon",
+  "tmt": "tmt/tank_wagon.json",
+  "skins": [
+   "tankwagon.png"
+  ]
+ },
+ "tank_wagon_2": {
+  "entity": "EntityTankWagon2",
+  "model": "ModelTankWagon2",
+  "tmt": "tmt/tank_wagon_2.json",
+  "skins": [
+   "tankwagon2.png"
+  ]
+ },
+ "tank_wagon_three_dome": {
+  "entity": "EntityTankWagonThreeDome",
+  "model": "ModelTankWagonThreeDome",
+  "tmt": "tmt/tank_wagon_three_dome.json",
+  "skins": [
+   "tanker_three_dome_green.png",
+   "tanker_three_dome_white.png"
+  ]
+ },
+ "tank_wagon_us": {
+  "entity": "EntityTankWagonUS",
+  "model": "ModelTankWagonUS",
+  "tmt": "tmt/tank_wagon_us.json",
+  "skins": [
+   "tankwagonus_black.png",
+   "tankwagonus_pink.png",
+   "tankwagonus_grey.png",
+   "tankwagonus_white.png",
+   "tankwagonus_lightgrey.png",
+   "tankwagonus_yellow.png",
+   "tankwagonus_green.png",
+   "tankwagonus_purple.png",
+   "tankwagonus_red.png",
+   "tankwagonus_brown.png"
+  ]
+ },
+ "tank_wagon_db": {
+  "entity": "EntityTankWagon_DB",
+  "model": "ModelTankWagon_DB",
+  "tmt": "tmt/tank_wagon_db.json",
+  "skins": [
+   "tankwagon_db_blue.png",
+   "tankwagon_db_green.png"
+  ]
  }
 }

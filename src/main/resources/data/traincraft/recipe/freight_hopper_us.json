@@ -1,0 +1,39 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:steel_frame"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    [],
+    [],
+    [],
+    [],
+    {
+      "item": "minecraft:wheat"
+    }
+  ],
+  "counts": [
+    5,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    3
+  ],
+  "result": {
+    "id": "traincraft:freight_hopper_us_spawn_egg",
+    "count": 1
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "traincraft:train_workbench",
+  "slots": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "traincraft:steel_bogie"
+    },
+    {
+      "item": "traincraft:frame_wood"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    [],
+    [],
+    [],
+    [],
+    {
+      "item": "minecraft:chest"
+    }
+  ],
+  "counts": [
+    5,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
+  ],
+  "result": {
+    "id": "traincraft:freight_wagen_db_spawn_egg",
+    "count": 1
+  }
+}

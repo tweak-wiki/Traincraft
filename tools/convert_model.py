@@ -77,6 +77,19 @@ def num(tok):
     return float(tok.strip().rstrip('Ff'))
 
 
+def glnum(tok):
+    """GL arg: plain number, or expression over animation vars (zeroed: rest pose)."""
+    try:
+        return num(tok)
+    except ValueError:
+        expr = re.sub(r'(\d)[Ff]\b', r'\1', tok.strip())
+        expr = re.sub(r'[A-Za-z_]\w*', '0', expr)
+        if not re.fullmatch(r'[0-9+\-*/.() ]+', expr):
+            raise
+        print(f"WARN: GL expression zeroed: {tok.strip()}", file=sys.stderr)
+        return float(eval(expr, {'__builtins__': {}}, {}))
+
+
 def parse_args(argstr):
     return [a.strip() for a in argstr.split(',') if a.strip()]
 
@@ -320,14 +333,14 @@ def scan_render(body, fields):
         elif m.group(0) == 'glPopMatrix()':
             tex, mat = stack.pop() if stack else (None, [row[:] for row in IDENT])
         elif tr is not None:
-            x, y, z = [num(t) for t in parse_args(tr)]
+            x, y, z = [glnum(t) for t in parse_args(tr)]
             mat = mat_mul(mat, mat_translate(x, y, z))
         elif sc is not None:
-            x, y, z = [num(t) for t in parse_args(sc)]
+            x, y, z = [glnum(t) for t in parse_args(sc)]
             mat = mat_mul(mat, mat_scale(x, y, z))
         elif ro is not None:
             a = parse_args(ro)
-            deg, ax = num(a[0]), [num(t) for t in a[1:4]]
+            deg, ax = glnum(a[0]), [glnum(t) for t in a[1:4]]
             if ax == [1, 0, 0]:
                 mat = mat_mul(mat, mat_rot(0, deg))
             elif ax == [0, 1, 0]:
