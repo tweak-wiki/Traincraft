@@ -55,6 +55,10 @@ public class Traincraft {
         TCRecipes.RECIPE_SERIALIZERS.register(modEventBus);
         TCRecipes.RECIPE_TYPES.register(modEventBus);
         traincraft.recipe.TCConditions.CONDITIONS.register(modEventBus);
+        traincraft.world.TCWorldGen.STRUCTURE_TYPES.register(modEventBus);
+        traincraft.world.TCWorldGen.PIECE_TYPES.register(modEventBus);
+        traincraft.world.TCProfession.POIS.register(modEventBus);
+        traincraft.world.TCProfession.PROFESSIONS.register(modEventBus);
         TCDataComponents.TYPES.register(modEventBus);
         traincraft.sound.TCSounds.register(modEventBus);
         traincraft.network.TCPackets.register(modEventBus);

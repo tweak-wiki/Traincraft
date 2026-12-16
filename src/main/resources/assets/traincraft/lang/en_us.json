@@ -583,5 +583,6 @@
   "item.traincraft.rotative_digger": "Rotative Digger",
   "entity.traincraft.zeppelin_one_balloon": "Zeppelin",
   "entity.traincraft.zeppelin_two_balloons": "Airship",
-  "entity.traincraft.rotative_digger": "Rotative Digger"
+  "entity.traincraft.rotative_digger": "Rotative Digger",
+  "entity.minecraft.villager.station_chief": "Station Chief"
 }

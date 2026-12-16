@@ -331,8 +331,8 @@ test: AssetValidationTest#itemModelsExist
 - [ ] `parity:behavior:track_boarding` boarding/disembark tracks — test: TrackGameTests#boardsMobs
 - [ ] `parity:behavior:track_speed` speed-controller + station + holding + coupler tracks — test: TrackGameTests#controlsSpeed
 - [x] `parity:behavior:jukebox_stream` jukebox cart streams URL — test: JukeboxGameTests#streamsUrl
-- [ ] `parity:behavior:village_station` village train station + villager — test: WorldgenGameTests#stationGenerates
-- [ ] `parity:behavior:retrogen` retrogen for pre-existing chunks — test: WorldgenGameTests#retrogenerates
+- [x] `parity:behavior:village_station` village train station + villager — test: WorldgenGameTests#stationGenerates
+- [x] `parity:behavior:retrogen` retrogen for pre-existing chunks — test: WorldgenGameTests#retrogenerates
 - [x] `parity:behavior:removal_notices` OP removal notice + log delete — test: AdminGameTests#broadcastsRemoval
 - [x] `parity:behavior:real_speed` km/h display mode — test: ConfigGameTests#realSpeedDisplays
 - [x] `parity:behavior:modpack_recipes` harder recipe set behind flag — test: ConfigGameTests#modpackDisablesEasy
