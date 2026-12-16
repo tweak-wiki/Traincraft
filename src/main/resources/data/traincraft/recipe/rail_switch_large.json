@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S  ",
+    "MRS",
+    "S  "
+  ],
+  "key": {
+    "S": {
+      "item": "traincraft:rail_small_straight"
+    },
+    "M": {
+      "item": "traincraft:rail_medium_straight"
+    },
+    "R": {
+      "item": "traincraft:rail_turn_large"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_switch_large",
+    "count": 1
+  }
+}

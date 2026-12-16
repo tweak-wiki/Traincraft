@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " MW",
+    "MWW",
+    "WWW"
+  ],
+  "key": {
+    "M": {
+      "item": "traincraft:rail_medium_straight"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_slope_wood",
+    "count": 1
+  }
+}

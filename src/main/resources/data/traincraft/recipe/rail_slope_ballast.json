@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " MB",
+    "MBB",
+    "BBB"
+  ],
+  "key": {
+    "M": {
+      "item": "traincraft:rail_medium_straight"
+    },
+    "B": {
+      "item": "traincraft:ballast"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_slope_ballast",
+    "count": 1
+  }
+}

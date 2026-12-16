@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "B"
+  ],
+  "key": {
+    "S": {
+      "item": "traincraft:rail_large_slope_wood"
+    },
+    "B": {
+      "item": "traincraft:ballast"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_large_slope_ballast",
+    "count": 1
+  }
+}

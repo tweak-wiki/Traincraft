@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    "IPI",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:light_gray_terracotta"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_road_crossing_2",
+    "count": 16
+  }
+}

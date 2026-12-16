@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MM ",
+    "M  "
+  ],
+  "key": {
+    "M": {
+      "item": "traincraft:rail_turn_medium"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_turn_very_large",
+    "count": 1
+  }
+}

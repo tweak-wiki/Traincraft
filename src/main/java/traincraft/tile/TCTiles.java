@@ -89,4 +89,8 @@ public class TCTiles {
         () -> BlockEntityType.Builder.of(TilePDMInstructionRadio::new, TCBlocks.PDM_RADIO.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileSpecialTrack>> SPECIAL_TRACK = TILES.register("special_track",
         () -> BlockEntityType.Builder.of(TileSpecialTrack::new, TCBlocks.TRACK_ENERGY.get(), TCBlocks.TRACK_HOLDING.get(), TCBlocks.TRACK_STATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileTCRail>> TC_RAIL = TILES.register("tc_rail",
+        () -> BlockEntityType.Builder.of(TileTCRail::new, TCBlocks.TC_RAIL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileTCRailGag>> TC_RAIL_GAG = TILES.register("tc_rail_gag",
+        () -> BlockEntityType.Builder.of(TileTCRailGag::new, TCBlocks.TC_RAIL_GAG.get()).build(null));
 }

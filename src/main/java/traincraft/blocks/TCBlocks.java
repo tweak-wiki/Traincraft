@@ -147,7 +147,14 @@ public class TCBlocks {
         () -> new traincraft.blocks.mtc.BlockMtc(mtcProps(), traincraft.blocks.mtc.BlockMtc.Kind.DESTINATION));
     public static final DeferredHolder<Block, traincraft.blocks.mtc.BlockMtc> PDM_RADIO = BLOCKS.register("pdm_radio",
         () -> new traincraft.blocks.mtc.BlockMtc(mtcProps(), traincraft.blocks.mtc.BlockMtc.Kind.RADIO));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockTCRailMaster> TC_RAIL = BLOCKS.register("tc_rail",
+        () -> new traincraft.blocks.rail.BlockTCRailMaster(railProps()));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockTCRailGag> TC_RAIL_GAG = BLOCKS.register("tc_rail_gag",
+        () -> new traincraft.blocks.rail.BlockTCRailGag(railProps()));
 
+    private static BlockBehaviour.Properties railProps() {
+        return BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL);
+    }
     private static BlockBehaviour.Properties mtcProps() {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5f, 6.0f);
     }

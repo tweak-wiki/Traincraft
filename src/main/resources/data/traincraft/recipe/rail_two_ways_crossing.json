@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SSS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "traincraft:rail_small_straight"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_two_ways_crossing",
+    "count": 1
+  }
+}

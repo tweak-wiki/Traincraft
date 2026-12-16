@@ -704,4 +704,49 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> PASSENGER_2_CLASS_DB_SPAWN_EGG = ITEMS.register("passenger_2_class_db_spawn_egg",
         () -> new RollingStockSpawnEggItem(
             TCEntities.PASSENGER_2_CLASS_DB, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> RAIL_SMALL_STRAIGHT = ITEMS.register("rail_small_straight",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.SMALL_STRAIGHT));
+    public static final DeferredHolder<Item, Item> RAIL_MEDIUM_STRAIGHT = ITEMS.register("rail_medium_straight",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.MEDIUM_STRAIGHT));
+    public static final DeferredHolder<Item, Item> RAIL_LONG_STRAIGHT = ITEMS.register("rail_long_straight",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.LONG_STRAIGHT));
+    public static final DeferredHolder<Item, Item> RAIL_ROAD_CROSSING = ITEMS.register("rail_road_crossing",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.SMALL_ROAD_CROSSING));
+    public static final DeferredHolder<Item, Item> RAIL_ROAD_CROSSING_1 = ITEMS.register("rail_road_crossing_1",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.SMALL_ROAD_CROSSING_1));
+    public static final DeferredHolder<Item, Item> RAIL_ROAD_CROSSING_2 = ITEMS.register("rail_road_crossing_2",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.SMALL_ROAD_CROSSING_2));
+    public static final DeferredHolder<Item, Item> RAIL_TURN_MEDIUM = ITEMS.register("rail_turn_medium",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.MEDIUM_TURN));
+    public static final DeferredHolder<Item, Item> RAIL_TURN_LARGE = ITEMS.register("rail_turn_large",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.LARGE_TURN));
+    public static final DeferredHolder<Item, Item> RAIL_TURN_VERY_LARGE = ITEMS.register("rail_turn_very_large",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.VERY_LARGE_TURN));
+    public static final DeferredHolder<Item, Item> RAIL_SWITCH_MEDIUM = ITEMS.register("rail_switch_medium",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.MEDIUM_SWITCH));
+    public static final DeferredHolder<Item, Item> RAIL_SWITCH_LARGE = ITEMS.register("rail_switch_large",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.LARGE_SWITCH));
+    public static final DeferredHolder<Item, Item> RAIL_SWITCH_PARALLEL = ITEMS.register("rail_switch_parallel",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.MEDIUM_PARALLEL_SWITCH));
+    public static final DeferredHolder<Item, Item> RAIL_TWO_WAYS_CROSSING = ITEMS.register("rail_two_ways_crossing",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.TWO_WAYS_CROSSING));
+    public static final DeferredHolder<Item, Item> RAIL_SLOPE_WOOD = ITEMS.register("rail_slope_wood",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.SLOPE_WOOD));
+    public static final DeferredHolder<Item, Item> RAIL_SLOPE_GRAVEL = ITEMS.register("rail_slope_gravel",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.SLOPE_GRAVEL));
+    public static final DeferredHolder<Item, Item> RAIL_SLOPE_BALLAST = ITEMS.register("rail_slope_ballast",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.SLOPE_BALLAST));
+    public static final DeferredHolder<Item, Item> RAIL_LARGE_SLOPE_WOOD = ITEMS.register("rail_large_slope_wood",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.LARGE_SLOPE_WOOD));
+    public static final DeferredHolder<Item, Item> RAIL_LARGE_SLOPE_GRAVEL = ITEMS.register("rail_large_slope_gravel",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.LARGE_SLOPE_GRAVEL));
+    public static final DeferredHolder<Item, Item> RAIL_LARGE_SLOPE_BALLAST = ITEMS.register("rail_large_slope_ballast",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.LARGE_SLOPE_BALLAST));
+    public static final DeferredHolder<Item, Item> RAIL_VERY_LARGE_SLOPE_WOOD = ITEMS.register("rail_very_large_slope_wood",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.VERY_LARGE_SLOPE_WOOD));
+    public static final DeferredHolder<Item, Item> RAIL_VERY_LARGE_SLOPE_GRAVEL = ITEMS.register("rail_very_large_slope_gravel",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.VERY_LARGE_SLOPE_GRAVEL));
+    public static final DeferredHolder<Item, Item> RAIL_VERY_LARGE_SLOPE_BALLAST = ITEMS.register("rail_very_large_slope_ballast",
+        () -> new ItemTCRail(traincraft.blocks.rail.TrackType.VERY_LARGE_SLOPE_BALLAST));
+
 }

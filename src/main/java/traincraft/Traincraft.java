@@ -322,5 +322,9 @@ public class Traincraft {
         event.registerEntityRenderer(TCEntities.PASSENGER_2_CLASS_DB.get(), TCStockRenderer::new);
         event.registerBlockEntityRenderer(traincraft.tile.TCTiles.CURVED_RAIL.get(),
             traincraft.renderer.TileTCCurvedRailRenderer::new);
+        event.registerBlockEntityRenderer(traincraft.tile.TCTiles.TC_RAIL.get(),
+            traincraft.renderer.TileTCRailSlopeRenderer::new);
+        event.registerBlockEntityRenderer(traincraft.tile.TCTiles.TC_RAIL_GAG.get(),
+            traincraft.renderer.TileTCRailGagSlopeRenderer::new);
     }
 }

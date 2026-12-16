@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:rail"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_small_straight",
+    "count": 1
+  }
+}

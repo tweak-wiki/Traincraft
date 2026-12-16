@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " MG",
+    "MGG",
+    "GGG"
+  ],
+  "key": {
+    "M": {
+      "item": "traincraft:rail_medium_straight"
+    },
+    "G": {
+      "item": "minecraft:gravel"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_slope_gravel",
+    "count": 1
+  }
+}

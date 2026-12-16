@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  S",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "S": {
+      "item": "traincraft:rail_slope_wood"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_very_large_slope_wood",
+    "count": 1
+  }
+}

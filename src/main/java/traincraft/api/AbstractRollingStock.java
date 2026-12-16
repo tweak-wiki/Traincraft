@@ -275,6 +275,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
 
         resolvePendingLinks();
         applyCouplingPhysics();
+        traincraft.blocks.rail.TcRailSteering.steer(this);
         tickSounds();
         tickMtc();
     }

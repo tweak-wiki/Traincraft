@@ -284,8 +284,8 @@ test: AssetValidationTest#itemModelsExist
 
 ## Parity (release=parity) — 1.7.10 gaps from `docs/PARITY_INVENTORY.md`
 
-- [ ] `parity:block:tc_rail` switchable rail master — test: TcRailGameTests#placesStraight
-- [ ] `parity:block:tc_rail_gag` rail dummy block — test: TcRailGameTests#gagFollowsMaster
+- [x] `parity:block:tc_rail` switchable rail master — test: TcRailGameTests#placesStraight
+- [x] `parity:block:tc_rail_gag` rail dummy block — test: TcRailGameTests#gagFollowsMaster
 - [x] `parity:block:mtc_transmitter_speed` MTC speed transmitter — test: MtcGameTests#speedTransmits
 - [x] `parity:block:mtc_transmitter_mtc` MTC status transmitter — test: MtcGameTests#statusTransmits
 - [x] `parity:block:ato_stop_transmitter` ATO stop-point transmitter — test: MtcGameTests#atoStops

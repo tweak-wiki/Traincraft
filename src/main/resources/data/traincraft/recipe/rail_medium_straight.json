@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "traincraft:rail_small_straight"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_medium_straight",
+    "count": 1
+  }
+}

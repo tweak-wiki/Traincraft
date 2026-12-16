@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R"
+  ],
+  "key": {
+    "R": {
+      "item": "traincraft:rail_road_crossing_2"
+    }
+  },
+  "result": {
+    "id": "minecraft:rail",
+    "count": 1
+  }
+}

@@ -40,6 +40,37 @@ public class SwitchGameTests {
             helper.fail("second toggle did not unpower the switch");
             return;
         }
+        // A stand next to a tcRail switch throws it through redstone.
+        var level = helper.getLevel();
+        BlockPos ground = helper.absolutePos(new BlockPos(8, 0, 8));
+        boolean placed = traincraft.blocks.rail.TcRailPlacer.place(null, level, ground,
+                traincraft.blocks.rail.TrackType.MEDIUM_RIGHT_SWITCH, 2,
+                new net.minecraft.world.item.ItemStack(
+                        traincraft.items.TCItems.RAIL_SWITCH_MEDIUM.get()));
+        if (!placed) {
+            helper.fail("tcRail switch did not place");
+            return;
+        }
+        BlockPos s1 = ground.above().offset(0, 0, -1);
+        BlockPos standPos = s1.east();
+        level.setBlock(standPos, TCBlocks.SWITCH_STAND.get().defaultBlockState(), 3);
+        var stand = (TileSwitchStand) level.getBlockEntity(standPos);
+        var rail = (traincraft.tile.TileTCRail) level.getBlockEntity(s1);
+        if (rail.getSwitchState()) {
+            helper.fail("tcRail switch starts thrown");
+            return;
+        }
+        stand.toggleSwitchState();
+        if (!rail.getSwitchState()) {
+            helper.fail("stand did not throw the tcRail switch");
+            return;
+        }
+        var s2 = (traincraft.tile.TileTCRail) level.getBlockEntity(s1.north());
+        if (!s2.railType().equals(
+                traincraft.blocks.rail.TrackType.MEDIUM_RIGHT_TURN.label())) {
+            helper.fail("throw did not retype the spine, got " + s2.railType());
+            return;
+        }
         helper.succeed();
     }
 }

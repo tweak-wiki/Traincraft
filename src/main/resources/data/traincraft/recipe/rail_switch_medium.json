@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S  ",
+    "SRS",
+    "S  "
+  ],
+  "key": {
+    "S": {
+      "item": "traincraft:rail_small_straight"
+    },
+    "R": {
+      "item": "traincraft:rail_turn_medium"
+    }
+  },
+  "result": {
+    "id": "traincraft:rail_switch_medium",
+    "count": 1
+  }
+}
