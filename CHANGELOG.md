@@ -1,6 +1,6 @@
 # Changelog
 
-## 5.0.0 (stable: catalogue + full 1.7.10 parity + 1.12.2 wind)
+## 5.1.0 (stable: full 1.7.10 parity + 1.12.2 wind)
 
 ### Added (parity)
 - Config system: 23 keys with verbatim 1.7.10 names/defaults (`TCConfig`).
