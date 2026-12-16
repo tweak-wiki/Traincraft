@@ -85,7 +85,7 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
     }
 
     protected boolean isItemValidForInventory(int slot, ItemStack stack) {
-        return false;
+        return slot == BURN_SLOT && stack.getBurnTime(null) > 0;
     }
 
     @Override

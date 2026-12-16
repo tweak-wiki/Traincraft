@@ -155,7 +155,7 @@ public final class TcRailPlacer {
         master.setFacing(facing);
         master.setType(masterType.label());
         master.setDropItem(dropId(item));
-        int gags = type == TrackType.LONG_STRAIGHT ? 4 : extra;
+        int gags = type == TrackType.LONG_STRAIGHT ? 5 : extra;
         for (int i = 1; i <= gags; i++) {
             if (type == TrackType.LONG_STRAIGHT && i == 3) {
                 BlockPos second = along(origin, facing, 3);

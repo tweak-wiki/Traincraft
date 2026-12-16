@@ -296,10 +296,10 @@ test: AssetValidationTest#itemModelsExist
 - [x] `parity:item:admin_book` admin book + transport log — test: AdminGameTests#logsTransport
 - [x] `parity:item:zeppelin` zeppelin item — test: ZeppelinGameTests#spawns
 - [x] `parity:item:airship` airship item — test: ZeppelinGameTests#spawnsAirship
-- [ ] `parity:item:tc_rail_straights` small/medium/long straight + road crossings — test: TcRailGameTests#allStraightsPlace
-- [ ] `parity:item:tc_rail_turns` medium/large/very-large turns — test: TcRailGameTests#allTurnsPlace
-- [ ] `parity:item:tc_rail_switches` switches + two-ways crossing — test: TcRailGameTests#allSwitchesPlace
-- [ ] `parity:item:tc_rail_slopes` wood/gravel/ballast slopes ×3 sizes — test: TcRailGameTests#allSlopesPlace
+- [x] `parity:item:tc_rail_straights` small/medium/long straight + road crossings — test: TcRailGameTests#allStraightsPlace
+- [x] `parity:item:tc_rail_turns` medium/large/very-large turns — test: TcRailGameTests#allTurnsPlace
+- [x] `parity:item:tc_rail_switches` switches + two-ways crossing — test: TcRailGameTests#allSwitchesPlace
+- [x] `parity:item:tc_rail_slopes` wood/gravel/ballast slopes ×3 sizes — test: TcRailGameTests#allSlopesPlace
 - [x] `parity:item:composite_wrench` composite wrench — test: WrenchGameTests#compositeRotates
 - [x] `parity:item:rotative_digger` digger item — test: DiggerGameTests#spawns
 - [x] `parity:item:water_tank_buckets` tender-filling buckets — test: WaterTankGameTests#fillsTender
@@ -319,7 +319,7 @@ test: AssetValidationTest#itemModelsExist
 - [x] `parity:behavior:menu_freight` freight/tender/liquid containers — test: MenuGameTests#vehicleSlots
 - [x] `parity:behavior:menu_builder` builder + work-cart containers — test: MenuGameTests#vehicleSlots + MenuGameTests#workCartSmelts
 - [x] `parity:behavior:menu_special` jukebox containers — test: MenuGameTests#vehicleSlots (zeppelin/digger/forney with their slices)
-- [ ] `parity:behavior:hud_loco` driver speed/fuel overlay — test: HudGameTests#locoHudRenders
+- [x] `parity:behavior:hud_loco` driver speed/fuel overlay — test: HudGameTests#locoHudRenders
 - [x] `parity:behavior:chunk_loading` activator keeps chunks loaded — test: ChunkGameTests#forcesChunk
 - [x] `parity:behavior:wireless_mtc` transmitter installs W-MTC; card installs ATO — test: WirelessGameTests#transmitterInstalls
 - [x] `parity:behavior:ato_card` ATO card installs on loco (stops with MTC) — test: WirelessGameTests#cardInstalls
