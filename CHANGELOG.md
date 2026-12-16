@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (full parity with 1.7.10)
+## 5.0.0 (stable: catalogue + full 1.7.10 parity + 1.12.2 wind)
 
-### Added
+### Added (parity)
 - Config system: 23 keys with verbatim 1.7.10 names/defaults (`TCConfig`).
 - Advancements: all 37 1.7.10 achievements as advancements on a custom
   craft/smelt/machine-take trigger (zeppelin unlocks with its slice).
@@ -12,6 +12,34 @@
 - Recipe book (paged workbench browser) + admin book (OP transport-log
   summary) with per-wagon XML-ish logs and OP removal notices.
 
+- MTC + PDM: speed/status/ATO transmitters and receivers, destination
+  dispatch, instruction radio, cab overlay, ATO/auto-throw switch logic.
+- Driver keybinds (horn/GUI/work/ATO/MTC/overspeed) with server packets.
+- Jukebox cart URL streaming with allowlist + SSRF block.
+- Zeppelins (1- and 2-balloon) and the rotative digger with fuel/flight/dig
+  behavior and per-type menus.
+- World generation: ores/oil sand plus village train stations with
+  station chiefs, trades, and retrogen for old chunks.
+- HUD: driver speed/fuel overlay data for steam/diesel/electric.
+- Extended (1.12.2): per-dimension wind strength, persisted and
+  random-walked every 128 ticks, driving windmill output (`TCWorldWind`).
+- tcRail system: 34 switchable-rail types with exact 1.7.10 footprints,
+  arc/straight/slope/crossing steering, redstone/cart/stand throwing,
+  22 rail items with upstream icons and recipes.
+- 18 special tracks: class-sensing detectors, animal/mob boarding and
+  disembark, speed controller, energy/holding/station/coupler, snowies.
+- Signals (redstone aspects brake carts) and switch stands that throw
+  nearby tcRail switches through redstone.
+
+### Fixed (review hardening)
+- Assembly/workbench duplication via shift-click, reload phantoms, and
+  automation extraction of previews; previews no longer persist.
+- Packet handlers hop to the server thread; connector links once (no
+  2-cycle); JEI workbench category shows real recipes; liquid menu keeps
+  stacked input; firebox accepts burnables for automation.
+- Skin/restriction persistence unified on synced data; boarding, installs,
+  and menus gated on ownership.
+
 ### Changed
 - Electric fueling is now 1.7.10-exact: redstone/redstone-block/FE-item
   charging, 20000 cap, per-stock drain (3-80/tick), RF trickle from blocks
@@ -19,9 +47,7 @@
 - Overhead catenary cut: verified dead in 1.7.10 (never instantiated,
   charging commented out) — see `docs/PARITY_INVENTORY.md`.
 
-## 5.0.0
-
-### Added
+### Added (catalogue)
 - Full 1.7.10 stock catalogue: 185 ridable entities (39 steam, 20 diesel, 13 electric, 17 tenders, 42 freight, 9 tanks, 25 passenger, 20 carts) with exact converted TMT geometry, original skins, parity stats, and converted workbench recipes.
 - TMT converter (`tools/convert_model.py`, `mise run convert-model`): quad-exact bake of boxes, ShapeBoxes, trapezoids, mirrors, sub-model composition, glow parts.
 - Stock generator (`tools/gen_stock.py`): entities, registry, eggs, lang, recipes, and manifest rows from 1.7.10 data.

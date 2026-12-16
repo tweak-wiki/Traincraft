@@ -147,4 +147,33 @@ public class EnergyGameTests {
         }
         helper.succeed();
     }
+
+    @GameTest(templateNamespace = NS, template = PAD, timeoutTicks = 200, required = true)
+    public static void windmillFollowsWind(GameTestHelper helper) {
+        TCGameTests.layFloor(helper, 0, 0, 15, 0, 15);
+        var level = helper.getLevel();
+        var wind = traincraft.world.TCWorldWind.get(level);
+        // At y=0 the altitude term vanishes, isolating the wind term.
+        BlockPos flat = helper.absolutePos(new BlockPos(2, 1, 2)).atY(0);
+        helper.setBlock(new BlockPos(2, 1, 2), TCBlocks.WIND_MILL.get());
+        TileWindMill mill = helper.getBlockEntity(new BlockPos(2, 1, 2));
+        var state = helper.getBlockState(new BlockPos(2, 1, 2));
+        wind.setWindStrength(0);
+        for (int i = 0; i < 5; i++) {
+            TileWindMill.serverTick(level, flat, state, mill);
+        }
+        if (mill.getEnergyStorage().getEnergyStored() != 0) {
+            helper.fail("windless mill generated energy");
+            return;
+        }
+        wind.setWindStrength(50);
+        for (int i = 0; i < 5; i++) {
+            TileWindMill.serverTick(level, flat, state, mill);
+        }
+        if (mill.getEnergyStorage().getEnergyStored() <= 0) {
+            helper.fail("windy mill generated nothing");
+            return;
+        }
+        helper.succeed();
+    }
 }

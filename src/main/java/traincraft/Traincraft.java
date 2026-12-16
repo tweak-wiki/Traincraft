@@ -76,6 +76,12 @@ public class Traincraft {
                 traincraft.items.ItemChunkLoaderActivator.releasePlayerChunks(serverPlayer);
             }
         });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.LevelTickEvent.Post event) -> {
+            if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel level
+                    && level.getGameTime() % 128 == 0) {
+                traincraft.world.TCWorldWind.get(level).tick(level.random);
+            }
+        });
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::addCreativeTabContents);

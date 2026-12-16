@@ -18,8 +18,6 @@ public class TileWindMill extends BlockEntity {
 
     private final ModifiableEnergyStorage energyStorage = new ModifiableEnergyStorage(240, 80, 80, 0);
 
-    /** Global wind, rolled once: the 1.7.10 updater only ran client-side, so the server value never changed. */
-    private static final int WIND_STRENGTH = 10 + new java.util.Random().nextInt(10);
 
      private int updateTicks = 0;
      private int standsOpen = 1; // fail-closed until the first sky check runs
@@ -51,8 +49,10 @@ public class TileWindMill extends BlockEntity {
                  }
              }
          }
-         if (entity.standsOpen == 0 && entity.updateTicks % 4 == 0) {
-             int produced = productionFor(WIND_STRENGTH, pos.getY());
+        if (entity.standsOpen == 0 && entity.updateTicks % 4 == 0
+                && level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            int produced = productionFor(
+                    traincraft.world.TCWorldWind.get(serverLevel).getWindStrength(), pos.getY());
              if (level.isThundering()) {
                  produced = Math.round(produced * 3.5f);
              } else if (level.isRaining()) {
