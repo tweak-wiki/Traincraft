@@ -40,5 +40,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.0.0-1.21.1.jar
+Traincraft-5.0.0.jar
 ```
