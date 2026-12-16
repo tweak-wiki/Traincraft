@@ -27,7 +27,8 @@ public class TenderScreen extends AbstractContainerScreen<ContainerTenderMenu> {
         graphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
         int capacity = this.menu.fluidCapacity();
         if (capacity > 0) {
-            int level = Math.abs(this.menu.fluidAmount() * 50 / capacity);
+            int level = net.minecraft.util.Mth.clamp(
+                    (int) (this.menu.fluidAmount() * 50L / capacity), 0, 50);
             if (level > 0) {
                 graphics.blit(TEXTURE, this.leftPos + 143, this.topPos + 69 - level,
                         190, 69 - level, 18, level);

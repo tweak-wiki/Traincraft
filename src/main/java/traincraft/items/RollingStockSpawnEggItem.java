@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -39,10 +38,11 @@ public class RollingStockSpawnEggItem extends Item {
 
         ItemStack itemstack = context.getItemInHand();
         BlockPos blockpos = context.getClickedPos();
+        net.minecraft.world.entity.player.Player player = context.getPlayer();
         EntityType<?> entitytype = this.typeSupplier.get();
         if (!isFamilyEnabled(entitytype)) {
-            if (context.getPlayer() != null) {
-                context.getPlayer().displayClientMessage(
+            if (player != null) {
+                player.displayClientMessage(
                         Component.literal("That locomotive family is disabled in the Traincraft config."),
                         true);
             }
@@ -55,15 +55,18 @@ public class RollingStockSpawnEggItem extends Item {
             return InteractionResult.PASS;
         }
 
-        entity.moveTo(blockpos.getX() + 0.5, blockpos.getY() + 0.5, blockpos.getZ() + 0.5, entity.getYRot(), entity.getXRot());
+        BlockPos spawnPos = blockpos.relative(context.getClickedFace());
+        float yaw = player != null ? player.getYRot() : 0.0F;
+        entity.moveTo(spawnPos.getX() + 0.5, spawnPos.getY() + 0.5, spawnPos.getZ() + 0.5, yaw, 0.0F);
         level.addFreshEntity(entity);
-        level.gameEvent(context.getPlayer(), GameEvent.ENTITY_PLACE, blockpos);
-        itemstack.shrink(1);
-
-        if (context.getPlayer() != null) {
-            context.getPlayer().awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
+        level.gameEvent(player, GameEvent.ENTITY_PLACE, spawnPos);
+        if (player == null || !player.getAbilities().instabuild) {
+            itemstack.shrink(1);
         }
 
+        if (player != null) {
+            player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
+        }
         return InteractionResult.CONSUME;
     }
 
@@ -84,6 +87,6 @@ public class RollingStockSpawnEggItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("§7Spawns a steam locomotive."));
+        tooltip.add(Component.translatable("tooltip.traincraft.rolling_stock_spawn_egg").withStyle(net.minecraft.ChatFormatting.GRAY));
     }
 }

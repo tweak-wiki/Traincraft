@@ -35,24 +35,29 @@ public class ScreenTrainWorkbench extends AbstractContainerScreen<ContainerTrain
         this.imageHeight = 166;
     }
 
-    @Override
-    protected void init() {
-        super.init();
-        rebuildEntries();
-    }
+     @Override
+     protected void init() {
+         super.init();
+         rebuildEntries();
+         int selected = menu.getSelectedIndex();
+         if (selected >= 0) {
+             offset = Math.max(0, Math.min(selected, Math.max(0, entries.size() - ROWS)));
+         }
+     }
 
-    private void rebuildEntries() {
-        entries.clear();
-        if (minecraft == null || minecraft.level == null) return;
-        var recipes = minecraft.level.getRecipeManager().getAllRecipesFor(TCRecipes.TRAIN_WORKBENCH_TYPE.get()).stream()
-            .sorted((a, b) -> a.id().getPath().compareTo(b.id().getPath()))
-            .toList();
-        for (var holder : recipes) {
-            if (holder.value() instanceof TrainWorkbenchRecipe recipe) {
-                entries.add(recipe.getResultItem(minecraft.level.registryAccess()));
-            }
-        }
-    }
+     private void rebuildEntries() {
+         entries.clear();
+         if (minecraft == null || minecraft.level == null) return;
+         var recipes = minecraft.level.getRecipeManager().getAllRecipesFor(TCRecipes.TRAIN_WORKBENCH_TYPE.get()).stream()
+             .sorted(java.util.Comparator.comparing(h -> h.id().toString()))
+             .toList();
+         for (var holder : recipes) {
+             if (holder.value() instanceof TrainWorkbenchRecipe recipe) {
+                 entries.add(recipe.getResultItem(minecraft.level.registryAccess()).copy());
+             }
+         }
+         offset = Math.max(0, Math.min(offset, Math.max(0, entries.size() - ROWS)));
+     }
 
     private int panelX() {
         return leftPos + imageWidth + 4;
@@ -63,11 +68,12 @@ public class ScreenTrainWorkbench extends AbstractContainerScreen<ContainerTrain
     }
 
     @Override
-    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
-        guiGraphics.blit(TEXTURE, leftPos, topPos, 0, 0, this.imageWidth, this.imageHeight);
-        if (entries.size() != minecraft.level.getRecipeManager().getAllRecipesFor(TCRecipes.TRAIN_WORKBENCH_TYPE.get()).size()) {
-            rebuildEntries();
-        }
+     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+         guiGraphics.blit(TEXTURE, leftPos, topPos, 0, 0, this.imageWidth, this.imageHeight);
+         if (minecraft != null && minecraft.level != null
+                 && entries.size() != minecraft.level.getRecipeManager().getAllRecipesFor(TCRecipes.TRAIN_WORKBENCH_TYPE.get()).size()) {
+             rebuildEntries();
+         }
         int px = panelX();
         int py = panelY();
         guiGraphics.fill(px - 1, py - 1, px + PANEL_W + 1, py + ROWS * ROW_H + 1, 0xFF000000);
@@ -80,11 +86,11 @@ public class ScreenTrainWorkbench extends AbstractContainerScreen<ContainerTrain
             if (idx == selected) {
                 guiGraphics.fill(px, ry, px + PANEL_W, ry + ROW_H, 0xFF606060);
             }
-            ItemStack stack = entries.get(idx);
-            guiGraphics.renderItem(stack, px + 1, ry + 1);
-            guiGraphics.drawString(font, stack.getHoverName(), px + 20, ry + 5, 0xFFFFFF, false);
-        }
-    }
+             ItemStack stack = entries.get(idx);
+             guiGraphics.renderItem(stack, px + 1, ry + 1);
+             guiGraphics.drawString(font, font.plainSubstrByWidth(stack.getHoverName().getString(), PANEL_W - 24), px + 20, ry + 5, 0xFFFFFF, false);
+         }
+     }
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {

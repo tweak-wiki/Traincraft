@@ -5,8 +5,7 @@
 
 package traincraft.blocks.distillery;
 
-import net.minecraft.world.Container;
-import net.minecraft.world.item.ItemStack;
+ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.NotNull;
@@ -24,15 +23,15 @@ public class SlotItemHandlerRestricted extends SlotItemHandler {
         this.outputOnly = outputOnly;
     }
 
-    @Override
-    public boolean mayPlace(@NotNull ItemStack stack) {
-        return !outputOnly;
-    }
+     @Override
+     public boolean mayPlace(@NotNull ItemStack stack) {
+         return !outputOnly && super.mayPlace(stack);
+     }
 
-    @Override
-    public boolean mayPickup(net.minecraft.world.entity.player.Player playerIn) {
-        return !outputOnly || super.mayPickup(playerIn);
-    }
+     @Override
+     public boolean mayPickup(net.minecraft.world.entity.player.Player playerIn) {
+         return super.mayPickup(playerIn);
+     }
 
     @Override
     public void onTake(net.minecraft.world.entity.player.Player player, ItemStack stack) {

@@ -14,7 +14,9 @@ repositories {
 
 version = project.modVersion
 group = 'traincraft'
-archivesBaseName = 'Traincraft'
+base {
+    archivesName = 'Traincraft'
+}
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -53,19 +55,22 @@ idea {
 
 // JEI Dependencies
 dependencies {
+    def jeiVersion = '19.5.0.59'
+    def jlayerVersion = '1.0.1'
     // compile against the JEI API but do not include it at runtime
-    compileOnly("mezz.jei:jei-1.21-neoforge-api:19.5.0.59")
+    compileOnly("mezz.jei:jei-1.21-neoforge-api:$jeiVersion")
     // at runtime, use the full JEI jar for NeoForge
-    runtimeOnly("mezz.jei:jei-1.21-neoforge:19.5.0.59")
+    runtimeOnly("mezz.jei:jei-1.21-neoforge:$jeiVersion")
     // MP3 decoder for the jukebox cart, embedded in our jar
-    implementation("javazoom:jlayer:1.0.1")
-    jarJar("javazoom:jlayer:1.0.1")
+    implementation("javazoom:jlayer:$jlayerVersion")
+    jarJar("javazoom:jlayer:$jlayerVersion")
 }
 
 // Layer 0: plain JUnit + Gson, no game boot
 dependencies {
     testImplementation(platform('org.junit:junit-bom:5.11.0'))
     testImplementation('org.junit.jupiter:junit-jupiter')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher')
     testImplementation('com.google.code.gson:gson:2.11.0')
 }
 

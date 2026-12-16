@@ -26,13 +26,13 @@ public class TCapabilities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, TCTiles.DISTILLERY.get(),
             (be, side) -> be.getFluidTank());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TCTiles.ASSEMBLY_TABLE_I.get(),
-            (be, side) -> be.getItemHandler());
+            (be, side) -> be.getAutomationHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TCTiles.ASSEMBLY_TABLE_II.get(),
-            (be, side) -> be.getItemHandler());
+            (be, side) -> be.getAutomationHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TCTiles.ASSEMBLY_TABLE_III.get(),
-            (be, side) -> be.getItemHandler());
+            (be, side) -> be.getAutomationHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TCTiles.TRAIN_WORKBENCH.get(),
-            (be, side) -> be.getItemHandler());
+            (be, side) -> be.getAutomationHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TCTiles.OPEN_HEARTH_FURNACE.get(),
             (be, side) -> be.getItemHandler());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, TCTiles.WATER_WHEEL.get(),

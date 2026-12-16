@@ -5,7 +5,6 @@
 
 package traincraft.entity.stock;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -24,6 +23,19 @@ public abstract class BuilderBase<A extends BuilderBase<A>> extends AbstractRoll
     }
 
     @Override
+    public void remove(RemovalReason reason) {
+        if (!this.level().isClientSide && reason == RemovalReason.KILLED) {
+            for (int i = 0; i < inventory.getSlots(); i++) {
+                var stack = inventory.getStackInSlot(i);
+                if (!stack.isEmpty()) {
+                    this.spawnAtLocation(stack);
+                }
+            }
+        }
+        super.remove(reason);
+    }
+
+    @Override
     public net.neoforged.neoforge.items.IItemHandler getInventory(
             @org.jetbrains.annotations.Nullable net.minecraft.core.Direction side) {
         return inventory;
@@ -31,6 +43,9 @@ public abstract class BuilderBase<A extends BuilderBase<A>> extends AbstractRoll
 
     @Override
     protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
+        if (!passesRestriction(player)) {
+            return;
+        }
         openStockMenu(player, traincraft.network.TCMenus.BUILDER_MENU.get(),
                 traincraft.gui.ContainerBuilderMenu::new, getDisplayName());
     }
@@ -40,6 +55,7 @@ public abstract class BuilderBase<A extends BuilderBase<A>> extends AbstractRoll
             net.minecraft.world.entity.player.Player player,
             net.minecraft.world.InteractionHand hand) {
         if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()
+                && passesRestriction(player)
                 && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
             openVehicleMenu(serverPlayer);
             return net.minecraft.world.InteractionResult.sidedSuccess(this.level().isClientSide);

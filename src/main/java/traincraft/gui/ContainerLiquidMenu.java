@@ -30,15 +30,18 @@ public class ContainerLiquidMenu extends ContainerStockMenu {
                                Inventory playerInventory, AbstractRollingStock<?> stock) {
         super(type, containerId, playerInventory, stock);
         var handler = handlerOf(stock);
-        if (handler != null) {
-            addSlot(new SlotItemHandler(handler, 0, 8, 53));
-            addSlot(new SlotItemHandler(handler, 1, 153, 53) {
-                @Override
-                public boolean mayPlace(ItemStack stack) {
-                    return false;
-                }
-            });
+        if (handler == null) {
+            // Client stock-resolution race: keep 2 slots so client/server
+            // slot indices stay aligned; stillValid() already rejects null stock.
+            handler = new net.neoforged.neoforge.items.ItemStackHandler(2);
         }
+        addSlot(new SlotItemHandler(handler, 0, 8, 53));
+        addSlot(new SlotItemHandler(handler, 1, 153, 53) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
+        });
         addDataSlots(data);
         addPlayerSlots(playerInventory, 8, 84);
     }
@@ -93,16 +96,19 @@ public class ContainerLiquidMenu extends ContainerStockMenu {
             if (tankCap == null) {
                 return;
             }
-            // Filled container -> tank, or empty container <- tank.
-            boolean moved = FluidUtil.getFluidHandler(input.copy()).map(cap -> {
+            // Filled container -> tank, or empty container <- tank. Process one
+            // container; the remainder stays in the input slot.
+            boolean moved = FluidUtil.getFluidHandler(input.copyWithCount(1)).map(cap -> {
                 net.neoforged.neoforge.fluids.FluidStack contained =
                         cap.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
                 if (!contained.isEmpty()) {
                     int filled = tankCap.fill(contained, IFluidHandler.FluidAction.EXECUTE);
-                    if (filled > 0) {
+                    if (filled > 0
+                            && cap.drain(filled, IFluidHandler.FluidAction.SIMULATE).getAmount() == filled) {
                         cap.drain(filled, IFluidHandler.FluidAction.EXECUTE);
                         handler.setStackInSlot(1, cap.getContainer());
-                        handler.setStackInSlot(0, ItemStack.EMPTY);
+                        input.shrink(1);
+                        handler.setStackInSlot(0, input);
                         return true;
                     }
                     return false;
@@ -113,7 +119,8 @@ public class ContainerLiquidMenu extends ContainerStockMenu {
                     if (filled > 0) {
                         tankCap.drain(filled, IFluidHandler.FluidAction.EXECUTE);
                         handler.setStackInSlot(1, cap.getContainer());
-                        handler.setStackInSlot(0, ItemStack.EMPTY);
+                        input.shrink(1);
+                        handler.setStackInSlot(0, input);
                         return true;
                     }
                 }

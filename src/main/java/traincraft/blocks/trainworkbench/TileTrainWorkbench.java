@@ -59,13 +59,22 @@ public class TileTrainWorkbench extends BlockEntity implements MenuProvider {
         return itemHandler;
     }
 
-    /** All workbench recipes sorted by id. Client and server share this order for button indices. */
-    public static java.util.List<net.minecraft.resources.ResourceLocation> sortedRecipeIds(net.minecraft.world.level.Level level) {
-        return level.getRecipeManager().getAllRecipesFor(TCRecipes.TRAIN_WORKBENCH_TYPE.get()).stream()
-            .map(net.minecraft.world.item.crafting.RecipeHolder::id)
-            .sorted((a, b) -> a.getPath().compareTo(b.getPath()))
-            .toList();
+    private final net.neoforged.neoforge.items.wrapper.RangedWrapper automationHandler =
+            new net.neoforged.neoforge.items.wrapper.RangedWrapper(itemHandler, 0, OUTPUT_SLOT);
+
+    /** Automation view: input grid only; the output preview is not real inventory. */
+    public net.neoforged.neoforge.items.IItemHandler getAutomationHandler() {
+        return automationHandler;
     }
+
+     /** All workbench recipes sorted by id. Client and server share this order for button indices. */
+     public static java.util.List<net.minecraft.resources.ResourceLocation> sortedRecipeIds(net.minecraft.world.level.Level level) {
+         return level.getRecipeManager().getAllRecipesFor(TCRecipes.TRAIN_WORKBENCH_TYPE.get()).stream()
+             .filter(h -> h.value() instanceof TrainWorkbenchRecipe)
+             .map(net.minecraft.world.item.crafting.RecipeHolder::id)
+             .sorted(java.util.Comparator.comparing(Object::toString))
+             .toList();
+     }
 
     public void select(@Nullable net.minecraft.resources.ResourceLocation id) {
         this.selected = id;
@@ -131,10 +140,19 @@ public class TileTrainWorkbench extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        itemHandler.deserializeNBT(registries, tag.getCompound("inventory"));
-        selected = tag.contains("selected") ? net.minecraft.resources.ResourceLocation.parse(tag.getString("selected")) : null;
+     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+         super.loadAdditional(tag, registries);
+         itemHandler.deserializeNBT(registries, tag.getCompound("inventory"));
+         selected = tag.contains("selected") ? net.minecraft.resources.ResourceLocation.tryParse(tag.getString("selected")) : null;
+        // The output preview is not real inventory: drop it; onLoad recomputes.
+        itemHandler.setStackInSlot(OUTPUT_SLOT, ItemStack.EMPTY);
+        currentRecipe = null;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        refreshRecipe();
     }
 
     @Override

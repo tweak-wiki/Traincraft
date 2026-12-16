@@ -23,21 +23,45 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = {'locoSpeedGrey'}
 
 
+_const_used = {}
+
+
 def const(name):
-    # Java identifiers cannot start with a digit (742_horn -> S742_HORN).
-    name = name.upper().replace('-', '_')
-    return 'S' + name if name[0].isdigit() else name
+    # Java identifiers cannot start with a digit (742_horn -> S742_HORN)
+    # and may only contain letters, digits, _ and $.
+    if not name:
+        raise SystemExit('empty sound event name in upstream data')
+    sanitized = re.sub(r'[^A-Za-z0-9_]', '_', name.upper())
+    ident = 'S' + sanitized if sanitized[0].isdigit() else sanitized
+    prev = _const_used.setdefault(ident, name)
+    if prev != name:
+        raise SystemExit(f'sound events {prev!r} and {name!r} collide as Java identifier {ident}')
+    return ident
 
 
 def main():
-    tc1710 = sys.argv[sys.argv.index('--tc1710') + 1] if '--tc1710' in sys.argv else '/tmp/tc1710'
-    man = json.load(open(os.path.join(ROOT, 'tools/stock_manifest.json')))
-    ent2eid = {v['entity']: k for k, v in man.items()}
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tc1710', default='/tmp/tc1710')
+    tc1710 = parser.parse_args().tc1710
+    with open(os.path.join(ROOT, 'tools/stock_manifest.json')) as f:
+        man = json.load(f)
+    ent2eid = {}
+    for eid, info in man.items():
+        entity = info['entity']
+        if entity in ent2eid:
+            raise SystemExit(f'duplicate entity mapping for {entity}: {ent2eid[entity]} vs {eid}')
+        ent2eid[entity] = eid
 
-    src = open(os.path.join(tc1710, 'src/main/java/train/common/library/EnumSounds.java')).read()
+    with open(os.path.join(tc1710, 'src/main/java/train/common/library/EnumSounds.java')) as f:
+        src = f.read()
     rows = re.findall(r'^\t(\w+)\((Entity\w+)\.class,\s*"([\w-]+)",\s*([\d.]+)F,\s*"([\w-]+)",\s*'
                       r'([\d.]+)F,\s*(\d+),\s*"([\w-]+)",\s*([\d.]+)F,\s*(\d+),\s*(true|false)\)',
                       src, re.M)
+    expected = len(re.findall(r'^\t\w+\(Entity\w+\.class,', src, re.M)) - len(SKIP)
+    if not rows or len(rows) != expected:
+        raise SystemExit(f'EnumSounds parse: matched {len(rows)} rows, expected {expected}; '
+                         'upstream format may have changed')
     table = {}
     for name, cls, horn, horn_vol, run, run_vol, run_len, idle, idle_vol, idle_len, tiers in rows:
         if name in SKIP:
@@ -45,12 +69,17 @@ def main():
         if cls not in ent2eid:
             raise SystemExit(f'unmapped sound class: {cls} ({name})')
         eid = ent2eid[cls]
-        entry = (horn, horn_vol, run, run_vol, run_len, idle, idle_vol, idle_len, tiers)
+        try:
+            entry = (horn, float(horn_vol), run, float(run_vol), int(run_len),
+                     idle, float(idle_vol), int(idle_len), tiers)
+        except ValueError:
+            raise SystemExit(f'bad numeric sound value for {name} ({cls})')
         if eid in table and table[eid][1] != entry:
             raise SystemExit(f'sound conflict for {eid}: {table[eid][0]} vs {name}')
         table[eid] = (name, entry)
 
-    up = json.load(open(os.path.join(tc1710, 'src/main/resources/assets/tc/sounds.json')))
+    with open(os.path.join(tc1710, 'src/main/resources/assets/tc/sounds.json')) as f:
+        up = json.load(f)
     oggdir = os.path.join(tc1710, 'src/main/resources/assets/tc/sounds')
     outdir = os.path.join(ROOT, 'src/main/resources/assets/traincraft/sounds')
     os.makedirs(outdir, exist_ok=True)
@@ -65,9 +94,17 @@ def main():
         shutil.copyfile(os.path.join(oggdir, f), os.path.join(outdir, f))
         sounds[event] = {'category': 'master',
                          'sounds': [{'name': f'traincraft:{snd["name"]}', 'stream': snd['stream']}]}
+    for stale in os.listdir(outdir):
+        if stale.endswith('.ogg') and not os.path.exists(os.path.join(oggdir, stale)):
+            os.remove(os.path.join(outdir, stale))
     with open(os.path.join(ROOT, 'src/main/resources/assets/traincraft/sounds.json'), 'w') as f:
         json.dump(sounds, f, indent=2)
         f.write('\n')
+
+    referenced = {part for _, entry in table.values() for part in (entry[0], entry[2], entry[5])}
+    unknown = referenced - set(sounds)
+    if unknown:
+        raise SystemExit(f'EnumSounds references unknown sound events: {sorted(unknown)}')
 
     pkgdir = os.path.join(ROOT, 'src/main/java/traincraft/sound')
     os.makedirs(pkgdir, exist_ok=True)

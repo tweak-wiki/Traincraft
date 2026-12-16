@@ -32,17 +32,16 @@ public class LanternScreen extends Screen {
     protected void init() {
         this.field = new EditBox(this.font, this.width / 2 - 100, 60, 200, 20,
                 Component.translatable("screen.traincraft.lantern.color"));
-        this.field.setMaxLength(32);
+        this.field.setMaxLength(7);
         this.field.setValue(this.initial);
         this.field.setFocused(true);
         this.addRenderableWidget(this.field);
         this.done = this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> {
-            try {
-                int color = Integer.parseInt(this.field.getValue().replaceFirst("^#", ""), 16);
-                PacketDistributor.sendToServer(new LanternColorPayload(this.lantern, color));
-            } catch (NumberFormatException e) {
-                // Invalid hex: close without writing, as upstream's Cancel path.
+            Integer color = parseColor(LanternScreen.this.field.getValue());
+            if (color == null) {
+                return; // keep the screen open instead of silently discarding the edit
             }
+            PacketDistributor.sendToServer(new LanternColorPayload(LanternScreen.this.lantern, color));
             onClose();
         }).bounds(this.width / 2 - 100, this.height / 4 + 108, 200, 20).build());
         this.addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), b -> onClose())
@@ -57,7 +56,17 @@ public class LanternScreen extends Screen {
     }
 
     private void updateDone() {
-        this.done.active = !this.field.getValue().trim().isEmpty();
+        this.done.active = parseColor(this.field.getValue()) != null;
+    }
+
+    private static Integer parseColor(String text) {
+        String hex = text.trim().replaceFirst("^#", "");
+        return hex.matches("[0-9a-fA-F]{6}") ? Integer.parseInt(hex, 16) : null;
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
     }
 
     @Override

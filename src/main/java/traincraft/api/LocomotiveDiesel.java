@@ -10,7 +10,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -118,9 +117,11 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
                     && this.fuelTank.getFluidAmount() < this.fuelTank.getCapacity()) {
                 int moved = Math.min(stored.getAmount(),
                         this.fuelTank.getCapacity() - this.fuelTank.getFluidAmount());
-                this.fuelTank.fill(new FluidStack(stored.getFluid(), moved),
+                int filled = this.fuelTank.fill(new FluidStack(stored.getFluid(), moved),
                         IFluidHandler.FluidAction.EXECUTE);
-                traincraft.items.ItemCanister.drain(canister, moved);
+                if (filled > 0) {
+                    traincraft.items.ItemCanister.drain(canister, filled);
+                }
             }
         }
 
@@ -170,24 +171,13 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
     @Override
     protected void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        this.burnTime = nbt.getInt("burnTime");
-
-        CompoundTag invTag = nbt.getCompound("locoInventory");
-        this.inventory.deserializeNBT(this.registryAccess(), invTag);
-
-        CompoundTag fluidTag = nbt.getCompound("locoFuelTank");
-        this.fuelTank.readFromNBT(this.registryAccess(), fluidTag);
+        this.burnTime = Math.max(0, nbt.getInt("burnTime"));
     }
 
     @Override
     protected void writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
         nbt.putInt("burnTime", this.burnTime);
-
-        CompoundTag invTag = this.inventory.serializeNBT(this.registryAccess());
-        nbt.put("locoInventory", invTag);
-
-        CompoundTag fluidTag = this.fuelTank.writeToNBT(this.registryAccess(), new CompoundTag());
-        nbt.put("locoFuelTank", fluidTag);
+        // Inventory and fuel tank are persisted by AbstractRollingStock ('inventory' / 'fluid_tank').
     }
 }

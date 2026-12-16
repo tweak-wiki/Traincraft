@@ -45,7 +45,7 @@ public class TCDataComponents {
     /** Dyeable armor color (RGB int). */
     public static final Supplier<DataComponentType<Integer>> DYE_COLOR = TYPES.register("dye_color",
         () -> DataComponentType.<Integer>builder()
-            .persistent(Codec.INT)
+            .persistent(Codec.intRange(0, 0xFFFFFF))
             .networkSynchronized(ByteBufCodecs.INT)
             .build());
 
@@ -59,7 +59,7 @@ public class TCDataComponents {
     /** Recipe book's last-viewed page. */
     public static final Supplier<DataComponentType<Integer>> BOOK_PAGE = TYPES.register("book_page",
         () -> DataComponentType.<Integer>builder()
-            .persistent(Codec.INT)
+            .persistent(Codec.intRange(0, Integer.MAX_VALUE))
             .networkSynchronized(ByteBufCodecs.INT)
             .build());
 
@@ -71,9 +71,19 @@ public class TCDataComponents {
             .build());
 
     public record StoredFluid(ResourceLocation fluidId, int amount) {
+        /** Upper bound shared with ItemCanister.CAPACITY. */
+        public static final int MAX_AMOUNT = 16_000;
+
+        public StoredFluid {
+            java.util.Objects.requireNonNull(fluidId, "fluidId");
+            if (amount < 1 || amount > MAX_AMOUNT) {
+                throw new IllegalArgumentException("amount out of range: " + amount);
+            }
+        }
+
         public static final Codec<StoredFluid> CODEC = RecordCodecBuilder.create(i -> i.group(
             ResourceLocation.CODEC.fieldOf("fluid").forGetter(StoredFluid::fluidId),
-            Codec.INT.fieldOf("amount").forGetter(StoredFluid::amount)
+            Codec.intRange(1, MAX_AMOUNT).fieldOf("amount").forGetter(StoredFluid::amount)
         ).apply(i, StoredFluid::new));
 
         public static final StreamCodec<RegistryFriendlyByteBuf, StoredFluid> STREAM_CODEC = StreamCodec.composite(
@@ -82,19 +92,29 @@ public class TCDataComponents {
             StoredFluid::new);
 
         public static StoredFluid of(FluidStack stack) {
-            return new StoredFluid(BuiltInRegistries.FLUID.getKey(stack.getFluid()), stack.getAmount());
+            ResourceLocation id = java.util.Objects.requireNonNull(
+                BuiltInRegistries.FLUID.getKey(stack.getFluid()), "unregistered fluid");
+            return new StoredFluid(id, stack.getAmount());
         }
 
         /** Resolves to a stack, or null when the fluid id is unknown (stale content). */
         @Nullable
         public FluidStack toStack() {
             if (amount <= 0) return null;
-            Fluid fluid = BuiltInRegistries.FLUID.get(fluidId);
-            return fluid == null ? null : new FluidStack(fluid, amount);
+            // FLUID is a DefaultedRegistry: get() returns Fluids.EMPTY for unknown ids, never null.
+            return BuiltInRegistries.FLUID.getOptional(fluidId)
+                .filter(fluid -> fluid != net.minecraft.world.level.material.Fluids.EMPTY)
+                .map(fluid -> new FluidStack(fluid, amount))
+                .orElse(null);
         }
     }
 
     public record TrackCursor(BlockPos pos, Direction dir) {
+        public TrackCursor {
+            java.util.Objects.requireNonNull(pos, "pos");
+            java.util.Objects.requireNonNull(dir, "dir");
+        }
+
         public static final Codec<TrackCursor> CODEC = RecordCodecBuilder.create(i -> i.group(
             BlockPos.CODEC.fieldOf("pos").forGetter(TrackCursor::pos),
             Direction.CODEC.fieldOf("dir").forGetter(TrackCursor::dir)

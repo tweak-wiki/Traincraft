@@ -58,8 +58,8 @@ public class ContainerDistillery extends AbstractContainerMenu {
     private static ContainerData createData(@Nullable TileDistillery tile) {
         return new ContainerData() {
             private final int[] clientValues = new int[6];
-            @Override public int get(int index) {
-                if (tile == null) return clientValues[index];
+             @Override public int get(int index) {
+                 if (tile == null) return index >= 0 && index < clientValues.length ? clientValues[index] : 0;
                 return switch (index) {
                     case DATA_BURN -> tile.getBurnTime();
                     case DATA_MAX_BURN -> tile.getMaxBurnTime();
@@ -72,35 +72,49 @@ public class ContainerDistillery extends AbstractContainerMenu {
                     default -> 0;
                 };
             }
-            @Override public void set(int index, int value) { clientValues[index] = value; }
+             @Override public void set(int index, int value) { if (index >= 0 && index < clientValues.length) clientValues[index] = value; }
             @Override public int getCount() { return 6; }
         };
     }
 
-    @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        ItemStack result = ItemStack.EMPTY;
-        Slot slot = this.slots.get(index);
-        if (slot.hasItem()) {
-            ItemStack stack = slot.getItem();
-            result = stack.copy();
-            if (index < 5) {
-                if (!this.moveItemStackTo(stack, 5, this.slots.size(), true)) {
-                    return ItemStack.EMPTY;
-                }
-            } else {
-                if (!this.moveItemStackTo(stack, 0, 5, false)) {
-                    return ItemStack.EMPTY;
-                }
-            }
-            if (stack.isEmpty()) {
-                slot.set(ItemStack.EMPTY);
-            } else {
-                slot.setChanged();
-            }
-        }
-        return result;
-    }
+     public ItemStack quickMoveStack(Player player, int index) {
+         ItemStack result = ItemStack.EMPTY;
+         if (index < 0 || index >= this.slots.size()) {
+             return ItemStack.EMPTY;
+         }
+         Slot slot = this.slots.get(index);
+         if (slot.hasItem()) {
+             ItemStack stack = slot.getItem();
+             result = stack.copy();
+             if (index < 5) {
+                 if (!this.moveItemStackTo(stack, 5, this.slots.size(), true)) {
+                     return ItemStack.EMPTY;
+                 }
+                 if (index == TileDistillery.OUTPUT_SLOT || index == TileDistillery.CONTAINER_OUTPUT_SLOT) {
+                     slot.onQuickCraft(stack, result);
+                 }
+             } else {
+                 boolean moved;
+                 if (stack.getBurnTime(null) > 0) {
+                     moved = this.moveItemStackTo(stack, TileDistillery.BURN_SLOT, TileDistillery.BURN_SLOT + 1, false);
+                 } else if (stack.getItem() instanceof traincraft.items.ItemCanister
+                         || net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack).isPresent()) {
+                     moved = this.moveItemStackTo(stack, TileDistillery.CONTAINER_INPUT_SLOT, TileDistillery.CONTAINER_INPUT_SLOT + 1, false);
+                 } else {
+                     moved = this.moveItemStackTo(stack, TileDistillery.INPUT_SLOT, TileDistillery.INPUT_SLOT + 1, false);
+                 }
+                 if (!moved) {
+                     return ItemStack.EMPTY;
+                 }
+             }
+             if (stack.isEmpty()) {
+                 slot.set(ItemStack.EMPTY);
+             } else {
+                 slot.setChanged();
+             }
+         }
+         return result;
+     }
 
     @Override
     public boolean stillValid(Player player) {

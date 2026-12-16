@@ -37,6 +37,8 @@ public class TileTCCurvedRailRenderer implements BlockEntityRenderer<TileTCCurve
     private static final int[] LOD_DETAIL = {0, 3, 6};
 
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("traincraft", "textures/block/rail_steel.png");
+    /** Reused cutout state; NoCull so the strip is visible from below (slopes, underpasses). */
+    private static final RenderType RENDER_TYPE = RenderType.entityCutoutNoCull(TEXTURE);
 
     public TileTCCurvedRailRenderer(BlockEntityRendererProvider.Context ctx) {}
 
@@ -45,6 +47,7 @@ public class TileTCCurvedRailRenderer implements BlockEntityRenderer<TileTCCurve
                        MultiBufferSource buffers, int packedLight, int packedOverlay) {
         double tStart = tile.getTStart();
         double tEnd = tile.getTEnd();
+        if (tile.getCurve() == null) return;
         if (tEnd - tStart < 1e-6) return;
         double[] pts = tile.stripPoints();
 
@@ -63,7 +66,7 @@ public class TileTCCurvedRailRenderer implements BlockEntityRenderer<TileTCCurve
             idx = LOD_DETAIL;
         }
 
-        VertexConsumer buf = buffers.getBuffer(RenderType.entityCutout(TEXTURE));
+        VertexConsumer buf = buffers.getBuffer(RENDER_TYPE);
         Matrix4f m = pose.last().pose();
         var n = pose.last();
 
@@ -103,10 +106,6 @@ public class TileTCCurvedRailRenderer implements BlockEntityRenderer<TileTCCurve
                 .setOverlay(packedOverlay).setLight(packedLight)
                 .setNormal(n, 0f, 1f, 0f);
         }
-    }
-
-    private static double lerp(double t, double a, double b) {
-        return a + (b - a) * t;
     }
 
     @Override

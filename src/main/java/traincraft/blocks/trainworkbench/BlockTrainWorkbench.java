@@ -19,22 +19,37 @@ import org.jetbrains.annotations.Nullable;
 
 public class BlockTrainWorkbench extends BaseEntityBlock {
 
-    public BlockTrainWorkbench(Properties properties) {
-        super(properties);
-    }
+     public BlockTrainWorkbench(Properties properties) {
+         super(properties);
+     }
 
-    public static final MapCodec<BlockTrainWorkbench> CODEC = MapCodec.unit(() -> new BlockTrainWorkbench(Properties.of()));
+     public static final MapCodec<BlockTrainWorkbench> CODEC = simpleCodec(BlockTrainWorkbench::new);
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
+     @Override
+     protected MapCodec<? extends BaseEntityBlock> codec() {
+         return CODEC;
+     }
 
-    @Nullable
-    @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new TileTrainWorkbench(pos, state);
-    }
+     @Nullable
+     @Override
+     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+         return new TileTrainWorkbench(pos, state);
+     }
+
+     @Override
+     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+         if (!level.isClientSide && !movedByPiston && !state.is(newState.getBlock())
+                 && level.getBlockEntity(pos) instanceof TileTrainWorkbench tile) {
+             var handler = tile.getItemHandler();
+             for (int i = 0; i < TileTrainWorkbench.GRID_SIZE; i++) {
+                 var stack = handler.getStackInSlot(i);
+                 if (!stack.isEmpty()) {
+                     net.minecraft.world.Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
+                 }
+             }
+         }
+         super.onRemove(state, level, pos, newState, movedByPiston);
+     }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

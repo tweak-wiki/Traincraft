@@ -32,18 +32,23 @@ import traincraft.tile.TilePDMInstructionRadio;
  * Host for the six MTC/PDM tiles. Plain right-click opens the config GUI;
  * the two grabbers emit redstone while a train sits over them.
  */
-public class BlockMtc extends Block implements EntityBlock {
+ public class BlockMtc extends Block implements EntityBlock {
 
-    public enum Kind {
-        SPEED, MTC, ATO, RECEIVER, DESTINATION, RADIO
-    }
+     public enum Kind {
+         SPEED, MTC, ATO, RECEIVER, DESTINATION, RADIO
+     }
 
-    private final Kind kind;
+     private final Kind kind;
 
-    public BlockMtc(Properties properties, Kind kind) {
-        super(properties);
-        this.kind = kind;
-    }
+     public BlockMtc(Properties properties, Kind kind) {
+         super(properties);
+         this.kind = kind;
+     }
+
+     @Override
+     protected com.mojang.serialization.MapCodec<? extends Block> codec() {
+         return com.mojang.serialization.MapCodec.unit(() -> new BlockMtc(Properties.of(), this.kind));
+     }
 
     public Kind kind() {
         return this.kind;
@@ -106,16 +111,14 @@ public class BlockMtc extends Block implements EntityBlock {
         return this.kind == Kind.RECEIVER || this.kind == Kind.DESTINATION;
     }
 
-    @Override
-    public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        if (level.getBlockEntity(pos) instanceof TileInfoGrabberMTC grabber
-                && grabber.isTrainOverSensor()) {
-            return 15;
-        }
-        if (level.getBlockEntity(pos) instanceof TileInfoGrabberDestination dest
-                && dest.isTrainThere()) {
-            return 15;
-        }
-        return 0;
-    }
+     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+         net.minecraft.world.level.block.entity.BlockEntity be = level.getBlockEntity(pos);
+         if (be instanceof TileInfoGrabberMTC grabber && grabber.isTrainOverSensor()) {
+             return 15;
+         }
+         if (be instanceof TileInfoGrabberDestination dest && dest.isTrainThere()) {
+             return 15;
+         }
+         return 0;
+     }
 }

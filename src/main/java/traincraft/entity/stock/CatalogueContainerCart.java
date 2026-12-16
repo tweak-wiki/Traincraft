@@ -74,7 +74,8 @@ public abstract class CatalogueContainerCart<A extends CatalogueContainerCart<A>
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         // Sneak + empty-hand right-click opens the cargo inventory; otherwise fall through to seat/link logic.
-        if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()) {
+        if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()
+                && passesRestriction(player)) {
             if (!this.level().isClientSide
                     && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
                 openCargoMenu(serverPlayer);
@@ -91,26 +92,36 @@ public abstract class CatalogueContainerCart<A extends CatalogueContainerCart<A>
     }
 
     private void openCargoMenu(net.minecraft.server.level.ServerPlayer player) {
+        if (!passesRestriction(player)) {
+            return;
+        }
         int rows = Math.max(1, Math.min(6, getCargoRows()));
+        var type = switch (rows) {
+            case 1 -> net.minecraft.world.inventory.MenuType.GENERIC_9x1;
+            case 2 -> net.minecraft.world.inventory.MenuType.GENERIC_9x2;
+            case 4 -> net.minecraft.world.inventory.MenuType.GENERIC_9x4;
+            case 5 -> net.minecraft.world.inventory.MenuType.GENERIC_9x5;
+            case 6 -> net.minecraft.world.inventory.MenuType.GENERIC_9x6;
+            default -> net.minecraft.world.inventory.MenuType.GENERIC_9x3;
+        };
         player.openMenu(new SimpleMenuProvider(
-            (containerId, playerInventory, p) -> rows <= 3
-                ? ChestMenu.threeRows(containerId, playerInventory, this.cargo)
-                : new ChestMenu(net.minecraft.world.inventory.MenuType.GENERIC_9x6, containerId, playerInventory, this.cargo, rows),
+            (containerId, playerInventory, p) -> new ChestMenu(type, containerId, playerInventory, this.cargo, rows),
             getDisplayName()
         ));
     }
 
     @Override
     public boolean canLinkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        return true;
+        return other != null && other != this && this.next == null && other.getPrevious() == null;
     }
 
     @Override
     public void linkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        if (this.next == null && other != this && other.getPrevious() == null) {
-            this.setNextRollingStock(other);
-            other.setPreviousRollingStock(this);
+        if (!canLinkToAnotherRollingStock(other, linker)) {
+            return;
         }
+        this.setNextRollingStock(other);
+        other.setPreviousRollingStock(this);
     }
 
     @Override

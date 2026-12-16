@@ -17,9 +17,9 @@ import org.joml.Matrix4f;
 
 import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 /**
@@ -29,7 +29,7 @@ import java.util.function.Function;
  */
 public class TMTModel {
 
-    private static final Map<ResourceLocation, TMTModel> CACHE = new HashMap<>();
+    private static final Map<ResourceLocation, TMTModel> CACHE = new ConcurrentHashMap<>();
 
     /** One texture group: null texture means the entity's active skin. */
     public record Group(String texture, List<Part> parts) {}
@@ -56,7 +56,9 @@ public class TMTModel {
                 for (var quadEl : part.getAsJsonArray("quads")) {
                     var quad = quadEl.getAsJsonObject();
                     normals.add(toFloats(quad.getAsJsonArray("n"), 3));
-                    for (var vEl : quad.getAsJsonArray("v")) {
+                    var vertsEl = quad.getAsJsonArray("v");
+                    if (vertsEl.size() != 4) throw new IllegalStateException("TMT quads must have exactly 4 verts, got " + vertsEl.size());
+                    for (var vEl : vertsEl) {
                         verts.add(toFloats(vEl.getAsJsonArray(), 5));
                     }
                 }
@@ -102,7 +104,7 @@ public class TMTModel {
     }
 
     public List<Group> groups() {
-        return groups;
+        return List.copyOf(groups);
     }
 
     /**
@@ -115,22 +117,25 @@ public class TMTModel {
         for (Part part : group.parts()) {
             if (part.animated()) {
                 pose.pushPose();
-                if (part.basis() != null) {
-                    pose.mulPose(new Matrix4f(
-                        part.basis()[0][0], part.basis()[1][0], part.basis()[2][0], part.basis()[3][0],
-                        part.basis()[0][1], part.basis()[1][1], part.basis()[2][1], part.basis()[3][1],
-                        part.basis()[0][2], part.basis()[1][2], part.basis()[2][2], part.basis()[3][2],
-                        part.basis()[0][3], part.basis()[1][3], part.basis()[2][3], part.basis()[3][3]));
+                try {
+                    if (part.basis() != null) {
+                        pose.mulPose(new Matrix4f(
+                            part.basis()[0][0], part.basis()[1][0], part.basis()[2][0], part.basis()[3][0],
+                            part.basis()[0][1], part.basis()[1][1], part.basis()[2][1], part.basis()[3][1],
+                            part.basis()[0][2], part.basis()[1][2], part.basis()[2][2], part.basis()[3][2],
+                            part.basis()[0][3], part.basis()[1][3], part.basis()[2][3], part.basis()[3][3]));
+                    }
+                    pose.translate(part.pivot()[0], part.pivot()[1], part.pivot()[2]);
+                    float[] a = angles.apply(part.name());
+                    if (a != null && a.length >= 3) {
+                        pose.mulPose(Axis.XP.rotationDegrees(a[0]));
+                        pose.mulPose(Axis.YP.rotationDegrees(a[1]));
+                        pose.mulPose(Axis.ZP.rotationDegrees(a[2]));
+                    }
+                    emit(part, pose, buf, packedLight, packedOverlay);
+                } finally {
+                    pose.popPose();
                 }
-                pose.translate(part.pivot()[0], part.pivot()[1], part.pivot()[2]);
-                float[] a = angles.apply(part.name());
-                if (a != null) {
-                    pose.mulPose(Axis.XP.rotationDegrees(a[0]));
-                    pose.mulPose(Axis.YP.rotationDegrees(a[1]));
-                    pose.mulPose(Axis.ZP.rotationDegrees(a[2]));
-                }
-                emit(part, pose, buf, packedLight, packedOverlay);
-                pose.popPose();
             } else {
                 emit(part, pose, buf, packedLight, packedOverlay);
             }

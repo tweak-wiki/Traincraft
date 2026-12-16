@@ -171,7 +171,8 @@ public class TCSoundTable {
     );
 
     /** Sound set for an entity id, or null when the stock is silent upstream. */
+    @org.jetbrains.annotations.Nullable
     public static SoundSet forEntity(String entityId) {
-        return BY_ENTITY.get(entityId);
+        return entityId == null ? null : BY_ENTITY.get(entityId);
     }
 }

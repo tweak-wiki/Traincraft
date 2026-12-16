@@ -25,7 +25,7 @@ public class ModifiableEnergyStorage extends EnergyStorage {
         super(capacity, maxReceive, maxExtract, energy);
     }
 
-    public void setEnergy(int energy) {
-        this.energy = energy;
-    }
+     public void setEnergy(int energy) {
+         this.energy = Math.max(0, Math.min(energy, this.capacity));
+     }
 }

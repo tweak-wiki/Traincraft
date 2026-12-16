@@ -36,7 +36,8 @@ import traincraft.data.TCDataComponents;
  * <p>
  * Stores a {@link FluidStack} in the item's CUSTOM_DATA component. Right-clicking a fluid source block
  * picks the fluid up if the canister is empty or already holds the same fluid; sneak + right-click
- * places the stored fluid back into the world (consuming the canister's contents).
+ * in air discards the stored contents (a full dose is only picked up when it fits entirely,
+ * so a source block is never partially voided).
  */
 public class ItemCanister extends Item {
 
@@ -88,6 +89,8 @@ public class ItemCanister extends Item {
 
     /** Try to drain {@code amount} mB of {@code fluid} into the canister. Returns the actually filled amount. */
     public static int fill(ItemStack stack, FluidStack incoming, int amount) {
+        amount = Math.min(amount, incoming.getAmount());
+        if (incoming.isEmpty() || amount <= 0) return 0;
         FluidStack stored = getStored(stack);
         if (!stored.isEmpty() && stored.getFluid() != incoming.getFluid()) return 0;
         int currentAmount = stored.isEmpty() ? 0 : stored.getAmount();
@@ -101,6 +104,7 @@ public class ItemCanister extends Item {
 
     /** Drain up to {@code amount} mB from the canister and return what was removed. */
     public static FluidStack drain(ItemStack stack, int amount) {
+        if (amount <= 0) return FluidStack.EMPTY;
         FluidStack stored = getStored(stack);
         if (stored.isEmpty()) return FluidStack.EMPTY;
         int taken = Math.min(stored.getAmount(), amount);
@@ -120,7 +124,10 @@ public class ItemCanister extends Item {
 
         // Sneak + right-click in air with stored fluid -> empty the canister entirely.
         // (We don't try to place a flowing fluid block to avoid stranding partial buckets.)
-        if (player.isShiftKeyDown()) {
+        // Raytrace first: sneak-empty only when not targeting a block/fluid, so aiming at a
+        // source while sneaking tops up from the source instead of voiding the contents.
+        BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+        if (player.isShiftKeyDown() && hit.getType() == BlockHitResult.Type.MISS) {
             FluidStack stored = getStored(stack);
             if (!stored.isEmpty()) {
                 if (!level.isClientSide) {
@@ -132,15 +139,16 @@ public class ItemCanister extends Item {
         }
 
         // Right-click on a fluid source -> pick it up.
-        BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         if (hit.getType() != BlockHitResult.Type.MISS) {
             BlockPos pos = hit.getBlockPos();
             BlockState bs = level.getBlockState(pos);
             FluidState fs = level.getFluidState(pos);
             if (!fs.isEmpty() && fs.isSource() && bs.getBlock() instanceof LiquidBlock) {
+                // Only consume the source when a full dose fits; a partial fill would void the remainder.
+                if (CAPACITY - getStored(stack).getAmount() < FILL_PER_USE) return InteractionResultHolder.pass(stack);
                 FluidStack picked = new FluidStack(fs.getType(), FILL_PER_USE);
                 int filled = fill(stack, picked, FILL_PER_USE);
-                if (filled > 0) {
+                if (filled == FILL_PER_USE) {
                     if (!level.isClientSide) {
                         // Consume the source block (mirroring vanilla bucket behaviour).
                         level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 11);

@@ -36,22 +36,37 @@ public class AtoTransmitterScreen extends MtcTileScreen {
 
     @Override
     protected void init() {
+        // init() re-runs on resize (widgets cleared): capture in-progress edits first.
+        boolean firstOpen = this.stopX == null;
+        String draftX = firstOpen ? null : this.stopX.getValue();
+        String draftY = firstOpen ? null : this.stopY.getValue();
+        String draftZ = firstOpen ? null : this.stopZ.getValue();
         TileATOTransmitterStopPoint tile = tile();
-        this.activated = tile != null && tile.isActivated();
+        boolean seeded = tile != null && tile.isActivated();
+        if (firstOpen) {
+            this.activated = seeded;
+        }
         int cx = this.width / 2;
         this.stopX = field(Component.literal("X"), cx + 10, 89, 80,
-                Double.toString(tile == null ? 0 : tile.getStopX()), 16);
+                draftX != null ? draftX : Double.toString(tile == null ? 0 : tile.getStopX()), 24);
         this.stopY = field(Component.literal("Y"), cx + 10, 113, 80,
-                Double.toString(tile == null ? 0 : tile.getStopY()), 16);
+                draftY != null ? draftY : Double.toString(tile == null ? 0 : tile.getStopY()), 24);
         this.stopZ = field(Component.literal("Z"), cx + 10, 137, 80,
-                Double.toString(tile == null ? 0 : tile.getStopZ()), 16);
+                draftZ != null ? draftZ : Double.toString(tile == null ? 0 : tile.getStopZ()), 24);
         toggle("Activated", cx - 100, 162, 200, this.activated, on -> this.activated = on);
         this.addRenderableWidget(Button.builder(Component.literal("Okay"), button -> {
+            double x = parseDouble(this.stopX.getValue(), Double.NaN);
+            double y = parseDouble(this.stopY.getValue(), Double.NaN);
+            double z = parseDouble(this.stopZ.getValue(), Double.NaN);
+            if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(z)
+                    || (this.activated && x == 0)) {
+                return; // invalid input: keep the screen open instead of writing 0/NaN
+            }
             CompoundTag tag = new CompoundTag();
             tag.putBoolean("activated", this.activated);
-            tag.putDouble("stopX", parseDouble(this.stopX.getValue(), 0));
-            tag.putDouble("stopY", parseDouble(this.stopY.getValue(), 0));
-            tag.putDouble("stopZ", parseDouble(this.stopZ.getValue(), 0));
+            tag.putDouble("stopX", x);
+            tag.putDouble("stopY", y);
+            tag.putDouble("stopZ", z);
             send(tag);
         }).bounds(cx - 100, 186, 200, 20).build());
     }

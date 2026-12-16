@@ -17,11 +17,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.List;
+import java.util.Objects;
 
 public record NumberedIngredient(Ingredient ingredient, int count) {
+    public NumberedIngredient {
+        Objects.requireNonNull(ingredient, "ingredient");
+        if (count < 0 || count > 64) throw new IllegalArgumentException("count must be between 0 and 64, got " + count);
+    }
 
     public boolean test(ItemStack stack) {
-        if (count <= 0) return stack.isEmpty();
+        Objects.requireNonNull(stack, "stack");
+        if (ingredient.isEmpty()) return stack.isEmpty();
         return !stack.isEmpty() && ingredient.test(stack) && stack.getCount() >= count;
     }
 

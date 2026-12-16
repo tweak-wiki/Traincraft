@@ -36,14 +36,15 @@ public class ItemChunkLoaderActivator extends Item {
         super(new Properties().stacksTo(1));
     }
 
-    /** Release every chunk this item forced for a logging-out player. */
+    /** Release every chunk this item forced for a logging-out player, in all dimensions. */
     public static void releasePlayerChunks(net.minecraft.server.level.ServerPlayer player) {
-        net.minecraft.server.level.ServerLevel level = player.serverLevel();
-        forcedChunks.removeIf(t -> {
-            if (!t.owner().equals(player.getUUID()) || !t.dimension().equals(level.dimension())) return false;
-            level.setChunkForced(t.pos().x, t.pos().z, false);
-            return true;
-        });
+        for (net.minecraft.server.level.ServerLevel level : player.getServer().getAllLevels()) {
+            forcedChunks.removeIf(t -> {
+                if (!t.owner().equals(player.getUUID()) || !t.dimension().equals(level.dimension())) return false;
+                level.setChunkForced(t.pos().x, t.pos().z, false);
+                return true;
+            });
+        }
     }
 
     @Override

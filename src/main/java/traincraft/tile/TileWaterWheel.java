@@ -24,9 +24,9 @@ public class TileWaterWheel extends BlockEntity {
         super(TCTiles.WATER_WHEEL.get(), pos, state);
     }
 
-    public ModifiableEnergyStorage getEnergyStorage() {
-        return energyStorage;
-    }
+     public net.neoforged.neoforge.energy.EnergyStorage getEnergyStorage() {
+         return energyStorage;
+     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TileWaterWheel entity) {
         // Upstream: flowing (non-source), non-lava liquid on any of the 6 sides.
@@ -46,10 +46,9 @@ public class TileWaterWheel extends BlockEntity {
             entity.setChanged();
         }
 
-        if (entity.hasWater) {
-            entity.energyStorage.receiveEnergy(5, false);
-            entity.setChanged();
-        }
+         if (entity.hasWater && entity.energyStorage.receiveEnergy(5, false) > 0) {
+             entity.setChanged();
+         }
     }
 
     @Override
@@ -59,10 +58,10 @@ public class TileWaterWheel extends BlockEntity {
         tag.putBoolean("hasWater", hasWater);
     }
 
-    @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        energyStorage.setEnergy(tag.getInt("energy"));
-        hasWater = tag.getBoolean("hasWater");
-    }
+     @Override
+     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+         super.loadAdditional(tag, registries);
+         energyStorage.setEnergy(Math.clamp(tag.getInt("energy"), 0, energyStorage.getMaxEnergyStored()));
+         hasWater = tag.getBoolean("hasWater");
+     }
 }

@@ -46,38 +46,41 @@ public class TilePDMInstructionRadio extends MtcTile {
         return this.activated;
     }
 
-    public String getUniqueID() {
-        if (this.uniqueID.isEmpty()) {
-            this.uniqueID = UUID.randomUUID().toString();
-            setChanged();
-        }
-        return this.uniqueID;
-    }
+     public String getUniqueID() {
+         return this.uniqueID;
+     }
 
-    /** Last heartbeats, oldest first. Read by the dispatcher GUI. */
-    public Map<String, String> heartbeats() {
-        return Map.copyOf(this.heartbeats);
-    }
+     /** Last heartbeats, oldest first. Read by the dispatcher GUI. */
+     public Map<String, String> heartbeats() {
+         return java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(this.heartbeats));
+     }
 
-    public static TilePDMInstructionRadio lookup(Level level, String uuid) {
-        if (uuid == null || uuid.isEmpty()) {
-            return null;
-        }
-        BlockPos pos = RADIOS.getOrDefault(level.dimension(), Map.of()).get(uuid);
-        if (pos == null || !level.isLoaded(pos)) {
-            return null;
-        }
-        return level.getBlockEntity(pos) instanceof TilePDMInstructionRadio radio ? radio : null;
-    }
+     public static TilePDMInstructionRadio lookup(Level level, String uuid) {
+         if (uuid == null || uuid.isEmpty()) {
+             return null;
+         }
+         BlockPos pos = RADIOS.getOrDefault(level.dimension(), Map.of()).get(uuid);
+         if (pos == null || !level.isLoaded(pos)) {
+             return null;
+         }
+         if (level.getBlockEntity(pos) instanceof TilePDMInstructionRadio radio && uuid.equals(radio.uniqueID)) {
+             return radio;
+         }
+         return null;
+     }
 
-    @Override
-    public void onLoad() {
-        super.onLoad();
-        if (this.level != null && !this.level.isClientSide) {
-            RADIOS.computeIfAbsent(this.level.dimension(), k -> new ConcurrentHashMap<>())
-                    .put(getUniqueID(), this.worldPosition);
-        }
-    }
+     @Override
+     public void onLoad() {
+         super.onLoad();
+         if (this.level != null && !this.level.isClientSide) {
+             if (this.uniqueID.isEmpty()) {
+                 this.uniqueID = UUID.randomUUID().toString();
+                 setChanged();
+             }
+             RADIOS.computeIfAbsent(this.level.dimension(), k -> new ConcurrentHashMap<>())
+                     .putIfAbsent(this.uniqueID, this.worldPosition);
+         }
+     }
 
     @Override
     public void setRemoved() {
@@ -101,15 +104,24 @@ public class TilePDMInstructionRadio extends MtcTile {
         }
     }
 
-    /** Inbound train heartbeat (upstream {@code receiveMessage} for trains). */
-    public void onTrainMessage(String trainId, String json) {
-        if (this.level == null || this.level.isClientSide || !this.activated) {
-            return;
-        }
-        this.heartbeats.put(trainId, json);
-        this.heartbeatTicks.put(trainId, this.level.getGameTime());
-        this.heartbeatDirty = true;
-    }
+     /** Inbound train heartbeat (upstream {@code receiveMessage} for trains). */
+     public void onTrainMessage(String trainId, String json) {
+         if (this.level == null || this.level.isClientSide || !this.activated) {
+             return;
+         }
+         if (trainId == null || trainId.isEmpty() || json == null || json.length() > 8192) {
+             return;
+         }
+         if (!this.heartbeats.containsKey(trainId) && this.heartbeats.size() >= 256) {
+             String oldest = this.heartbeats.keySet().iterator().next();
+             this.heartbeats.remove(oldest);
+             this.heartbeatTicks.remove(oldest);
+         }
+         this.heartbeats.remove(trainId);
+         this.heartbeats.put(trainId, json);
+         this.heartbeatTicks.put(trainId, this.level.getGameTime());
+         this.heartbeatDirty = true;
+     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state,
                                   TilePDMInstructionRadio tile) {
@@ -143,54 +155,66 @@ public class TilePDMInstructionRadio extends MtcTile {
         }
         return out;
     }
-    @Override
-    public boolean applyConfig(CompoundTag tag) {
-        if ("dispatch".equals(tag.getString("funct"))) {
-            return dispatch(tag);
-        }
-        this.activated = tag.getBoolean("activated");
-        sync();
-        return true;
-    }
+     @Override
+     public boolean applyConfig(CompoundTag tag) {
+         if ("dispatch".equals(tag.getString("funct"))) {
+             return dispatch(tag);
+         }
+         if (!tag.contains("activated", 1)) {
+             return false;
+         }
+         this.activated = tag.getBoolean("activated");
+         sync();
+         return true;
+     }
 
-    private boolean dispatch(CompoundTag tag) {
-        if (!(this.level instanceof ServerLevel serverLevel) || !this.activated) {
-            return false;
-        }
-        String trainId = tag.getString("trainId");
-        AbstractRollingStock<?> target = null;
-        for (var train : trainsNear(serverLevel, this.worldPosition)) {
-            if (trainId.equals(train.getTrainID())
-                    || trainId.equals(train.getUUID().toString())) {
-                target = train;
-                break;
-            }
-        }
-        if (target == null) {
-            return false;
-        }
-        String kind = tag.getString("dispatch");
-        com.google.gson.JsonObject payload = new com.google.gson.JsonObject();
-        if ("message".equals(kind) && tag.contains("message", 8)) {
-            payload.addProperty("funct", "message");
-            payload.addProperty("message", cap(tag.getString("message"), 256));
-        } else if ("startrun".equals(kind)) {
-            payload.addProperty("funct", "startrun");
-        } else {
-            payload.addProperty("funct", "response");
-            if (tag.contains("destination", 8)) {
-                payload.addProperty("destination", cap(tag.getString("destination"), 64));
-            }
-            if (tag.contains("speedLimit", 99)) {
-                payload.addProperty("speedLimit", Math.max(0, tag.getInt("speedLimit")));
-            }
-            if (tag.contains("nextSpeedLimit", 99)) {
-                payload.addProperty("nextSpeedLimit", Math.max(0, tag.getInt("nextSpeedLimit")));
-            }
-        }
-        target.receivePdm(getUniqueID(), payload.toString());
-        return true;
-    }
+     private boolean dispatch(CompoundTag tag) {
+         if (!(this.level instanceof ServerLevel serverLevel) || !this.activated) {
+             return false;
+         }
+         String trainId = tag.getString("trainId");
+         if (trainId.isEmpty()) {
+             return false;
+         }
+         String kind = tag.getString("dispatch");
+         if (!"message".equals(kind) && !"startrun".equals(kind) && !"response".equals(kind)) {
+             return false;
+         }
+         AbstractRollingStock<?> target = null;
+         for (var train : trainsNear(serverLevel, this.worldPosition)) {
+             if (trainId.equals(train.getTrainID())
+                     || trainId.equals(train.getUUID().toString())) {
+                 target = train;
+                 break;
+             }
+         }
+         if (target == null) {
+             return false;
+         }
+         com.google.gson.JsonObject payload = new com.google.gson.JsonObject();
+         if ("message".equals(kind)) {
+             if (!tag.contains("message", 8)) {
+                 return false;
+             }
+             payload.addProperty("funct", "message");
+             payload.addProperty("message", cap(tag.getString("message"), 256));
+         } else if ("startrun".equals(kind)) {
+             payload.addProperty("funct", "startrun");
+         } else {
+             payload.addProperty("funct", "response");
+             if (tag.contains("destination", 8)) {
+                 payload.addProperty("destination", cap(tag.getString("destination"), 64));
+             }
+             if (tag.contains("speedLimit", 99)) {
+                 payload.addProperty("speedLimit", Math.max(0, Math.min(999, tag.getInt("speedLimit"))));
+             }
+             if (tag.contains("nextSpeedLimit", 99)) {
+                 payload.addProperty("nextSpeedLimit", Math.max(0, Math.min(999, tag.getInt("nextSpeedLimit"))));
+             }
+         }
+         target.receivePdm(this.uniqueID, payload.toString());
+         return true;
+     }
 
     private static String cap(String value, int max) {
         return value.length() <= max ? value : value.substring(0, max);
@@ -207,23 +231,32 @@ public class TilePDMInstructionRadio extends MtcTile {
         return tag;
     }
 
-    @Override
-    protected void save(CompoundTag tag) {
-        super.save(tag);
-        tag.putBoolean("activated", this.activated);
-        tag.putString("uniqueID", getUniqueID());
-    }
+     @Override
+     protected void save(CompoundTag tag) {
+         super.save(tag);
+         tag.putBoolean("activated", this.activated);
+         tag.putString("uniqueID", this.uniqueID);
+     }
 
-    @Override
-    protected void load(CompoundTag tag) {
-        super.load(tag);
-        this.activated = tag.getBoolean("activated");
-        if (tag.contains("uniqueID", 8)) this.uniqueID = tag.getString("uniqueID");
-        if (tag.contains("heartbeats", 10)) {
-            CompoundTag beats = tag.getCompound("heartbeats");
-            for (String key : beats.getAllKeys()) {
-                this.heartbeats.put(key, beats.getString(key));
-            }
-        }
-    }
+     @Override
+     protected void load(CompoundTag tag) {
+         super.load(tag);
+         this.activated = tag.getBoolean("activated");
+         if (tag.contains("uniqueID", 8)) {
+             this.uniqueID = tag.getString("uniqueID");
+         } else if (this.uniqueID.isEmpty() && this.level != null && !this.level.isClientSide) {
+             this.uniqueID = UUID.randomUUID().toString();
+             setChanged();
+         }
+         if (tag.contains("heartbeats", 10)) {
+             CompoundTag beats = tag.getCompound("heartbeats");
+             this.heartbeats.clear();
+             this.heartbeatTicks.clear();
+             long now = this.level == null ? 0 : this.level.getGameTime();
+             for (String key : beats.getAllKeys()) {
+                 this.heartbeats.put(key, beats.getString(key));
+                 this.heartbeatTicks.put(key, now);
+             }
+         }
+     }
 }

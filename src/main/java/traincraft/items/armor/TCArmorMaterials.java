@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import traincraft.Traincraft;
 import traincraft.items.TCItems;
@@ -35,7 +36,7 @@ public class TCArmorMaterials {
         SoundEvents.ARMOR_EQUIP_LEATHER,
         0.0f,
         0.0f,
-        () -> Ingredient.of(net.minecraft.tags.ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/steel"))));
+        () -> Ingredient.of(net.minecraft.world.item.Items.LEATHER));
 
     public static final Holder<ArmorMaterial> TICKETMAN = register("ticketman",
         Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
@@ -49,7 +50,7 @@ public class TCArmorMaterials {
         SoundEvents.ARMOR_EQUIP_LEATHER,
         0.0f,
         0.0f,
-        () -> Ingredient.of(net.minecraft.tags.ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/steel"))));
+        () -> Ingredient.of(net.minecraft.world.item.Items.LEATHER));
 
     public static final Holder<ArmorMaterial> DRIVER = register("driver",
         Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
@@ -63,7 +64,7 @@ public class TCArmorMaterials {
         SoundEvents.ARMOR_EQUIP_LEATHER,
         0.0f,
         0.0f,
-        () -> Ingredient.of(net.minecraft.tags.ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/steel"))));
+        () -> Ingredient.of(net.minecraft.world.item.Items.LEATHER));
 
     public static final Holder<ArmorMaterial> COMPOSITE = register("composite",
         Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {

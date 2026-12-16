@@ -22,27 +22,60 @@ public class TCPackets {
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
         registrar.playToServer(LanternColorPayload.TYPE, LanternColorPayload.STREAM_CODEC,
-                (payload, context) -> setLanternColor(context, payload.pos(), payload.color()));
+                (payload, context) -> context.enqueueWork(
+                        () -> setLanternColor(context, payload.pos(), payload.color())));
         registrar.playToServer(KeyPressPayload.TYPE, KeyPressPayload.STREAM_CODEC,
                 TCPackets::handleKeyPress);
         registrar.playToServer(JukeboxUrlPayload.TYPE, JukeboxUrlPayload.STREAM_CODEC,
                 TCPackets::handleJukeboxUrl);
-        registrar.playToServer(MtcTilePayload.TYPE, MtcTilePayload.STREAM_CODEC,
-                TCPackets::handleMtcTile);
         registrar.playToServer(MtcInfoPayload.TYPE, MtcInfoPayload.STREAM_CODEC,
                 TCPackets::handleMtcInfo);
+        registrar.playToServer(RecipeBookPagePayload.TYPE, RecipeBookPagePayload.STREAM_CODEC,
+                TCPackets::handleRecipeBookPage);
+    }
+
+    private static void handleRecipeBookPage(RecipeBookPagePayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
+                setRecipeBookPage(player, payload.page());
+            }
+        });
+    }
+
+    /** Validate the open menu + held book, then write the page. Returns false when rejected. */
+    public static boolean setRecipeBookPage(net.minecraft.server.level.ServerPlayer player, int page) {
+        if (player == null) {
+            return false;
+        }
+        if (!(player.containerMenu instanceof traincraft.gui.ContainerRecipeBook)) {
+            return false;
+        }
+        net.minecraft.world.item.ItemStack held = player.getMainHandItem();
+        if (!(held.getItem() instanceof traincraft.items.ItemRecipeBook)) {
+            held = player.getOffhandItem();
+            if (!(held.getItem() instanceof traincraft.items.ItemRecipeBook)) {
+                return false;
+            }
+        }
+        traincraft.items.ItemRecipeBook.setPage(held, page);
+        return true;
     }
 
     private static void handleMtcTile(MtcTilePayload payload, IPayloadContext context) {
-        if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
-            setMtcTile(player.serverLevel(), payload.pos(), payload.tag(), player);
-        }
+        context.enqueueWork(() -> {
+            if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
+                setMtcTile(player.serverLevel(), payload.pos(), payload.tag(), player);
+            }
+        });
     }
 
     /** Validate range + tile, then apply. Returns false when rejected. */
     public static boolean setMtcTile(net.minecraft.server.level.ServerLevel level,
                                      net.minecraft.core.BlockPos pos, net.minecraft.nbt.CompoundTag tag,
                                      net.minecraft.server.level.ServerPlayer player) {
+        if (player == null || tag == null) {
+            return false;
+        }
         if (player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > 64.0) {
             return false;
         }
@@ -53,16 +86,21 @@ public class TCPackets {
     }
 
     private static void handleMtcInfo(MtcInfoPayload payload, IPayloadContext context) {
-        if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
-            setMtcInfo(player.serverLevel(), payload.entityId(), payload.destination(),
-                    payload.level(), payload.trainId(), player);
-        }
+        context.enqueueWork(() -> {
+            if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
+                setMtcInfo(player.serverLevel(), payload.entityId(), payload.destination(),
+                        payload.level(), payload.trainId(), player);
+            }
+        });
     }
 
     /** The writer must ride the train. Returns false when rejected. */
     public static boolean setMtcInfo(net.minecraft.server.level.ServerLevel level, int entityId,
                                      String destination, String trainLevel, String trainId,
                                      net.minecraft.server.level.ServerPlayer player) {
+        if (player == null) {
+            return false;
+        }
         if (player.getVehicle() == null || player.getVehicle().getId() != entityId) {
             return false;
         }
@@ -84,46 +122,54 @@ public class TCPackets {
     }
 
     private static void handleJukeboxUrl(JukeboxUrlPayload payload, IPayloadContext context) {
-        if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
-            setJukeboxUrl(player.serverLevel(), payload.entityId(), payload.url(), player);
-        }
+        context.enqueueWork(() -> {
+            if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
+                setJukeboxUrl(player.serverLevel(), payload.entityId(), payload.url(), player);
+            }
+        });
     }
 
     /** Validate range + cart, then apply. Returns false when rejected. */
     public static boolean setJukeboxUrl(net.minecraft.server.level.ServerLevel level, int entityId,
                                         String url, net.minecraft.server.level.ServerPlayer player) {
-        if (url == null || url.length() > 1000) {
+        if (player == null || url == null || url.length() > 1000) {
             return false;
         }
         if (level.getEntity(entityId) instanceof traincraft.entity.stock.JukeBoxBase jukebox
                 && player.distanceToSqr(jukebox) <= 64.0) {
-            jukebox.setStreamURL(url.trim());
+            String trimmed = url.trim();
+            if (!trimmed.isEmpty() && !trimmed.startsWith("http://") && !trimmed.startsWith("https://")) {
+                return false;
+            }
+            jukebox.setStreamURL(trimmed);
             return true;
         }
         return false;
     }
 
     private static void handleKeyPress(KeyPressPayload payload, IPayloadContext context) {
-        if (!(context.player() instanceof net.minecraft.server.level.ServerPlayer player)) {
-            return;
-        }
-        if (player.getVehicle() instanceof traincraft.api.AbstractRollingStock<?> stock) {
-            pressKey(stock, payload.key(), player);
-        } else if (player.getVehicle()
-                instanceof traincraft.entity.zeppelin.AbstractZeppelin zeppelin) {
-            if (payload.key() == 7) {
-                zeppelin.openFlyerMenu(player);
-            } else {
-                zeppelin.pressKey(payload.key());
+        context.enqueueWork(() -> {
+            if (!(context.player() instanceof net.minecraft.server.level.ServerPlayer player)) {
+                return;
             }
-        } else if (player.getVehicle()
-                instanceof traincraft.entity.digger.EntityRotativeDigger digger) {
-            if (payload.key() == 7) {
-                digger.openFlyerMenu(player);
-            } else {
-                digger.pressKey(payload.key());
+            if (player.getVehicle() instanceof traincraft.api.AbstractRollingStock<?> stock) {
+                pressKey(stock, payload.key(), player);
+            } else if (player.getVehicle()
+                    instanceof traincraft.entity.zeppelin.AbstractZeppelin zeppelin) {
+                if (payload.key() == 7) {
+                    zeppelin.openFlyerMenu(player);
+                } else {
+                    zeppelin.pressKey(payload.key());
+                }
+            } else if (player.getVehicle()
+                    instanceof traincraft.entity.digger.EntityRotativeDigger digger) {
+                if (payload.key() == 7) {
+                    digger.openFlyerMenu(player);
+                } else {
+                    digger.pressKey(payload.key());
+                }
             }
-        }
+        });
     }
 
     /** Testable core: route a key code to the ridden stock. */

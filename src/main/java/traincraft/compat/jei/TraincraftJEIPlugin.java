@@ -45,22 +45,30 @@ public class TraincraftJEIPlugin implements IModPlugin {
     
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
+        var level = Minecraft.getInstance().level;
+        if (level == null) {
+            return;
+        }
         // Register assembly table recipes
         List<AssemblyTableRecipe> assemblyRecipes = new ArrayList<>();
-        Minecraft.getInstance().level.getRecipeManager()
+        level.getRecipeManager()
             .getAllRecipesFor(AssemblyTableRecipe.Type.INSTANCE)
             .forEach(recipe -> assemblyRecipes.add(recipe.value()));
         registration.addRecipes(AssemblyTableRecipeCategory.TYPE, assemblyRecipes);
         
         // Register distillery recipes
         List<DistilleryRecipe> distilleryRecipes = new ArrayList<>();
-        Minecraft.getInstance().level.getRecipeManager()
+        level.getRecipeManager()
             .getAllRecipesFor(DistilleryRecipe.Type.INSTANCE)
             .forEach(recipe -> distilleryRecipes.add(recipe.value()));
         registration.addRecipes(DistilleryRecipeCategory.TYPE, distilleryRecipes);
-        
-        // For train workbench, we'll need to handle vanilla crafting recipes
-        // or create a custom recipe system if needed
+
+        // Register train workbench recipes
+        List<traincraft.recipe.TrainWorkbenchRecipe> workbenchRecipes = new ArrayList<>();
+        level.getRecipeManager()
+            .getAllRecipesFor(traincraft.recipe.TCRecipes.TRAIN_WORKBENCH_TYPE.get())
+            .forEach(recipe -> workbenchRecipes.add(recipe.value()));
+        registration.addRecipes(TrainWorkbenchRecipeCategory.TYPE, workbenchRecipes);
     }
     
     @Override

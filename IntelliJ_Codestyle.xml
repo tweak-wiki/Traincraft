@@ -1,4 +1,4 @@
-<code_scheme name="Default" version="173">
+<code_scheme name="Traincraft" version="173">
   <JavaCodeStyleSettings>
     <option name="JD_ADD_BLANK_AFTER_RETURN" value="true" />
     <option name="JD_DO_NOT_WRAP_ONE_LINE_COMMENTS" value="true" />
@@ -33,7 +33,7 @@
     <option name="WRAP_ON_TYPING" value="0" />
     <indentOptions>
       <option name="CONTINUATION_INDENT_SIZE" value="4" />
-      <option name="KEEP_INDENTS_ON_EMPTY_LINES" value="true" />
+      <option name="KEEP_INDENTS_ON_EMPTY_LINES" value="false" />
     </indentOptions>
     <arrangement>
       <groups>
@@ -264,17 +264,17 @@
         <section>
           <rule>
             <match>
-              <METHOD>true</METHOD>
+              <AND>
+                <METHOD>true</METHOD>
+                <STATIC>true</STATIC>
+              </AND>
             </match>
           </rule>
         </section>
         <section>
           <rule>
             <match>
-              <AND>
-                <METHOD>true</METHOD>
-                <STATIC>true</STATIC>
-              </AND>
+              <METHOD>true</METHOD>
             </match>
           </rule>
         </section>

@@ -21,7 +21,7 @@ public abstract class MtcTileScreen extends Screen {
 
     protected MtcTileScreen(Component title, BlockPos tile) {
         super(title);
-        this.tile = tile;
+        this.tile = java.util.Objects.requireNonNull(tile, "tile").immutable();
     }
 
     protected EditBox field(Component message, int x, int y, int width, String initial, int max) {
@@ -64,9 +64,23 @@ public abstract class MtcTileScreen extends Screen {
 
     protected static double parseDouble(String text, double fallback) {
         try {
-            return Double.parseDouble(text.trim());
+            double value = Double.parseDouble(text.trim());
+            return Double.isFinite(value) ? value : fallback;
         } catch (NumberFormatException e) {
             return fallback;
+        }
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        // Close if the block is gone or the player left write range (setMtcTile
+        // would silently reject the write on Okay).
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        if (mc.level == null || mc.player == null
+                || !(mc.level.getBlockEntity(this.tile) instanceof traincraft.tile.MtcTile)
+                || mc.player.distanceToSqr(this.tile.getCenter()) > 64.0) {
+            onClose();
         }
     }
 

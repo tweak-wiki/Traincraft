@@ -83,15 +83,19 @@ public class ContainerTrainWorkbench extends AbstractContainerMenu {
             int playerStart = TileTrainWorkbench.INVENTORY_SIZE; // 10
             int playerEnd = this.slots.size();                   // exclusive
 
-            if (index == outputIdx) {
-                // Crafted result → push to player inventory; if pushed, consume ingredients.
-                if (!this.moveItemStackTo(stack, playerStart, playerEnd, true)) {
-                    return ItemStack.EMPTY;
-                }
-                if (tile != null) {
-                    tile.consumeIngredients();
-                }
-                slot.onQuickCraft(stack, result);
+             if (index == outputIdx) {
+                 // Crafted result → push to player inventory; if pushed, consume ingredients.
+                 if (!this.moveItemStackTo(stack, playerStart, playerEnd, true)) {
+                     return ItemStack.EMPTY;
+                 }
+                 if (stack.isEmpty()) {
+                     if (tile != null) {
+                         tile.consumeIngredients();
+                     }
+                     traincraft.advancement.TCAdvancements.fire(player, result);
+                     return result;
+                 }
+                 slot.onQuickCraft(stack, result);
             } else if (index < TileTrainWorkbench.INVENTORY_SIZE) {
                 // From input grid → player inventory.
                 if (!this.moveItemStackTo(stack, playerStart, playerEnd, true)) {
@@ -133,9 +137,10 @@ public class ContainerTrainWorkbench extends AbstractContainerMenu {
         super.broadcastChanges();
     }
 
-    @Override
-    public boolean stillValid(Player player) {
-        return tile != null && tile.getLevel() != null && tile.getLevel().getBlockEntity(tile.getBlockPos()) == tile
-            && player.distanceToSqr(tile.getBlockPos().getX() + 0.5, tile.getBlockPos().getY() + 0.5, tile.getBlockPos().getZ() + 0.5) <= 64.0;
-    }
+     @Override
+     public boolean stillValid(Player player) {
+         if (tile == null) return true;
+         return tile.getLevel() != null && tile.getLevel().getBlockEntity(tile.getBlockPos()) == tile
+             && player.distanceToSqr(tile.getBlockPos().getX() + 0.5, tile.getBlockPos().getY() + 0.5, tile.getBlockPos().getZ() + 0.5) <= 64.0;
+     }
 }

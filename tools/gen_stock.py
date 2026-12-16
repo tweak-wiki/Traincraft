@@ -78,11 +78,7 @@ def family_of(cls, rec):
 
 
 def floats(text):
-    return [round(float(x), 4) for x in re.findall(r'-?[\d.]+', text.replace('{', ' ').replace('}', ' '))]
-
-
-def java_floats(vals):
-    return '{' + ', '.join(f'{v}F'.rstrip('0').rstrip('.') + 'F' if False else f'{v}F' for v in vals) + '}'
+    return [round(float(x), 4) for x in re.findall(r'-?\d+(?:\.\d+)?', text.replace('{', ' ').replace('}', ' '))]
 
 
 def fmt(v):
@@ -104,7 +100,8 @@ def class_id(cls, rec):
         name = name[len('Tank'):]
         idname = name
     ident = re.sub(r'\W', '', fam['cls_prefix'] + name)
-    assert ident and (ident[0].isalpha() or ident[0] == '_'), f'bad ident for {cls}'
+    if not ident or not (ident[0].isalpha() or ident[0] == '_'):
+        raise SystemExit(f'bad ident for {cls}')
     return ident, fam['prefix'] + snake(idname)
 
 
@@ -349,7 +346,7 @@ def merge(plan, stock, names, want):
                      f'            (e, ctx) -> e.getEnergyStorage());\n')
             if block not in src:
                 src = insert_method_level(src, block)
-        elif fam['pkg'] == 'freight' and (rec['rows'] or '0') != '0':
+        elif fam['pkg'] == 'freight' and (rec['rows'] or '3') != '0':
             block = (f'        event.registerEntity(Capabilities.ItemHandler.ENTITY, TCEntities.{const(eid)}.get(),\n'
                      f'            (e, ctx) -> e.getInventory(null));\n')
             if block not in src:
@@ -375,6 +372,8 @@ def merge(plan, stock, names, want):
     # --- recipes (converted 1.7.10 getRecipe arrays) + egg models ---
     for cls, rec, ident, eid, fam in plan:
         dest = os.path.join(RES, f'data/traincraft/recipe/{eid}.json')
+        if os.path.exists(dest):
+            continue
         conv = rec.get('recipe')
         if conv:
             slots = [{'item': s[0]} if s else [] for s in conv]

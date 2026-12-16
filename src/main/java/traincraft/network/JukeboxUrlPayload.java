@@ -20,7 +20,7 @@ public record JukeboxUrlPayload(int entityId, String url) implements CustomPacke
 
     public static final StreamCodec<RegistryFriendlyByteBuf, JukeboxUrlPayload> STREAM_CODEC =
             StreamCodec.composite(ByteBufCodecs.VAR_INT, JukeboxUrlPayload::entityId,
-                    ByteBufCodecs.STRING_UTF8, JukeboxUrlPayload::url, JukeboxUrlPayload::new);
+                    ByteBufCodecs.stringUtf8(1000), JukeboxUrlPayload::url, JukeboxUrlPayload::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

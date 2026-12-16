@@ -8,8 +8,7 @@ package traincraft.tile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
@@ -27,12 +26,16 @@ public class TileSignal extends BaseTile {
 
     public TileSignal(BlockPos pos, BlockState state) {
         super(TCTiles.SIGNAL.get(), pos, state);
-    }
-
-    public void setAspect(int state) {
-        this.state = state;
-        setChanged();
-    }
+         this.state = state.getValue(BlockSignal.POWERED) ? 1 : 0;
+     }
+     public void setAspect(int state) {
+         int aspect = state == 0 ? 0 : 1;
+         if (aspect == this.state) {
+             return;
+         }
+         this.state = aspect;
+         setChanged();
+     }
 
     public int getAspect() {
         return this.state;

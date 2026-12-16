@@ -32,17 +32,26 @@ public class ItemSkinChanger extends Item {
         Vec3 end = start.add(look.scale(5.0));
         AABB box = new AABB(start, end).inflate(1.0);
 
-        List<AbstractRollingStock> entities = level.getEntitiesOfClass(AbstractRollingStock.class, box);
-        if (!entities.isEmpty()) {
-            AbstractRollingStock rollingStock = entities.get(0);
-            if (!level.isClientSide) {
-                int nextSkin = rollingStock.getNextSkinId();
-                rollingStock.setActiveSkin(nextSkin);
-                player.sendSystemMessage(Component.literal("§7Skin changed to: " + nextSkin));
-            }
-            return InteractionResultHolder.success(player.getItemInHand(hand));
+        var entities = level.getEntitiesOfClass(AbstractRollingStock.class, box);
+        AbstractRollingStock<?> rollingStock = entities.stream()
+            .min(java.util.Comparator.comparingDouble(s -> s.distanceToSqr(player)))
+            .orElse(null);
+        if (rollingStock == null) {
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
         }
-        return InteractionResultHolder.pass(player.getItemInHand(hand));
+        if (!level.isClientSide) {
+            if (!rollingStock.canPlayerOpenGuiOrContainer(player)) {
+                return InteractionResultHolder.pass(player.getItemInHand(hand));
+            }
+            int nextSkin = rollingStock.getNextSkinId();
+            if (nextSkin == rollingStock.getActiveSkinId()) {
+                return InteractionResultHolder.pass(player.getItemInHand(hand));
+            }
+            rollingStock.setActiveSkin(nextSkin);
+            player.getCooldowns().addCooldown(this, 10);
+            player.sendSystemMessage(Component.literal("§7Skin changed to: " + nextSkin));
+        }
+        return InteractionResultHolder.success(player.getItemInHand(hand));
     }
 
     @Override

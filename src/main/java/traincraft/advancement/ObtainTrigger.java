@@ -32,6 +32,7 @@ public class ObtainTrigger extends SimpleCriterionTrigger<ObtainTrigger.Instance
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("traincraft", "obtain");
 
     public void trigger(ServerPlayer player, ItemStack stack) {
+        if (stack.isEmpty()) return;
         this.trigger(player, instance -> instance.test(stack));
     }
 
@@ -55,11 +56,12 @@ public class ObtainTrigger extends SimpleCriterionTrigger<ObtainTrigger.Instance
             }
             if (fluid.isPresent()) {
                 FluidStack stored = ItemCanister.getStored(stack);
-                if (stored.isEmpty() || !fluid.get().equals(BuiltInRegistries.FLUID.getKey(stored.getFluid()))) {
+                net.minecraft.world.level.material.Fluid expected = BuiltInRegistries.FLUID.get(fluid.get());
+                if (stored.isEmpty() || expected == null || stored.getFluidType() != expected.getFluidType()) {
                     return false;
                 }
             }
-            return true;
+            return item.isPresent() || fluid.isPresent();
         }
 
         @Override

@@ -77,21 +77,71 @@ def num(tok):
     return float(tok.strip().rstrip('Ff'))
 
 
+def _arith(node):
+    import ast
+    if isinstance(node, ast.Expression):
+        return _arith(node.body)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return float(node.value)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        return +_arith(node.operand) if isinstance(node.op, ast.UAdd) else -_arith(node.operand)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
+        l, r = _arith(node.left), _arith(node.right)
+        if isinstance(node.op, ast.Add):
+            return l + r
+        if isinstance(node.op, ast.Sub):
+            return l - r
+        if isinstance(node.op, ast.Mult):
+            return l * r
+        return l / r
+    raise ValueError(f'unsupported GL expression: {ast.dump(node)}')
+
+
 def glnum(tok):
     """GL arg: plain number, or expression over animation vars (zeroed: rest pose)."""
     try:
         return num(tok)
     except ValueError:
-        expr = re.sub(r'(\d)[Ff]\b', r'\1', tok.strip())
-        expr = re.sub(r'[A-Za-z_]\w*', '0', expr)
-        if not re.fullmatch(r'[0-9+\-*/.() ]+', expr):
-            raise
+        pass
+    import ast
+    expr = re.sub(r'(\d)[FfDd]\b', r'\1', tok.strip())
+    expr = re.sub(r'[A-Za-z_]\w*', '0', expr)
+    try:
+        if '**' in expr:
+            raise ValueError('power operator not allowed')
+        val = _arith(ast.parse(expr, mode='eval'))
+    except (SyntaxError, ValueError, ZeroDivisionError):
         print(f"WARN: GL expression zeroed: {tok.strip()}", file=sys.stderr)
-        return float(eval(expr, {'__builtins__': {}}, {}))
+        return 0.0
+    print(f"WARN: GL expression zeroed: {tok.strip()}", file=sys.stderr)
+    return float(val)
 
 
 def parse_args(argstr):
-    return [a.strip() for a in argstr.split(',') if a.strip()]
+    parts, depth, cur, instr, quote = [], 0, '', False, ''
+    for ch in argstr:
+        if instr:
+            cur += ch
+            if ch == quote:
+                instr = False
+            continue
+        if ch in '"\'':
+            instr, quote, cur = True, ch, cur + ch
+        elif ch in '([{':
+            depth += 1
+            cur += ch
+        elif ch in ')]}':
+            depth -= 1
+            cur += ch
+        elif ch == ',' and depth == 0:
+            if cur.strip():
+                parts.append(cur.strip())
+            cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        parts.append(cur.strip())
+    return parts
 
 
 class Part:
@@ -313,7 +363,7 @@ def scan_render(body, fields):
     tok = re.compile(
         r'bindTexture\(new ResourceLocation\((.*?)\)\)'
         r'|glPushMatrix\(\)|glPopMatrix\(\)'
-        r'|glTranslate[fd]\(([^)]*)\)|glScalef\(([^)]*)\)|glRotatef\(([^)]*)\)'
+        r'|glTranslate[fd]\(([^)]*)\)|glScale[fd]\(([^)]*)\)|glRotate[fd]\(([^)]*)\)'
         r'|(\w+)(\[(\w+)\])?\.render\(|(disable|enable)Lightmap\(\)')
     for m in tok.finditer(body):
         bind, tr, sc, ro, name, idx, lamp = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(7), m.group(8)

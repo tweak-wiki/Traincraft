@@ -35,15 +35,20 @@ public final class TCAdmin {
     private TCAdmin() {
     }
 
+    private static final org.slf4j.Logger LOGGER =
+            org.slf4j.LoggerFactory.getLogger(TCAdmin.class);
+
     public static Path wagonFile(AbstractRollingStock<?> stock) {
         String owner = "unknown_player";
         UUID id = stock.getOwner();
         if (id != null && stock.level() instanceof ServerLevel level) {
             owner = level.getServer().getProfileCache().get(id)
                     .map(p -> p.getName().toLowerCase(java.util.Locale.ROOT))
+                    .map(name -> name.replaceAll("[^a-z0-9_]", "_"))
                     .orElse("unknown_player");
         }
-        String item = "traincraft~" + BuiltInRegistries.ENTITY_TYPE.getKey(stock.getType()).getPath();
+        var typeKey = BuiltInRegistries.ENTITY_TYPE.getKey(stock.getType());
+        String item = "traincraft~" + (typeKey != null ? typeKey.getPath() : "unknown");
         return FMLPaths.CONFIGDIR.get().resolve("traincraft").resolve(owner)
                 .resolve(item + "_" + stock.getUUID().toString().toLowerCase(java.util.Locale.ROOT) + ".txt");
     }
@@ -83,7 +88,7 @@ public final class TCAdmin {
             sb.append("   </inventory>\n</xmlRoot>\n");
             Files.write(file, sb.toString().getBytes(StandardCharsets.UTF_8));
         } catch (IOException | RuntimeException e) {
-            // Never break gameplay for logging.
+            LOGGER.warn("Failed to write transport log", e);
         }
     }
 
@@ -95,7 +100,7 @@ public final class TCAdmin {
         try {
             Files.deleteIfExists(wagonFile(stock));
         } catch (IOException | RuntimeException e) {
-            // Never break gameplay for logging.
+            LOGGER.warn("Failed to delete transport log", e);
         }
     }
 

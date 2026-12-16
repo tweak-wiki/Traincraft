@@ -37,23 +37,24 @@ public class TileOpenHearthFurnace extends BlockEntity implements MenuProvider {
             setChanged();
         }
 
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            return switch (slot) {
-                case INPUT_SLOT -> true;
-                case FUEL_SLOT -> stack.getBurnTime(null) > 0;
-                case OUTPUT_SLOT -> false;
-                default -> true;
-            };
-        }
+         @Override
+         public boolean isItemValid(int slot, ItemStack stack) {
+             return switch (slot) {
+                 case INPUT_SLOT -> true;
+                 case FUEL_SLOT -> stack.getBurnTime(null) > 0;
+                 case OUTPUT_SLOT -> false;
+                 default -> true;
+             };
+         }
     };
 
-    private int burnTime = 0;
-    private int maxBurnTime = 0;
-    private int cookTime = 0;
-    private int maxCookTime = 200;
-    private ItemStack lastCookInput = ItemStack.EMPTY;
-    private ItemStack cachedCookResult = ItemStack.EMPTY;
+     private int burnTime = 0;
+     private int maxBurnTime = 0;
+     private int cookTime = 0;
+     private int maxCookTime = 200;
+     private ItemStack lastCookInput = ItemStack.EMPTY;
+     private ItemStack cachedCookResult = ItemStack.EMPTY;
+     private int cachedCookTime = 200;
 
     public TileOpenHearthFurnace(BlockPos pos, BlockState state) {
         super(traincraft.tile.TCTiles.OPEN_HEARTH_FURNACE.get(), pos, state);
@@ -76,29 +77,33 @@ public class TileOpenHearthFurnace extends BlockEntity implements MenuProvider {
             dirty = true;
         }
 
-        if (entity.burnTime <= 0) {
-            ItemStack fuel = entity.itemHandler.getStackInSlot(FUEL_SLOT);
-            if (!fuel.isEmpty()) {
-                int fuelTime = fuel.getBurnTime(null);
-                if (fuelTime > 0) {
-                    entity.burnTime = fuelTime;
-                    entity.maxBurnTime = fuelTime;
-                    fuel.shrink(1);
-                    entity.itemHandler.setStackInSlot(FUEL_SLOT, fuel);
-                    dirty = true;
-                }
-            }
-        }
+         if (entity.burnTime <= 0 && entity.canCraft()) {
+             ItemStack fuel = entity.itemHandler.getStackInSlot(FUEL_SLOT);
+             if (!fuel.isEmpty()) {
+                 int fuelTime = fuel.getBurnTime(null);
+                 if (fuelTime > 0) {
+                     entity.burnTime = fuelTime;
+                     entity.maxBurnTime = fuelTime;
+                     ItemStack remainder = fuel.getCraftingRemainingItem();
+                     fuel.shrink(1);
+                     if (fuel.isEmpty() && !remainder.isEmpty()) {
+                         entity.itemHandler.setStackInSlot(FUEL_SLOT, remainder);
+                     } else {
+                         entity.itemHandler.setStackInSlot(FUEL_SLOT, fuel);
+                     }
+                     dirty = true;
+                 }
+             }
+         }
 
-        if (entity.burnTime > 0 && entity.canCraft()) {
-            entity.cookTime++;
-            if (entity.cookTime >= entity.maxCookTime) {
-                entity.cookTime = 0;
-                entity.maxCookTime = 200;
-                entity.craftItem();
-            }
-            dirty = true;
-        } else {
+         if (entity.burnTime > 0 && entity.canCraft()) {
+             entity.cookTime++;
+             if (entity.cookTime >= entity.maxCookTime) {
+                 entity.cookTime = 0;
+                 entity.craftItem();
+             }
+             dirty = true;
+         } else {
             if (entity.cookTime != 0) {
                 entity.cookTime = 0;
                 dirty = true;
@@ -123,12 +128,11 @@ public class TileOpenHearthFurnace extends BlockEntity implements MenuProvider {
         ItemStack result = getCookingResult(input);
         if (result.isEmpty()) return false;
 
-        ItemStack output = itemHandler.getStackInSlot(OUTPUT_SLOT);
-        if (output.isEmpty()) return true;
-        if (!ItemStack.isSameItem(output, result)) return false;
-        return output.getCount() + result.getCount() <= output.getMaxStackSize();
-    }
-
+         ItemStack output = itemHandler.getStackInSlot(OUTPUT_SLOT);
+         if (output.isEmpty()) return true;
+         if (!ItemStack.isSameItemSameComponents(output, result)) return false;
+         return output.getCount() + result.getCount() <= Math.min(output.getMaxStackSize(), result.getMaxStackSize());
+     }
     private void craftItem() {
         ItemStack input = itemHandler.getStackInSlot(INPUT_SLOT);
         ItemStack result = getCookingResult(input);
@@ -146,22 +150,25 @@ public class TileOpenHearthFurnace extends BlockEntity implements MenuProvider {
         }
     }
 
-    private ItemStack getCookingResult(ItemStack input) {
-        if (level == null) return ItemStack.EMPTY;
-        if (ItemStack.isSameItemSameComponents(input, lastCookInput)) {
-            return cachedCookResult;
-        }
-        lastCookInput = input.copy();
-        cachedCookResult = ItemStack.EMPTY;
-        var recipes = level.getRecipeManager().getRecipesFor(RecipeType.SMELTING, new SingleRecipeInput(input), level);
-        for (RecipeHolder<?> holder : recipes) {
-            if (holder.value() instanceof net.minecraft.world.item.crafting.SmeltingRecipe smeltingRecipe) {
-                cachedCookResult = smeltingRecipe.getResultItem(level.registryAccess());
-                break;
-            }
-        }
-        return cachedCookResult;
-    }
+     private ItemStack getCookingResult(ItemStack input) {
+         if (level == null) return ItemStack.EMPTY;
+         if (ItemStack.isSameItemSameComponents(input, lastCookInput)) {
+             return cachedCookResult;
+         }
+         lastCookInput = input.copy();
+         cachedCookResult = ItemStack.EMPTY;
+         cachedCookTime = 200;
+         var recipes = level.getRecipeManager().getRecipesFor(RecipeType.SMELTING, new SingleRecipeInput(input), level);
+         for (RecipeHolder<?> holder : recipes) {
+             if (holder.value() instanceof net.minecraft.world.item.crafting.SmeltingRecipe smeltingRecipe) {
+                 cachedCookResult = smeltingRecipe.assemble(new SingleRecipeInput(input), level.registryAccess());
+                 cachedCookTime = smeltingRecipe.getCookingTime();
+                 break;
+             }
+         }
+         maxCookTime = cachedCookTime;
+         return cachedCookResult;
+     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {

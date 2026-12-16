@@ -22,6 +22,9 @@ public class BuilderScreen extends AbstractContainerScreen<ContainerBuilderMenu>
         super(menu, playerInventory, title);
         this.imageWidth = 255;
         this.imageHeight = 193;
+        // Superclass derived inventoryLabelY from the default 166 height; re-sync it
+        // so the "Inventory" label sits above the player slots instead of the stock slots.
+        this.inventoryLabelY = this.imageHeight - 96;
     }
 
     @Override

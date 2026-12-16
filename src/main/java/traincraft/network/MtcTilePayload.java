@@ -16,13 +16,22 @@ import traincraft.Traincraft;
 
 /** Client-to-server MTC tile config write (one payload for all six tiles). */
 public record MtcTilePayload(BlockPos pos, CompoundTag tag) implements CustomPacketPayload {
+    public MtcTilePayload {
+        tag = tag == null ? new CompoundTag() : tag;
+    }
 
     public static final Type<MtcTilePayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "mtc_tile"));
 
+    /** GUI tags are a few short scalars; cap decode well below packet limits. */
+    private static final StreamCodec<RegistryFriendlyByteBuf, CompoundTag> TAG_CODEC = StreamCodec.of(
+            (buf, tag) -> buf.writeNbt(tag),
+            buf -> buf.readNbt(net.minecraft.nbt.NbtAccounter.create(65_536L))
+                    instanceof CompoundTag read ? read : new CompoundTag());
+
     public static final StreamCodec<RegistryFriendlyByteBuf, MtcTilePayload> STREAM_CODEC =
             StreamCodec.composite(BlockPos.STREAM_CODEC, MtcTilePayload::pos,
-                    ByteBufCodecs.COMPOUND_TAG, MtcTilePayload::tag, MtcTilePayload::new);
+                    TAG_CODEC, MtcTilePayload::tag, MtcTilePayload::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

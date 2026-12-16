@@ -14,45 +14,46 @@ import org.jetbrains.annotations.Nullable;
 /** Colored signal lamp. Upstream emits no light; the color tints the model. */
 public class TileLantern extends BaseTile {
 
-    private int color = randomColor();
+     private int color = 0xFFFFFF;
 
-    public TileLantern(BlockPos pos, BlockState state) {
-        super(TCTiles.LANTERN.get(), pos, state);
-    }
+     public TileLantern(BlockPos pos, BlockState state) {
+         super(TCTiles.LANTERN.get(), pos, state);
+         this.color = pos.hashCode() & 0xFFFFFF;
+     }
 
-    public int getColor() {
-        return this.color;
-    }
+     public int getColor() {
+         return this.color & 0xFFFFFF;
+     }
 
-    public String getColorHex() {
-        return String.format("#%06X", 0xFFFFFF & this.color);
-    }
+     public String getColorHex() {
+         return String.format("#%06X", 0xFFFFFF & this.color);
+     }
 
-    public void setColor(int color) {
-        this.color = color;
-        setChanged();
-        if (this.level != null && !this.level.isClientSide) {
-            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
-        }
-    }
+     public void setColor(int color) {
+         int masked = color & 0xFFFFFF;
+         if (masked == this.color) {
+             return;
+         }
+         this.color = masked;
+         setChanged();
+         if (this.level != null && !this.level.isClientSide) {
+             this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
+         }
+     }
 
-    private static int randomColor() {
-        return new java.util.Random().nextInt() & 0xFFFFFF;
-    }
-
-    @Override
-    protected void save(net.minecraft.nbt.CompoundTag tag) {
+     @Override
+     protected void save(net.minecraft.nbt.CompoundTag tag) {
         super.save(tag);
         tag.putInt("color", this.color);
     }
 
     @Override
-    protected void load(net.minecraft.nbt.CompoundTag tag) {
-        super.load(tag);
-        if (tag.contains("color")) {
-            this.color = tag.getInt("color");
-        }
-    }
+     protected void load(net.minecraft.nbt.CompoundTag tag) {
+         super.load(tag);
+         if (tag.contains("color")) {
+             this.color = tag.getInt("color") & 0xFFFFFF;
+         }
+     }
 
     @Nullable
     @Override

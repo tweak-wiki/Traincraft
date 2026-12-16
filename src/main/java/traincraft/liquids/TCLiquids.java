@@ -46,51 +46,35 @@ public class TCLiquids {
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> DIESEL_FLOWING = FLUIDS.register("diesel_flowing",
         () -> new BaseFlowingFluid.Flowing(dieselFlowingProperties()));
 
+    private static BaseFlowingFluid.Properties fluidProperties(
+            java.util.function.Supplier<? extends FluidType> type,
+            java.util.function.Supplier<? extends Fluid> still,
+            java.util.function.Supplier<? extends Fluid> flowing) {
+        return new BaseFlowingFluid.Properties(type, still, flowing)
+            .slopeFindDistance(4).levelDecreasePerBlock(2);
+    }
+
     private static BaseFlowingFluid.Properties oilProperties() {
-        return new BaseFlowingFluid.Properties(
-            OIL_TYPE,
-            OIL,
-            OIL_FLOWING
-        ).slopeFindDistance(4).levelDecreasePerBlock(2);
+        return fluidProperties(OIL_TYPE, OIL, OIL_FLOWING);
     }
 
     private static BaseFlowingFluid.Properties oilFlowingProperties() {
-        return new BaseFlowingFluid.Properties(
-            OIL_TYPE,
-            OIL,
-            OIL_FLOWING
-        ).slopeFindDistance(4).levelDecreasePerBlock(2);
+        return fluidProperties(OIL_TYPE, OIL, OIL_FLOWING);
     }
 
     private static BaseFlowingFluid.Properties refinedFuelProperties() {
-        return new BaseFlowingFluid.Properties(
-            REFINED_FUEL_TYPE,
-            REFINED_FUEL,
-            REFINED_FUEL_FLOWING
-        ).slopeFindDistance(4).levelDecreasePerBlock(2);
+        return fluidProperties(REFINED_FUEL_TYPE, REFINED_FUEL, REFINED_FUEL_FLOWING);
     }
 
     private static BaseFlowingFluid.Properties refinedFuelFlowingProperties() {
-        return new BaseFlowingFluid.Properties(
-            REFINED_FUEL_TYPE,
-            REFINED_FUEL,
-            REFINED_FUEL_FLOWING
-        ).slopeFindDistance(4).levelDecreasePerBlock(2);
+        return fluidProperties(REFINED_FUEL_TYPE, REFINED_FUEL, REFINED_FUEL_FLOWING);
     }
 
     private static BaseFlowingFluid.Properties dieselProperties() {
-        return new BaseFlowingFluid.Properties(
-            DIESEL_TYPE,
-            DIESEL,
-            DIESEL_FLOWING
-        ).slopeFindDistance(4).levelDecreasePerBlock(2);
+        return fluidProperties(DIESEL_TYPE, DIESEL, DIESEL_FLOWING);
     }
 
     private static BaseFlowingFluid.Properties dieselFlowingProperties() {
-        return new BaseFlowingFluid.Properties(
-            DIESEL_TYPE,
-            DIESEL,
-            DIESEL_FLOWING
-        ).slopeFindDistance(4).levelDecreasePerBlock(2);
+        return fluidProperties(DIESEL_TYPE, DIESEL, DIESEL_FLOWING);
     }
 }

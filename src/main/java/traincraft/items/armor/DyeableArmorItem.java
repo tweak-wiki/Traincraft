@@ -30,29 +30,19 @@ public class DyeableArmorItem extends ArmorItem implements IDyeableArmorItem {
 
     @Override
     public int getColor(ItemStack stack) {
-        return IDyeableArmorItem.super.getColor(stack);
-    }
-
-    @Override
-    public void setColor(ItemStack stack, int color) {
-        IDyeableArmorItem.super.setColor(stack, color);
+        Integer typed = stack.get(traincraft.data.TCDataComponents.DYE_COLOR.get());
+        return typed != null ? typed : getDefaultColor();
     }
 
     @Override
     public boolean hasCustomColor(ItemStack stack) {
-        return IDyeableArmorItem.super.hasCustomColor(stack);
+        return getColor(stack) != getDefaultColor();
     }
 
     @Override
     public void clearColor(ItemStack stack) {
-        IDyeableArmorItem.super.clearColor(stack);
-    }
-
-    @Override
-    public boolean isValidRepairItem(ItemStack toRepair, ItemStack repair) {
-        // Use the default armor repair logic but also check for leather
-        // for compatibility with vanilla dyeing
-        return super.isValidRepairItem(toRepair, repair);
+        stack.remove(traincraft.data.TCDataComponents.DYE_COLOR.get());
+        IDyeableArmorItem.stripLegacyColor(stack);
     }
 
     /**
@@ -66,18 +56,15 @@ public class DyeableArmorItem extends ArmorItem implements IDyeableArmorItem {
     }
 
     /**
-     * Creates a new dyeable armor item with a specific default color.
-     * Useful for creating pre-colored uniforms.
+     * Creates a stack of an already-registered dyeable armor item with a specific default color.
+     * The item must be a registered instance (e.g. from {@code TCArmor}); wrapping a brand-new
+     * item would produce a stack that can never be serialized or matched by the registry.
      *
-     * @param material     the armor material
-     * @param type        the armor type
-     * @param properties  item properties
+     * @param item         the registered dyeable armor item
      * @param defaultColor the default color to apply
      * @return a new ItemStack with the default color set
      */
-    public static ItemStack createWithDefaultColor(net.minecraft.core.Holder<ArmorMaterial> material, ArmorItem.Type type,
-                                                    Item.Properties properties, int defaultColor) {
-        DyeableArmorItem item = new DyeableArmorItem(material, type, properties);
+    public static ItemStack createWithDefaultColor(DyeableArmorItem item, int defaultColor) {
         ItemStack stack = new ItemStack(item);
         item.setColor(stack, defaultColor);
         return stack;

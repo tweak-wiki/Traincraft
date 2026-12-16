@@ -15,7 +15,7 @@ run = "./gradlew test --no-daemon"
 
 [tasks.gametest]
 description = "Layer 1: headless GameTest suite (fails unless the suite reports green)"
-run = "./gradlew runGameTestServer --no-daemon 2>&1 | tee build/gametest-output.log | grep -E 'GAME TESTS|BUILD'; grep -q 'required tests passed' build/gametest-output.log"
+run = "mkdir -p build && ./gradlew runGameTestServer --no-daemon > build/gametest-output.log 2>&1; s=$?; grep -E 'GAME TESTS|BUILD' build/gametest-output.log; test $s -eq 0 && grep -q 'required tests passed' build/gametest-output.log"
 
 [tasks.check]
 description = "Release gate: Layer 0 + Layer 1 + full build"
@@ -34,9 +34,9 @@ description = "Clean build outputs and GameTest results"
 run = "./gradlew clean --no-daemon"
 
 [tasks.convert-model]
-description = "Convert a 1.7.10 TMT model: mise run convert-model ModelX"
-run = "python3 tools/convert_model.py"
+description = "Convert a 1.7.10 TMT model: mise run convert-model -- ModelX"
+run = "python3 tools/convert_model.py \"$@\""
 
 [tasks.preview-model]
-description = "Preview a converted model: mise run preview-model <slug> [<skin.png>]"
-run = "python3 tools/preview_model.py"
+description = "Preview a converted model: mise run preview-model -- <slug> [<skin.png>]"
+run = "python3 tools/preview_model.py \"$@\""

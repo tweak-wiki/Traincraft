@@ -82,6 +82,12 @@ public class TankLava extends LiquidTankBase<TankLava> {
         return 30000;
     }
 
+    @Override
+    protected boolean isTankFluidValid(net.neoforged.neoforge.fluids.FluidStack stack) {
+        return stack.getFluid().getFluidType()
+                == net.minecraft.world.level.material.Fluids.LAVA.getFluidType();
+    }
+
 
     @Override
     public boolean canLinkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {

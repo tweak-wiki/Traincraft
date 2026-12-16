@@ -71,8 +71,17 @@ public abstract class WorkCartBase<A extends WorkCartBase<A>> extends AbstractRo
             int fuelTime = fuel.isEmpty() ? 0 : fuel.getBurnTime(null);
             if (fuelTime > 0) {
                 this.burnTime = fuelTime;
+                ItemStack remainder = fuel.getCraftingRemainingItem();
                 fuel.shrink(1);
                 this.inventory.setStackInSlot(FUEL_SLOT, fuel);
+                if (!remainder.isEmpty()) {
+                    ItemStack left = this.inventory.insertItem(FUEL_SLOT, remainder, false);
+                    if (!left.isEmpty()) {
+                        var drop = new net.minecraft.world.entity.item.ItemEntity(
+                                this.level(), getX(), getY(), getZ(), left);
+                        this.level().addFreshEntity(drop);
+                    }
+                }
             }
         }
         if (this.burnTime > 0 && fits) {
@@ -87,9 +96,22 @@ public abstract class WorkCartBase<A extends WorkCartBase<A>> extends AbstractRo
                     currentOutput.grow(result.getCount());
                 }
             }
-        } else if (!fits) {
+        } else {
             this.cookTime = 0;
         }
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (!this.level().isClientSide && reason == RemovalReason.KILLED) {
+            for (int i = 0; i < inventory.getSlots(); i++) {
+                var stack = inventory.getStackInSlot(i);
+                if (!stack.isEmpty()) {
+                    this.spawnAtLocation(stack);
+                }
+            }
+        }
+        super.remove(reason);
     }
 
     @Override
@@ -108,10 +130,23 @@ public abstract class WorkCartBase<A extends WorkCartBase<A>> extends AbstractRo
 
     @Override
     protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
+        if (!passesRestriction(player)) {
+            return;
+        }
+        var access = new net.minecraft.world.inventory.ContainerLevelAccess() {
+            @Override
+            public <T> java.util.Optional<T> evaluate(java.util.function.BiFunction<Level, net.minecraft.core.BlockPos, T> func) {
+                return java.util.Optional.empty();
+            }
+        };
         player.openMenu(new net.minecraft.world.SimpleMenuProvider(
                 (containerId, inventory, p) -> new net.minecraft.world.inventory.CraftingMenu(
-                        containerId, inventory,
-                        net.minecraft.world.inventory.ContainerLevelAccess.NULL),
+                        containerId, inventory, access) {
+                    @Override
+                    public boolean stillValid(net.minecraft.world.entity.player.Player p) {
+                        return isAlive() && p.distanceToSqr(WorkCartBase.this) <= 64.0;
+                    }
+                },
                 getDisplayName()));
     }
 

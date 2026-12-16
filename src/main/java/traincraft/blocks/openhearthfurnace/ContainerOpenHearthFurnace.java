@@ -51,52 +51,61 @@ public class ContainerOpenHearthFurnace extends AbstractContainerMenu {
         }
     }
 
-    private static ContainerData createData(@Nullable TileOpenHearthFurnace tile) {
-        return new ContainerData() {
-            private final int[] clientValues = new int[4];
-            @Override public int get(int index) {
-                if (tile == null) return clientValues[index];
-                return switch (index) {
-                    case DATA_BURN -> tile.getBurnTime();
-                    case DATA_MAX_BURN -> tile.getMaxBurnTime();
-                    case DATA_COOK -> tile.getCookTime();
-                    case DATA_MAX_COOK -> tile.getMaxCookTime();
-                    default -> 0;
-                };
-            }
-            @Override public void set(int index, int value) { clientValues[index] = value; }
-            @Override public int getCount() { return 4; }
-        };
-    }
+     private static ContainerData createData(@Nullable TileOpenHearthFurnace tile) {
+         return new ContainerData() {
+             private final int[] clientValues = new int[4];
+             @Override public int get(int index) {
+                 if (tile == null) return index >= 0 && index < clientValues.length ? clientValues[index] : 0;
+                 return switch (index) {
+                     case DATA_BURN -> tile.getBurnTime();
+                     case DATA_MAX_BURN -> tile.getMaxBurnTime();
+                     case DATA_COOK -> tile.getCookTime();
+                     case DATA_MAX_COOK -> tile.getMaxCookTime();
+                     default -> 0;
+                 };
+             }
+             @Override public void set(int index, int value) { if (index >= 0 && index < clientValues.length) clientValues[index] = value; }
+             @Override public int getCount() { return 4; }
+         };
+     }
 
-    @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        ItemStack result = ItemStack.EMPTY;
-        Slot slot = this.slots.get(index);
-        if (slot != null && slot.hasItem()) {
-            ItemStack stack = slot.getItem();
-            result = stack.copy();
-            if (index < 3) {
-                if (!this.moveItemStackTo(stack, 3, this.slots.size(), true)) {
-                    return ItemStack.EMPTY;
-                }
-            } else {
-                if (stack.getBurnTime(null) > 0) {
-                    if (!this.moveItemStackTo(stack, 1, 2, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (!this.moveItemStackTo(stack, 0, 1, false)) {
-                    return ItemStack.EMPTY;
-                }
-            }
-            if (stack.isEmpty()) {
-                slot.set(ItemStack.EMPTY);
-            } else {
-                slot.setChanged();
-            }
-        }
-        return result;
-    }
+     public ItemStack quickMoveStack(Player player, int index) {
+         ItemStack result = ItemStack.EMPTY;
+         if (index < 0 || index >= this.slots.size()) {
+             return result;
+         }
+         Slot slot = this.slots.get(index);
+         if (slot.hasItem()) {
+             ItemStack stack = slot.getItem();
+             result = stack.copy();
+             if (index == TileOpenHearthFurnace.OUTPUT_SLOT) {
+                 if (!this.moveItemStackTo(stack, 3, this.slots.size(), true)) {
+                     return ItemStack.EMPTY;
+                 }
+                 slot.onQuickCraft(stack, result);
+                 traincraft.advancement.TCAdvancements.fire(player, result);
+             } else if (index < 3) {
+                 if (!this.moveItemStackTo(stack, 3, this.slots.size(), true)) {
+                     return ItemStack.EMPTY;
+                 }
+             } else {
+                 if (stack.getBurnTime(null) > 0) {
+                     if (!this.moveItemStackTo(stack, 1, 2, false)
+                             && !this.moveItemStackTo(stack, 0, 1, false)) {
+                         return ItemStack.EMPTY;
+                     }
+                 } else if (!this.moveItemStackTo(stack, 0, 1, false)) {
+                     return ItemStack.EMPTY;
+                 }
+             }
+             if (stack.isEmpty()) {
+                 slot.set(ItemStack.EMPTY);
+             } else {
+                 slot.setChanged();
+             }
+         }
+         return result;
+     }
 
     @Override
     public boolean stillValid(Player player) {
@@ -104,11 +113,15 @@ public class ContainerOpenHearthFurnace extends AbstractContainerMenu {
             && player.distanceToSqr(tile.getBlockPos().getX() + 0.5, tile.getBlockPos().getY() + 0.5, tile.getBlockPos().getZ() + 0.5) <= 64.0;
     }
 
-    private static class OutputSlot extends SlotItemHandler {
-        public OutputSlot(net.neoforged.neoforge.items.IItemHandler handler, int index, int x, int y) {
-            super(handler, index, x, y);
-        }
+     private static class OutputSlot extends SlotItemHandler {
+         public OutputSlot(net.neoforged.neoforge.items.IItemHandler handler, int index, int x, int y) {
+             super(handler, index, x, y);
+         }
 
+         @Override
+         public boolean mayPlace(ItemStack stack) {
+             return false;
+         }
         @Override
         public void onTake(Player player, ItemStack stack) {
             traincraft.advancement.TCAdvancements.fire(player, stack);

@@ -5,11 +5,9 @@
 
 package traincraft.blocks.lantern;
 
-import com.mojang.serialization.MapCodec;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.entity.player.Player;
+ import com.mojang.serialization.MapCodec;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -47,11 +45,17 @@ public class BlockLantern extends Block implements EntityBlock {
         return new TileLantern(pos, state);
     }
 
-    @Override
-    protected VoxelShape getCollisionShape(BlockState state, net.minecraft.world.level.BlockGetter level,
-                                           BlockPos pos, CollisionContext context) {
-        return SHAPE;
-    }
+     @Override
+     protected VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level,
+                                            BlockPos pos, CollisionContext context) {
+         return SHAPE;
+     }
+
+     @Override
+     protected VoxelShape getCollisionShape(BlockState state, net.minecraft.world.level.BlockGetter level,
+                                            BlockPos pos, CollisionContext context) {
+         return SHAPE;
+     }
 
     @Override
     protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state,

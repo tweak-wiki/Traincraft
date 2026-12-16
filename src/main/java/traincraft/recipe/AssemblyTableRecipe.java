@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class AssemblyTableRecipe implements Recipe<RecipeInput> {
 
@@ -31,9 +32,14 @@ public class AssemblyTableRecipe implements Recipe<RecipeInput> {
     private final List<NumberedIngredient> ingredients;
 
     public AssemblyTableRecipe(int tier, ItemStack output, List<NumberedIngredient> ingredients) {
+        if (tier < 1 || tier > 3) throw new IllegalArgumentException("Assembly table recipe tier must be 1-3, got " + tier);
+        if (ingredients == null || ingredients.isEmpty() || ingredients.size() > 10) {
+            throw new IllegalArgumentException("Assembly table recipe requires 1-10 ingredients, got "
+                    + (ingredients == null ? "null" : ingredients.size()));
+        }
         this.tier = tier;
-        this.output = output;
-        this.ingredients = ingredients;
+        this.output = Objects.requireNonNull(output, "output").copy();
+        this.ingredients = List.copyOf(ingredients);
     }
 
     public int getTier() {
@@ -41,12 +47,20 @@ public class AssemblyTableRecipe implements Recipe<RecipeInput> {
     }
 
     public NumberedIngredient getIngredient(int index) {
-        return index < ingredients.size() ? ingredients.get(index) : new NumberedIngredient(Ingredient.EMPTY, 0);
+        return index >= 0 && index < ingredients.size() ? ingredients.get(index) : new NumberedIngredient(Ingredient.EMPTY, 0);
     }
 
     @Override
     public boolean matches(RecipeInput input, Level level) {
-        return false;
+        if (input.size() < ingredients.size()) return false;
+        for (int i = 0; i < ingredients.size(); i++) {
+            if (!ingredients.get(i).test(input.getItem(i))) return false;
+        }
+        // Slots beyond the declared ingredients must be empty, mirroring getIngredient padding.
+        for (int i = ingredients.size(); i < input.size(); i++) {
+            if (!input.getItem(i).isEmpty()) return false;
+        }
+        return true;
     }
 
     @Override
@@ -61,7 +75,7 @@ public class AssemblyTableRecipe implements Recipe<RecipeInput> {
 
     @Override
     public ItemStack getResultItem(HolderLookup.Provider registries) {
-        return output;
+        return output.copy();
     }
 
     @Override

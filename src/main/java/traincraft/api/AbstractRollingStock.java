@@ -63,7 +63,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     @Nullable
     private String name;
     private EnumRestriction restriction = EnumRestriction.PUBLIC;
-    private int activeSkin = 0;
+    private final List<Map.Entry<String, net.minecraft.resources.ResourceLocation>> skinsList = new ArrayList<>();
     private double travelDistance = 0D;
     private double cachedRailMultiplier = 1.0;
     private int railMultiplierTick = -10;
@@ -503,10 +503,12 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         if (nbt.contains("restriction", 99)) {
             int ord = nbt.getInt("restriction");
             if (ord >= 0 && ord < EnumRestriction.values().length) {
-                this.restriction = EnumRestriction.values()[ord];
+                setRestriction(EnumRestriction.values()[ord]);
             }
         }
-        this.activeSkin = nbt.getInt("active_skin");
+        if (nbt.contains("active_skin", 99)) {
+            setActiveSkin(nbt.getInt("active_skin"));
+        }
         this.travelDistance = nbt.getDouble("travel_distance");
         this.atoInstalled = nbt.getBoolean("atoInstalled");
         this.wmtcInstalled = nbt.getBoolean("wmtcInstalled");
@@ -553,8 +555,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         if (this.name != null) {
             nbt.putString("name", this.name);
         }
-        nbt.putInt("restriction", this.restriction.ordinal());
-        nbt.putInt("active_skin", this.activeSkin);
+        nbt.putInt("restriction", getRestriction().ordinal());
+        nbt.putInt("active_skin", getActiveSkinId());
         nbt.putDouble("travel_distance", this.travelDistance);
         nbt.putBoolean("atoInstalled", this.atoInstalled);
         nbt.putBoolean("wmtcInstalled", this.wmtcInstalled);
@@ -602,7 +604,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         if (!holdingItem.isEmpty() && handlePlayerClickWithItem(player, hand, holdingItem, player.position())) {
             return InteractionResult.SUCCESS;
         }
-        if (!player.isShiftKeyDown()) {
+        // Boarding requires container access (enforces PRIVATE/SEATS_ONLY + distance).
+        if (!player.isShiftKeyDown() && passesRestriction(player)) {
             for (PassengerSeat seat : this.seats) {
                 if (seat.isFree()) {
                     if (player.startRiding(this)) {
@@ -613,7 +616,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
                 }
             }
         }
-        if (canPlayerOpenGuiOrContainer(player)) {
+        if (passesRestriction(player)) {
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
@@ -706,12 +709,18 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
 
     @Override
     public boolean canPlayerOpenGuiOrContainer(Player player) {
+        return passesRestriction(player) && this.distanceToSqr(player) <= 64.0;
+    }
+
+    /**
+     * Ownership check without the distance check, for interact/item paths
+     * where vanilla already enforces reach before we are called.
+     */
+    public boolean passesRestriction(Player player) {
         if (this.restriction == EnumRestriction.PRIVATE || this.restriction == EnumRestriction.SEATS_ONLY) {
-            if (this.owner == null || !player.getUUID().equals(this.owner)) {
-                return false;
-            }
+            return this.owner != null && player.getUUID().equals(this.owner);
         }
-        return this.distanceToSqr(player) <= 64.0;
+        return true;
     }
 
     @Override
@@ -723,13 +732,14 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         }
         // ATO card / wireless transmitter install (upstream: loco inventory slots;
         // no loco GUI yet, so click-to-install with the same flags).
-        if (stack.getItem() instanceof traincraft.items.ItemATOCard && !trainIsATOSupported()) {
+        if (stack.getItem() instanceof traincraft.items.ItemATOCard && !trainIsATOSupported()
+                && passesRestriction(player)) {
             this.atoInstalled = true;
             if (!player.getAbilities().instabuild) stack.shrink(1);
             return true;
         }
         if (stack.getItem() instanceof traincraft.items.ItemWirelessTransmitter
-                && !trainIsWMTCSupported()) {
+                && !trainIsWMTCSupported() && passesRestriction(player)) {
             this.wmtcInstalled = true;
             if (!player.getAbilities().instabuild) stack.shrink(1);
             return true;
@@ -878,7 +888,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     }
 
     public boolean hasStopPoint() {
-        return getStopX() != 0.0;
+        return getStopX() != 0.0 || getStopY() != 0.0 || getStopZ() != 0.0;
     }
 
     public double getStationX() {
@@ -901,7 +911,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     }
 
     public boolean hasStationStop() {
-        return getStationX() != 0.0;
+        return getStationX() != 0.0 || getStationY() != 0.0 || getStationZ() != 0.0;
     }
 
     public double getChangeX() {
@@ -923,7 +933,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     }
 
     public boolean hasSpeedChange() {
-        return getChangeX() != 0.0;
+        return getChangeX() != 0.0 || getChangeY() != 0.0 || getChangeZ() != 0.0;
     }
 
     public String getServerUUID() {
@@ -966,6 +976,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
      * (T), 18 = overspeed override (L). Subclasses open their own menus.
      */
     public void pressKey(int key, net.minecraft.server.level.ServerPlayer player) {
+        // Callers gate access: the key packet only routes keys from the ridden
+        // vehicle, and mounting itself requires restriction access.
         if (key == 8) {
             playHorn();
         } else if (key == 7) {
@@ -1124,8 +1136,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         if (nearChange) {
             mtcBrake(getNextSpeedLimit());
         }
-        if (hasStopPoint() && distStop < 2
-                || hasStationStop() && distStation < 2 && !this.stationStop) {
+        if (hasStopPoint() && distStop < 2 || hasStationStop() && distStation < 2 && !this.stationStop) {
             Vec3 motion = getDeltaMovement();
             setDeltaMovement(0, motion.y, 0);
             this.parkingBrake = true;
@@ -1231,24 +1242,22 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         } catch (RuntimeException e) {
             return;
         }
-        if (!root.has("funct")) {
+        String funct = safeString(root, "funct", "");
+        if (funct.isEmpty()) {
             return;
         }
-        String funct = root.get("funct").getAsString();
+        // Only the linked radio may command this stock; startlevel2 establishes the link.
+        if (!"startlevel2".equals(funct) && (fromUuid == null || !fromUuid.equals(this.serverUUID))) {
+            return;
+        }
         switch (funct) {
-            case "destination" -> {
-                if (root.has("destination")) {
-                    setDestination(root.get("destination").getAsString());
-                }
-            }
+            case "destination" -> setDestination(truncate(safeString(root, "destination", getDestination()), 64));
             case "message" -> {
-                if (root.has("message")) {
-                    String text = "Message from W-MTC Server: " + root.get("message").getAsString();
-                    for (net.minecraft.world.entity.Entity passenger : getPassengers()) {
-                        if (passenger instanceof net.minecraft.server.level.ServerPlayer player) {
-                            player.displayClientMessage(
-                                    net.minecraft.network.chat.Component.literal(text), false);
-                        }
+                String text = "Message from W-MTC Server: " + truncate(safeString(root, "message", ""), 256);
+                for (net.minecraft.world.entity.Entity passenger : getPassengers()) {
+                    if (passenger instanceof net.minecraft.server.level.ServerPlayer player) {
+                        player.displayClientMessage(
+                                net.minecraft.network.chat.Component.literal(text), false);
                     }
                 }
             }
@@ -1259,37 +1268,41 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
                 }
             }
             case "response" -> {
-                if (root.has("destination")) setDestination(root.get("destination").getAsString());
-                if (root.has("speedLimit")) setSpeedLimit(root.get("speedLimit").getAsInt());
-                if (root.has("nextSpeedLimit")) setNextSpeedLimit(root.get("nextSpeedLimit").getAsInt());
-                if (root.has("changeX")) {
-                    setSpeedChange(root.get("changeX").getAsDouble(),
-                            root.get("changeY").getAsDouble(), root.get("changeZ").getAsDouble());
+                setDestination(truncate(safeString(root, "destination", getDestination()), 64));
+                if (root.has("speedLimit")) setSpeedLimit(clampSpeed(safeInt(root, "speedLimit", getSpeedLimit())));
+                if (root.has("nextSpeedLimit")) setNextSpeedLimit(clampSpeed(safeInt(root, "nextSpeedLimit", getNextSpeedLimit())));
+                if (root.has("changeX") || root.has("changeY") || root.has("changeZ")) {
+                    setSpeedChange(clampCoord(safeDouble(root, "changeX", getChangeX())),
+                            clampCoord(safeDouble(root, "changeY", getChangeY())),
+                            clampCoord(safeDouble(root, "changeZ", getChangeZ())));
                 }
-                if (root.has("endX")) {
-                    setStopPoint(root.get("endX").getAsDouble(),
-                            root.get("endY").getAsDouble(), root.get("endZ").getAsDouble());
+                if (root.has("endX") || root.has("endY") || root.has("endZ")) {
+                    setStopPoint(clampCoord(safeDouble(root, "endX", getStopX())),
+                            clampCoord(safeDouble(root, "endY", getStopY())),
+                            clampCoord(safeDouble(root, "endZ", getStopZ())));
                 }
-                if (root.has("stationX")) {
-                    setStationStop(root.get("stationX").getAsDouble(),
-                            root.get("stationY").getAsDouble(), root.get("stationZ").getAsDouble());
+                if (root.has("stationX") || root.has("stationY") || root.has("stationZ")) {
+                    setStationStop(clampCoord(safeDouble(root, "stationX", getStationX())),
+                            clampCoord(safeDouble(root, "stationY", getStationY())),
+                            clampCoord(safeDouble(root, "stationZ", getStationZ())));
                 }
-                if (root.has("atoStatus")) setAtoStatus(root.get("atoStatus").getAsInt());
-                if (root.has("enforceSpeedLimits")) {
-                    setEnforceSpeedLimits(root.get("enforceSpeedLimits").getAsBoolean());
+                if (root.has("atoStatus")) setAtoStatus(safeInt(root, "atoStatus", getAtoStatus()) == 1 ? 1 : 0);
+                if (root.get("enforceSpeedLimits") instanceof com.google.gson.JsonPrimitive p && p.isBoolean()) {
+                    setEnforceSpeedLimits(p.getAsBoolean());
                 }
             }
             case "startlevel2" -> {
                 this.serverUUID = fromUuid == null ? "" : fromUuid;
                 setMtcType(2);
-                if (root.has("mtcStatus")) setMtcStatus(root.get("mtcStatus").getAsInt());
-                if (root.has("speedLimit")) setSpeedLimit(root.get("speedLimit").getAsInt());
+                if (root.has("mtcStatus")) setMtcStatus(Math.max(0, safeInt(root, "mtcStatus", getMtcStatus())));
+                if (root.has("speedLimit")) setSpeedLimit(clampSpeed(safeInt(root, "speedLimit", getSpeedLimit())));
                 if (root.has("nextSpeedLimit")) {
-                    setNextSpeedLimit(root.get("nextSpeedLimit").getAsInt());
+                    setNextSpeedLimit(clampSpeed(safeInt(root, "nextSpeedLimit", getNextSpeedLimit())));
                 }
-                if (root.has("changeX")) {
-                    setSpeedChange(root.get("changeX").getAsDouble(),
-                            root.get("changeY").getAsDouble(), root.get("changeZ").getAsDouble());
+                if (root.has("changeX") || root.has("changeY") || root.has("changeZ")) {
+                    setSpeedChange(clampCoord(safeDouble(root, "changeX", getChangeX())),
+                            clampCoord(safeDouble(root, "changeY", getChangeY())),
+                            clampCoord(safeDouble(root, "changeZ", getChangeZ())));
                 }
                 playMtcSound(traincraft.sound.TCSounds.MTC_SPEEDCHANGE.get());
             }
@@ -1297,6 +1310,49 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
             default -> {
             }
         }
+    }
+
+    private static String safeString(com.google.gson.JsonObject root, String key, String fallback) {
+        try {
+            var el = root.get(key);
+            if (el instanceof com.google.gson.JsonPrimitive p && p.isString()) return p.getAsString();
+        } catch (RuntimeException ignored) {
+        }
+        return fallback;
+    }
+
+    private static int safeInt(com.google.gson.JsonObject root, String key, int fallback) {
+        try {
+            var el = root.get(key);
+            if (el instanceof com.google.gson.JsonPrimitive p && p.isNumber()) return p.getAsInt();
+        } catch (RuntimeException ignored) {
+        }
+        return fallback;
+    }
+
+    private static double safeDouble(com.google.gson.JsonObject root, String key, double fallback) {
+        try {
+            var el = root.get(key);
+            if (el instanceof com.google.gson.JsonPrimitive p && p.isNumber()) {
+                double v = p.getAsDouble();
+                if (Double.isFinite(v)) return v;
+            }
+        } catch (RuntimeException ignored) {
+        }
+        return fallback;
+    }
+
+    private static String truncate(String s, int max) {
+        if (s == null) return "";
+        return s.length() <= max ? s : s.substring(0, max);
+    }
+
+    private static int clampSpeed(int kmh) {
+        return Math.max(0, Math.min(300, kmh));
+    }
+
+    private static double clampCoord(double v) {
+        return Math.max(-30000000.0, Math.min(30000000.0, v));
     }
 
     /** Yield control to a coupled Tram NY (upstream W-MTC cab switch). */
@@ -1361,6 +1417,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
 
     public void registerSkins(Map<String, net.minecraft.resources.ResourceLocation> skinMap) {
         this.skins.putAll(skinMap);
+        this.skinsList.clear();
+        this.skinsList.addAll(this.skins.entrySet());
     }
 
     private static final float[] ZERO_OFFSET = {0, 0, 0};
@@ -1420,20 +1478,34 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     }
 
     public EnumRestriction getRestriction() {
-        return this.restriction;
+        try {
+            return EnumRestriction.values()[Math.max(0, this.entityData.get(DATA_RESTRICTION))];
+        } catch (Exception e) {
+            return this.restriction;
+        }
     }
 
     public A setRestriction(EnumRestriction restriction) {
-        this.restriction = restriction;
+        this.restriction = restriction == null ? EnumRestriction.PUBLIC : restriction;
+        if (this.entityData != null) {
+            this.entityData.set(DATA_RESTRICTION, this.restriction.ordinal());
+        }
         return self();
     }
 
     public int getActiveSkinId() {
-        return this.entityData.get(DATA_SKIN_ID);
+        try {
+            return Math.max(0, this.entityData.get(DATA_SKIN_ID));
+        } catch (Exception e) {
+            return 0;
+        }
     }
 
     public void setActiveSkin(int skinId) {
-        this.entityData.set(DATA_SKIN_ID, skinId);
+        int clamped = Math.max(0, skinId);
+        if (this.entityData != null) {
+            this.entityData.set(DATA_SKIN_ID, clamped);
+        }
     }
 
     public int getNextSkinId() {
@@ -1450,11 +1522,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
 
     @Nullable
     public Map.Entry<String, net.minecraft.resources.ResourceLocation> getActiveSkin() {
-        int id = getActiveSkinId();
-        if (this.skins.size() > id) {
-            return (Map.Entry<String, net.minecraft.resources.ResourceLocation>) this.skins.entrySet().toArray()[id];
-        } else if (!this.skins.isEmpty()) {
-            return (Map.Entry<String, net.minecraft.resources.ResourceLocation>) this.skins.entrySet().toArray()[0];
+        if (!this.skinsList.isEmpty()) {
+            return this.skinsList.get(Math.min(getActiveSkinId(), this.skinsList.size() - 1));
         }
         return null;
     }

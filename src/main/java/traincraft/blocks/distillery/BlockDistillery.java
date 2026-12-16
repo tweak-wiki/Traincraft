@@ -48,10 +48,26 @@ public class BlockDistillery extends BaseEntityBlock {
         return new TileDistillery(pos, state);
     }
 
-    @Override
-    protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
-    }
+     @Override
+     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+         if (!movedByPiston && !state.is(newState.getBlock())
+                 && level.getBlockEntity(pos) instanceof TileDistillery tile) {
+             var handler = tile.getItemHandler();
+             for (int i = 0; i < handler.getSlots(); i++) {
+                 var stack = handler.getStackInSlot(i);
+                 if (!stack.isEmpty()) {
+                     net.minecraft.world.Containers.dropItemStack(level,
+                             pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
+                 }
+             }
+         }
+         super.onRemove(state, level, pos, newState, movedByPiston);
+     }
+
+     @Override
+     protected RenderShape getRenderShape(BlockState state) {
+         return RenderShape.MODEL;
+     }
 
         @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {

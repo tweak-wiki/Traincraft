@@ -31,10 +31,26 @@ public class BlockOpenHearthFurnace extends BaseEntityBlock {
 
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
-    public BlockOpenHearthFurnace(Properties properties) {
-        super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false).setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
-    }
+     public BlockOpenHearthFurnace(Properties properties) {
+         super(properties);
+         this.registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false).setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+     }
+
+     @Nullable
+     @Override
+     public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context) {
+         return this.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, context.getHorizontalDirection().getOpposite());
+     }
+
+     @Override
+     protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+         return state.setValue(BlockStateProperties.HORIZONTAL_FACING, rotation.rotate(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
+     }
+
+     @Override
+     protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+         return state.rotate(mirror.getRotation(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
+     }
 
     public static final MapCodec<BlockOpenHearthFurnace> CODEC = simpleCodec(BlockOpenHearthFurnace::new);
 
@@ -48,11 +64,21 @@ public class BlockOpenHearthFurnace extends BaseEntityBlock {
         builder.add(ACTIVE, BlockStateProperties.HORIZONTAL_FACING);
     }
 
-    @Nullable
-    @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new TileOpenHearthFurnace(pos, state);
-    }
+     @Override
+     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof TileOpenHearthFurnace tile) {
+             for (int i = 0; i < tile.getItemHandler().getSlots(); i++) {
+                 popResource(level, pos, tile.getItemHandler().getStackInSlot(i));
+             }
+         }
+         super.onRemove(state, level, pos, newState, movedByPiston);
+     }
+
+     @Nullable
+     @Override
+     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+         return new TileOpenHearthFurnace(pos, state);
+     }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
@@ -92,10 +118,9 @@ public class BlockOpenHearthFurnace extends BaseEntityBlock {
                 level.playLocalSound(d0, d1, d2, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0f, 1.0f, false);
             }
 
-            Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
-            Direction.Axis axis = direction.getAxis();
-            double d3 = 0.52;
-            double d4 = random.nextDouble() * 0.6 - 0.3;
+             Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+             Direction.Axis axis = direction.getAxis();
+             double d4 = random.nextDouble() * 0.6 - 0.3;
             if (axis == Direction.Axis.X) {
                 if (random.nextDouble() < 0.1) {
                     level.addParticle(ParticleTypes.SMOKE, d0 + direction.getStepX() * 0.52, d1 + 1.1, d2 + d4, 0.0, 0.0, 0.0);

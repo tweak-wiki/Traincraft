@@ -54,10 +54,11 @@ public class ItemRecipeBook extends Item {
     /** Last-viewed page, persisted on the stack like upstream's NBT. */
     public static int getPage(ItemStack stack) {
         Integer page = stack.get(TCDataComponents.BOOK_PAGE.get());
-        return page == null ? 0 : page;
+        return page == null ? 0 : Math.max(0, page);
     }
 
+    /** Must be applied to the server-side stack (e.g. via a C2S packet from the screen); mutating the client's local copy is never synced back. */
     public static void setPage(ItemStack stack, int page) {
-        stack.set(TCDataComponents.BOOK_PAGE.get(), page);
+        stack.set(TCDataComponents.BOOK_PAGE.get(), Math.max(0, page));
     }
 }

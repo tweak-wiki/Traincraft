@@ -15,8 +15,9 @@ import traincraft.tile.TileInfoGrabberMTC;
 
 /** MTC sensor readout (upstream lua getters as labels). */
 public class MtcReceiverScreen extends MtcTileScreen {
-
     private boolean activated;
+    /** Pending toggle value; survives init() on resize. Null until first read. */
+    private Boolean pendingActivated;
 
     public MtcReceiverScreen(BlockPos tile) {
         super(Component.literal("MTC Receiver"), tile);
@@ -32,11 +33,19 @@ public class MtcReceiverScreen extends MtcTileScreen {
 
     @Override
     protected void init() {
-        TileInfoGrabberMTC tile = tile();
-        this.activated = tile != null && tile.isActivated();
+        if (this.pendingActivated == null) {
+            TileInfoGrabberMTC tile = tile();
+            this.pendingActivated = tile != null && tile.isActivated();
+        }
+        this.activated = this.pendingActivated;
         int cx = this.width / 2;
-        toggle("Activated", cx - 100, 150, 96, this.activated, on -> this.activated = on);
+        toggle("Activated", cx - 100, 150, 96, this.activated,
+                on -> this.pendingActivated = (this.activated = on));
         this.addRenderableWidget(Button.builder(Component.literal("Okay"), button -> {
+            if (tile() == null) {
+                onClose();
+                return;
+            }
             CompoundTag tag = new CompoundTag();
             tag.putBoolean("activated", this.activated);
             send(tag);

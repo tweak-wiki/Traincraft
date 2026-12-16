@@ -63,29 +63,45 @@ public abstract class LiquidTankBase<A extends LiquidTankBase<A>> extends Abstra
 
     @Override
     public boolean canLinkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        return true;
+        return other != null && other != this && this.next == null && other.getPrevious() == null;
     }
 
     @Override
     public void linkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        if (this.next == null && other != this && other.getPrevious() == null) {
-            this.setNextRollingStock(other);
-            other.setPreviousRollingStock(this);
+        if (!canLinkToAnotherRollingStock(other, linker)) {
+            return;
         }
+        this.setNextRollingStock(other);
+        other.setPreviousRollingStock(this);
     }
 
     @Override
     protected void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        tank.readFromNBT(this.registryAccess(), nbt.getCompound("wagonTank"));
+        // Legacy fallback: superclass already loads 'fluid_tank' into this same tank.
+        if (!nbt.contains("fluid_tank") && nbt.contains("wagonTank")) {
+            tank.readFromNBT(this.registryAccess(), nbt.getCompound("wagonTank"));
+        }
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (!this.level().isClientSide && reason == RemovalReason.KILLED) {
+            for (int i = 0; i < containers.getSlots(); i++) {
+                var stack = containers.getStackInSlot(i);
+                if (!stack.isEmpty()) {
+                    this.spawnAtLocation(stack);
+                }
+            }
+        }
+        super.remove(reason);
     }
 
     @Override
     protected void writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.put("wagonTank", tank.writeToNBT(this.registryAccess(), new CompoundTag()));
+        // Tank is persisted by AbstractRollingStock as 'fluid_tank'.
     }
-
     @Override
     protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
         openStockMenu(player, traincraft.network.TCMenus.LIQUID_MENU.get(),

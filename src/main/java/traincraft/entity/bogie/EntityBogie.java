@@ -41,8 +41,12 @@ public class EntityBogie extends AbstractRollingStock<EntityBogie> {
             return;
         }
         
-        // Follow the main train if linked
-        if (this.mainTrain != null && this.mainTrain.isAlive()) {
+        // Follow the main train if linked; drop the reference once it is gone or elsewhere.
+        if (this.mainTrain != null
+                && (!this.mainTrain.isAlive() || this.mainTrain.level() != this.level())) {
+            this.mainTrain = null;
+        }
+        if (this.mainTrain != null) {
             this.followMainTrain();
         }
     }

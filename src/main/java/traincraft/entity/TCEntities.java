@@ -11,7 +11,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.minecraft.core.registries.Registries;
 import traincraft.Traincraft;
-import traincraft.api.AbstractRollingStock;
 import traincraft.entity.rollingstock.EntityFreightCart;
 import traincraft.entity.rollingstock.EntityPassenger2;
 import traincraft.entity.bogie.EntityBogie;

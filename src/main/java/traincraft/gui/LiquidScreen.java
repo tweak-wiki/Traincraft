@@ -34,7 +34,7 @@ public class LiquidScreen extends AbstractContainerScreen<ContainerLiquidMenu> {
             Fluid fluid = BuiltInRegistries.FLUID.byId(this.menu.fluidId());
             int color = fluid == null ? 0xFFFFFFFF
                     : 0xFF000000 | IClientFluidTypeExtensions.of(fluid).getTintColor();
-            int height = Math.max(1, amount * 50 / capacity);
+            int height = (int) Math.clamp((long) amount * 50 / capacity, 1L, 50L);
             graphics.fill(this.leftPos + 58, this.topPos + 67 - height,
                     this.leftPos + 122, this.topPos + 67, color);
         }

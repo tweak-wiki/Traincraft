@@ -54,7 +54,7 @@ public abstract class TenderBase<A extends TenderBase<A>> extends AbstractRollin
 
     @Override
     public boolean canLinkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        return true;
+        return other != null && other != this && this.next == null && other.getPrevious() == null;
     }
 
     @Override
@@ -65,28 +65,34 @@ public abstract class TenderBase<A extends TenderBase<A>> extends AbstractRollin
         var container = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack);
         if (container.isPresent()) {
             int space = this.waterTank.getCapacity() - this.waterTank.getFluidAmount();
-            var simulated = container.get().drain(
-                    new net.neoforged.neoforge.fluids.FluidStack(
-                            net.minecraft.world.level.material.Fluids.WATER, space),
-                    net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE);
-            if (!simulated.isEmpty()
-                    && simulated.getFluid() == net.minecraft.world.level.material.Fluids.WATER) {
-                container.get().drain(simulated,
-                        net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-                this.waterTank.fill(simulated,
-                        net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-                if (!player.getAbilities().instabuild) {
-                    var drained = container.get().getContainer();
-                    if (stack.getCount() == 1) {
-                        player.setItemInHand(hand, drained);
-                    } else {
-                        stack.shrink(1);
-                        if (!player.getInventory().add(drained)) {
-                            player.drop(drained, false);
+            if (space > 0) {
+                var simulated = container.get().drain(
+                        new net.neoforged.neoforge.fluids.FluidStack(
+                                net.minecraft.world.level.material.Fluids.WATER, space),
+                        net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE);
+                if (!simulated.isEmpty()
+                        && simulated.getFluid() == net.minecraft.world.level.material.Fluids.WATER) {
+                    var drained = container.get().drain(
+                            new net.neoforged.neoforge.fluids.FluidStack(
+                                    net.minecraft.world.level.material.Fluids.WATER, simulated.getAmount()),
+                            net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                    if (this.waterTank.fill(drained,
+                            net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE) <= 0) {
+                        return false;
+                    }
+                    if (!player.getAbilities().instabuild) {
+                        var empty = container.get().getContainer();
+                        if (stack.getCount() == 1) {
+                            player.setItemInHand(hand, empty);
+                        } else {
+                            stack.shrink(1);
+                            if (!player.getInventory().add(empty)) {
+                                player.drop(empty, false);
+                            }
                         }
                     }
+                    return true;
                 }
-                return true;
             }
         }
         return super.handlePlayerClickWithItem(player, hand, stack, hitVector);
@@ -94,22 +100,39 @@ public abstract class TenderBase<A extends TenderBase<A>> extends AbstractRollin
 
     @Override
     public void linkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        if (this.next == null && other != this && other.getPrevious() == null) {
-            this.setNextRollingStock(other);
-            other.setPreviousRollingStock(this);
+        if (!canLinkToAnotherRollingStock(other, linker)) {
+            return;
         }
+        this.setNextRollingStock(other);
+        other.setPreviousRollingStock(this);
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (!this.level().isClientSide && reason == RemovalReason.KILLED) {
+            for (int i = 0; i < storage.getSlots(); i++) {
+                var stack = storage.getStackInSlot(i);
+                if (!stack.isEmpty()) {
+                    this.spawnAtLocation(stack);
+                }
+            }
+        }
+        super.remove(reason);
     }
 
     @Override
     protected void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        waterTank.readFromNBT(this.registryAccess(), nbt.getCompound("tenderTank"));
+        // Legacy fallback: superclass already loads 'fluid_tank' into this same tank.
+        if (!nbt.contains("fluid_tank") && nbt.contains("tenderTank")) {
+            waterTank.readFromNBT(this.registryAccess(), nbt.getCompound("tenderTank"));
+        }
     }
 
     @Override
     protected void writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
-        nbt.put("tenderTank", waterTank.writeToNBT(this.registryAccess(), new CompoundTag()));
+        // Tank is persisted by AbstractRollingStock as 'fluid_tank'.
     }
 
     @Override

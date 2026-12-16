@@ -148,10 +148,6 @@ LANG = {
     'tender': ('Tender', 'Long distance ride!'),
     'workCart': ('Work car', 'Never stop crafting!'),
     'builder': ('Builder', "Let's dig!"),
-    'generator': ('Generator', 'Generate electricity!'),
-    'electMotor': ('Electric motor', 'Electric revolution!'),
-    'tram': ('Tram', 'Riding on the street!'),
-    'fast': ('High speed train', 'In a hurry!'),
     'jukebox': ('Jukebox', 'Music, music everywhere!'),
     'minetrain': ('Mine hauler', 'To the mine!'),
     'cherepanov': ('Cherepanov', 'One of the firsts!'),
@@ -185,37 +181,51 @@ MANUAL = {'minecartPassengerBlue': 'passenger_car_1_spawn_egg'}
 
 
 def load_minecart_map(tc1710):
-    et = open(os.path.join(tc1710, 'src/main/java/train/common/library/EnumTrains.java')).read()
+    with open(os.path.join(tc1710, 'src/main/java/train/common/library/EnumTrains.java')) as f:
+        et = f.read()
     links = re.findall(r'(\w+)\.class,\s*ItemIDs\.(\w+)\.item', et)
-    man = json.load(open(os.path.join(ROOT, 'tools/stock_manifest.json')))
-    ent2eid = {v['entity']: k for k, v in man.items()}
-    out = dict(MANUAL)
+    with open(os.path.join(ROOT, 'tools/stock_manifest.json')) as f:
+        man = json.load(f)
+    ent2eid = {}
+    for eid, info in man.items():
+        entity = info['entity']
+        if entity in ent2eid:
+            raise SystemExit(f'duplicate entity mapping for {entity}: {ent2eid[entity]} vs {eid}')
+        ent2eid[entity] = eid
+    out = {}
     for cls, mc in links:
         if cls in ent2eid:
             out[mc] = ent2eid[cls] + '_spawn_egg'
+    out.update(MANUAL)
     return out
 
 
-def resolve(ref, mcmap):
-    if ref.startswith('minecart'):
-        if ref not in mcmap:
-            raise SystemExit(f'unmapped minecart: {ref}')
-        return 'traincraft:' + mcmap[ref]
-    if ref.startswith('B:'):
-        return 'traincraft:' + BLOCKS[ref[2:]]
-    return 'traincraft:' + PARTS[ref]
+def resolve(ref, mcmap, enum=None):
+    try:
+        if ref.startswith('minecart'):
+            if ref not in mcmap:
+                raise SystemExit(f'unmapped minecart: {ref}' + (f' (advancement {enum})' if enum else ''))
+            return 'traincraft:' + mcmap[ref]
+        if ref.startswith('B:'):
+            return 'traincraft:' + BLOCKS[ref[2:]]
+        return 'traincraft:' + PARTS[ref]
+    except KeyError:
+        raise SystemExit(f'unmapped ref {ref!r}' + (f' for advancement {enum}' if enum else ''))
 
 
 def main():
-    tc1710 = sys.argv[sys.argv.index('--tc1710') + 1] if '--tc1710' in sys.argv else '/tmp/tc1710'
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tc1710', default='/tmp/tc1710')
+    tc1710 = parser.parse_args().tc1710
     mcmap = load_minecart_map(tc1710)
     advdir = os.path.join(ROOT, 'src/main/resources/data/traincraft/advancement')
     os.makedirs(advdir, exist_ok=True)
     for stale in os.listdir(advdir):
         if stale.endswith('.json'):
             os.remove(os.path.join(advdir, stale))
-    langp = os.path.join(ROOT, 'src/main/resources/assets/traincraft/lang/en_us.json')
-    lang = json.load(open(langp))
+    with open(langp) as f:
+        lang = json.load(f)
     for stale in [k for k in lang if k.startswith('advancement.traincraft.')]:
         del lang[stale]
     seen = set()
@@ -223,7 +233,8 @@ def main():
     for enum, items in ACH.items():
         key, parent, icon, special = TREE[enum]
         lid = key.lower()
-        assert lid not in seen, 'id collision: ' + lid
+        if lid in seen:
+            raise SystemExit('id collision: ' + lid)
         seen.add(lid)
         if enum == 'zeppelin':
             # Items land with the zeppelin slice; impossible until then.
@@ -234,11 +245,10 @@ def main():
                 'item': {'items': ['traincraft:canister']},
                 'fluid': 'traincraft:diesel'}}}
             icon_id = 'traincraft:canister'
-        else:
-            ids = sorted(set(resolve(r, mcmap) for r in items))
+            ids = sorted(set(resolve(r, mcmap, enum) for r in items))
             cond = {'item': {'items': ids}}
             criteria = {'obtain': {'trigger': 'traincraft:obtain', 'conditions': cond}}
-            icon_id = resolve(icon, mcmap)
+            icon_id = resolve(icon, mcmap, enum)
         display = {
             'icon': {'id': icon_id},
             'title': {'translate': f'advancement.traincraft.{lid}'},
@@ -260,8 +270,9 @@ def main():
         lang[f'advancement.traincraft.{lid}'] = title
         lang[f'advancement.traincraft.{lid}.desc'] = desc
         n += 1
-    json.dump(lang, open(langp, 'w'), indent=2, ensure_ascii=False)
-    open(langp, 'a').write('\n')
+    with open(langp, 'w', encoding='utf-8') as f:
+        json.dump(lang, f, indent=2, ensure_ascii=False)
+        f.write('\n')
     print(f'wrote {n} advancements + {2 * n} lang keys')
 
 

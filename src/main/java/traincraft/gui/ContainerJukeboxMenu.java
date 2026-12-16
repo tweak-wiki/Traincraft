@@ -41,6 +41,6 @@ public class ContainerJukeboxMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return this.stock != null && this.stock.isAlive()
-                && player.distanceToSqr(this.stock) <= 64.0;
+                && this.stock.canPlayerOpenGuiOrContainer(player);
     }
 }

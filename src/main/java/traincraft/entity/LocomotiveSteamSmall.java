@@ -18,9 +18,13 @@ public class LocomotiveSteamSmall extends LocomotiveSteam<LocomotiveSteamSmall> 
     public LocomotiveSteamSmall(EntityType<?> type, Level level) {
         super(type, level);
         registerSeats(java.util.List.of(new traincraft.api.PassengerSeat(0, 0, 0, 1, 1, 1, true)));
-        registerSkins(new java.util.LinkedHashMap<>(java.util.Map.of(
-            "Blue", skin("loco3_Blue.png"), "Red", skin("loco3_Red.png"), "Green", skin("loco3_Green.png"),
-            "Yellow", skin("loco3_Yellow.png"), "Black", skin("loco3_Black.png"))));
+        java.util.LinkedHashMap<String, ResourceLocation> skins = new java.util.LinkedHashMap<>();
+        skins.put("Blue", skin("loco3_Blue.png"));
+        skins.put("Red", skin("loco3_Red.png"));
+        skins.put("Green", skin("loco3_Green.png"));
+        skins.put("Yellow", skin("loco3_Yellow.png"));
+        skins.put("Black", skin("loco3_Black.png"));
+        registerSkins(skins);
     }
 
     @Override
@@ -60,15 +64,16 @@ public class LocomotiveSteamSmall extends LocomotiveSteam<LocomotiveSteamSmall> 
 
     @Override
     public boolean canLinkToAnotherRollingStock(traincraft.api.AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        return true;
+        return other != null && other != this && this.next == null && other.getPrevious() == null;
     }
 
     @Override
     public void linkToAnotherRollingStock(traincraft.api.AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        if (this.next == null && other != this && other.getPrevious() == null) {
-            this.setNextRollingStock(other);
-            other.setPreviousRollingStock(this);
+        if (!canLinkToAnotherRollingStock(other, linker)) {
+            return;
         }
+        this.setNextRollingStock(other);
+        other.setPreviousRollingStock(this);
     }
 
     private static ResourceLocation skin(String file) {

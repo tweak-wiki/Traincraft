@@ -51,7 +51,16 @@ public abstract class ContainerStockMenu extends AbstractContainerMenu {
     }
 
     protected void addHandlerSlots(IItemHandler handler, int[][] at) {
+        java.util.Objects.requireNonNull(handler, "handler");
+        java.util.Objects.requireNonNull(at, "at");
+        if (handler.getSlots() < at.length) {
+            throw new IllegalArgumentException(
+                    "Handler has " + handler.getSlots() + " slots for " + at.length + " positions");
+        }
         for (int i = 0; i < at.length; i++) {
+            if (at[i] == null || at[i].length < 2) {
+                throw new IllegalArgumentException("Bad slot position at row " + i);
+            }
             addSlot(new SlotItemHandler(handler, i, at[i][0], at[i][1]));
         }
     }
@@ -88,6 +97,6 @@ public abstract class ContainerStockMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return this.stock != null && this.stock.isAlive()
-                && player.distanceToSqr(this.stock) <= 64.0;
+                && this.stock.canPlayerOpenGuiOrContainer(player);
     }
 }

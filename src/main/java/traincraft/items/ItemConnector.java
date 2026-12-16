@@ -108,8 +108,10 @@ public class ItemConnector extends Item {
             if (other != null && other != rollingStock) {
                 if (other.canLinkToAnotherRollingStock(rollingStock, player) &&
                     rollingStock.canLinkToAnotherRollingStock(other, player)) {
+                    // Single call: implementations set both directions
+                    // (other.next + rollingStock.previous), so a second call
+                    // would create a 2-cycle instead of one chain link.
                     other.linkToAnotherRollingStock(rollingStock, player);
-                    rollingStock.linkToAnotherRollingStock(other, player);
                     removeRollingStockFromStack(connectorStack);
                     if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer
                         && player.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {

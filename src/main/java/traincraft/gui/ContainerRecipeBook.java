@@ -24,6 +24,8 @@ public class ContainerRecipeBook extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return true;
+        return player.isAlive()
+                && (player.getMainHandItem().getItem() instanceof traincraft.items.ItemRecipeBook
+                    || player.getOffhandItem().getItem() instanceof traincraft.items.ItemRecipeBook);
     }
 }

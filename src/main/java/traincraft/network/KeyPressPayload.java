@@ -14,9 +14,16 @@ import traincraft.Traincraft;
 
 /**
  * Client-to-server key press while riding stock. Codes are verbatim 1.7.10:
- * 7 = inventory GUI (R), 8 = horn (H), 9 = work GUI (F).
+ * 7 = inventory GUI (R), 8 = horn (H), 9 = work GUI (F), 16 = ATO toggle (O),
+ * 17 = MTC override (T), 18 = overspeed override (L).
  */
 public record KeyPressPayload(int key) implements CustomPacketPayload {
+    public static final int KEY_INVENTORY = 7;
+    public static final int KEY_HORN = 8;
+    public static final int KEY_WORK_GUI = 9;
+    public static final int KEY_ATO = 16;
+    public static final int KEY_MTC_OVERRIDE = 17;
+    public static final int KEY_OVERSPEED_OVERRIDE = 18;
 
     public static final Type<KeyPressPayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "key_press"));

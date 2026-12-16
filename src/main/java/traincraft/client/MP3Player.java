@@ -18,20 +18,34 @@ import javazoom.jl.player.Player;
  */
 public class MP3Player {
 
+    private static final int CONNECT_TIMEOUT_MS = 10_000;
+    private static final int READ_TIMEOUT_MS = 10_000;
+
     private volatile Player player;
     private volatile Thread thread;
+    private volatile long generation;
 
     public synchronized void play(String url) {
         stop();
+        long gen = ++this.generation;
         Thread worker = new Thread(() -> {
-            try (InputStream in = new URI(resolve(url)).toURL().openStream()) {
+            try (InputStream in = open(resolve(url))) {
+                if (gen != this.generation) {
+                    return;
+                }
                 Player active = new Player(in);
+                if (gen != this.generation) {
+                    active.close();
+                    return;
+                }
                 this.player = active;
                 active.play();
             } catch (Exception ignored) {
                 // Dead station or dropped stream: silence, not a crash.
             } finally {
-                this.player = null;
+                if (gen == this.generation) {
+                    this.player = null;
+                }
             }
         }, "Traincraft-MP3");
         worker.setDaemon(true);
@@ -40,6 +54,7 @@ public class MP3Player {
     }
 
     public synchronized void stop() {
+        this.generation++;
         this.thread = null;
         Player active = this.player;
         this.player = null;
@@ -52,17 +67,68 @@ public class MP3Player {
         return this.player != null;
     }
 
+    /** True while the worker is still connecting or playing. */
+    public boolean isActive() {
+        Thread worker = this.thread;
+        return (worker != null && worker.isAlive()) || this.player != null;
+    }
+
+    private static InputStream open(String url) throws Exception {
+        requirePublicHttp(url);
+        var connection = new URI(url).toURL().openConnection();
+        connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+        connection.setReadTimeout(READ_TIMEOUT_MS);
+        return connection.getInputStream();
+    }
+
+    /** Only public http(s) hosts: blocks file:/ftp: and loopback/LAN targets. */
+    private static void requirePublicHttp(String url) throws Exception {
+        var uri = new URI(url);
+        String scheme = uri.getScheme();
+        if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
+            throw new java.io.IOException("Blocked stream scheme: " + scheme);
+        }
+        String host = uri.getHost();
+        if (host == null) {
+            throw new java.io.IOException("Stream URL has no host");
+        }
+        var address = java.net.InetAddress.getByName(host);
+        if (address.isLoopbackAddress() || address.isLinkLocalAddress()
+                || address.isSiteLocalAddress() || address.isAnyLocalAddress()) {
+            throw new java.io.IOException("Blocked non-public stream host");
+        }
+    }
+
     /** First playable entry of a playlist, or the URL itself. Testable core. */
     public static String resolve(String url) throws Exception {
-        String lower = url.toLowerCase(java.util.Locale.ROOT);
+        String path;
+        try {
+            path = new URI(url).getPath();
+        } catch (Exception e) {
+            path = url;
+        }
+        String lower = (path == null ? url : path).toLowerCase(java.util.Locale.ROOT);
         if (!lower.endsWith(".m3u") && !lower.endsWith(".pls")) {
             return url;
         }
-        try (InputStream in = new URI(url).toURL().openStream();
+        requirePublicHttp(url);
+        var connection = new URI(url).toURL().openConnection();
+        connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+        connection.setReadTimeout(READ_TIMEOUT_MS);
+        try (InputStream in = connection.getInputStream();
              BufferedReader reader = new BufferedReader(
                      new InputStreamReader(in, StandardCharsets.UTF_8))) {
             String entry = parsePlaylist(reader, lower.endsWith(".pls"));
-            return entry == null ? url : entry;
+            if (entry == null) {
+                return url;
+            }
+            String resolved = new URI(url).resolve(entry).toString();
+            try {
+                requirePublicHttp(resolved);
+            } catch (Exception e) {
+                return url; // fall back to the (validated) playlist URL, rejected at open()
+            }
+            return resolved;
         }
     }
 
@@ -75,10 +141,11 @@ public class MP3Player {
                 continue;
             }
             if (pls) {
-                if (line.regionMatches(true, 0, "File", 0, 4)) {
+                if (isPlsFileKey(line)) {
                     int equals = line.indexOf('=');
-                    if (equals > 0) {
-                        return line.substring(equals + 1).trim();
+                    String value = line.substring(equals + 1).trim();
+                    if (!value.isEmpty()) {
+                        return value;
                     }
                 }
             } else {
@@ -86,5 +153,22 @@ public class MP3Player {
             }
         }
         return null;
+    }
+
+    /** Matches File<digits>= (case-insensitive), not Filename= or stray comments. */
+    private static boolean isPlsFileKey(String line) {
+        int equals = line.indexOf('=');
+        if (equals <= 4) {
+            return false;
+        }
+        if (!line.regionMatches(true, 0, "File", 0, 4)) {
+            return false;
+        }
+        for (int i = 4; i < equals; i++) {
+            if (!Character.isDigit(line.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 }

@@ -11,15 +11,16 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Injects speed limits into locos in the scan box (upstream lua as GUI fields). */
-public class TileInfoTransmitterSpeed extends MtcTile {
+ public class TileInfoTransmitterSpeed extends MtcTile {
 
-    private boolean activated = false;
-    private int setSpeed = 0;
-    private int nextSpeedLimit = 0;
-    private double changeX = 0;
-    private double changeY = 0;
-    private double changeZ = 0;
-    private boolean enforceSpeedLimits = false;
+     private boolean activated = false;
+     private int setSpeed = 0;
+     private int nextSpeedLimit = 0;
+     private double changeX = 0;
+     private double changeY = 0;
+     private double changeZ = 0;
+     private boolean enforceSpeedLimits = false;
+     private final java.util.Map<java.util.UUID, String> lastInjected = new java.util.HashMap<>();
 
     public TileInfoTransmitterSpeed(BlockPos pos, BlockState state) {
         super(TCTiles.MTC_TRANSMITTER_SPEED.get(), pos, state);
@@ -53,37 +54,60 @@ public class TileInfoTransmitterSpeed extends MtcTile {
         return this.enforceSpeedLimits;
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state,
-                                  TileInfoTransmitterSpeed tile) {
-        if (!tile.activated) {
-            return;
-        }
-        for (var loco : locosIn(level, pos)) {
-            loco.setEnforceSpeedLimits(tile.enforceSpeedLimits);
-            if (loco.getMtcStatus() == 0) {
-                loco.setMtcStatus(1);
-            }
-            if (loco.getSpeedLimit() != tile.setSpeed && !loco.getPassengers().isEmpty()) {
-                loco.mtcNotifySpeedChange();
-            }
-            loco.setSpeedLimit(tile.setSpeed);
-            loco.setNextSpeedLimit(tile.nextSpeedLimit);
-            loco.setSpeedChange(tile.changeX, tile.changeY, tile.changeZ);
-        }
-    }
+     public static void serverTick(Level level, BlockPos pos, BlockState state,
+                                   TileInfoTransmitterSpeed tile) {
+         if (!tile.activated) {
+             return;
+         }
+         var locos = locosIn(level, pos);
+         java.util.Set<java.util.UUID> seen = java.util.HashSet.newHashSet(locos.size() * 2 + 1);
+         for (var loco : locos) {
+             seen.add(loco.getUUID());
+             String stamp = tile.setSpeed + "/" + tile.nextSpeedLimit + "/"
+                     + tile.changeX + "/" + tile.changeY + "/" + tile.changeZ
+                     + "/" + tile.enforceSpeedLimits;
+             if (stamp.equals(tile.lastInjected.put(loco.getUUID(), stamp))) {
+                 continue;
+             }
+             loco.setEnforceSpeedLimits(tile.enforceSpeedLimits);
+             if (loco.getMtcStatus() == 0) {
+                 loco.setMtcStatus(1);
+             }
+             if (!loco.getPassengers().isEmpty()) {
+                 loco.mtcNotifySpeedChange();
+             }
+             loco.setSpeedLimit(tile.setSpeed);
+             loco.setNextSpeedLimit(tile.nextSpeedLimit);
+             if (tile.changeX != 0) {
+                 loco.setSpeedChange(tile.changeX, tile.changeY, tile.changeZ);
+             }
+         }
+         tile.lastInjected.keySet().retainAll(seen);
+     }
 
-    @Override
-    public boolean applyConfig(CompoundTag tag) {
-        this.activated = tag.getBoolean("activated");
-        this.setSpeed = Math.max(0, tag.getInt("setSpeed"));
-        this.nextSpeedLimit = Math.max(0, tag.getInt("nextSpeedLimit"));
-        this.changeX = tag.getDouble("changeX");
-        this.changeY = tag.getDouble("changeY");
-        this.changeZ = tag.getDouble("changeZ");
-        this.enforceSpeedLimits = tag.getBoolean("enforceSpeedLimits");
-        sync();
-        return true;
-    }
+     @Override
+     public boolean applyConfig(CompoundTag tag) {
+         if (!tag.contains("setSpeed", 3) || !tag.contains("nextSpeedLimit", 3)
+                 || !tag.contains("changeX", 6) || !tag.contains("changeY", 6)
+                 || !tag.contains("changeZ", 6)) {
+             return false;
+         }
+         double cx = tag.getDouble("changeX");
+         double cy = tag.getDouble("changeY");
+         double cz = tag.getDouble("changeZ");
+         if (!Double.isFinite(cx) || !Double.isFinite(cy) || !Double.isFinite(cz)) {
+             return false;
+         }
+         this.activated = tag.getBoolean("activated");
+         this.setSpeed = Math.max(0, tag.getInt("setSpeed"));
+         this.nextSpeedLimit = Math.max(0, tag.getInt("nextSpeedLimit"));
+         this.changeX = Math.max(-30_000_000, Math.min(30_000_000, cx));
+         this.changeY = Math.max(-30_000_000, Math.min(30_000_000, cy));
+         this.changeZ = Math.max(-30_000_000, Math.min(30_000_000, cz));
+         this.enforceSpeedLimits = tag.getBoolean("enforceSpeedLimits");
+         sync();
+         return true;
+     }
 
     @Override
     protected void save(CompoundTag tag) {
@@ -98,14 +122,18 @@ public class TileInfoTransmitterSpeed extends MtcTile {
     }
 
     @Override
-    protected void load(CompoundTag tag) {
-        super.load(tag);
-        this.activated = tag.getBoolean("activated");
-        this.setSpeed = tag.getInt("setSpeed");
-        this.nextSpeedLimit = tag.getInt("nextSpeedLimit");
-        this.changeX = tag.getDouble("changeX");
-        this.changeY = tag.getDouble("changeY");
-        this.changeZ = tag.getDouble("changeZ");
-        this.enforceSpeedLimits = tag.getBoolean("enforceSpeedLimits");
-    }
+     protected void load(CompoundTag tag) {
+         super.load(tag);
+         this.activated = tag.getBoolean("activated");
+         this.setSpeed = Math.max(0, tag.getInt("setSpeed"));
+         this.nextSpeedLimit = Math.max(0, tag.getInt("nextSpeedLimit"));
+         this.changeX = finiteOrZero(tag.getDouble("changeX"));
+         this.changeY = finiteOrZero(tag.getDouble("changeY"));
+         this.changeZ = finiteOrZero(tag.getDouble("changeZ"));
+         this.enforceSpeedLimits = tag.getBoolean("enforceSpeedLimits");
+     }
+
+     private static double finiteOrZero(double value) {
+         return Double.isFinite(value) ? value : 0;
+     }
 }

@@ -20,19 +20,22 @@ def main():
     thumbs = []
     for eid in eids:
         try:
-            groups = load(eid, manifest[eid]['skins'][0] if manifest[eid]['skins'] else None)
-        except FileNotFoundError:
-            print('missing tmt:', eid)
+            tmt_slug = os.path.splitext(os.path.basename(manifest[eid].get('tmt', '')))[0] or eid
+            groups = load(tmt_slug, manifest[eid]['skins'][0] if manifest[eid]['skins'] else None)
+            xs = [t[i][0] for tris, _ in groups for t in tris for i in range(3)]
+            zs = [t[i][2] for tris, _ in groups for t in tris for i in range(3)]
+            long_x = (max(xs) - min(xs)) >= (max(zs) - min(zs))
+        except (FileNotFoundError, KeyError, ValueError, SystemExit) as exc:
+            print('skipping', eid, ':', exc)
             continue
-        xs = [t[i][0] for tris, _ in groups for t in tris for i in range(3)]
-        zs = [t[i][2] for tris, _ in groups for t in tris for i in range(3)]
-        long_x = (max(xs) - min(xs)) >= (max(zs) - min(zs))
         img = (view(groups, 0, 1, 2) if long_x else view(groups, 2, 1, 0)).resize((420, 300))
         d = ImageDraw.Draw(img)
         d.rectangle([0, 0, 420, 18], fill=(0, 0, 0, 200))
         d.text((6, 3), eid, fill=(255, 255, 255))
         thumbs.append(img)
         print('ok', eid)
+    if not thumbs:
+        sys.exit(f'no stocks rendered for prefix {prefix!r}; not writing sheet')
     rows = (len(thumbs) + COLS - 1) // COLS
     sheet = Image.new('RGB', (COLS * 430 + 10, rows * 310 + 10), (18, 18, 24))
     for i, t in enumerate(thumbs):

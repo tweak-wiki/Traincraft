@@ -25,11 +25,11 @@ public interface IRollingStock {
 
     double getMass();
 
-    default IItemHandler getInventory(@Nullable Direction side) {
+    default @Nullable IItemHandler getInventory(@Nullable Direction side) {
         return null;
     }
 
-    default IFluidHandler getFluidTank(@Nullable Direction side) {
+    default @Nullable IFluidHandler getFluidTank(@Nullable Direction side) {
         return null;
     }
 

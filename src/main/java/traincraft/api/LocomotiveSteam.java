@@ -61,7 +61,8 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
     }
 
     public void setTemperature(double temperature) {
-        this.temperature = temperature;
+        double t = Double.isFinite(temperature) ? temperature : getDefaultTemperature();
+        this.temperature = Math.max(getMinimumTemperature(), Math.min(getMaximumTemperature(), t));
     }
 
     public double getMaximumTemperature() {
@@ -165,12 +166,12 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
                 continue;
             }
             for (int i = 0; i < storage.getSlots(); i++) {
-                ItemStack stack = storage.getStackInSlot(i);
-                int burnTime = stack.isEmpty() ? 0 : stack.getBurnTime(null);
-                if (burnTime > 0) {
+                ItemStack probe = storage.getStackInSlot(i);
+                int burnTime = probe.isEmpty() ? 0 : probe.getBurnTime(null);
+                if (burnTime > 0 && !storage.extractItem(i, 1, true).isEmpty()) {
+                    storage.extractItem(i, 1, false);
                     this.maxBurnTime = burnTime;
                     this.burnTime = burnTime;
-                    stack.shrink(1);
                     return;
                 }
             }
@@ -236,24 +237,32 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
             net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack);
         if (container.isPresent()) {
             int space = this.waterTank.getCapacity() - this.waterTank.getFluidAmount();
-            net.neoforged.neoforge.fluids.FluidStack simulated = container.get().drain(
-                new net.neoforged.neoforge.fluids.FluidStack(getWaterFluid(), space),
-                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE);
-            if (!simulated.isEmpty() && simulated.getFluid() == getWaterFluid()) {
-                container.get().drain(simulated, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-                this.waterTank.fill(simulated, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-                if (!player.getAbilities().instabuild) {
-                    ItemStack drained = container.get().getContainer();
-                    if (stack.getCount() == 1) {
-                        player.setItemInHand(hand, drained);
-                    } else {
-                        stack.shrink(1);
-                        if (!player.getInventory().add(drained)) {
-                            player.drop(drained, false);
+            if (space > 0) {
+                net.neoforged.neoforge.fluids.FluidStack simulated = container.get().drain(
+                    new net.neoforged.neoforge.fluids.FluidStack(getWaterFluid(), space),
+                    net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE);
+                if (!simulated.isEmpty() && simulated.getFluid() == getWaterFluid()) {
+                    net.neoforged.neoforge.fluids.FluidStack drained = container.get().drain(
+                        new net.neoforged.neoforge.fluids.FluidStack(getWaterFluid(), simulated.getAmount()),
+                        net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                    int filled = this.waterTank.fill(drained,
+                        net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                    if (filled <= 0) {
+                        return false;
+                    }
+                    if (!player.getAbilities().instabuild) {
+                        ItemStack empty = container.get().getContainer();
+                        if (stack.getCount() == 1) {
+                            player.setItemInHand(hand, empty);
+                        } else {
+                            stack.shrink(1);
+                            if (!player.getInventory().add(empty)) {
+                                player.drop(empty, false);
+                            }
                         }
                     }
+                    return true;
                 }
-                return true;
             }
         }
 
@@ -264,9 +273,12 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
                 int space = this.waterTank.getCapacity() - this.waterTank.getFluidAmount();
                 int transfer = Math.min(stored.getAmount(), space);
                 if (transfer > 0) {
-                    this.waterTank.fill(new FluidStack(getWaterFluid(), transfer), IFluidHandler.FluidAction.EXECUTE);
-                    traincraft.items.ItemCanister.drain(stack, transfer);
-                    return true;
+                    int filled = this.waterTank.fill(new FluidStack(getWaterFluid(), transfer),
+                        IFluidHandler.FluidAction.EXECUTE);
+                    if (filled > 0) {
+                        traincraft.items.ItemCanister.drain(stack, filled);
+                        return true;
+                    }
                 }
             }
         }
@@ -295,32 +307,19 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
     @Override
     protected void readFromNBT(CompoundTag nbt) {
         super.readFromNBT(nbt);
-        this.burnTime = nbt.getInt("burnTime");
-        this.maxBurnTime = nbt.getInt("maxBurnTime");
-        this.temperature = nbt.getDouble("temperature");
-
-        CompoundTag invTag = nbt.getCompound("locoInventory");
-        this.inventory.deserializeNBT(this.registryAccess(), invTag);
-
-        CompoundTag fluidTag = nbt.getCompound("locoWaterTank");
-        this.waterTank.readFromNBT(this.registryAccess(), fluidTag);
+        this.burnTime = Math.max(0, nbt.getInt("burnTime"));
+        this.maxBurnTime = Math.max(0, nbt.getInt("maxBurnTime"));
+        setTemperature(nbt.contains("temperature", 99) ? nbt.getDouble("temperature") : getDefaultTemperature());
+        this.whistleBlasts = Math.max(0, nbt.getInt("whistleBlasts"));
     }
 
     @Override
-
-    
-
-    
     protected void writeToNBT(CompoundTag nbt) {
         super.writeToNBT(nbt);
         nbt.putInt("burnTime", this.burnTime);
         nbt.putInt("maxBurnTime", this.maxBurnTime);
         nbt.putDouble("temperature", this.temperature);
-
-        CompoundTag invTag = this.inventory.serializeNBT(this.registryAccess());
-        nbt.put("locoInventory", invTag);
-
-        CompoundTag fluidTag = this.waterTank.writeToNBT(this.registryAccess(), new CompoundTag());
-        nbt.put("locoWaterTank", fluidTag);
+        nbt.putInt("whistleBlasts", this.whistleBlasts);
+        // Inventory and water tank are persisted by AbstractRollingStock ('inventory' / 'fluid_tank').
     }
 }

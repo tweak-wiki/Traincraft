@@ -15,8 +15,8 @@ import traincraft.tile.TileInfoGrabberDestination;
 
 /** Destination sensor readout (upstream lua getters as labels). */
 public class MtcDestinationScreen extends MtcTileScreen {
-
     private boolean activated;
+    private boolean initialized;
 
     public MtcDestinationScreen(BlockPos tile) {
         super(Component.literal("Destination Receiver"), tile);
@@ -32,8 +32,13 @@ public class MtcDestinationScreen extends MtcTileScreen {
 
     @Override
     protected void init() {
-        TileInfoGrabberDestination tile = tile();
-        this.activated = tile != null && tile.isActivated();
+        // init() re-runs on resize: seed only on first open so an unsaved
+        // toggle flip is not silently reverted to the persisted tile value.
+        if (!this.initialized) {
+            TileInfoGrabberDestination tile = tile();
+            this.activated = tile != null && tile.isActivated();
+            this.initialized = true;
+        }
         int cx = this.width / 2;
         toggle("Activated", cx - 100, 118, 96, this.activated, on -> this.activated = on);
         this.addRenderableWidget(Button.builder(Component.literal("Okay"), button -> {
@@ -51,8 +56,10 @@ public class MtcDestinationScreen extends MtcTileScreen {
         graphics.drawCenteredString(this.font, "Destination Receiver", cx, 40, 0xFFFFFFFF);
         graphics.drawString(this.font, "Train over sensor: "
                 + (tile != null && tile.isTrainThere()), cx - 100, 70, 0xFFFFFFFF, false);
+        String destination = tile != null && tile.isTrainThere() && !tile.getTrainDestination().isEmpty()
+                ? tile.getTrainDestination() : "-";
         graphics.drawString(this.font, "Destination: "
-                + (tile == null ? "-" : tile.getTrainDestination()),
+                + this.font.plainSubstrByWidth(destination, 200 - this.font.width("Destination: ")),
                 cx - 100, 86, 0xFFFFFFFF, false);
         super.render(graphics, mouseX, mouseY, partialTick);
     }

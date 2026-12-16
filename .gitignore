@@ -1,7 +1,6 @@
 # Gradle
 .gradle/
 build/
-!gradle/wrapper/gradle-wrapper.jar
 
 # Run directories
 run/
@@ -21,13 +20,21 @@ run_data/
 *.log
 *.jar
 *.war
+!gradle/wrapper/gradle-wrapper.jar
 
 # OS
 .DS_Store
 Thumbs.db
 
 # Secrets
+.env
 *.env
+.env.*
+!.env.example
 *.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
 # Python tools
 __pycache__/

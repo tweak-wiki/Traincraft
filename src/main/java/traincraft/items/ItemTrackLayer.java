@@ -96,7 +96,6 @@ public class ItemTrackLayer extends Item {
         // Second click: build the curve.
         BlockPos start = readStart(stack);
         Direction startDirection = readStartDir(stack);
-        clearStart(stack);
 
         if (start.equals(pos)) {
             if (!level.isClientSide) {
@@ -109,6 +108,8 @@ public class ItemTrackLayer extends Item {
 
         if (!level.isClientSide) {
             int placed = layCurve(level, player, start, startDirection, pos, endDirection);
+            // Keep the anchor on failure so the player can pick a different endpoint.
+            if (placed > 0) clearStart(stack);
             if (placed > 0 && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer
                 && level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
                 context.getItemInHand().hurtAndBreak(1, serverLevel, serverPlayer, item -> {});

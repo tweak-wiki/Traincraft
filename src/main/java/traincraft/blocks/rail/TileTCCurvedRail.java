@@ -95,14 +95,26 @@ public class TileTCCurvedRail extends BlockEntity {
         }
     }
 
-    @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (tag.contains("curve", 10)) {
-            this.curve = CurveData.fromNbt(tag.getCompound("curve"));
-            this.tStart = tag.getDouble("t_start");
-            this.tEnd = tag.getDouble("t_end");
-            this.curveId = tag.hasUUID("curve_id") ? tag.getUUID("curve_id") : null;
-        }
-    }
-}
+     @Override
+     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+         super.loadAdditional(tag, registries);
+         this.stripCache = null;
+         if (tag.contains("curve", 10)) {
+             this.curve = CurveData.fromNbt(tag.getCompound("curve"));
+             this.tStart = tag.getDouble("t_start");
+             this.tEnd = tag.getDouble("t_end");
+             this.curveId = tag.hasUUID("curve_id") ? tag.getUUID("curve_id") : null;
+         } else {
+             this.curve = null;
+             this.curveId = null;
+             this.tStart = 0.0;
+             this.tEnd = 0.0;
+         }
+     }
+
+     @Nullable
+     @Override
+     public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+         return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+     }
+ }

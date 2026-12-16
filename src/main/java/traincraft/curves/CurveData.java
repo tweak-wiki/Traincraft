@@ -6,7 +6,10 @@
 package traincraft.curves;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Objects;
 
 /**
  * A cubic Bezier curve in 3D space, used by Traincraft to lay smooth track segments.
@@ -22,6 +25,12 @@ import net.minecraft.world.phys.Vec3;
  * coarse grid scan). All methods are stateless once the curve is constructed.
  */
 public record CurveData(Vec3 p0, Vec3 p1, Vec3 p2, Vec3 p3) {
+    public CurveData {
+        Objects.requireNonNull(p0, "p0");
+        Objects.requireNonNull(p1, "p1");
+        Objects.requireNonNull(p2, "p2");
+        Objects.requireNonNull(p3, "p3");
+    }
 
     public Vec3 evaluate(double t) {
         double u = 1.0 - t;
@@ -54,7 +63,7 @@ public record CurveData(Vec3 p0, Vec3 p1, Vec3 p2, Vec3 p3) {
      * 32 samples gives sub-block accuracy for the kinds of curves we lay (typically 4–20 blocks long).
      */
     public double arcLength(int n) {
-        if (n < 2 || (n & 1) != 0) n = 32;
+        if (n < 2 || (n & 1) != 0 || n > 4096) throw new IllegalArgumentException("n must be even and in [2, 4096]: " + n);
         double h = 1.0 / n;
         double sum = tangent(0.0).length() + tangent(1.0).length();
         for (int i = 1; i < n; i++) {
@@ -101,16 +110,31 @@ public record CurveData(Vec3 p0, Vec3 p1, Vec3 p2, Vec3 p3) {
             return closestT(target);
         }
         // f'(t) = 2 (B(t)-target) . B'(t); f''(t) ≈ 2 B'(t).B'(t) (drop B'' term for stability).
+        // Only accept steps that improve on the coarse-scan best, so refinement never
+        // returns a worse t than the scan found.
+        double bestDist = distSq(bestT, target);
         for (int iter = 0; iter < 5; iter++) {
             Vec3 b = evaluate(bestT);
             Vec3 d = b.subtract(target);
-            Vec3 t = tangent(bestT);
-            double num = d.dot(t);
-            double den = t.dot(t);
+            Vec3 tg = tangent(bestT);
+            double num = d.dot(tg);
+            double den = tg.dot(tg);
             if (den < 1e-9) break;
-            bestT = clamp01(bestT - num / den);
+            double nt = clamp01(bestT - num / den);
+            if (nt == bestT) break;
+            double nd = distSq(nt, target);
+            if (nd >= bestDist) break;
+            bestT = nt;
+            bestDist = nd;
         }
         return bestT;
+    }
+
+    private double distSq(double t, Vec3 target) {
+        double dx = evalX(t) - target.x;
+        double dy = evalY(t) - target.y;
+        double dz = evalZ(t) - target.z;
+        return dx * dx + dy * dy + dz * dz;
     }
 
     private double evalX(double t) {
@@ -157,6 +181,13 @@ public record CurveData(Vec3 p0, Vec3 p1, Vec3 p2, Vec3 p3) {
     }
 
     private static Vec3 getVec3(CompoundTag tag, String key) {
-        return new Vec3(tag.getDouble(key + "_x"), tag.getDouble(key + "_y"), tag.getDouble(key + "_z"));
+        return new Vec3(getFinite(tag, key + "_x"), getFinite(tag, key + "_y"), getFinite(tag, key + "_z"));
+    }
+
+    private static double getFinite(CompoundTag tag, String key) {
+        if (!tag.contains(key, Tag.TAG_DOUBLE)) throw new IllegalArgumentException("Missing curve coordinate: " + key);
+        double v = tag.getDouble(key);
+        if (!Double.isFinite(v)) throw new IllegalArgumentException("Non-finite curve coordinate: " + key + "=" + v);
+        return v;
     }
 }

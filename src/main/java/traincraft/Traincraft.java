@@ -26,7 +26,6 @@ import traincraft.items.TCItems;
 import traincraft.items.armor.TCArmor;
 import traincraft.liquids.TCLiquids;
 import traincraft.network.TCMenus;
-import traincraft.recipe.DistilleryRecipe;
 import traincraft.recipe.TCRecipes;
 import traincraft.renderer.TCStockRenderer;
 import traincraft.tile.TCTiles;
@@ -66,26 +65,27 @@ public class Traincraft {
             net.neoforged.fml.config.ModConfig.Type.COMMON, traincraft.config.TCConfig.SPEC);
         modEventBus.addListener(TCGameTests::registerTests);
         modEventBus.addListener(TCapabilities::register);
-        modEventBus.addListener((net.neoforged.neoforge.registries.RegisterEvent event) ->
-            event.register(net.minecraft.core.registries.Registries.TRIGGER_TYPE,
-                traincraft.advancement.ObtainTrigger.ID, () -> traincraft.advancement.ObtainTrigger.INSTANCE));
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) ->
-            traincraft.items.ItemChunkLoaderActivator.releasePlayerChunks(
-                (net.minecraft.server.level.ServerPlayer) event.getEntity()));
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemCraftedEvent event) ->
-            traincraft.advancement.TCAdvancements.fire(event.getEntity(), event.getCrafting()));
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemSmeltedEvent event) ->
-            traincraft.advancement.TCAdvancements.fire(event.getEntity(), event.getSmelting()));
+        modEventBus.addListener((net.neoforged.neoforge.registries.RegisterEvent event) -> {
+            if (event.getRegistryKey().equals(net.minecraft.core.registries.Registries.TRIGGER_TYPE)) {
+                event.register(net.minecraft.core.registries.Registries.TRIGGER_TYPE,
+                    traincraft.advancement.ObtainTrigger.ID, () -> traincraft.advancement.ObtainTrigger.INSTANCE);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                traincraft.items.ItemChunkLoaderActivator.releasePlayerChunks(serverPlayer);
+            }
+        });
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::addCreativeTabContents);
-        modEventBus.addListener(this::registerScreens);
-        modEventBus.addListener(this::registerColors);
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+            modEventBus.addListener(this::registerScreens);
+            modEventBus.addListener(this::registerColors);
             modEventBus.addListener(traincraft.client.TCClient::registerKeys);
             NeoForge.EVENT_BUS.addListener(traincraft.client.TCClient::clientTick);
+            modEventBus.addListener(this::registerEntityRenderers);
         }
-        modEventBus.addListener(this::registerEntityRenderers);
 
         LOGGER.info("Traincraft {} loaded!", MOD_VERSION);
     }
@@ -95,7 +95,7 @@ public class Traincraft {
     }
 
     private void addCreativeTabContents(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+        if (CreativeModeTabs.INGREDIENTS.equals(event.getTabKey())) {
             TCItems.ITEMS.getEntries().forEach(holder -> event.accept(holder.get()));
             TCArmor.ARMOR_ITEMS.getEntries().forEach(holder -> event.accept(holder.get()));
         }
@@ -282,6 +282,7 @@ public class Traincraft {
         event.registerEntityRenderer(TCEntities.CART_CABOOSE_LOGGING.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.CART_CABOOSE_LOGGING_PRR.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.CART_CABOOSE_WORK.get(), TCStockRenderer::new);
+        event.registerEntityRenderer(TCEntities.CART_FLAT.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.CART_FLAT_CAR_DB.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.CART_FLAT_CART_SU.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.CART_FLAT_CART_US.get(), TCStockRenderer::new);

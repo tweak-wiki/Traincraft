@@ -10,7 +10,7 @@
   },
   "fluid_output": {
     "id": "traincraft:oil",
-    "count": 500
+    "amount": 500
   },
   "burn_time": 200
 }

@@ -23,9 +23,13 @@ import traincraft.entity.stock.JukeBoxBase;
 public class ClientJukebox {
 
     private static final double RANGE_SQR = 64.0 * 64.0;
+    private static final double STOP_RANGE_SQR = 72.0 * 72.0;
+    private static final int MAX_STREAMS = 8;
+    private static final long RETRY_COOLDOWN_MS = 10_000L;
 
     private static final Map<Integer, MP3Player> PLAYERS = new HashMap<>();
     private static final Map<Integer, String> URLS = new HashMap<>();
+    private static final Map<Integer, Long> BACKOFF = new HashMap<>();
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
@@ -38,13 +42,15 @@ public class ClientJukebox {
             int id = entry.getKey();
             boolean alive = minecraft.level.getEntity(id) instanceof JukeBoxBase jukebox
                     && jukebox.isAlive()
+                    && entry.getValue().isActive()
                     && URLS.getOrDefault(id, "").equals(jukebox.getStreamURL())
                     && !jukebox.getStreamURL().isEmpty()
-                    && minecraft.player.distanceToSqr(jukebox) <= RANGE_SQR;
+                    && minecraft.player.distanceToSqr(jukebox) <= STOP_RANGE_SQR;
             if (!alive) {
                 entry.getValue().stop();
                 PLAYERS.remove(id);
                 URLS.remove(id);
+                BACKOFF.put(id, System.currentTimeMillis());
             }
         }
         for (var entity : minecraft.level.entitiesForRendering()) {
@@ -55,13 +61,33 @@ public class ClientJukebox {
                 continue;
             }
             int id = jukebox.getId();
-            if (PLAYERS.containsKey(id)) {
+            if (PLAYERS.containsKey(id) || PLAYERS.size() >= MAX_STREAMS) {
                 continue;
             }
+            Long lastStop = BACKOFF.get(id);
+            if (lastStop != null && System.currentTimeMillis() - lastStop < RETRY_COOLDOWN_MS) {
+                continue;
+            }
+            String url = jukebox.getStreamURL().trim();
+            if (!isHttpUrl(url)) {
+                continue;
+            }
+            BACKOFF.remove(id);
             MP3Player player = new MP3Player();
             PLAYERS.put(id, player);
-            URLS.put(id, jukebox.getStreamURL());
-            player.play(jukebox.getStreamURL());
+            URLS.put(id, url);
+            player.play(url);
+        }
+    }
+
+    private static boolean isHttpUrl(String url) {
+        try {
+            var uri = new java.net.URI(url);
+            String scheme = uri.getScheme();
+            return ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme))
+                    && uri.getHost() != null;
+        } catch (Exception e) {
+            return false;
         }
     }
 

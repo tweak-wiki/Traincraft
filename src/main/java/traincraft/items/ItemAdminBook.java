@@ -43,13 +43,15 @@ public class ItemAdminBook extends Item {
         if (Files.isDirectory(dir)) {
             try (Stream<Path> list = Files.list(dir)) {
                 for (Path owner : list.filter(Files::isDirectory).toList()) {
-                    owners++;
                     try (Stream<Path> files = Files.list(owner)) {
-                        wagons += (int) files.filter(p -> p.toString().endsWith(".txt")).count();
+                        wagons += (int) files.filter(p -> Files.isRegularFile(p) && p.getFileName().toString().endsWith(".txt")).count();
+                        owners++;
+                    } catch (IOException perOwner) {
+                        traincraft.Traincraft.LOGGER.warn("Could not count Traincraft transport logs for owner {}", owner, perOwner);
                     }
                 }
             } catch (IOException e) {
-                // Fall through with zeros.
+                traincraft.Traincraft.LOGGER.warn("Failed to count Traincraft transport logs in {}", dir, e);
             }
         }
         player.displayClientMessage(Component.literal(
@@ -61,7 +63,6 @@ public class ItemAdminBook extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip,
                                 TooltipFlag flag) {
         tooltip.add(Component.literal("This book is for Operators ONLY, and allows the following:"));
-        tooltip.add(Component.literal("- drop trains/rollingstock and their inventory lost during a crash"));
-        tooltip.add(Component.literal("- Lock or unlock trains/rollingstock"));
+        tooltip.add(Component.literal("- summarise stored train/rollingstock transport logs"));
     }
 }

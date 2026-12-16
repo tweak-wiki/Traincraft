@@ -35,6 +35,8 @@ public class RecipeBookScreen extends AbstractContainerScreen<ContainerRecipeBoo
 
     public RecipeBookScreen(ContainerRecipeBook menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
+        this.imageWidth = 256;
+        this.imageHeight = 224; // header + PER_PAGE rows (22px each) + button/footer strip
     }
 
     @Override
@@ -48,8 +50,7 @@ public class RecipeBookScreen extends AbstractContainerScreen<ContainerRecipeBoo
                     h -> h.value().getResultItem(this.minecraft.level.registryAccess())
                             .getHoverName().getString()));
         }
-        ItemStack held = this.minecraft != null ? this.minecraft.player.getMainHandItem()
-                : ItemStack.EMPTY;
+        ItemStack held = findRecipeBook();
         this.page = held.getItem() instanceof traincraft.items.ItemRecipeBook
                 ? ItemRecipeBook.getPage(held) : 0;
         clampPage();
@@ -63,14 +64,26 @@ public class RecipeBookScreen extends AbstractContainerScreen<ContainerRecipeBoo
         this.next.active = this.page < pages - 1;
     }
 
+    private ItemStack findRecipeBook() {
+        if (this.minecraft == null || this.minecraft.player == null) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack main = this.minecraft.player.getMainHandItem();
+        if (main.getItem() instanceof ItemRecipeBook) {
+            return main;
+        }
+        ItemStack off = this.minecraft.player.getOffhandItem();
+        return off.getItem() instanceof ItemRecipeBook ? off : main;
+    }
+
     private void turn(int delta) {
         this.page += delta;
         clampPage();
-        if (this.minecraft != null && this.minecraft.player != null) {
-            ItemStack held = this.minecraft.player.getMainHandItem();
-            if (held.getItem() instanceof ItemRecipeBook) {
-                ItemRecipeBook.setPage(held, this.page);
-            }
+        ItemStack held = findRecipeBook();
+        if (held.getItem() instanceof ItemRecipeBook) {
+            ItemRecipeBook.setPage(held, this.page);
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(
+                    new traincraft.network.RecipeBookPagePayload(this.page));
         }
         this.prev.active = this.page > 0;
         this.next.active = this.page < pageCount() - 1;
@@ -87,6 +100,9 @@ public class RecipeBookScreen extends AbstractContainerScreen<ContainerRecipeBoo
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
+        if (this.minecraft == null || this.minecraft.level == null) {
+            return;
+        }
         int y = this.topPos + 20;
         int from = this.page * PER_PAGE;
         for (int i = from; i < Math.min(from + PER_PAGE, this.recipes.size()); i++) {
@@ -112,8 +128,13 @@ public class RecipeBookScreen extends AbstractContainerScreen<ContainerRecipeBoo
             if (ingredient.isEmpty()) {
                 continue;
             }
-            for (ItemStack stack : ingredient.getItems()) {
-                parts.merge(stack.getHoverName().getString(), counts.get(i), Integer::sum);
+            // One representative alternative per slot; charging every alternative
+            // the full count implies all of them are consumed.
+            ItemStack[] alternatives = ingredient.getItems();
+            if (alternatives.length > 0) {
+                String label = alternatives[0].getHoverName().getString()
+                        + (alternatives.length > 1 ? " (+" + (alternatives.length - 1) + " more)" : "");
+                parts.merge(label, counts.get(i), Integer::sum);
             }
         }
         StringBuilder sb = new StringBuilder();
@@ -122,16 +143,21 @@ public class RecipeBookScreen extends AbstractContainerScreen<ContainerRecipeBoo
                 sb.append(", ");
             }
             sb.append(entry.getValue()).append("x ").append(entry.getKey());
-            if (sb.length() > 60) {
-                sb.append("…");
-                break;
+            if (this.font.width(sb.toString()) > this.imageWidth - 30) {
+                return this.font.plainSubstrByWidth(sb.toString(), this.imageWidth - 36) + "…";
             }
         }
         return sb.toString();
     }
 
-    @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         // Uses the default dimmed container background.
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        // No inventory slots in this menu: draw only the title, not the default
+        // "Inventory" label that would land in the middle of the recipe rows.
+        graphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
     }
 }

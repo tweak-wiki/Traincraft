@@ -22,10 +22,12 @@ import traincraft.gui.ContainerWorkMenu;
 @OnlyIn(Dist.CLIENT)
 public class ClientMenus {
 
-    private static AbstractRollingStock<?> stock(RegistryFriendlyByteBuf buf) {
+    private static AbstractRollingStock<?> stock(RegistryFriendlyByteBuf buf,
+            java.util.function.Predicate<AbstractRollingStock<?>> expected) {
         int id = buf.readInt();
         var level = Minecraft.getInstance().level;
-        if (level != null && level.getEntity(id) instanceof AbstractRollingStock<?> stock) {
+        if (level != null && level.getEntity(id) instanceof AbstractRollingStock<?> stock
+                && expected.test(stock)) {
             return stock;
         }
         return null;
@@ -39,28 +41,35 @@ public class ClientMenus {
     }
 
     public static ContainerLocoMenu loco(int containerId, Inventory inv, RegistryFriendlyByteBuf buf) {
-        AbstractRollingStock<?> stock = stock(buf);
-        return new ContainerLocoMenu(containerId, inv, stock,
-                stock instanceof traincraft.entity.steam.LocomotiveSteamForneyRed);
+        AbstractRollingStock<?> stock = stock(buf, s ->
+                s instanceof traincraft.api.LocomotiveSteam
+                        || s instanceof traincraft.api.LocomotiveDiesel
+                        || s instanceof traincraft.api.LocomotiveElectric);
+        return new ContainerLocoMenu(containerId, inv, stock, stock != null && stock.isForney());
     }
 
     public static ContainerTenderMenu tender(int containerId, Inventory inv, RegistryFriendlyByteBuf buf) {
-        return new ContainerTenderMenu(containerId, inv, stock(buf));
+        return new ContainerTenderMenu(containerId, inv,
+                stock(buf, s -> s instanceof traincraft.entity.stock.TenderBase));
     }
 
     public static ContainerLiquidMenu liquid(int containerId, Inventory inv, RegistryFriendlyByteBuf buf) {
-        return new ContainerLiquidMenu(containerId, inv, stock(buf));
+        return new ContainerLiquidMenu(containerId, inv,
+                stock(buf, s -> s instanceof traincraft.entity.stock.LiquidTankBase));
     }
 
     public static ContainerWorkMenu work(int containerId, Inventory inv, RegistryFriendlyByteBuf buf) {
-        return new ContainerWorkMenu(containerId, inv, stock(buf));
+        return new ContainerWorkMenu(containerId, inv,
+                stock(buf, s -> s instanceof traincraft.entity.stock.WorkCartBase));
     }
 
     public static ContainerBuilderMenu builder(int containerId, Inventory inv, RegistryFriendlyByteBuf buf) {
-        return new ContainerBuilderMenu(containerId, inv, stock(buf));
+        return new ContainerBuilderMenu(containerId, inv,
+                stock(buf, s -> s instanceof traincraft.entity.stock.BuilderBase));
     }
 
     public static ContainerJukeboxMenu jukebox(int containerId, Inventory inv, RegistryFriendlyByteBuf buf) {
-        return new ContainerJukeboxMenu(containerId, inv, stock(buf));
+        return new ContainerJukeboxMenu(containerId, inv,
+                stock(buf, s -> s instanceof traincraft.entity.stock.JukeBoxBase));
     }
 }

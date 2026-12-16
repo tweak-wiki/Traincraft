@@ -20,22 +20,20 @@ public class ScreenAssemblyTable extends AbstractContainerScreen<ContainerAssemb
         ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "textures/gui/gui_assemblytable_tier3.png"),
     };
 
-    private final int tier;
+     public ScreenAssemblyTable(ContainerAssemblyTable menu, Inventory playerInventory, Component title) {
+         super(menu, playerInventory, title);
+         this.imageWidth = 176;
+         this.imageHeight = 256;
+     }
 
-    public ScreenAssemblyTable(ContainerAssemblyTable menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, title);
-        this.tier = Math.max(1, menu.data.get(ContainerAssemblyTable.DATA_TIER));
-        this.imageWidth = 176;
-        this.imageHeight = 256;
-    }
-
-    @Override
-    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
-        int x = (this.width - this.imageWidth) / 2;
-        int y = (this.height - this.imageHeight) / 2;
-        ResourceLocation texture = GUI_TEXTURES[Math.min(tier - 1, GUI_TEXTURES.length - 1)];
-        guiGraphics.blit(texture, x, y, 0, 0, this.imageWidth, this.imageHeight);
-    }
+     @Override
+     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+         int x = (this.width - this.imageWidth) / 2;
+         int y = (this.height - this.imageHeight) / 2;
+         int tier = Math.max(1, Math.min(GUI_TEXTURES.length, menu.data.get(ContainerAssemblyTable.DATA_TIER)));
+         ResourceLocation texture = GUI_TEXTURES[tier - 1];
+         guiGraphics.blit(texture, x, y, 0, 0, this.imageWidth, this.imageHeight);
+     }
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
@@ -45,9 +43,9 @@ public class ScreenAssemblyTable extends AbstractContainerScreen<ContainerAssemb
     }
 
     @Override
-    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-        guiGraphics.drawString(this.font, this.title, 10, 6, 12241200, false);
-        guiGraphics.drawString(this.font, Component.translatable("itemGroup.traincraft"), 10, 118, 9671070, false);
-        guiGraphics.drawString(this.font, Component.literal("Output"), 90, 118, 9671070, false);
-    }
+     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+         guiGraphics.drawString(this.font, this.title, 10, 6, 12241200, false);
+         guiGraphics.drawString(this.font, Component.translatable("gui.traincraft.assembly_table.storage"), 10, 118, 9671070, false);
+         guiGraphics.drawString(this.font, Component.translatable("gui.traincraft.assembly_table.output"), 90, 118, 9671070, false);
+     }
 }

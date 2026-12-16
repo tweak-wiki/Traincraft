@@ -49,11 +49,8 @@
   "item.traincraft.frame_wood": "Wooden Frame",
   "item.traincraft.piston": "Piston",
   "item.traincraft.propeller": "Propeller",
-  "item.traincraft.rail_copper": "Copper Rail",
-  "item.traincraft.rail_steel": "Steel Rail",
   "item.traincraft.reinforced_plate": "Reinforced Plate",
   "item.traincraft.seats": "Seats",
-  "item.traincraft.signal": "Signal",
   "item.traincraft.transformer": "Transformer",
   "item.traincraft.transmission": "Hydraulic Transmission",
   "item.traincraft.fine_copper_wire": "Fine Copper Wire",
@@ -83,6 +80,7 @@
   "block.traincraft.signal": "Signal",
   "block.traincraft.switch_stand": "Switch Stand",
   "item.traincraft.guide.tooltip": "Right-click to open the Traincraft Guide Book",
+  "tooltip.traincraft.rolling_stock_spawn_egg": "Spawns a Traincraft rolling stock.",
   "screen.traincraft.guide_book": "Traincraft Guide Book",
   "screen.traincraft.guide_book.title": "Traincraft Guide",
   "screen.traincraft.guide_book.blocks": "Blocks",
@@ -95,7 +93,9 @@
   "screen.traincraft.guide_book.category.recipes": "Recipes",
   "screen.traincraft.jukebox.url": "Stream URL",
   "gui.jei.category.assembly_table": "Assembly Table",
+  "gui.jei.assembly_table.tier": "Requires assembly table tier %s",
   "gui.jei.category.distillery": "Distillery",
+  "gui.jei.distillery.byproduct_chance": "Byproduct: 1 in %s",
   "gui.jei.category.train_workbench": "Train Workbench",
   "entity.traincraft.locomotive_steam_small": "Small Steam Locomotive",
   "entity.traincraft.locomotive_diesel_44ton": "GE 44 Ton Switcher",
@@ -626,5 +626,7 @@
   "item.traincraft.rail_very_large_slope_gravel": "Very Large Slope Track (Gravel)",
   "item.traincraft.rail_very_large_slope_ballast": "Very Large Slope Track (Ballast)",
   "block.traincraft.tc_rail": "TC Rail",
-  "block.traincraft.tc_rail_gag": "TC Rail Gag"
+  "block.traincraft.tc_rail_gag": "TC Rail Gag",
+  "gui.traincraft.assembly_table.storage": "Storage",
+  "gui.traincraft.assembly_table.output": "Output"
 }

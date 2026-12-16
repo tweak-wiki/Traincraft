@@ -28,6 +28,7 @@ public class TCStockRenderer<T extends AbstractRollingStock> extends EntityRende
 
     public TCStockRenderer(EntityRendererProvider.Context context) {
         super(context);
+        this.shadowRadius = 0.5F;
     }
 
     @Override
@@ -44,24 +45,28 @@ public class TCStockRenderer<T extends AbstractRollingStock> extends EntityRende
             return;
         }
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F - entityYaw));
-        pose.mulPose(Axis.ZP.rotationDegrees(entity.getXRot()));
-        float[] off = entity.getModelOffset();
-        pose.translate(off[0], off[1], off[2]);
-        float[] rot = entity.getModelRotation();
-        pose.mulPose(Axis.XP.rotationDegrees(rot[0]));
-        pose.mulPose(Axis.YP.rotationDegrees(rot[1]));
-        pose.mulPose(Axis.ZP.rotationDegrees(rot[2]));
-        float[] scale = entity.getModelScale();
-        pose.scale(scale[0], scale[1], scale[2]);
-        TMTModel model = TMTModel.get(modelPath);
-        for (TMTModel.Group group : model.groups()) {
-            ResourceLocation tex = group.texture() == null ? getTextureLocation(entity)
-                : ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, group.texture());
-            model.renderGroup(group, pose, buffers.getBuffer(RenderType.entityCutout(tex)),
-                packedLight, OverlayTexture.NO_OVERLAY, entity::getAnimatedAngle);
+        try {
+            pose.mulPose(Axis.YP.rotationDegrees(180.0F - entityYaw));
+            pose.mulPose(Axis.ZP.rotationDegrees(net.minecraft.util.Mth.lerp(partialTicks, entity.xRotO, entity.getXRot())));
+            float[] off = entity.getModelOffset();
+            pose.translate(off[0], off[1], off[2]);
+            float[] rot = entity.getModelRotation();
+            pose.mulPose(Axis.XP.rotationDegrees(rot[0]));
+            pose.mulPose(Axis.YP.rotationDegrees(rot[1]));
+            pose.mulPose(Axis.ZP.rotationDegrees(rot[2]));
+            float[] scale = entity.getModelScale();
+            pose.scale(scale[0], scale[1], scale[2]);
+            TMTModel model = TMTModel.get(modelPath);
+            ResourceLocation skinTex = getTextureLocation(entity);
+            for (TMTModel.Group group : model.groups()) {
+                ResourceLocation tex = group.texture() == null ? skinTex
+                    : ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, group.texture());
+                model.renderGroup(group, pose, buffers.getBuffer(RenderType.entityCutout(tex)),
+                    packedLight, OverlayTexture.NO_OVERLAY, entity::getAnimatedAngle);
+            }
+        } finally {
+            pose.popPose();
         }
-        pose.popPose();
         super.render(entity, entityYaw, partialTicks, pose, buffers, packedLight);
     }
 }

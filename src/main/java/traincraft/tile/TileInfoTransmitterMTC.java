@@ -56,40 +56,39 @@ public class TileInfoTransmitterMTC extends MtcTile {
         if (!tile.activated) {
             return;
         }
-        for (var loco : locosIn(level, pos)) {
-            loco.setMtcStatus(tile.mtcInfo);
-            loco.setSignalBlock(tile.signalBlock);
-            loco.setMtcType(tile.mtcType);
-            loco.setEnforceSpeedLimits(tile.enforceSpeedLimits);
-            if (tile.mtcType == 2 && !tile.serverUUID.isEmpty()
-                    && !tile.serverUUID.equals(loco.getServerUUID())) {
-                loco.attemptConnection(tile.serverUUID);
-            } else if ("end".equals(tile.serverUUID)) {
-                loco.disconnectMtc();
-            }
-        }
-    }
+         for (var loco : locosIn(level, pos)) {
+             loco.setMtcStatus(tile.mtcInfo);
+             loco.setSignalBlock(tile.signalBlock);
+             loco.setMtcType(tile.mtcType);
+             loco.setEnforceSpeedLimits(tile.enforceSpeedLimits);
+             if ("end".equals(tile.serverUUID)) {
+                 loco.disconnectMtc();
+             } else if (tile.mtcType == 2 && !tile.serverUUID.isEmpty()
+                     && !tile.serverUUID.equals(loco.getServerUUID())) {
+                 loco.attemptConnection(tile.serverUUID);
+             }
+         }
+     }
 
-    @Override
-    public boolean applyConfig(CompoundTag tag) {
-        this.mtcInfo = tag.getInt("mtcInfo");
-        this.mtcType = tag.getInt("mtcType") == 2 ? 2 : 1;
-        this.activated = tag.getBoolean("activated");
-        if (tag.contains("serverUUID", 8)) {
-            this.serverUUID = cap(tag.getString("serverUUID"), 64);
-        }
-        if (tag.contains("signalBlock", 8)) {
-            this.signalBlock = cap(tag.getString("signalBlock"), 64);
-        }
-        this.enforceSpeedLimits = tag.getBoolean("enforceSpeedLimits");
-        sync();
-        return true;
-    }
+     @Override
+     public boolean applyConfig(CompoundTag tag) {
+         this.mtcInfo = Math.max(0, Math.min(2, tag.getInt("mtcInfo")));
+         this.mtcType = tag.getInt("mtcType") == 2 ? 2 : 1;
+         this.activated = tag.getBoolean("activated");
+         if (tag.contains("serverUUID", 8)) {
+             this.serverUUID = cap(tag.getString("serverUUID"), 64);
+         }
+         if (tag.contains("signalBlock", 8)) {
+             this.signalBlock = cap(tag.getString("signalBlock"), 64);
+         }
+         this.enforceSpeedLimits = tag.getBoolean("enforceSpeedLimits");
+         sync();
+         return true;
+     }
 
-    private static String cap(String value, int max) {
-        return value.length() <= max ? value : value.substring(0, max);
-    }
-
+     private static String cap(String value, int max) {
+         return value.length() <= max ? value : value.substring(0, max);
+     }
     @Override
     protected void save(CompoundTag tag) {
         super.save(tag);
@@ -102,13 +101,13 @@ public class TileInfoTransmitterMTC extends MtcTile {
     }
 
     @Override
-    protected void load(CompoundTag tag) {
-        super.load(tag);
-        this.mtcInfo = tag.getInt("mtcInfo");
-        this.mtcType = tag.getInt("mtcType");
-        this.activated = tag.getBoolean("activated");
-        if (tag.contains("serverUUID", 8)) this.serverUUID = tag.getString("serverUUID");
-        if (tag.contains("signalBlock", 8)) this.signalBlock = tag.getString("signalBlock");
-        this.enforceSpeedLimits = tag.getBoolean("enforceSpeedLimits");
-    }
+     protected void load(CompoundTag tag) {
+         super.load(tag);
+         this.mtcInfo = Math.max(0, Math.min(2, tag.getInt("mtcInfo")));
+         this.mtcType = tag.getInt("mtcType") == 2 ? 2 : 1;
+         this.activated = tag.getBoolean("activated");
+         if (tag.contains("serverUUID", 8)) this.serverUUID = cap(tag.getString("serverUUID"), 64);
+         if (tag.contains("signalBlock", 8)) this.signalBlock = cap(tag.getString("signalBlock"), 64);
+         this.enforceSpeedLimits = tag.getBoolean("enforceSpeedLimits");
+     }
 }

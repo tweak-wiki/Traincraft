@@ -36,12 +36,18 @@ public class DistilleryRecipe implements Recipe<RecipeInput> {
 
     public DistilleryRecipe(Ingredient input, int inputAmount, ItemStack output, int byproductChance,
                             @Nullable FluidStack fluidInput, @Nullable FluidStack fluidOutput, int burnTime) {
-        this.input = input;
+        this.input = java.util.Objects.requireNonNull(input, "input");
+        if (inputAmount < 1) throw new IllegalArgumentException("input_amount must be >= 1: " + inputAmount);
+        if (byproductChance < 1) throw new IllegalArgumentException("byproduct_chance must be >= 1: " + byproductChance);
+        if (burnTime < 1) throw new IllegalArgumentException("burn_time must be >= 1: " + burnTime);
+        if (input.isEmpty() && (fluidInput == null || fluidInput.isEmpty())) {
+            throw new IllegalArgumentException("Distillery recipe must require an item or fluid input");
+        }
         this.inputAmount = inputAmount;
-        this.output = output;
+        this.output = java.util.Objects.requireNonNull(output, "output");
         this.byproductChance = byproductChance;
-        this.fluidInput = fluidInput;
-        this.fluidOutput = fluidOutput;
+        this.fluidInput = fluidInput == null || fluidInput.isEmpty() ? null : fluidInput.copy();
+        this.fluidOutput = fluidOutput == null || fluidOutput.isEmpty() ? null : fluidOutput.copy();
         this.burnTime = burnTime;
     }
 
@@ -49,7 +55,7 @@ public class DistilleryRecipe implements Recipe<RecipeInput> {
         boolean itemOk = this.input.isEmpty()
                 || (this.input.test(stack) && stack.getCount() >= this.inputAmount);
         boolean fluidOk = this.fluidInput == null || this.fluidInput.isEmpty()
-                || (!tank.isEmpty() && tank.getFluid() == this.fluidInput.getFluid()
+                || (!tank.isEmpty() && tank.isFluidEqual(this.fluidInput)
                         && tank.getAmount() >= this.fluidInput.getAmount());
         return itemOk && fluidOk;
     }
@@ -68,12 +74,12 @@ public class DistilleryRecipe implements Recipe<RecipeInput> {
 
     @Nullable
     public FluidStack getFluidInput() {
-        return this.fluidInput;
+        return this.fluidInput == null ? null : this.fluidInput.copy();
     }
 
     @Nullable
     public FluidStack getFluidOutput() {
-        return this.fluidOutput;
+        return this.fluidOutput == null ? null : this.fluidOutput.copy();
     }
 
     public int getBurnTime() {
@@ -97,7 +103,7 @@ public class DistilleryRecipe implements Recipe<RecipeInput> {
 
     @Override
     public ItemStack getResultItem(HolderLookup.Provider registries) {
-        return this.output;
+        return this.output.copy();
     }
 
     @Override

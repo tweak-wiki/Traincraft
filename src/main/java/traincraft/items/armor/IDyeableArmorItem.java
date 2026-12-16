@@ -57,14 +57,26 @@ public interface IDyeableArmorItem {
      * Sets the RGB color of this armor item.
      *
      * @param stack the armor item stack
-     * @param color the RGB color value to set
+     * @param color the RGB color value to set (masked to 24-bit RGB)
      */
     default void setColor(ItemStack stack, int color) {
-        stack.set(traincraft.data.TCDataComponents.DYE_COLOR.get(), color);
-        // Strip the legacy keys so old and new never disagree.
+        stack.set(traincraft.data.TCDataComponents.DYE_COLOR.get(), color & 0xFFFFFF);
+        stripLegacyColor(stack);
+    }
+
+    /** Removes only the legacy {@code display.color} key, leaving any other display data intact. */
+    static void stripLegacyColor(ItemStack stack) {
         stack.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, CustomData.EMPTY, data -> {
             CompoundTag nbt = data.copyTag();
-            nbt.remove(COLOR_TAG);
+            if (nbt.contains(COLOR_TAG, 10)) {
+                CompoundTag display = nbt.getCompound(COLOR_TAG);
+                display.remove(COLOR_KEY);
+                if (display.isEmpty()) {
+                    nbt.remove(COLOR_TAG);
+                } else {
+                    nbt.put(COLOR_TAG, display);
+                }
+            }
             return CustomData.of(nbt);
         });
     }
@@ -86,6 +98,7 @@ public interface IDyeableArmorItem {
      * @param stack the armor item stack
      */
     default void clearColor(ItemStack stack) {
-        setColor(stack, DEFAULT_COLOR);
+        stack.remove(traincraft.data.TCDataComponents.DYE_COLOR.get());
+        stripLegacyColor(stack);
     }
 }

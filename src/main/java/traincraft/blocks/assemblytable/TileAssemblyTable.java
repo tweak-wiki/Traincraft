@@ -79,58 +79,88 @@ public class TileAssemblyTable extends BlockEntity implements MenuProvider {
         return itemHandler;
     }
 
+    private final net.neoforged.neoforge.items.wrapper.RangedWrapper automationHandler =
+            new net.neoforged.neoforge.items.wrapper.RangedWrapper(itemHandler, 0, OUTPUT_START);
+
+    /**
+     * Automation view: crafting grid + storage only. Output slots hold a
+     * non-real preview that must only leave via the GUI take path.
+     */
+    public net.neoforged.neoforge.items.IItemHandler getAutomationHandler() {
+        return automationHandler;
+    }
+
     @Nullable
     public AssemblyTableRecipe getCurrentRecipe() {
         return currentRecipe;
     }
 
-    private void checkForRecipe() {
-        if (level == null) return;
+     private boolean consuming = false;
 
-        for (int i = OUTPUT_START; i <= OUTPUT_END; i++) {
-            itemHandler.setStackInSlot(i, ItemStack.EMPTY);
-        }
+     private void checkForRecipe() {
+         if (level == null || consuming) return;
 
-        var recipeManager = level.getRecipeManager();
-        for (var holder : recipeManager.getAllRecipesFor(traincraft.recipe.TCRecipes.ASSEMBLY_TABLE_TYPE.get())) {
-            AssemblyTableRecipe recipe = holder.value();
-            if (recipe.getTier() > getTier()) continue;
+         for (int i = OUTPUT_START; i <= OUTPUT_END; i++) {
+             itemHandler.setStackInSlot(i, ItemStack.EMPTY);
+         }
 
-            boolean matches = true;
-            for (int i = 0; i < 10; i++) {
-                var ingredient = recipe.getIngredient(i);
-                ItemStack stack = itemHandler.getStackInSlot(i);
-                if (!ingredient.test(stack)) {
-                    matches = false;
-                    break;
-                }
-            }
+         var recipeManager = level.getRecipeManager();
+         for (var holder : recipeManager.getAllRecipesFor(traincraft.recipe.TCRecipes.ASSEMBLY_TABLE_TYPE.get())) {
+             AssemblyTableRecipe recipe = holder.value();
+             if (recipe.getTier() > getTier()) continue;
 
-            if (matches) {
-                currentRecipe = recipe;
-                ItemStack output = recipe.getResultItem(level.registryAccess());
-                itemHandler.setStackInSlot(OUTPUT_START, output.copy());
-                setChanged();
-                return;
-            }
-        }
-        currentRecipe = null;
-    }
+             boolean matches = true;
+             for (int i = 0; i < 10; i++) {
+                 var ingredient = recipe.getIngredient(i);
+                 ItemStack stack = itemHandler.getStackInSlot(i);
+                 if (!ingredient.test(stack)) {
+                     matches = false;
+                     break;
+                 }
+             }
 
-        public void onItemCrafted() {
-        AssemblyTableRecipe recipe = currentRecipe;
-        if (recipe == null || level == null) return;
+             if (matches) {
+                 currentRecipe = recipe;
+                 ItemStack output = recipe.getResultItem(level.registryAccess());
+                 itemHandler.setStackInSlot(OUTPUT_START, output.copy());
+                 setChanged();
+                 return;
+             }
+         }
+         currentRecipe = null;
+     }
 
-        for (int i = 0; i < 10; i++) {
-            var ingredient = recipe.getIngredient(i);
-            itemHandler.extractItem(i, ingredient.count(), false);
-        }
+         public void onItemCrafted() {
+         AssemblyTableRecipe recipe = currentRecipe;
+         if (recipe == null || level == null) return;
 
+         // Re-validate against the live grid before consuming anything.
+         for (int i = 0; i < 10; i++) {
+             var ingredient = recipe.getIngredient(i);
+             ItemStack stack = itemHandler.getStackInSlot(i);
+             if (!ingredient.test(stack)
+                     || itemHandler.extractItem(i, ingredient.count(), true).getCount() != ingredient.count()) {
+                 return;
+             }
+         }
 
-        currentRecipe = null;
-        checkForRecipe();
-        setChanged();
-    }
+         consuming = true;
+         try {
+             for (int i = 0; i < 10; i++) {
+                 var ingredient = recipe.getIngredient(i);
+                 ItemStack extracted = itemHandler.extractItem(i, ingredient.count(), false);
+                 if (extracted.getCount() != ingredient.count()) {
+                     break;
+                 }
+             }
+         } finally {
+             consuming = false;
+         }
+
+         currentRecipe = null;
+         checkForRecipe();
+         setChanged();
+     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
@@ -142,8 +172,19 @@ public class TileAssemblyTable extends BlockEntity implements MenuProvider {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         itemHandler.deserializeNBT(registries, tag.getCompound("inventory"));
+        // The output preview is not real inventory: drop it and recompute
+        // from the grid so a reload can never yield a free take.
+        for (int i = OUTPUT_START; i <= OUTPUT_END; i++) {
+            itemHandler.setStackInSlot(i, ItemStack.EMPTY);
+        }
+        currentRecipe = null;
     }
 
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        checkForRecipe();
+    }
     @Override
     public Component getDisplayName() {
         return Component.translatable("block.traincraft.assembly_table_" + getTier());

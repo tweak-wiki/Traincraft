@@ -69,21 +69,35 @@ public class DistilleryRecipeCategory implements IRecipeCategory<DistilleryRecip
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, DistilleryRecipe recipe, IFocusGroup focuses) {
         // Add input slot
-        if (!recipe.getIngredients().get(0).isEmpty()) {
+        var ingredients = recipe.getIngredients();
+        if (!ingredients.isEmpty() && !ingredients.get(0).isEmpty()) {
             builder.addSlot(RecipeIngredientRole.INPUT, 30, 20)
-                .addIngredients(recipe.getIngredients().get(0));
+                .addIngredients(ingredients.get(0))
+                .addTooltipCallback((recipeSlotView, tooltip) -> {
+                    if (recipe.getInputAmount() > 1) {
+                        tooltip.add(Component.literal(recipe.getInputAmount() + "x"));
+                    }
+                });
         }
         if (recipe.getFluidInput() != null && !recipe.getFluidInput().isEmpty()) {
             builder.addSlot(RecipeIngredientRole.INPUT, 30, 38)
-                .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getFluidInput());
+                .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getFluidInput())
+                .setFluidRenderer(recipe.getFluidInput().getAmount(), true, 16, 16);
         }
 
         // Add output slot
+        var level = net.minecraft.client.Minecraft.getInstance().level;
         builder.addSlot(RecipeIngredientRole.OUTPUT, 90, 20)
-            .addIngredient(VanillaTypes.ITEM_STACK, recipe.getResultItem(null));
+            .addIngredient(VanillaTypes.ITEM_STACK, recipe.getResultItem(level == null ? null : level.registryAccess()).copy())
+            .addTooltipCallback((recipeSlotView, tooltip) -> {
+                if (recipe.getByproductChance() > 1) {
+                    tooltip.add(Component.translatable("gui.jei.distillery.byproduct_chance", recipe.getByproductChance()));
+                }
+            });
         if (recipe.getFluidOutput() != null && !recipe.getFluidOutput().isEmpty()) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 90, 38)
-                .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getFluidOutput());
+                .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getFluidOutput().copy())
+                .setFluidRenderer(recipe.getFluidOutput().getAmount(), false, 16, 16);
         }
     }
 }

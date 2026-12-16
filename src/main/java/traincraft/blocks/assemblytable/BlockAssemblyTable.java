@@ -32,12 +32,18 @@ public class BlockAssemblyTable extends BaseEntityBlock {
         return this.tier;
     }
 
-    public static final MapCodec<BlockAssemblyTable> CODEC = MapCodec.unit(() -> new BlockAssemblyTable(Properties.of(), 1));
+     public static final MapCodec<BlockAssemblyTable> CODEC_I = MapCodec.unit(() -> new BlockAssemblyTable(Properties.of(), 1));
+     public static final MapCodec<BlockAssemblyTable> CODEC_II = MapCodec.unit(() -> new BlockAssemblyTable(Properties.of(), 2));
+     public static final MapCodec<BlockAssemblyTable> CODEC_III = MapCodec.unit(() -> new BlockAssemblyTable(Properties.of(), 3));
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
+     @Override
+     protected MapCodec<? extends BaseEntityBlock> codec() {
+         return switch (this.tier) {
+             case 2 -> CODEC_II;
+             case 3 -> CODEC_III;
+             default -> CODEC_I;
+         };
+     }
 
     @Nullable
     @Override

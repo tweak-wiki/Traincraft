@@ -15,25 +15,24 @@ public class AssemblyOutputSlot extends SlotItemHandler {
 
     private final Runnable onCrafted;
 
-    public AssemblyOutputSlot(IItemHandler handler, int index, int x, int y, Runnable onCrafted) {
-        super(handler, index, x, y);
-        this.onCrafted = onCrafted;
-    }
+     public AssemblyOutputSlot(IItemHandler handler, int index, int x, int y, @NotNull Runnable onCrafted) {
+         super(handler, index, x, y);
+         this.onCrafted = java.util.Objects.requireNonNull(onCrafted, "onCrafted");
+     }
 
     @Override
     public boolean mayPlace(@NotNull ItemStack stack) {
         return false;
     }
 
-    @Override
-    public void onTake(Player player, ItemStack stack) {
-        traincraft.advancement.TCAdvancements.fire(player, stack);
-        onCrafted.run();
-        super.onTake(player, stack);
-    }
+    // NOTE: no onQuickCraft override by design. ContainerAssemblyTable
+    // drives consumption explicitly via onTake() on full transfers; an
+    // override here would double-consume.
 
-    @Override
-    public int getMaxStackSize() {
-        return 64;
-    }
+     @Override
+     public void onTake(Player player, ItemStack stack) {
+         traincraft.advancement.TCAdvancements.fire(player, stack);
+         onCrafted.run();
+         super.onTake(player, stack);
+     }
 }

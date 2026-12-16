@@ -18,6 +18,12 @@ import traincraft.api.LocomotiveSteam;
 /** Locomotive inventory. Texture follows the traction kind. */
 public class LocoScreen extends AbstractContainerScreen<ContainerLocoMenu> {
 
+    private static final ResourceLocation STEAM = texture("gui_loco_steam.png");
+    private static final ResourceLocation FORNEY = texture("gui_forney.png");
+    private static final ResourceLocation DIESEL = texture("gui_loco_diesel.png");
+    private static final ResourceLocation ELECTRIC = texture("gui_tram.png");
+    private static final ResourceLocation FALLBACK = texture("gui_loco.png");
+
     public LocoScreen(ContainerLocoMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
     }
@@ -25,15 +31,15 @@ public class LocoScreen extends AbstractContainerScreen<ContainerLocoMenu> {
     private ResourceLocation texture() {
         var stock = this.menu.stock();
         if (stock instanceof LocomotiveSteam) {
-            return texture(stock.isForney() ? "gui_forney.png" : "gui_loco_steam.png");
+            return stock.isForney() ? FORNEY : STEAM;
         }
         if (stock instanceof LocomotiveDiesel) {
-            return texture("gui_loco_diesel.png");
+            return DIESEL;
         }
         if (stock instanceof LocomotiveElectric) {
-            return texture("gui_tram.png");
+            return ELECTRIC;
         }
-        return texture("gui_loco.png");
+        return FALLBACK;
     }
 
     private static ResourceLocation texture(String file) {

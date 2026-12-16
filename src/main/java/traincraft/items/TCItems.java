@@ -14,14 +14,15 @@ import traincraft.Traincraft;
 import traincraft.blocks.TCBlocks;
 import traincraft.entity.TCEntities;
 
-import java.util.function.Supplier;
-import traincraft.items.ItemGuide;
-
 public class TCItems {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.createItems(Traincraft.MOD_ID);
 
     private static DeferredHolder<Item, Item> registerBlockItem(DeferredHolder<Block, ? extends Block> blockHolder) {
+        if (!blockHolder.getId().getNamespace().equals(Traincraft.MOD_ID)) {
+            throw new IllegalArgumentException("BlockItem namespace must be " + Traincraft.MOD_ID + ": " + blockHolder.getId());
+        }
+        // CURVED_RAIL intentionally has no BlockItem: segments are only placed by ItemTrackLayer.
         return ITEMS.register(blockHolder.getId().getPath(), () -> new BlockItem(blockHolder.get(), new Item.Properties()));
     }
 
@@ -209,6 +210,7 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_CLIMAX_SPAWN_EGG = ITEMS.register("locomotive_steam_climax_spawn_egg",
         () -> new RollingStockSpawnEggItem(
             TCEntities.LOCOMOTIVE_STEAM_CLIMAX, new Item.Properties()));
+    // Historic spelling ("coranation" for Coronation): kept for world/save compat, do not "fix" in isolation.
     public static final DeferredHolder<Item, Item> LOCOMOTIVE_STEAM_CORANATION_CLASS_SPAWN_EGG = ITEMS.register("locomotive_steam_coranation_class_spawn_egg",
         () -> new RollingStockSpawnEggItem(
             TCEntities.LOCOMOTIVE_STEAM_CORANATION_CLASS, new Item.Properties()));

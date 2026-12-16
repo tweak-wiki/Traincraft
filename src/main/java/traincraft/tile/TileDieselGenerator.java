@@ -17,12 +17,17 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 
 public class TileDieselGenerator extends BlockEntity implements net.minecraft.world.Container {
 
-    private final ItemStackHandler itemHandler = new ItemStackHandler(1) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-        }
-    };
+     private final ItemStackHandler itemHandler = new ItemStackHandler(1) {
+         @Override
+         protected void onContentsChanged(int slot) {
+             setChanged();
+         }
+
+         @Override
+         public boolean isItemValid(int slot, ItemStack stack) {
+             return slot == 0 && stack.getBurnTime(null) > 0;
+         }
+     };
 
     private final ModifiableEnergyStorage energyStorage = new ModifiableEnergyStorage(10000, 1000, 1000, 0);
 
@@ -41,27 +46,30 @@ public class TileDieselGenerator extends BlockEntity implements net.minecraft.wo
         return energyStorage;
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, TileDieselGenerator entity) {
-        if (entity.burnTime > 0) {
-            entity.burnTime--;
-            entity.energyStorage.receiveEnergy(40, false);
-            entity.setChanged();
-        }
+     public static void serverTick(Level level, BlockPos pos, BlockState state, TileDieselGenerator entity) {
+         if (entity.energyStorage.getEnergyStored() >= entity.energyStorage.getMaxEnergyStored()) {
+             return;
+         }
+         if (entity.burnTime > 0) {
+             entity.burnTime--;
+             entity.energyStorage.receiveEnergy(40, false);
+             entity.setChanged();
+         }
 
-        if (entity.burnTime <= 0) {
-            ItemStack fuel = entity.itemHandler.getStackInSlot(0);
-            if (!fuel.isEmpty()) {
-                int fuelTime = fuel.getBurnTime(null);
-                if (fuelTime > 0) {
-                    entity.burnTime = fuelTime;
-                    entity.maxBurnTime = fuelTime;
-                    fuel.shrink(1);
-                    entity.itemHandler.setStackInSlot(0, fuel);
-                    entity.setChanged();
-                }
-            }
-        }
-    }
+         if (entity.burnTime <= 0) {
+             ItemStack fuel = entity.itemHandler.getStackInSlot(0);
+             if (!fuel.isEmpty()) {
+                 int fuelTime = fuel.getBurnTime(null);
+                 if (fuelTime > 0) {
+                     entity.burnTime = fuelTime;
+                     entity.maxBurnTime = fuelTime;
+                     fuel.shrink(1);
+                     entity.itemHandler.setStackInSlot(0, fuel);
+                     entity.setChanged();
+                 }
+             }
+         }
+     }
 
     @Override
     public int getContainerSize() {
@@ -93,15 +101,18 @@ public class TileDieselGenerator extends BlockEntity implements net.minecraft.wo
         return stack;
     }
 
-    @Override
-    public void setItem(int slot, ItemStack stack) {
-        itemHandler.setStackInSlot(slot, stack);
-    }
+     @Override
+     public void setItem(int slot, ItemStack stack) {
+         if (itemHandler.isItemValid(slot, stack)) {
+             itemHandler.setStackInSlot(slot, stack);
+         }
+     }
 
     @Override
-    public boolean stillValid(net.minecraft.world.entity.player.Player player) {
-        return true;
-    }
+     public boolean stillValid(net.minecraft.world.entity.player.Player player) {
+         return getLevel() != null && getLevel().getBlockEntity(getBlockPos()) == this
+             && player.distanceToSqr(getBlockPos().getX() + 0.5, getBlockPos().getY() + 0.5, getBlockPos().getZ() + 0.5) <= 64.0;
+     }
 
     @Override
     public void clearContent() {
@@ -120,11 +131,11 @@ public class TileDieselGenerator extends BlockEntity implements net.minecraft.wo
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        itemHandler.deserializeNBT(registries, tag.getCompound("inventory"));
-        energyStorage.setEnergy(tag.getInt("energy"));
-        burnTime = tag.getInt("burnTime");
-        maxBurnTime = tag.getInt("maxBurnTime");
-    }
+     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+         super.loadAdditional(tag, registries);
+         itemHandler.deserializeNBT(registries, tag.getCompound("inventory"));
+         energyStorage.setEnergy(Math.clamp(tag.getInt("energy"), 0, 10000));
+         burnTime = tag.getInt("burnTime");
+         maxBurnTime = tag.getInt("maxBurnTime");
+     }
 }

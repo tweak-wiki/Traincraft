@@ -23,20 +23,33 @@ public class ContainerWorkMenu extends ContainerStockMenu {
                              Inventory playerInventory, AbstractRollingStock<?> stock) {
         super(type, containerId, playerInventory, stock);
         var handler = handlerOf(stock);
-        if (handler != null) {
-            addSlot(new SlotItemHandler(handler, WorkCartBase.INPUT_SLOT, 56, 17));
-            addSlot(new SlotItemHandler(handler, WorkCartBase.FUEL_SLOT, 56, 53));
-            addSlot(new SlotItemHandler(handler, WorkCartBase.OUTPUT_SLOT, 116, 35) {
-                @Override
-                public boolean mayPlace(ItemStack stack) {
-                    return false;
-                }
-            });
+        if (handler == null) {
+            // Client stock-resolution race: keep 3 slots so client/server
+            // slot indices stay aligned; stillValid() already rejects null stock.
+            handler = new net.neoforged.neoforge.items.ItemStackHandler(3);
         }
+        addSlot(new SlotItemHandler(handler, WorkCartBase.INPUT_SLOT, 56, 17));
+        addSlot(new SlotItemHandler(handler, WorkCartBase.FUEL_SLOT, 56, 53) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return stack.getBurnTime(null) > 0;
+            }
+        });
+        addSlot(new SlotItemHandler(handler, WorkCartBase.OUTPUT_SLOT, 116, 35) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
+
+            @Override
+            public void onTake(net.minecraft.world.entity.player.Player player, ItemStack stack) {
+                traincraft.advancement.TCAdvancements.fire(player, stack);
+                super.onTake(player, stack);
+            }
+        });
         addDataSlots(data);
         addPlayerSlots(playerInventory, 8, 84);
     }
-
     @Override
     public void broadcastChanges() {
         if (this.stock instanceof WorkCartBase work) {

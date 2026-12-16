@@ -18,23 +18,24 @@ public class TileSwitchStand extends BaseTile {
     // Track the current switch state (true = switched/activated, false = normal)
     private boolean switchState = false;
     
-    public TileSwitchStand(BlockPos pos, BlockState state) {
-        super(TCTiles.SWITCH_STAND.get(), pos, state);
-    }
+     public TileSwitchStand(BlockPos pos, BlockState state) {
+         super(TCTiles.SWITCH_STAND.get(), pos, state);
+         this.switchState = state.getValue(BlockSwitchStand.POWERED);
+     }
     
     /**
      * Set the switch state and update the block state accordingly
      * @param switchState the new switch state
      */
-    public void setSwitchState(boolean switchState) {
-        this.switchState = switchState;
-        
-        // Update the block state
-        if (this.level != null && !this.level.isClientSide) {
-            this.level.setBlockAndUpdate(this.worldPosition, 
-                this.getBlockState().setValue(BlockSwitchStand.POWERED, switchState));
-        }
-    }
+     public void setSwitchState(boolean switchState) {
+         this.switchState = switchState;
+         setChanged();
+         // Update the block state
+         if (this.level != null && !this.level.isClientSide) {
+             this.level.setBlockAndUpdate(this.worldPosition,
+                 this.getBlockState().setValue(BlockSwitchStand.POWERED, switchState));
+         }
+     }
     
     /**
      * Get the current switch state

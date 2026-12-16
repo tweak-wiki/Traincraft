@@ -5,7 +5,6 @@
 
 package traincraft.gui;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -27,9 +26,7 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
     private static final ResourceLocation BOOK_TEXTURE = ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "textures/gui/guide_book.png");
     private static final int BOOK_WIDTH = 256;
     private static final int BOOK_HEIGHT = 200;
-    
-    private int leftPos;
-    private int topPos;
+
     
     // Navigation tabs
     private Button blocksTab;
@@ -55,9 +52,7 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
     @Override
     protected void init() {
         super.init();
-        this.leftPos = (this.width - imageWidth) / 2;
-        this.topPos = (this.height - imageHeight) / 2;
-        
+
         // Create navigation tabs
         int tabWidth = 50;
         int tabHeight = 20;
@@ -150,16 +145,14 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
         renderBackground(guiGraphics, mouseX, mouseY, partialTick);
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         
-        // Render book background
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        guiGraphics.blit(BOOK_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        // Background is drawn in renderBg() so labels/slots/widgets paint on top.
         
         // Render title
         Component title = Component.translatable("screen.traincraft.guide_book.title");
         guiGraphics.drawString(this.font, title, leftPos + (imageWidth / 2) - (this.font.width(title) / 2), topPos + 10, 0x3F3F3F, false);
         
         // Render category title
-        Component categoryTitle = Component.translatable("screen.traincraft.guide_book.category." + currentCategory.name().toLowerCase());
+        Component categoryTitle = Component.translatable("screen.traincraft.guide_book.category." + currentCategory.name().toLowerCase(java.util.Locale.ROOT));
         guiGraphics.drawString(this.font, categoryTitle, leftPos + 10, topPos + 30, 0x3F3F3F, false);
         
         // Render entries
@@ -180,6 +173,7 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
 
     @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+        guiGraphics.blit(BOOK_TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
     }
     
     private void renderEntry(GuiGraphics guiGraphics, Entry entry, int x, int y) {
@@ -197,7 +191,7 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
         // Handle entry clicks
         int yPos = topPos + 50;
         int entriesToShow = Math.min(MAX_ENTRIES_PER_PAGE, entries.size() - scrollOffset);
-        
+
         for (int i = 0; i < entriesToShow; i++) {
             int entryY = yPos + (i * 15);
             if (mouseX >= leftPos + 15 && mouseX < leftPos + BOOK_WIDTH - 15 && mouseY >= entryY && mouseY < entryY + 15) {
@@ -205,15 +199,25 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
                 return true;
             }
         }
-        
+
         return super.mouseClicked(mouseX, mouseY, button);
     }
-    
+
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
-        if (entries.size() > MAX_ENTRIES_PER_PAGE) {
-            scrollOffset = Math.max(0, Math.min(entries.size() - MAX_ENTRIES_PER_PAGE, scrollOffset - (int) Math.signum(deltaY)));
+        if (entries.size() <= MAX_ENTRIES_PER_PAGE) {
+            return false;
         }
+        if (mouseX < leftPos + 15 || mouseX >= leftPos + BOOK_WIDTH - 15
+                || mouseY < topPos + 50 || mouseY >= topPos + 50 + MAX_ENTRIES_PER_PAGE * 15) {
+            return false;
+        }
+        int limit = entries.size() - MAX_ENTRIES_PER_PAGE;
+        int next = Math.max(0, Math.min(limit, scrollOffset - (int) Math.signum(deltaY)));
+        if (next == scrollOffset) {
+            return false;
+        }
+        scrollOffset = next;
         return true;
     }
     
@@ -221,7 +225,7 @@ public class GuideBookScreen extends AbstractContainerScreen<ContainerGuideBook>
     public boolean isPauseScreen() {
         return false;
     }
-    
+
     public enum Category {
         BLOCKS,
         ITEMS,

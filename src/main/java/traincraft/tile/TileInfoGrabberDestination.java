@@ -36,33 +36,42 @@ public class TileInfoGrabberDestination extends MtcTile {
         return this.trainThere;
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state,
-                                  TileInfoGrabberDestination tile) {
-        if (!tile.activated) {
-            tile.setThere(level, pos, state, false);
-            return;
-        }
-        var locos = locosIn(level, pos);
-        if (locos.isEmpty()) {
-            tile.setThere(level, pos, state, false);
-            return;
-        }
-        tile.trainDestination = locos.get(0).getDestination();
-        tile.setThere(level, pos, state, true);
-    }
+     public static void serverTick(Level level, BlockPos pos, BlockState state,
+                                   TileInfoGrabberDestination tile) {
+         if (!tile.activated) {
+             tile.trainDestination = "";
+             tile.setThere(level, pos, state, false);
+             return;
+         }
+         var locos = locosIn(level, pos);
+         if (locos.isEmpty()) {
+             tile.trainDestination = "";
+             tile.setThere(level, pos, state, false);
+             return;
+         }
+         var dest = locos.get(0).getDestination();
+         String next = dest == null ? "" : dest;
+         boolean destChanged = !next.equals(tile.trainDestination);
+         tile.trainDestination = next;
+         tile.setThere(level, pos, state, true, destChanged);
+     }
 
-    private void setThere(Level level, BlockPos pos, BlockState state, boolean there) {
-        if (this.trainThere != there) {
-            this.trainThere = there;
-            setChanged();
-            level.updateNeighborsAt(pos, state.getBlock());
-        } else if (there) {
-            setChanged();
-        }
-        if (there) {
-            level.sendBlockUpdated(pos, state, state, 3);
-        }
-    }
+     private void setThere(Level level, BlockPos pos, BlockState state, boolean there) {
+         setThere(level, pos, state, there, false);
+     }
+
+     private void setThere(Level level, BlockPos pos, BlockState state, boolean there, boolean destChanged) {
+         boolean transitioned = this.trainThere != there;
+         this.trainThere = there;
+         if (!transitioned && !destChanged) {
+             return;
+         }
+         setChanged();
+         if (transitioned) {
+             level.updateNeighborsAt(pos, state.getBlock());
+         }
+         level.sendBlockUpdated(pos, state, state, 2);
+     }
 
     @Override
     public boolean applyConfig(CompoundTag tag) {

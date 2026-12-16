@@ -36,12 +36,12 @@ public class MtcOverlay {
             return;
         }
         int status = stock.getMtcStatus();
-        if (status != 1 && status != 2) {
+        if (status != 1 && status != 2 && !stock.isMtcOverride()) {
             return;
         }
         var graphics = event.getGuiGraphics();
         int margin = 4;
-        int y = margin + 12;
+        int y = margin + 24;
         String ato = stock.getAtoStatus() == 1 ? ", ATO on" : "";
         graphics.drawString(minecraft.font, Component.literal(
                 "Speed Limit: " + stock.getSpeedLimit() + " km/h" + ato), margin, y, COLOR, false);
@@ -54,7 +54,8 @@ public class MtcOverlay {
                     + Math.round(distance(stock, stock.getStopX(), stock.getStopY(), stock.getStopZ()))
                     + " blocks."), margin, y, COLOR, false);
             y += 10;
-        } else if (stock.hasStationStop()) {
+        }
+        if (stock.hasStationStop()) {
             graphics.drawString(minecraft.font, Component.literal("Station stop in "
                     + Math.round(distance(stock, stock.getStationX(), stock.getStationY(),
                             stock.getStationZ())) + " blocks."), margin, y, COLOR, false);
@@ -69,15 +70,13 @@ public class MtcOverlay {
         if (!stock.getDestination().isEmpty()) {
             graphics.drawString(minecraft.font,
                     Component.literal("Destination: " + stock.getDestination()), margin, y, COLOR, false);
+            y += 10;
         }
-        boolean speeding = stock.getSpeedLimit() < stock.getSpeedKmh();
-        ResourceLocation icon;
-        if (speeding && !stock.isOverspeedOverride()) {
-            icon = texture("mtcspeeding.png");
-        } else if (stock.isOverspeedOverride()) {
-            icon = texture("mtcspeedingoverride.png");
-        } else {
-            icon = null;
+        int limit = stock.getSpeedLimit();
+        boolean speeding = limit > 0 && stock.getSpeedKmh() > limit;
+        ResourceLocation icon = null;
+        if (speeding) {
+            icon = texture(stock.isOverspeedOverride() ? "mtcspeedingoverride.png" : "mtcspeeding.png");
         }
         if (icon != null) {
             graphics.blit(icon, 30, 45, 0, 0, 16, 16, 64, 64);

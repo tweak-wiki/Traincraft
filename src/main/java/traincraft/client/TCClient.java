@@ -23,11 +23,11 @@ public class TCClient {
     public static final KeyMapping INVENTORY =
             new KeyMapping("key.traincraft.inventory", GLFW.GLFW_KEY_R, "key.categories.traincraft");
     public static final KeyMapping FURNACE =
-            new KeyMapping("key.traincraft.furnace", GLFW.GLFW_KEY_F, "key.categories.traincraft");
+            new KeyMapping("key.traincraft.furnace", GLFW.GLFW_KEY_UNKNOWN, "key.categories.traincraft");
     public static final KeyMapping ATO =
             new KeyMapping("key.traincraft.toggleATO", GLFW.GLFW_KEY_O, "key.categories.traincraft");
     public static final KeyMapping MTC_OVERRIDE =
-            new KeyMapping("key.traincraft.mtcOverride", GLFW.GLFW_KEY_T, "key.categories.traincraft");
+            new KeyMapping("key.traincraft.mtcOverride", GLFW.GLFW_KEY_UNKNOWN, "key.categories.traincraft");
     public static final KeyMapping OVERSPEED_OVERRIDE = new KeyMapping(
             "key.traincraft.overspeedOverride", GLFW.GLFW_KEY_L, "key.categories.traincraft");
     public static final KeyMapping MTC_SCREEN =
@@ -63,25 +63,30 @@ public class TCClient {
         boolean flyer = vehicle instanceof traincraft.entity.zeppelin.AbstractZeppelin
                 || vehicle instanceof traincraft.entity.digger.EntityRotativeDigger;
         if (!stock && !flyer) {
+            drain();
+            return;
+        }
+        if (minecraft.screen != null) {
+            drain();
             return;
         }
         if (HORN.consumeClick()) {
-            PacketDistributor.sendToServer(new KeyPressPayload(8));
+            PacketDistributor.sendToServer(new KeyPressPayload(KeyPressPayload.KEY_HORN));
         }
         if (INVENTORY.consumeClick()) {
-            PacketDistributor.sendToServer(new KeyPressPayload(7));
+            PacketDistributor.sendToServer(new KeyPressPayload(KeyPressPayload.KEY_INVENTORY));
         }
         if (FURNACE.consumeClick()) {
-            PacketDistributor.sendToServer(new KeyPressPayload(9));
+            PacketDistributor.sendToServer(new KeyPressPayload(KeyPressPayload.KEY_WORK_GUI));
         }
         if (ATO.consumeClick()) {
-            PacketDistributor.sendToServer(new KeyPressPayload(16));
+            PacketDistributor.sendToServer(new KeyPressPayload(KeyPressPayload.KEY_ATO));
         }
         if (MTC_OVERRIDE.consumeClick()) {
-            PacketDistributor.sendToServer(new KeyPressPayload(17));
+            PacketDistributor.sendToServer(new KeyPressPayload(KeyPressPayload.KEY_MTC_OVERRIDE));
         }
         if (OVERSPEED_OVERRIDE.consumeClick()) {
-            PacketDistributor.sendToServer(new KeyPressPayload(18));
+            PacketDistributor.sendToServer(new KeyPressPayload(KeyPressPayload.KEY_OVERSPEED_OVERRIDE));
         }
         if (UP.consumeClick()) {
             PacketDistributor.sendToServer(new KeyPressPayload(0));
@@ -96,5 +101,18 @@ public class TCClient {
                 && ridden.isMtcCapable() && minecraft.screen == null) {
             minecraft.setScreen(new traincraft.gui.MtcInfoScreen(ridden.getId()));
         }
+    }
+
+    private static void drain() {
+        while (HORN.consumeClick()) { }
+        while (INVENTORY.consumeClick()) { }
+        while (FURNACE.consumeClick()) { }
+        while (ATO.consumeClick()) { }
+        while (MTC_OVERRIDE.consumeClick()) { }
+        while (OVERSPEED_OVERRIDE.consumeClick()) { }
+        while (MTC_SCREEN.consumeClick()) { }
+        while (UP.consumeClick()) { }
+        while (DOWN.consumeClick()) { }
+        while (IDLE.consumeClick()) { }
     }
 }

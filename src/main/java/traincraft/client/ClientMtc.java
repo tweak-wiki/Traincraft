@@ -22,13 +22,14 @@ import traincraft.gui.SpeedTransmitterScreen;
 public class ClientMtc {
 
     public static void open(BlockMtc.Kind kind, BlockPos pos) {
-        switch (kind) {
-            case SPEED -> Minecraft.getInstance().setScreen(new SpeedTransmitterScreen(pos));
-            case MTC -> Minecraft.getInstance().setScreen(new MtcTransmitterScreen(pos));
-            case ATO -> Minecraft.getInstance().setScreen(new AtoTransmitterScreen(pos));
-            case RECEIVER -> Minecraft.getInstance().setScreen(new MtcReceiverScreen(pos));
-            case DESTINATION -> Minecraft.getInstance().setScreen(new MtcDestinationScreen(pos));
-            case RADIO -> Minecraft.getInstance().setScreen(new PdmRadioScreen(pos));
-        }
+        java.util.Objects.requireNonNull(kind, "kind");
+        Minecraft.getInstance().setScreen(switch (kind) {
+            case SPEED -> new SpeedTransmitterScreen(pos);
+            case MTC -> new MtcTransmitterScreen(pos);
+            case ATO -> new AtoTransmitterScreen(pos);
+            case RECEIVER -> new MtcReceiverScreen(pos);
+            case DESTINATION -> new MtcDestinationScreen(pos);
+            case RADIO -> new PdmRadioScreen(pos);
+        });
     }
 }

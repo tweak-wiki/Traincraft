@@ -31,9 +31,12 @@ public class ContainerLocoMenu extends ContainerStockMenu {
                              boolean forney) {
         super(type, containerId, playerInventory, stock);
         var handler = handlerOf(stock);
-        if (handler != null) {
-            addHandlerSlots(handler, forney ? FORNEY : STANDARD);
+        if (handler == null) {
+            // Client stock-resolution race: keep 11 stock slots so client/server
+            // slot indices stay aligned; stillValid() already rejects null stock.
+            handler = new net.neoforged.neoforge.items.ItemStackHandler(STANDARD.length);
         }
+        addHandlerSlots(handler, forney ? FORNEY : STANDARD);
         addPlayerSlots(playerInventory, 8, 84);
     }
 

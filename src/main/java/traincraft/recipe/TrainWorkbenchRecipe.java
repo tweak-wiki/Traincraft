@@ -50,20 +50,27 @@ public class TrainWorkbenchRecipe implements Recipe<RecipeInput> {
         if (counts.size() != SLOT_COUNT) {
             throw new IllegalArgumentException("Train workbench recipe requires exactly " + SLOT_COUNT + " counts");
         }
+        for (int c : counts) {
+            if (c < 1 || c > 64) throw new IllegalArgumentException("Train workbench slot counts must be between 1 and 64, got " + c);
+        }
+        if (result == null || result.isEmpty()) throw new IllegalArgumentException("Train workbench recipe result must not be empty");
         this.slots = List.copyOf(slots);
         this.counts = List.copyOf(counts);
-        this.result = result;
+        this.result = result.copy();
     }
 
     public Ingredient ingredient(int slot) {
+        if (slot < 0 || slot >= SLOT_COUNT) throw new IndexOutOfBoundsException("slot " + slot);
         return slots.get(slot);
     }
 
     public int count(int slot) {
+        if (slot < 0 || slot >= SLOT_COUNT) throw new IndexOutOfBoundsException("slot " + slot);
         return counts.get(slot);
     }
 
     public boolean matches(net.neoforged.neoforge.items.IItemHandler handler) {
+        if (handler.getSlots() < SLOT_COUNT) return false;
         for (int i = 0; i < SLOT_COUNT; i++) {
             ItemStack stack = handler.getStackInSlot(i);
             Ingredient ing = slots.get(i);
@@ -78,7 +85,7 @@ public class TrainWorkbenchRecipe implements Recipe<RecipeInput> {
 
     @Override
     public boolean matches(RecipeInput input, Level level) {
-        if (input.size() < SLOT_COUNT) return false;
+        if (input.size() != SLOT_COUNT) return false;
         for (int i = 0; i < SLOT_COUNT; i++) {
             ItemStack stack = input.getItem(i);
             Ingredient ing = slots.get(i);
@@ -98,12 +105,12 @@ public class TrainWorkbenchRecipe implements Recipe<RecipeInput> {
 
     @Override
     public boolean canCraftInDimensions(int width, int height) {
-        return width >= 3 && height >= 3;
+        return width == 3 && height == 3;
     }
 
     @Override
     public ItemStack getResultItem(HolderLookup.Provider registries) {
-        return result;
+        return result.copy();
     }
 
     @Override
@@ -135,27 +142,17 @@ public class TrainWorkbenchRecipe implements Recipe<RecipeInput> {
 
     public static class Serializer implements RecipeSerializer<TrainWorkbenchRecipe> {
         public static final Serializer INSTANCE = new Serializer();
-
-        // We expect a fixed list of 9 entries; use Ingredient codec which already handles "empty" via empty arrays.
-        private static final Codec<List<Ingredient>> SLOTS_CODEC = Ingredient.CODEC_NONEMPTY.listOf().xmap(
-            list -> {
-                if (list.size() != SLOT_COUNT) {
-                    throw new IllegalArgumentException("Train workbench recipe must declare exactly " + SLOT_COUNT + " slots");
-                }
-                return list;
-            },
-            list -> list
-        );
-
         // Allow individual empty slots by accepting a list of "ingredient or null". Codec keeps it simple by
         // requiring users to specify Ingredient.EMPTY-equivalent (e.g. {"item":"minecraft:air"}) for blank
         // slots; in practice the JSON simply lists the 9 ingredients in row-major order.
+        // The size is validated in the codec so malformed datapacks fail loudly at load.
         private static final MapCodec<TrainWorkbenchRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-            Ingredient.CODEC.listOf().fieldOf("slots").forGetter(r -> r.slots),
+            Ingredient.CODEC.listOf().validate(list -> list.size() == SLOT_COUNT
+                ? com.mojang.serialization.DataResult.success(list)
+                : com.mojang.serialization.DataResult.error(() -> "Train workbench recipe must declare exactly " + SLOT_COUNT + " slots")).fieldOf("slots").forGetter(r -> r.slots),
             ItemStack.CODEC.fieldOf("result").forGetter(r -> r.result),
             Codec.INT.listOf().optionalFieldOf("counts", List.of(1, 1, 1, 1, 1, 1, 1, 1, 1)).forGetter(r -> r.counts)
         ).apply(inst, TrainWorkbenchRecipe::new));
-
         private static final StreamCodec<RegistryFriendlyByteBuf, TrainWorkbenchRecipe> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.collection(ArrayList::new, Ingredient.CONTENTS_STREAM_CODEC),
                 r -> r.slots,

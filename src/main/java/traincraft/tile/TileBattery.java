@@ -14,7 +14,8 @@ import net.neoforged.neoforge.energy.EnergyStorage;
 
 public class TileBattery extends BlockEntity {
 
-    private final ModifiableEnergyStorage energyStorage = new ModifiableEnergyStorage(100000, 1000, 1000, 0);
+    private final ModifiableEnergyStorage energyStorage =
+            new ModifiableEnergyStorage(100000, 1000, 1000, 0);
 
     public TileBattery(BlockPos pos, BlockState state) {
         super(TCTiles.BATTERY.get(), pos, state);
@@ -30,16 +31,9 @@ public class TileBattery extends BlockEntity {
         tag.putInt("energy", energyStorage.getEnergyStored());
     }
 
-    @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        energyStorage.setEnergy(tag.getInt("energy"));
-    }
+     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+         super.loadAdditional(tag, registries);
+         energyStorage.setEnergy(Math.clamp(tag.getInt("energy"), 0, energyStorage.getMaxEnergyStored()));
+     }
 
-    private static class ModifiableEnergyStorage extends EnergyStorage {
-        ModifiableEnergyStorage(int capacity, int maxReceive, int maxExtract, int energy) {
-            super(capacity, maxReceive, maxExtract, energy);
-        }
-        void setEnergy(int energy) { this.energy = energy; }
-    }
-}
+ }

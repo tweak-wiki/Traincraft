@@ -39,33 +39,61 @@ public class SpeedTransmitterScreen extends MtcTileScreen {
 
     @Override
     protected void init() {
+        // init() re-runs on resize (widgets cleared): capture in-progress edits first.
+        boolean firstOpen = this.speed == null;
+        String draftSpeed = firstOpen ? null : this.speed.getValue();
+        String draftNextSpeed = firstOpen ? null : this.nextSpeed.getValue();
+        String draftX = firstOpen ? null : this.nextX.getValue();
+        String draftY = firstOpen ? null : this.nextY.getValue();
+        String draftZ = firstOpen ? null : this.nextZ.getValue();
         TileInfoTransmitterSpeed tile = tile();
-        this.activated = tile != null && tile.isActivated();
-        this.enforce = tile != null && tile.enforcesSpeedLimits();
+        if (firstOpen) {
+            this.activated = tile != null && tile.isActivated();
+            this.enforce = tile != null && tile.enforcesSpeedLimits();
+        }
         int cx = this.width / 2;
-        this.speed = field(Component.literal("Speed Limit"), cx - 30, 69, 60,
-                Integer.toString(tile == null ? 0 : tile.getSetSpeed()), 3);
-        this.nextSpeed = field(Component.literal("Next Speed"), cx - 7, 89, 60,
-                Integer.toString(tile == null ? 0 : tile.getNextSpeedLimit()), 3);
+        this.speed = field(Component.literal("Speed Limit"), cx + 10, 69, 80,
+                draftSpeed != null ? draftSpeed : Integer.toString(tile == null ? 0 : tile.getSetSpeed()), 3);
+        this.nextSpeed = field(Component.literal("Next Speed"), cx + 10, 89, 80,
+                draftNextSpeed != null ? draftNextSpeed : Integer.toString(tile == null ? 0 : tile.getNextSpeedLimit()), 3);
         this.nextX = field(Component.literal("X"), cx + 10, 109, 80,
-                Double.toString(tile == null ? 0 : tile.getChangeX()), 16);
+                draftX != null ? draftX : Double.toString(tile == null ? 0 : tile.getChangeX()), 16);
         this.nextY = field(Component.literal("Y"), cx + 10, 129, 80,
-                Double.toString(tile == null ? 0 : tile.getChangeY()), 16);
+                draftY != null ? draftY : Double.toString(tile == null ? 0 : tile.getChangeY()), 16);
         this.nextZ = field(Component.literal("Z"), cx + 10, 149, 80,
-                Double.toString(tile == null ? 0 : tile.getChangeZ()), 16);
+                draftZ != null ? draftZ : Double.toString(tile == null ? 0 : tile.getChangeZ()), 16);
         toggle("Activated", cx - 100, 172, 96, this.activated, on -> this.activated = on);
         toggle("Enforce", cx + 4, 172, 96, this.enforce, on -> this.enforce = on);
         this.addRenderableWidget(Button.builder(Component.literal("Okay"), button -> {
+            Integer setSpeed = parseSpeed(this.speed.getValue());
+            Integer nextLimit = parseSpeed(this.nextSpeed.getValue());
+            double x = parseDouble(this.nextX.getValue(), Double.NaN);
+            double y = parseDouble(this.nextY.getValue(), Double.NaN);
+            double z = parseDouble(this.nextZ.getValue(), Double.NaN);
+            if (setSpeed == null || nextLimit == null
+                    || !Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(z)) {
+                return; // invalid input: keep the screen open instead of writing 0/NaN
+            }
             CompoundTag tag = new CompoundTag();
             tag.putBoolean("activated", this.activated);
-            tag.putInt("setSpeed", parseInt(this.speed.getValue(), 0));
-            tag.putInt("nextSpeedLimit", parseInt(this.nextSpeed.getValue(), 0));
-            tag.putDouble("changeX", parseDouble(this.nextX.getValue(), 0));
-            tag.putDouble("changeY", parseDouble(this.nextY.getValue(), 0));
-            tag.putDouble("changeZ", parseDouble(this.nextZ.getValue(), 0));
+            tag.putInt("setSpeed", setSpeed);
+            tag.putInt("nextSpeedLimit", nextLimit);
+            tag.putDouble("changeX", x);
+            tag.putDouble("changeY", y);
+            tag.putDouble("changeZ", z);
             tag.putBoolean("enforceSpeedLimits", this.enforce);
             send(tag);
         }).bounds(cx - 100, 196, 200, 20).build());
+    }
+
+    /** Non-negative integer, or null when the text is not one. */
+    private static Integer parseSpeed(String text) {
+        try {
+            int value = Integer.parseInt(text.trim());
+            return value >= 0 ? value : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     @Override

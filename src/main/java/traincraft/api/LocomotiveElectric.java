@@ -74,11 +74,20 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
         }
         var fe = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (fe != null && fe.canExtract() && space > 0) {
-            int got = fe.extractEnergy(Math.min(space / RF_TO_FE, fe.getEnergyStored()), false);
-            if (got > 0) {
-                this.energy.receiveEnergy(got * RF_TO_FE, false);
-                return true;
+            int want = Math.min(space / RF_TO_FE, fe.getEnergyStored());
+            if (want <= 0) {
+                return false;
             }
+            int accepted = this.energy.receiveEnergy(want * RF_TO_FE, true);
+            int units = accepted / RF_TO_FE;
+            if (units <= 0) {
+                return false;
+            }
+            if (consume) {
+                fe.extractEnergy(units, false);
+            }
+            this.energy.receiveEnergy(units * RF_TO_FE, false);
+            return true;
         }
         return false;
     }
@@ -95,6 +104,7 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
                 8);
     }
 
+    /** Internal battery; also exposed as the entity FE capability, so external FE networks can drain/charge it. */
     public EnergyStorage getEnergyStorage() {
         return this.energy;
     }

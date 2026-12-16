@@ -24,9 +24,12 @@ public class ContainerBuilderMenu extends ContainerStockMenu {
                                 Inventory playerInventory, AbstractRollingStock<?> stock) {
         super(type, containerId, playerInventory, stock);
         var handler = handlerOf(stock);
-        if (handler != null) {
-            addHandlerSlots(handler, SLOTS);
+        if (handler == null) {
+            // Client stock-resolution race: keep SLOTS.length slots so client/server
+            // slot indices stay aligned; stillValid() already rejects null stock.
+            handler = new net.neoforged.neoforge.items.ItemStackHandler(SLOTS.length);
         }
+        addHandlerSlots(handler, SLOTS);
         addPlayerSlots(playerInventory, 90, 112);
     }
 

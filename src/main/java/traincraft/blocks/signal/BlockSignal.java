@@ -65,14 +65,43 @@ public class BlockSignal extends Block implements SimpleWaterloggedBlock, Entity
         builder.add(FACING, POWERED, WATERLOGGED);
     }
 
-    @Nullable
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
-        return this.defaultBlockState()
-            .setValue(FACING, context.getHorizontalDirection().getOpposite())
-            .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
-    }
+     @Nullable
+     @Override
+     public BlockState getStateForPlacement(BlockPlaceContext context) {
+         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
+         return this.defaultBlockState()
+             .setValue(FACING, context.getHorizontalDirection().getOpposite())
+             .setValue(POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()))
+             .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+     }
+
+     @Override
+     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+         if (!level.isClientSide && oldState.getBlock() != this) {
+             syncAspect(level, pos, state);
+         }
+         super.onPlace(state, level, pos, oldState, movedByPiston);
+     }
+
+     @Override
+     protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+         return SHAPE;
+     }
+
+     @Override
+     protected net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+         return SHAPE;
+     }
+
+     @Override
+     protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+     }
+
+     @Override
+     protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+         return state.rotate(mirror.getRotation(state.getValue(FACING)));
+     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
@@ -101,16 +130,16 @@ public class BlockSignal extends Block implements SimpleWaterloggedBlock, Entity
         return InteractionResult.SUCCESS;
     }
 
-    /** Powered input means green; unpowered means red. */
-    public static void syncAspect(Level level, BlockPos pos, BlockState state) {
-        boolean green = level.hasNeighborSignal(pos);
-        if (state.getValue(POWERED) != green) {
-            level.setBlockAndUpdate(pos, state.setValue(POWERED, green));
-        }
-        if (level.getBlockEntity(pos) instanceof TileSignal signal) {
-            signal.setAspect(green ? 1 : 0);
-        }
-    }
+     /** Powered input means green; unpowered means red. */
+     public static void syncAspect(Level level, BlockPos pos, BlockState state) {
+         boolean green = level.hasNeighborSignal(pos);
+         if (state.getValue(POWERED) != green) {
+             level.setBlockAndUpdate(pos, state.setValue(POWERED, green));
+         }
+         if (level.getBlockEntity(pos) instanceof TileSignal signal && signal.getAspect() != (green ? 1 : 0)) {
+             signal.setAspect(green ? 1 : 0);
+         }
+     }
 
     @Override
     protected FluidState getFluidState(BlockState state) {

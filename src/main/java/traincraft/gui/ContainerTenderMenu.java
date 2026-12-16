@@ -26,21 +26,26 @@ public class ContainerTenderMenu extends ContainerStockMenu {
                                Inventory playerInventory, AbstractRollingStock<?> stock) {
         super(type, containerId, playerInventory, stock);
         var handler = handlerOf(stock);
-        if (handler != null) {
-            addHandlerSlots(handler, SLOTS);
+        if (handler == null) {
+            // Client stock-resolution race: keep SLOTS.length slots so client/server
+            // slot indices stay aligned; stillValid() already rejects null stock.
+            handler = new net.neoforged.neoforge.items.ItemStackHandler(SLOTS.length);
         }
+        addHandlerSlots(handler, SLOTS);
         addDataSlots(data);
         addPlayerSlots(playerInventory, 8, 84);
     }
 
     @Override
     public void broadcastChanges() {
-        if (this.stock != null) {
-            var tank = this.stock.getFluidTank(null);
-            if (tank != null) {
-                this.data.set(0, tank.getFluidInTank(0).getAmount());
-                this.data.set(1, tank.getTankCapacity(0));
-            }
+        var tank = this.stock instanceof traincraft.entity.stock.TenderBase
+                ? this.stock.getFluidTank(null) : null;
+        if (tank != null && tank.getTanks() > 0) {
+            this.data.set(0, tank.getFluidInTank(0).getAmount());
+            this.data.set(1, tank.getTankCapacity(0));
+        } else {
+            this.data.set(0, 0);
+            this.data.set(1, 0);
         }
         super.broadcastChanges();
     }

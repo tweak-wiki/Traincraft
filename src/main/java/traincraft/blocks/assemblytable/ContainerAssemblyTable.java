@@ -85,11 +85,13 @@ public class ContainerAssemblyTable extends AbstractContainerMenu {
         };
     }
 
-    @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        ItemStack result = ItemStack.EMPTY;
-        Slot slot = this.slots.get(index);
-        if (slot != null && slot.hasItem()) {
+     public ItemStack quickMoveStack(Player player, int index) {
+         ItemStack result = ItemStack.EMPTY;
+         if (index < 0 || index >= this.slots.size()) {
+             return ItemStack.EMPTY;
+         }
+         Slot slot = this.slots.get(index);
+         if (slot.hasItem()) {
             ItemStack stack = slot.getItem();
             result = stack.copy();
             if (index >= 18 && index <= 25) {
@@ -97,11 +99,22 @@ public class ContainerAssemblyTable extends AbstractContainerMenu {
                     return ItemStack.EMPTY;
                 }
                 slot.onQuickCraft(stack, result);
-            } else {
-                if (!this.moveItemStackTo(stack, 26, this.slots.size(), false)) {
-                    return ItemStack.EMPTY;
+                if (stack.isEmpty()) {
+                    // Full transfer: run the take hook so ingredients are
+                    // consumed and the preview repopulates; return before the
+                    // trailing cleanup wipes the fresh preview.
+                    slot.onTake(player, result);
+                    return result;
                 }
-            }
+             } else if (index < 18) {
+                 if (!this.moveItemStackTo(stack, 26, this.slots.size(), false)) {
+                     return ItemStack.EMPTY;
+                 }
+             } else {
+                 if (!this.moveItemStackTo(stack, 0, 18, false)) {
+                     return ItemStack.EMPTY;
+                 }
+             }
             if (stack.isEmpty()) {
                 slot.set(ItemStack.EMPTY);
             } else {

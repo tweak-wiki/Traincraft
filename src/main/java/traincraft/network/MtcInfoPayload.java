@@ -21,9 +21,9 @@ public record MtcInfoPayload(int entityId, String destination, String level, Str
 
     public static final StreamCodec<RegistryFriendlyByteBuf, MtcInfoPayload> STREAM_CODEC =
             StreamCodec.composite(ByteBufCodecs.VAR_INT, MtcInfoPayload::entityId,
-                    ByteBufCodecs.STRING_UTF8, MtcInfoPayload::destination,
-                    ByteBufCodecs.STRING_UTF8, MtcInfoPayload::level,
-                    ByteBufCodecs.STRING_UTF8, MtcInfoPayload::trainId, MtcInfoPayload::new);
+                    ByteBufCodecs.stringUtf8(64), MtcInfoPayload::destination,
+                    ByteBufCodecs.stringUtf8(8), MtcInfoPayload::level,
+                    ByteBufCodecs.stringUtf8(64), MtcInfoPayload::trainId, MtcInfoPayload::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

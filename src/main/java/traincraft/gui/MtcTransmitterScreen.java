@@ -38,17 +38,26 @@ public class MtcTransmitterScreen extends MtcTileScreen {
 
     @Override
     protected void init() {
+        // init() re-runs on resize (widgets cleared): capture in-progress edits first.
+        boolean firstOpen = this.status == null;
+        String draftStatus = firstOpen ? null : this.status.getValue();
+        String draftUuid = firstOpen ? null : this.serverUUID.getValue();
+        String draftSignal = firstOpen ? null : this.signalBlock.getValue();
         TileInfoTransmitterMTC tile = tile();
-        this.activated = tile != null && tile.isActivated();
-        this.enforce = tile != null && tile.enforcesSpeedLimits();
-        this.type = tile == null ? 1 : tile.getMtcType();
+        if (firstOpen) {
+            this.activated = tile != null && tile.isActivated();
+            this.enforce = tile != null && tile.enforcesSpeedLimits();
+            this.type = tile == null ? 1 : tile.getMtcType();
+        }
         int cx = this.width / 2;
+        int initialStatus = tile == null ? 0 : Math.clamp(tile.getMtcInfo(), 0, 2);
         this.status = field(Component.literal("MTC Status"), cx - 30, 69, 60,
-                Integer.toString(tile == null ? 0 : tile.getMtcInfo()), 3);
+                draftStatus != null ? draftStatus : Integer.toString(initialStatus), 3);
+        this.status.setFilter(s -> s.isEmpty() || s.matches("[0-2]"));
         this.serverUUID = field(Component.literal("Server UUID"), cx - 30, 93, 180,
-                tile == null ? "" : tile.getServerUUID(), 64);
+                draftUuid != null ? draftUuid : (tile == null ? "" : tile.getServerUUID()), 64);
         this.signalBlock = field(Component.literal("Signal Block"), cx - 30, 117, 180,
-                tile == null ? "" : tile.getSignalBlock(), 64);
+                draftSignal != null ? draftSignal : (tile == null ? "" : tile.getSignalBlock()), 64);
         this.addRenderableWidget(Button.builder(Component.literal("MTC Type: " + this.type), b -> {
             this.type = this.type == 2 ? 1 : 2;
             b.setMessage(Component.literal("MTC Type: " + this.type));
@@ -56,8 +65,17 @@ public class MtcTransmitterScreen extends MtcTileScreen {
         toggle("Activated", cx - 100, 166, 96, this.activated, on -> this.activated = on);
         toggle("Enforce", cx + 4, 166, 96, this.enforce, on -> this.enforce = on);
         this.addRenderableWidget(Button.builder(Component.literal("Okay"), button -> {
+            int info;
+            try {
+                info = Integer.parseInt(this.status.getValue().trim());
+            } catch (NumberFormatException e) {
+                return; // blank/invalid: keep the screen open instead of writing 0
+            }
+            if (info < 0 || info > 2) {
+                return;
+            }
             CompoundTag tag = new CompoundTag();
-            tag.putInt("mtcInfo", parseInt(this.status.getValue(), 0));
+            tag.putInt("mtcInfo", info);
             tag.putInt("mtcType", this.type);
             tag.putBoolean("activated", this.activated);
             tag.putString("serverUUID", this.serverUUID.getValue().trim());

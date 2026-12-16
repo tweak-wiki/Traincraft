@@ -37,11 +37,12 @@ public abstract class BaseTile extends BlockEntity implements Container {
         load(tag);
     }
 
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        save(tag);
-        return tag;
-    }
+     @Override
+     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+         CompoundTag tag = new CompoundTag();
+         saveAdditional(tag, registries);
+         return tag;
+     }
 
     @Nullable
     @Override

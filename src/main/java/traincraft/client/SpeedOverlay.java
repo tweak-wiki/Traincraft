@@ -21,14 +21,17 @@ public class SpeedOverlay {
     @SubscribeEvent
     public static void render(RenderGuiEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || minecraft.options.hideGui) {
+        if (minecraft.player == null || minecraft.options.hideGui || minecraft.screen != null) {
             return;
         }
         if (!(minecraft.player.getVehicle() instanceof AbstractRollingStock<?> stock)) {
             return;
         }
-        double kmh = stock.getDeltaMovement().horizontalDistance() * 20.0 * 3.6;
+        double kmh = stock.getSpeedKmh();
+        String text = traincraft.config.TCConfig.REAL_TRAIN_SPEED.get()
+                ? String.format(java.util.Locale.ROOT, "%.0f km/h", kmh)
+                : String.format(java.util.Locale.ROOT, "%.0f m/s", kmh / 3.6);
         event.getGuiGraphics().drawString(minecraft.font,
-                Component.literal(String.format("%.0f km/h", kmh)), 10, 10, 0xFFFFFF, true);
+                Component.literal(text), 10, 10, 0xFFFFFF, true);
     }
 }

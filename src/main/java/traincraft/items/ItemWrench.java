@@ -44,7 +44,9 @@ public class ItemWrench extends Item {
             level.setBlock(pos, state.setValue(BlockStateProperties.FACING, rotated), 3);
             return InteractionResult.SUCCESS;
         }
-        if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+        // Beds are two-cell (head/foot share one facing); rotating one half strands the other.
+        if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
+                && !(state.getBlock() instanceof net.minecraft.world.level.block.BedBlock)) {
             var facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
             var rotated = switch (facing) {
                 case NORTH -> net.minecraft.core.Direction.EAST;

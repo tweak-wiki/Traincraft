@@ -68,8 +68,8 @@ public class AssemblyTableRecipeCategory implements IRecipeCategory<AssemblyTabl
     
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, AssemblyTableRecipe recipe, IFocusGroup focuses) {
-        // Add input slots (18 total)
-        for (int i = 0; i < 18; i++) {
+        // Add input slots (10 crafting slots, matching TileAssemblyTable)
+        for (int i = 0; i < 10; i++) {
             NumberedIngredient ingredient = recipe.getIngredient(i);
             if (!ingredient.ingredient().isEmpty()) {
                 builder.addSlot(RecipeIngredientRole.INPUT, 8 + (i % 6) * 18, 8 + (i / 6) * 18)
@@ -81,9 +81,13 @@ public class AssemblyTableRecipeCategory implements IRecipeCategory<AssemblyTabl
                     });
             }
         }
-        
+
         // Add output slot
+        var level = net.minecraft.client.Minecraft.getInstance().level;
         builder.addSlot(RecipeIngredientRole.OUTPUT, 134, 35)
-            .addIngredient(VanillaTypes.ITEM_STACK, recipe.getResultItem(null));
+            .addIngredient(VanillaTypes.ITEM_STACK, recipe.getResultItem(level == null ? null : level.registryAccess()).copy())
+            .addTooltipCallback((recipeSlotView, tooltip) -> {
+                tooltip.add(Component.translatable("gui.jei.assembly_table.tier", recipe.getTier()));
+            });
     }
 }

@@ -34,7 +34,8 @@ public abstract class JukeBoxBase<A extends JukeBoxBase<A>> extends AbstractRoll
     }
 
     public void setStreamURL(String url) {
-        this.entityData.set(DATA_STREAM_URL, url == null ? "" : url);
+        if (url == null) url = "";
+        this.entityData.set(DATA_STREAM_URL, url.length() <= 512 ? url : url.substring(0, 512));
     }
 
     @Override
@@ -57,6 +58,9 @@ public abstract class JukeBoxBase<A extends JukeBoxBase<A>> extends AbstractRoll
 
     @Override
     protected void openVehicleMenu(net.minecraft.server.level.ServerPlayer player) {
+        if (!passesRestriction(player)) {
+            return;
+        }
         openStockMenu(player, traincraft.network.TCMenus.JUKEBOX_MENU.get(),
                 traincraft.gui.ContainerJukeboxMenu::new, getDisplayName());
     }
@@ -66,9 +70,10 @@ public abstract class JukeBoxBase<A extends JukeBoxBase<A>> extends AbstractRoll
             net.minecraft.world.entity.player.Player player,
             net.minecraft.world.InteractionHand hand) {
         if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()
-                && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer
+                && canPlayerOpenGuiOrContainer(serverPlayer)) {
             openVehicleMenu(serverPlayer);
-            return net.minecraft.world.InteractionResult.sidedSuccess(this.level().isClientSide);
+            return net.minecraft.world.InteractionResult.SUCCESS;
         }
         return super.interact(player, hand);
     }

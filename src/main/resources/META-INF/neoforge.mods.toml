@@ -32,7 +32,7 @@ updateJSONURL="https://raw.githubusercontent.com/tweak-wiki/Traincraft/master/do
     type="optional"
     versionRange="[19.5,20)"
     ordering="AFTER"
-    side="BOTH"
+    side="CLIENT"
     reason="Recipe viewing for distillery, assembly table, and train workbench"
 
 [features.traincraft]
