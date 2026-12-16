@@ -326,10 +326,10 @@ test: AssetValidationTest#itemModelsExist
 - [x] `parity:behavior:mtc_speed` MTC speed limits enforced on trains — test: MtcGameTests#speedEnforced
 - [x] `parity:behavior:pdm_display` PDM destination dispatch — test: PdmGameTests#destinationShows
 - [x] `parity:behavior:electric_fuel` redstone/RF fueling, per-stock drain, vertical trickle — test: ElectricGameTests#redstoneFuels
-- [ ] `parity:behavior:track_energy` energy track charges/shares (nothing draws, as upstream) — test: TrackGameTests#energyCharges
-- [ ] `parity:behavior:track_detector` detector tracks sense stock class — test: TrackGameTests#detectorSenses
-- [ ] `parity:behavior:track_boarding` boarding/disembark tracks — test: TrackGameTests#boardsMobs
-- [ ] `parity:behavior:track_speed` speed-controller + station + holding + coupler tracks — test: TrackGameTests#controlsSpeed
+- [x] `parity:behavior:track_energy` energy track charges/shares (nothing draws, as upstream) — test: TrackGameTests#energyCharges
+- [x] `parity:behavior:track_detector` detector tracks sense stock class — test: TrackGameTests#detectorSenses
+- [x] `parity:behavior:track_boarding` boarding/disembark tracks — test: TrackGameTests#boardsMobs
+- [x] `parity:behavior:track_speed` speed-controller + station + holding + coupler tracks — test: TrackGameTests#controlsSpeed
 - [x] `parity:behavior:jukebox_stream` jukebox cart streams URL — test: JukeboxGameTests#streamsUrl
 - [x] `parity:behavior:village_station` village train station + villager — test: WorldgenGameTests#stationGenerates
 - [x] `parity:behavior:retrogen` retrogen for pre-existing chunks — test: WorldgenGameTests#retrogenerates
