@@ -87,4 +87,6 @@ public class TCTiles {
         () -> BlockEntityType.Builder.of(TileInfoGrabberDestination::new, TCBlocks.MTC_DESTINATION.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TilePDMInstructionRadio>> PDM_RADIO = TILES.register("pdm_radio",
         () -> BlockEntityType.Builder.of(TilePDMInstructionRadio::new, TCBlocks.PDM_RADIO.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TileSpecialTrack>> SPECIAL_TRACK = TILES.register("special_track",
+        () -> BlockEntityType.Builder.of(TileSpecialTrack::new, TCBlocks.TRACK_ENERGY.get(), TCBlocks.TRACK_HOLDING.get(), TCBlocks.TRACK_STATION.get()).build(null));
 }

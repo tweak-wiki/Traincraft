@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#A#",
+    "#B#",
+    "#A#"
+  ],
+  "key": {
+    "#": {
+      "item": "traincraft:rail_steel"
+    },
+    "A": {
+      "item": "minecraft:oak_planks"
+    },
+    "B": {
+      "item": "minecraft:clock"
+    }
+  },
+  "result": {
+    "id": "traincraft:track_station",
+    "count": 8
+  }
+}

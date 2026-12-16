@@ -130,6 +130,10 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         this.railMultiplierTick = this.tickCount;
         // BaseRailBlock places its rail state on the same level as the entity's blockPosition.
         net.minecraft.world.level.block.state.BlockState state = this.level().getBlockState(this.blockPosition());
+        double snowy = snowyMultiplier(state);
+        if (snowy != 1.0) {
+            return this.cachedRailMultiplier = snowy;
+        }
         if (state.getBlock() instanceof traincraft.blocks.rail.BlockTCCurvedRail curved) {
             return this.cachedRailMultiplier = curved.getSpeedMultiplier();
         }
@@ -138,6 +142,10 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         }
         // Some rails sit one block below the entity's bounding box origin.
         net.minecraft.world.level.block.state.BlockState below = this.level().getBlockState(this.blockPosition().below());
+        double snowyBelow = snowyMultiplier(below);
+        if (snowyBelow != 1.0) {
+            return this.cachedRailMultiplier = snowyBelow;
+        }
         if (below.getBlock() instanceof traincraft.blocks.rail.BlockTCCurvedRail curved) {
             return this.cachedRailMultiplier = curved.getSpeedMultiplier();
         }
@@ -145,6 +153,17 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
             return this.cachedRailMultiplier = rail.getSpeedMultiplier();
         }
         return this.cachedRailMultiplier = 1.0;
+    }
+
+    private static double snowyMultiplier(net.minecraft.world.level.block.state.BlockState state) {
+        if (state.getBlock() instanceof traincraft.blocks.rail.BlockSpecialTrack track) {
+            return switch (track.kind()) {
+                case SNOWY_STEEL -> 1.5;
+                case SNOWY_COPPER -> 1.2;
+                default -> 1.0;
+            };
+        }
+        return 1.0;
     }
 
     /**
@@ -402,8 +421,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         // Upstream REAL_TRAIN_SPEED divides by 2, arcade by 6: real runs 3x arcade.
         double railBonus = getCurrentRailSpeedMultiplier();
         double speedRatio = traincraft.config.TCConfig.REAL_TRAIN_SPEED.get() ? 1.0 : 1.0 / 3.0;
-        double maxSpeed = getMaxSpeed() / 20.0 * railBonus * speedRatio;
-        double maxReverse = getMaxReverseSpeed() / 20.0 * railBonus * speedRatio;
+        double maxSpeed = getMaxSpeed() / 20.0 * railBonus * speedRatio * this.speedLimiter;
+        double maxReverse = getMaxReverseSpeed() / 20.0 * railBonus * speedRatio * this.speedLimiter;
         double accel = getAcceleration() / 400.0 * railBonus;   // gentler than per-tick raw acceleration
         double brake = getBreakPower() / 20.0;
 
@@ -490,6 +509,9 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         this.travelDistance = nbt.getDouble("travel_distance");
         this.atoInstalled = nbt.getBoolean("atoInstalled");
         this.wmtcInstalled = nbt.getBoolean("wmtcInstalled");
+        if (nbt.contains("speedLimiter", 99)) {
+            setSpeedLimiter(nbt.getFloat("speedLimiter"));
+        }
         setMtcStatus(nbt.getInt("mtcStatus"));
         setMtcType(nbt.getInt("mtcType"));
         setSpeedLimit(nbt.getInt("speedLimit"));
@@ -535,6 +557,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         nbt.putDouble("travel_distance", this.travelDistance);
         nbt.putBoolean("atoInstalled", this.atoInstalled);
         nbt.putBoolean("wmtcInstalled", this.wmtcInstalled);
+        nbt.putFloat("speedLimiter", this.speedLimiter);
         nbt.putInt("mtcStatus", getMtcStatus());
         nbt.putInt("mtcType", getMtcType());
         nbt.putInt("speedLimit", getSpeedLimit());
@@ -730,6 +753,16 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
 
     private boolean atoInstalled = false;
     private boolean wmtcInstalled = false;
+    /** Speed-controller multiplier, 0.1-1.0 (upstream speedLimiter). */
+    private float speedLimiter = 1.0f;
+
+    public float getSpeedLimiter() {
+        return this.speedLimiter;
+    }
+
+    public void setSpeedLimiter(float limiter) {
+        this.speedLimiter = Math.max(0.05f, Math.min(1.0f, limiter));
+    }
 
     public boolean trainIsWMTCSupported() {
         return this.wmtcInstalled || WMT_BUILTIN.contains(entityId());

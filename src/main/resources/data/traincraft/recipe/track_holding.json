@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#A#",
+    "#B#",
+    "#C#"
+  ],
+  "key": {
+    "#": {
+      "item": "traincraft:steel_ingot"
+    },
+    "A": {
+      "item": "minecraft:oak_planks"
+    },
+    "B": {
+      "item": "traincraft:controls"
+    },
+    "C": {
+      "item": "minecraft:stone_pressure_plate"
+    }
+  },
+  "result": {
+    "id": "traincraft:track_holding",
+    "count": 8
+  }
+}

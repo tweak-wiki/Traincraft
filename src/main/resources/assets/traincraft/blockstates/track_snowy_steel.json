@@ -1,0 +1,41 @@
+{
+  "variants": {
+    "shape=north_south": {
+      "model": "traincraft:block/track_snowy_steel_flat"
+    },
+    "shape=east_west": {
+      "model": "traincraft:block/track_snowy_steel_flat",
+      "y": 90
+    },
+    "shape=ascending_east": {
+      "model": "traincraft:block/track_snowy_steel_raised_ne"
+    },
+    "shape=ascending_west": {
+      "model": "traincraft:block/track_snowy_steel_raised_ne",
+      "y": 180
+    },
+    "shape=ascending_north": {
+      "model": "traincraft:block/track_snowy_steel_raised_ne",
+      "y": 270
+    },
+    "shape=ascending_south": {
+      "model": "traincraft:block/track_snowy_steel_raised_ne",
+      "y": 90
+    },
+    "shape=south_east": {
+      "model": "traincraft:block/track_snowy_steel_turned"
+    },
+    "shape=south_west": {
+      "model": "traincraft:block/track_snowy_steel_turned",
+      "y": 90
+    },
+    "shape=north_west": {
+      "model": "traincraft:block/track_snowy_steel_turned",
+      "y": 180
+    },
+    "shape=north_east": {
+      "model": "traincraft:block/track_snowy_steel_turned",
+      "y": 270
+    }
+  }
+}

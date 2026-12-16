@@ -92,6 +92,44 @@ public class TCBlocks {
     public static final DeferredHolder<Block, traincraft.blocks.rail.BlockTCRail> RAIL_COPPER = BLOCKS.register("rail_copper",
         () -> new traincraft.blocks.rail.BlockTCRail(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), 1.2));
 
+    // Special tracks (Railcraft-style behaviors on vanilla rail shapes).
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_ENERGY = BLOCKS.register("track_energy",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.ENERGY));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_DETECTOR_FREIGHT = BLOCKS.register("track_detector_freight",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.DETECTOR_FREIGHT));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_DETECTOR_PASSENGER = BLOCKS.register("track_detector_passenger",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.DETECTOR_PASSENGER));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_DETECTOR_LOCO = BLOCKS.register("track_detector_loco",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.DETECTOR_LOCO));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_DETECTOR_STEAM = BLOCKS.register("track_detector_steam",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.DETECTOR_STEAM));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_DETECTOR_DIESEL = BLOCKS.register("track_detector_diesel",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.DETECTOR_DIESEL));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_DETECTOR_TANK = BLOCKS.register("track_detector_tank",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.DETECTOR_TANK));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_HORN = BLOCKS.register("track_horn",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.HORN));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_BOARDING_ANIMAL = BLOCKS.register("track_boarding_animal",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.BOARDING_ANIMAL));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_BOARDING_MOB = BLOCKS.register("track_boarding_mob",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.BOARDING_MOB));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_DISEMBARK = BLOCKS.register("track_disembark",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.DISEMBARK));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_SPEED = BLOCKS.register("track_speed",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.SPEED));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_HOLDING = BLOCKS.register("track_holding",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.HOLDING));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_STATION = BLOCKS.register("track_station",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.STATION));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_COUPLER = BLOCKS.register("track_coupler",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.COUPLER));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_SNOWY = BLOCKS.register("track_snowy",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.SNOWY));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_SNOWY_STEEL = BLOCKS.register("track_snowy_steel",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.SNOWY_STEEL));
+    public static final DeferredHolder<Block, traincraft.blocks.rail.BlockSpecialTrack> TRACK_SNOWY_COPPER = BLOCKS.register("track_snowy_copper",
+        () -> new traincraft.blocks.rail.BlockSpecialTrack(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), traincraft.blocks.rail.BlockSpecialTrack.Kind.SNOWY_COPPER));
+
     /** Curved rail block; one per cell along a Bezier track segment. */
     public static final DeferredHolder<Block, traincraft.blocks.rail.BlockTCCurvedRail> CURVED_RAIL = BLOCKS.register("curved_rail",
         () -> new traincraft.blocks.rail.BlockTCCurvedRail(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), 1.5));

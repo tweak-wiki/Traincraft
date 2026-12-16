@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#A#",
+    "#B#",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "traincraft:rail_steel"
+    },
+    "A": {
+      "item": "minecraft:oak_planks"
+    },
+    "B": {
+      "item": "minecraft:shears"
+    }
+  },
+  "result": {
+    "id": "traincraft:track_disembark",
+    "count": 8
+  }
+}

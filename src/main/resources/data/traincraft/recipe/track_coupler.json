@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#A#",
+    "#B#",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "traincraft:rail_steel"
+    },
+    "A": {
+      "item": "minecraft:oak_planks"
+    },
+    "B": {
+      "item": "traincraft:connector"
+    }
+  },
+  "result": {
+    "id": "traincraft:track_coupler",
+    "count": 8
+  }
+}

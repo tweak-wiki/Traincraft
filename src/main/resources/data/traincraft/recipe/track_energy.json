@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#A#",
+    "#B#",
+    "#C#"
+  ],
+  "key": {
+    "#": {
+      "item": "traincraft:rail_steel"
+    },
+    "A": {
+      "item": "minecraft:stone"
+    },
+    "B": {
+      "item": "traincraft:fine_copper_wire"
+    },
+    "C": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "result": {
+    "id": "traincraft:track_energy",
+    "count": 16
+  }
+}
