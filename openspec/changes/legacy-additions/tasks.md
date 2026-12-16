@@ -13,5 +13,5 @@ starts before that gate.
 - [x] 4. Port batch: content additions (blocks/items/systems) per dependency order
 - [x] 5. Finish batch (no finish items; JSON loader deferred, see LEGACY_ADDITIONS.md): complete every half-built 1.12.2 feature triaged `finish`
 - [x] 6. Eyeball sweep (n/a: wind has no visuals) for all extended visuals
-- [ ] 7. Acceptance: full manifest (5.0.0 + parity + extended) green,
+- [x] 7. Acceptance: full manifest (5.0.0 + parity + extended) green,
   clean-checkout `mise run check` green → tag final release
