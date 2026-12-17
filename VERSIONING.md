@@ -12,7 +12,8 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | 5.0.0 | 1.21.1 | 21.1.2 | Stable | Full 1.7.10 stock catalogue on NeoForge |
 | 5.1.0 | 1.21.1 | 21.1.2 | Stable | Full 1.7.10 parity + 1.12.2 wind on NeoForge |
 | 5.1.1 | 1.21.1 | 21.1.2 | Stable | Client asset-path fixes |
-| **5.1.2** | **1.21.1** | **21.1.2** | **Stable** | Rail corner shapes + digger texture (see CHANGELOG) |
+| 5.1.2 | 1.21.1 | 21.1.2 | Stable | Rail corner shapes + digger texture |
+| **5.1.3** | **1.21.1** | **21.1.2** | **Stable** | Digger atlas texture + client smoke gate (see CHANGELOG) |
 
 ## Release Plan (see `openspec/`)
 
@@ -43,5 +44,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.1.2.jar
+Traincraft-5.1.3.jar
 ```

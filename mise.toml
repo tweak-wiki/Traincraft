@@ -17,6 +17,10 @@ run = "./gradlew test --no-daemon"
 description = "Layer 1: headless GameTest suite (fails unless the suite reports green)"
 run = "mkdir -p build && ./gradlew runGameTestServer --no-daemon > build/gametest-output.log 2>&1; s=$?; grep -E 'GAME TESTS|BUILD' build/gametest-output.log; test $s -eq 0 && grep -q 'required tests passed' build/gametest-output.log"
 
+[tasks.client-smoke]
+description = "Layer 1.5: headless client smoke via Docker+Xvfb (model bake/texture errors fail)"
+run = "bash tools/client-smoke.sh"
+
 [tasks.check]
 description = "Release gate: Layer 0 + Layer 1 + full build"
 run = "mise run test && mise run gametest && mise run build"

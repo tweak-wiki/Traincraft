@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.1.3
+
+### Fixed
+- Rotative digger item texture never stitched (sprite sources only scan
+  textures/block + textures/item); moved texture to textures/item/.
+- Added headless client smoke test (`mise run client-smoke`, Docker+Xvfb):
+  boots the real client and fails on Traincraft model/texture errors.
+  Verified clean on this change.
+
+
 ## 5.1.2
 
 ### Fixed
