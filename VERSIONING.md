@@ -14,7 +14,8 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | 5.1.1 | 1.21.1 | 21.1.2 | Stable | Client asset-path fixes |
 | 5.1.2 | 1.21.1 | 21.1.2 | Stable | Rail corner shapes + digger texture |
 | 5.1.3 | 1.21.1 | 21.1.2 | Stable | Digger atlas texture + client smoke gate |
-| **5.1.4** | **1.21.1** | **21.1.2** | **Stable** | MTC packet registration + container fixes (see CHANGELOG) |
+| 5.1.4 | 1.21.1 | 21.1.2 | Stable | MTC packet registration + container fixes |
+| **5.1.5** | **1.21.1** | **21.1.2** | **Stable** | Fix world-join disconnect (recipe codec NPE) |
 
 ## Release Plan (see `openspec/`)
 
@@ -45,5 +46,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.1.4.jar
+Traincraft-5.1.5.jar
 ```

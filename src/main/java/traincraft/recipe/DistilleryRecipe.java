@@ -164,8 +164,10 @@ public class DistilleryRecipe implements Recipe<RecipeInput> {
                         ByteBufCodecs.INT.encode(buf, recipe.inputAmount);
                         ItemStack.STREAM_CODEC.encode(buf, recipe.output);
                         ByteBufCodecs.INT.encode(buf, recipe.byproductChance);
-                        FluidStack.OPTIONAL_STREAM_CODEC.encode(buf, recipe.fluidInput);
-                        FluidStack.OPTIONAL_STREAM_CODEC.encode(buf, recipe.fluidOutput);
+                        FluidStack.OPTIONAL_STREAM_CODEC.encode(buf,
+                                recipe.fluidInput == null ? FluidStack.EMPTY : recipe.fluidInput);
+                        FluidStack.OPTIONAL_STREAM_CODEC.encode(buf,
+                                recipe.fluidOutput == null ? FluidStack.EMPTY : recipe.fluidOutput);
                         ByteBufCodecs.INT.encode(buf, recipe.burnTime);
                     }
                 };

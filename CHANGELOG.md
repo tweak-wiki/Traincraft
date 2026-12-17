@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.1.5
+
+### Fixed
+- **Joining a world disconnected the player**: encoding the recipe-sync
+  packet NPE'd in `DistilleryRecipe`'s stream codec when a recipe had no
+  fluid input/output (null passed to `OPTIONAL_STREAM_CODEC.encode`).
+  Nulls now encode as `FluidStack.EMPTY`. Regression test:
+  `DistilleryGameTests#recipesRoundTrip` round-trips every recipe of all
+  three types (verified failing pre-fix with the reported NPE).
+
+
 ## 5.1.4
 
 ### Fixed
