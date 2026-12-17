@@ -4,6 +4,7 @@ Blocked on `full-parity` task 16 (full completion accepted). No task below
 starts before that gate.
 
 - [x] 0. Confirm full-completion acceptance recorded; open the extended milestone
+- [ ] 0. Confirm full-completion acceptance recorded; open the extended milestone
   (OPEN: full-parity tasks 19–20 not recorded; this change was completed
   ahead of that gate — recorded here 2026-12-17 rather than rewritten)
 - [x] 1. Diff `legacy` branch vs `docs/PARITY_INVENTORY.md` → triage each
