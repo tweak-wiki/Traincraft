@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.1.2
+
+### Fixed
+- Rail blockstates: restored corner `shape` variants on plain `RailBlock`
+  blocks (steel/copper/curved rail) — stripped by mistake in 5.1.1; they
+  only were invalid on `PoweredRailBlock` special tracks.
+- Rotative digger wheel texture missing in-game: re-encoded palette PNG
+  as RGBA.
+- Version checker target and hardcoded `MOD_VERSION` now track the release.
+
+
 ## 5.1.1
 
 ### Fixed
