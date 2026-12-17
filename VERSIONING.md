@@ -16,6 +16,9 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | 5.1.3 | 1.21.1 | 21.1.2 | Stable | Digger atlas texture + client smoke gate |
 | 5.1.4 | 1.21.1 | 21.1.2 | Stable | MTC packet registration + container fixes |
 | **5.1.5** | **1.21.1** | **21.1.2** | **Stable** | Fix world-join disconnect (recipe codec NPE) |
+| 5.1.6 | 1.21.1 | 21.1.2 | Stable | Recipe-book category warnings silenced; client smoke v2 |
+| 5.1.7 | 1.21.1 | 21.1.2 | Stable | Sunk-train renderer fix; tc_rail BER strips (no black plate); turn steering |
+| 5.1.8 | 1.21.1 | 21.1.2 | Stable | Sound paths fixed (34 events); OpenSpec synced to reality |
 
 ## Release Plan (see `openspec/`)
 
@@ -47,4 +50,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 ## Build Artifacts
 ```
 Traincraft-5.1.5.jar
+Traincraft-5.1.8.jar
 ```

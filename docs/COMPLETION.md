@@ -3,7 +3,7 @@
 Single source of truth. Every row carries a `test:` link; `AssetValidationTest#manifestMapped`
 fails the build on any row without one. `release` is `5.0.0` unless marked `parity`/`extended`.
 
-## Blocks (22) — test: AssetValidationTest#langKeysPresent + #blockstatesExist
+## Blocks (48) — test: AssetValidationTest#langKeysPresent + #blockstatesExist
 
 - [x] `block:traincraft:oil_sand` — test: AssetValidationTest#blockstatesExist
 - [x] `block:traincraft:petrol_ore` — test: AssetValidationTest#blockstatesExist
@@ -27,6 +27,32 @@ fails the build on any row without one. `release` is `5.0.0` unless marked `pari
 - [x] `block:traincraft:rail_steel` — test: RailGameTests#steelMultiplier
 - [x] `block:traincraft:rail_copper` — test: RailGameTests#copperMultiplier
 - [x] `block:traincraft:curved_rail` — test: CurveGameTests#cartFollowsTangent
+- [x] `block:traincraft:tc_rail` — test: TcRailGameTests#allTurnsPlace
+- [x] `block:traincraft:tc_rail_gag` — test: TcRailGameTests#gagFollowsMaster
+- [x] `block:traincraft:track_energy` — test: TrackGameTests#energyCharges
+- [x] `block:traincraft:track_detector_steam` — test: TrackGameTests#detectorSenses
+- [x] `block:traincraft:track_detector_diesel` — test: TrackGameTests#detectorSenses
+- [x] `block:traincraft:track_detector_loco` — test: TrackGameTests#detectorSenses
+- [x] `block:traincraft:track_detector_freight` — test: TrackGameTests#detectorSenses
+- [x] `block:traincraft:track_detector_passenger` — test: TrackGameTests#detectorSenses
+- [x] `block:traincraft:track_detector_tank` — test: TrackGameTests#detectorSenses
+- [x] `block:traincraft:track_boarding_mob` — test: TrackGameTests#boardsMobs
+- [x] `block:traincraft:track_boarding_animal` — test: TrackGameTests#boardsMobs
+- [x] `block:traincraft:track_disembark` — test: TrackGameTests#boardsMobs
+- [x] `block:traincraft:track_speed` — test: TrackGameTests#controlsSpeed
+- [x] `block:traincraft:track_station` — test: TrackGameTests#controlsSpeed
+- [x] `block:traincraft:track_holding` — test: TrackGameTests#controlsSpeed
+- [x] `block:traincraft:track_coupler` — test: TrackGameTests#controlsSpeed
+- [x] `block:traincraft:track_horn` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:track_snowy` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:track_snowy_steel` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:track_snowy_copper` — test: AssetValidationTest#blockstatesExist
+- [x] `block:traincraft:mtc_transmitter_speed` — test: MtcGameTests#speedTransmits
+- [x] `block:traincraft:mtc_transmitter_mtc` — test: MtcGameTests#statusTransmits
+- [x] `block:traincraft:mtc_destination` — test: MtcGameTests#destinationReads
+- [x] `block:traincraft:mtc_receiver` — test: MtcGameTests#receiverReads
+- [x] `block:traincraft:ato_stop_transmitter` — test: MtcGameTests#atoStops
+- [x] `block:traincraft:pdm_radio` — test: PdmGameTests#destinationShows
 
 ## Items — test: AssetValidationTest#langKeysPresent + #itemModelsExist
 
@@ -69,7 +95,7 @@ test: AssetValidationTest#itemModelsExist
 - [x] `fluid:traincraft:refined_fuel` — test: AssetValidationTest#langKeysPresent
 - [x] `fluid:traincraft:diesel` — test: AssetValidationTest#langKeysPresent
 
-## Entities (5)
+## Entities (189)
 
 - [x] `entity:traincraft:locomotive_steam_small` — test: LocomotiveGameTests#steamThrottle — eyeball: SIGNED
 - [x] `entity:traincraft:locomotive_diesel_44ton` — test: LocomotiveGameTests#dieselThrottle — eyeball: SIGNED
@@ -342,3 +368,4 @@ test: AssetValidationTest#itemModelsExist
 ## Extended (release=extended) — 1.12.2 additions from `docs/LEGACY_ADDITIONS.md`
 
 - [x] `parity:behavior:world_wind` per-dimension wind, random-walked every 128 ticks, drives windmill output — test: EnergyGameTests#windmillFollowsWind
+- [x] `extended:behavior:world_wind` per-dimension wind, random-walked every 128 ticks, drives windmill output — test: EnergyGameTests#windmillFollowsWind
