@@ -77,6 +77,8 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     protected AbstractRollingStock<?> previous;
     private int whistleDelay = 0;
     private int soundPosition = 0;
+    private traincraft.sound.TCSoundTable.SoundSet cachedSoundSet;
+    private boolean soundSetResolved;
     private final List<Vec3> axes = new ArrayList<>();
     private final List<PassengerSeat> seats = new ArrayList<>();
     // MTC server-only state (never synced; HUD reads the synced items above).
@@ -359,9 +361,13 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
 
     @Nullable
     private traincraft.sound.TCSoundTable.SoundSet soundSet() {
-        return traincraft.sound.TCSoundTable.forEntity(
-                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType())
-                        .getPath());
+        if (!this.soundSetResolved) {
+            this.cachedSoundSet = traincraft.sound.TCSoundTable.forEntity(
+                    net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType())
+                            .getPath());
+            this.soundSetResolved = true;
+        }
+        return this.cachedSoundSet;
     }
 
     /**

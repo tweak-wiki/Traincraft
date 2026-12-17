@@ -95,13 +95,12 @@ test: AssetValidationTest#itemModelsExist
 - [x] `fluid:traincraft:refined_fuel` — test: AssetValidationTest#langKeysPresent
 - [x] `fluid:traincraft:diesel` — test: AssetValidationTest#langKeysPresent
 
-## Entities (189)
+## Entities (188)
 
 - [x] `entity:traincraft:locomotive_steam_small` — test: LocomotiveGameTests#steamThrottle — eyeball: SIGNED
 - [x] `entity:traincraft:locomotive_diesel_44ton` — test: LocomotiveGameTests#dieselThrottle — eyeball: SIGNED
 - [x] `entity:traincraft:freight_cart` — test: FreightGameTests#chestOpens — eyeball: SIGNED
 - [x] `entity:traincraft:passenger_2` — test: PassengerGameTests#mounts — eyeball: SIGNED
-- [x] `entity:traincraft:bogie` — test: BogieGameTests#followsTrain — eyeball: SIGNED
 - [x] `entity:traincraft:cart_flat` — test: CatalogueGameTests#spawnsAll — eyeball: SIGNED
 - [x] `entity:traincraft:passenger_2_class_db` — test: CatalogueGameTests#spawnsAll — eyeball: SIGNED
 - [x] `entity:traincraft:passenger_1_class_db` — test: CatalogueGameTests#spawnsAll — eyeball: SIGNED
@@ -305,7 +304,6 @@ test: AssetValidationTest#itemModelsExist
 - [x] `behavior:component-migration` legacy canister data migrates to typed components — test: CanisterGameTests#migratesLegacyData
 - [x] `behavior:coupling-unlink` links clear when a cart is removed — test: CouplingGameTests#unlinksOnRemove
 - [x] `behavior:passenger-dismount` dismount frees the seat — test: PassengerGameTests#dismountFreesSeat
-- [x] `behavior:bogie-leash` flung bogie stays put — test: BogieGameTests#leashHolds
 - [x] `behavior:menu-null-safe` client menus build without a tile — test: MenuGameTests#nullTileSafe
 
 ## Parity (release=parity) — 1.7.10 gaps from `docs/PARITY_INVENTORY.md`

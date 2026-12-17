@@ -2,5 +2,6 @@
   "parent": "minecraft:block/rail_flat",
   "textures": {
     "rail": "traincraft:block/rail_copper"
-  }
+  },
+  "render_type": "minecraft:cutout"
 }

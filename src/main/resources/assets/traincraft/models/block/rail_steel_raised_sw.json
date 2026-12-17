@@ -2,5 +2,6 @@
   "parent": "minecraft:block/rail_raised_sw",
   "textures": {
     "rail": "traincraft:block/rail_steel"
-  }
+  },
+  "render_type": "minecraft:cutout"
 }

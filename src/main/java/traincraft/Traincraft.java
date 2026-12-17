@@ -154,7 +154,6 @@ public class Traincraft {
         event.registerEntityRenderer(TCEntities.ROTATIVE_DIGGER.get(),
                 traincraft.client.ClientRenderers::digger);
         event.registerEntityRenderer(TCEntities.PASSENGER_2.get(), TCStockRenderer::new);
-        event.registerEntityRenderer(TCEntities.BOGIE.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_040_VB.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_262_T.get(), TCStockRenderer::new);
         event.registerEntityRenderer(TCEntities.LOCOMOTIVE_STEAM_4_4_0.get(), TCStockRenderer::new);

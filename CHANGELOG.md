@@ -1,6 +1,32 @@
 # Changelog
 
 
+## 5.2.0 — Final release
+
+### Fixed
+- **Steel/copper/special-track rails rendered as solid black ribbons**:
+  their block models now declare `render_type: minecraft:cutout` (80 rail
+  and track models), and `rail_steel.png`/`rail_copper.png` were redrawn
+  from the vanilla rail pattern — both were single center-line
+  placeholders with no ties or second rail.
+- **tc_rail track strips vanished leaving triangular holes** for facings
+  2 and 3: their quads wound downward and were backface-culled.
+  `quadFor` winding corrected for all facings and strips now render
+  `entityCutoutNoCull` (visible from below on slopes/underpasses too).
+- Distillery recipe matching migrated off deprecated-for-removal
+  `FluidStack.isFluidEqual` to `isSameFluidSameComponents`.
+- Locomotive sound-set lookup cached per entity (was a registry string
+  build + map lookup every tick).
+
+### Removed
+- Dead `bogie` entity (never spawnable outside its own GameTests; bogies
+  render inside stock models) with its renderer, tests, and manifest
+  rows. Worlds containing `/summon`ed bogies will lose those entities.
+
+### Changed
+- Client smoke now also places all-facing tc_rail straights, a slope, and
+  a merged curved-rail chain for visual regression checks.
+
 ## 5.1.8
 
 ### Fixed

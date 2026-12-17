@@ -55,7 +55,7 @@ public class DistilleryRecipe implements Recipe<RecipeInput> {
         boolean itemOk = this.input.isEmpty()
                 || (this.input.test(stack) && stack.getCount() >= this.inputAmount);
         boolean fluidOk = this.fluidInput == null || this.fluidInput.isEmpty()
-                || (!tank.isEmpty() && tank.isFluidEqual(this.fluidInput)
+                || (!tank.isEmpty() && FluidStack.isSameFluidSameComponents(tank, this.fluidInput)
                         && tank.getAmount() >= this.fluidInput.getAmount());
         return itemOk && fluidOk;
     }

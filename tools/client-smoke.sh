@@ -101,11 +101,42 @@ if [ "$joined" = 1 ]; then
   shot 03-loco-and-distillery
   chat "/fill ~-5 ~-1 ~-2 ~5 ~-1 ~7 minecraft:stone"
   chat "/setblock ~-3 ~ ~2 traincraft:tc_rail[type=small_straight,facing=2]"
-  chat "/setblock ~4 ~ ~4 traincraft:tc_rail[type=medium_turn,facing=0]"
-  chat "/summon minecraft:marker ~-1 ~ ~4"
-  chat '/data modify block ~4 ~ ~4 cx set from entity @e[type=minecraft:marker,limit=1,sort=nearest] Pos[0]'
-  chat '/data modify block ~4 ~ ~4 cz set from entity @e[type=minecraft:marker,limit=1,sort=nearest] Pos[2]'
-  chat '/data merge block ~4 ~ ~4 {tcType:"medium_turn",tcFacing:0,r:5.0}'
+  chat "/setblock ~-4 ~ ~6 traincraft:tc_rail[type=small_straight,facing=0]"
+  chat "/setblock ~-3 ~ ~6 traincraft:tc_rail[type=small_straight,facing=1]"
+  chat "/setblock ~-2 ~ ~6 traincraft:tc_rail[type=small_straight,facing=3]"
+  chat "/setblock ~-4 ~ ~5 traincraft:tc_rail[type=medium_turn,facing=0]"
+  chat "/setblock ~-4 ~ ~7 traincraft:tc_rail[type=slope_wood,facing=2]"
+  chat "/setblock ~-2 ~ ~4 traincraft:rail_steel[shape=north_south,waterlogged=false]"
+  chat "/setblock ~-2 ~ ~5 traincraft:rail_steel[shape=south_east,waterlogged=false]"
+  chat "/summon minecraft:marker ~-9 ~ ~5"
+  chat '/data modify block ~-4 ~ ~5 cx set from entity @e[type=minecraft:marker,limit=1,sort=nearest] Pos[0]'
+  chat '/data modify block ~-4 ~ ~5 cz set from entity @e[type=minecraft:marker,limit=1,sort=nearest] Pos[2]'
+  chat '/data merge block ~-4 ~ ~5 {tcType:"medium_turn",tcFacing:0,r:5.0}'
+  chat '/data merge block ~-4 ~ ~7 {tcType:"slope_wood",tcFacing:2,slopeAngle:0.3}'
+  chat "/setblock ~3 ~ ~5 traincraft:curved_rail[shape=north_south,waterlogged=false]"
+  chat "/setblock ~2 ~ ~6 traincraft:curved_rail[shape=north_south,waterlogged=false]"
+  chat "/setblock ~-1 ~ ~6 traincraft:curved_rail[shape=north_south,waterlogged=false]"
+  chat '/summon minecraft:marker ~3 ~ ~5 {Tags:["tcp0"]}'
+  chat '/summon minecraft:marker ~3 ~ ~8 {Tags:["tcp1"]}'
+  chat '/summon minecraft:marker ~0 ~ ~8 {Tags:["tcp2"]}'
+  chat '/summon minecraft:marker ~-2 ~ ~6 {Tags:["tcp3"]}'
+  chat '/data modify block ~3 ~ ~5 curve.p0_x set from entity @e[type=minecraft:marker,tag=tcp0,limit=1] Pos[0]'
+  chat '/data modify block ~3 ~ ~5 curve.p0_z set from entity @e[type=minecraft:marker,tag=tcp0,limit=1] Pos[2]'
+  chat '/data modify block ~3 ~ ~5 curve.p1_x set from entity @e[type=minecraft:marker,tag=tcp1,limit=1] Pos[0]'
+  chat '/data modify block ~3 ~ ~5 curve.p1_z set from entity @e[type=minecraft:marker,tag=tcp1,limit=1] Pos[2]'
+  chat '/data modify block ~3 ~ ~5 curve.p2_x set from entity @e[type=minecraft:marker,tag=tcp2,limit=1] Pos[0]'
+  chat '/data modify block ~3 ~ ~5 curve.p2_z set from entity @e[type=minecraft:marker,tag=tcp2,limit=1] Pos[2]'
+  chat '/data modify block ~3 ~ ~5 curve.p3_x set from entity @e[type=minecraft:marker,tag=tcp3,limit=1] Pos[0]'
+  chat '/data modify block ~3 ~ ~5 curve.p3_z set from entity @e[type=minecraft:marker,tag=tcp3,limit=1] Pos[2]'
+  chat '/data modify block ~3 ~ ~5 curve.p0_y set from entity @e[type=minecraft:marker,tag=tcp0,limit=1] Pos[1]'
+  chat '/data modify block ~3 ~ ~5 curve.p1_y set from entity @e[type=minecraft:marker,tag=tcp1,limit=1] Pos[1]'
+  chat '/data modify block ~3 ~ ~5 curve.p2_y set from entity @e[type=minecraft:marker,tag=tcp2,limit=1] Pos[1]'
+  chat '/data modify block ~3 ~ ~5 curve.p3_y set from entity @e[type=minecraft:marker,tag=tcp3,limit=1] Pos[1]'
+  chat '/data merge block ~3 ~ ~5 {t_start:0.0,t_end:0.34}'
+  chat '/data modify block ~2 ~ ~6 curve set from block ~3 ~ ~5 curve'
+  chat '/data merge block ~2 ~ ~6 {t_start:0.34,t_end:0.67}'
+  chat '/data modify block ~-1 ~ ~6 curve set from block ~3 ~ ~5 curve'
+  chat '/data merge block ~-1 ~ ~6 {t_start:0.67,t_end:1.0}'
   chat "/kill @e[type=minecraft:marker]"
   sleep 2
   shot 03b-tcrail

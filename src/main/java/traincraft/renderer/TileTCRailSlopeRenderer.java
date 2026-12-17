@@ -40,7 +40,7 @@ public class TileTCRailSlopeRenderer implements BlockEntityRenderer<TileTCRail> 
     /** Draws one cell's rail segment (slope ramp, turn arc, straight, or crossing). */
     static void renderStrip(TileTCRail master, BlockPos cell, PoseStack pose,
                             MultiBufferSource buffers, int packedLight, int packedOverlay) {
-        VertexConsumer buf = buffers.getBuffer(RenderType.entityCutout(TEXTURE));
+        VertexConsumer buf = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         Matrix4f m = pose.last().pose();
         var n = pose.last();
         if (master.isSlope()) {
@@ -135,8 +135,8 @@ public class TileTCRailSlopeRenderer implements BlockEntityRenderer<TileTCRail> 
         return switch (facing) {
             case 0 -> new double[] {lo, 0, lo, 1, hi, 1, hi, 0};
             case 1 -> new double[] {1, lo, 0, lo, 0, hi, 1, hi};
-            case 3 -> new double[] {0, lo, 1, lo, 1, hi, 0, hi};
-            default -> new double[] {lo, 1, lo, 0, hi, 0, hi, 1};
+            case 3 -> new double[] {0, hi, 1, hi, 1, lo, 0, lo};
+            default -> new double[] {hi, 1, hi, 0, lo, 0, lo, 1};
         };
     }
 

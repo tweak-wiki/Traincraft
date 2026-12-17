@@ -46,7 +46,6 @@ public class TCGameTests {
         event.register(SwitchGameTests.class);
         event.register(SkinGameTests.class);
         event.register(PassengerGameTests.class);
-        event.register(BogieGameTests.class);
         event.register(GuideGameTests.class);
         event.register(MenuGameTests.class);
         event.register(CatalogueGameTests.class);

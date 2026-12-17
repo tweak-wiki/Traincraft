@@ -12,10 +12,10 @@ Legacy 1.12.2 code lives on the `legacy` branch. The 1.7.10 catalogue
 - Toolchain manager: mise (`mise.toml` pins `java = "21"`)
 - Tests: vanilla GameTest (in-game) + plain JUnit (asset/data validation)
 
-## Current state (5.1.8; local commits ahead of origin — push pending workflow-scope token)
+## Current state (5.2.0; local commits ahead of origin — push pending workflow-scope token)
 
 - 406 Java files in `src/main/java`, packages under `traincraft.*`
-- 48 blocks, ~261 items, 14 armor pieces, 3 fluids, 23 block entities, 189 entities
+- 48 blocks, ~261 items, 14 armor pieces, 3 fluids, 23 block entities, 188 entities
 - Full 1.7.10 catalogue ported as TMT models + skins (186 manifest entity rows,
   eyeball-SIGNED); drivable stock (W/S throttle, fuel gating), coupling physics
   with NBT-persistent links, freight chest, steel/copper rails with speed
@@ -26,7 +26,7 @@ Legacy 1.12.2 code lives on the `legacy` branch. The 1.7.10 catalogue
 - Tests: Layer 0 JUnit (`AssetValidationTest` + 2 more) + 120 GameTests
   (42 files), all green via `mise run check`; headless client click-through in
   `tools/client-smoke.sh`. 34 `.ogg` sound files under `assets/traincraft/sounds/`.
-- `gradle.properties` `modVersion` is the single version source (5.1.8); releases
+- `gradle.properties` `modVersion` is the single version source (5.2.0); releases
   ship as a 5.1.x patch train (no `v5.0.0` tag was ever cut — see VERSIONING.md).
 - `models/`: 219 legacy `Model*.java` (TurboModelThingy) + `blocks/` subdir.
   `raw_models/`: 132 `.mtb` Modelling Toolbox sources. Reference only; the

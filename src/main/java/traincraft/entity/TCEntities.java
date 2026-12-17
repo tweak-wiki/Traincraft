@@ -13,7 +13,6 @@ import net.minecraft.core.registries.Registries;
 import traincraft.Traincraft;
 import traincraft.entity.rollingstock.EntityFreightCart;
 import traincraft.entity.rollingstock.EntityPassenger2;
-import traincraft.entity.bogie.EntityBogie;
 import traincraft.entity.LocomotiveSteamSmall;
 import traincraft.entity.LocomotiveDiesel44Ton;
 import traincraft.entity.passenger.Passenger2class_DB;
@@ -214,11 +213,6 @@ public class TCEntities {
             .clientTrackingRange(10)
             .build("freight_cart"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<EntityBogie>> BOGIE = ENTITIES.register("bogie",
-        () -> EntityType.Builder.of(EntityBogie::new, MobCategory.MISC)
-            .sized(0.98f, 0.98f)
-            .clientTrackingRange(10)
-            .build("bogie"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityPassenger2>> PASSENGER_2 = ENTITIES.register("passenger_2",
         () -> EntityType.Builder.of(EntityPassenger2::new, MobCategory.MISC)
