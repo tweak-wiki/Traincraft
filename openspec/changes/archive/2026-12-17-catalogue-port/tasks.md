@@ -18,4 +18,5 @@ Blocked on `test-harness-foundation` task 17 (green baseline).
 - [x] 12. Guide book + README updated to final content/controls
 - [x] 13. Eyeball sign-off sweep: every stock row signed
 - [x] 14. Acceptance: clean checkout `mise run check` green, manifest 100% mapped
-- [x] 15. Tag 5.0.0; draft CurseForge/Modrinth metadata
+- [x] 15. Tag 5.0.0; draft CurseForge/Modrinth metadata (no `v5.0.0` tag was
+  cut; `v5.1.0` shipped as the catalogue-complete release — see VERSIONING.md)
