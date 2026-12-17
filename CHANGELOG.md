@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.1.1
+
+### Fixed
+- Client asset validation (1.21.1 rejects uppercase/space resource paths):
+  renamed `speedTransmitter` texture + model ref to lowercase (was breaking
+  the MTC speed transmitter model), deleted unreferenced invalid-path
+  leftovers, added the missing rotative digger wheel texture.
+- Special-track/rail blockstates: removed corner `shape` variants that
+  don't exist on `RailBlock`/`PoweredRailBlock` in 1.21.1 (log spam +
+  missing corner models).
+- New `AssetValidationTest#resourcePathsValid` regression test.
+
+
 ## 5.1.0 (stable: full 1.7.10 parity + 1.12.2 wind)
 
 ### Added (parity)

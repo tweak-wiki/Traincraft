@@ -118,6 +118,34 @@ public class AssetValidationTest {
     }
 
     @Test
+    void resourcePathsValid() throws IOException {
+        // 1.21.1 pack validation rejects uppercase/space paths outright;
+        // every asset file and every traincraft: reference must be lowercase.
+        Pattern valid = Pattern.compile("[a-z0-9/._-]+");
+        List<String> bad = new ArrayList<>();
+        try (Stream<Path> files = Files.walk(ASSETS)) {
+            for (Path f : files.filter(Files::isRegularFile).toList()) {
+                String rel = ASSETS.relativize(f).toString().replace('\\', '/');
+                if (!valid.matcher(rel).matches()) {
+                    bad.add(rel);
+                }
+            }
+        }
+        Pattern ref = Pattern.compile("\"traincraft:([^\"]+)\"");
+        try (Stream<Path> files = Files.walk(ASSETS)) {
+            for (Path f : files.filter(p -> p.toString().endsWith(".json")).toList()) {
+                Matcher m = ref.matcher(Files.readString(f));
+                while (m.find()) {
+                    if (!valid.matcher(m.group(1)).matches()) {
+                        bad.add(f.getFileName() + " -> traincraft:" + m.group(1));
+                    }
+                }
+            }
+        }
+        assertTrue(bad.isEmpty(), "invalid resource paths: " + bad);
+    }
+
+    @Test
     void itemModelsExist() throws IOException {
         Set<String> ids = new LinkedHashSet<>(blockItemIds());
         for (Reg r : registrations()) {
