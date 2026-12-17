@@ -1,316 +1,304 @@
 {
   "variants": {
     "type=medium_turn,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_turn,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_turn,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_turn,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_turn,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_turn,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_turn,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_turn,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_turn,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_turn,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_turn,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_turn,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_switch,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_switch,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_switch,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_switch,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_switch,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_switch,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_switch,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_switch,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_switch,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_switch,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_switch,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_switch,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_switch,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_switch,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_switch,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_switch,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_right_switch,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_right_switch,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_right_switch,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_right_switch,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_left_switch,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_left_switch,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_left_switch,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_left_switch,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_parallel_switch,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_parallel_switch,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_parallel_switch,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_parallel_switch,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_parallel_switch,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_parallel_switch,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_parallel_switch,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_right_parallel_switch,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_parallel_switch,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_parallel_switch,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_parallel_switch,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_left_parallel_switch,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_turn,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_turn,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_turn,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_turn,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_right_turn,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_right_turn,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_right_turn,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_right_turn,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_left_turn,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_left_turn,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_left_turn,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=large_left_turn,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_turn,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_turn,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_turn,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_turn,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_right_turn,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_right_turn,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_right_turn,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_right_turn,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_left_turn,facing=0": {
-      "model": "traincraft:block/tcrail_turn_0"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_left_turn,facing=1": {
-      "model": "traincraft:block/tcrail_turn_1"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_left_turn,facing=2": {
-      "model": "traincraft:block/tcrail_turn_2"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=very_large_left_turn,facing=3": {
-      "model": "traincraft:block/tcrail_turn_3"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=long_straight,facing=0": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=long_straight,facing=1": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=long_straight,facing=2": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=long_straight,facing=3": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_straight,facing=0": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_straight,facing=1": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_straight,facing=2": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=medium_straight,facing=3": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_straight,facing=0": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_straight,facing=1": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_straight,facing=2": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_straight,facing=3": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing,facing=0": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing,facing=1": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing,facing=2": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing,facing=3": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing_1,facing=0": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing_1,facing=1": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing_1,facing=2": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing_1,facing=3": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing_2,facing=0": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing_2,facing=1": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing_2,facing=2": {
-      "model": "traincraft:block/tcrail_straight"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=small_road_crossing_2,facing=3": {
-      "model": "traincraft:block/tcrail_straight",
-      "y": 90
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=two_ways_crossing,facing=0": {
-      "model": "traincraft:block/tcrail_crossing"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=two_ways_crossing,facing=1": {
-      "model": "traincraft:block/tcrail_crossing"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=two_ways_crossing,facing=2": {
-      "model": "traincraft:block/tcrail_crossing"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=two_ways_crossing,facing=3": {
-      "model": "traincraft:block/tcrail_crossing"
+      "model": "traincraft:block/tcrail_empty"
     },
     "type=slope_wood,facing=0": {
       "model": "traincraft:block/tcrail_empty"
