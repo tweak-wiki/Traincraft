@@ -93,6 +93,7 @@ public class Traincraft {
             modEventBus.addListener(traincraft.client.TCClient::registerKeys);
             NeoForge.EVENT_BUS.addListener(traincraft.client.TCClient::clientTick);
             modEventBus.addListener(this::registerEntityRenderers);
+            modEventBus.addListener(this::registerRecipeBookCategories);
         }
 
         LOGGER.info("Traincraft {} loaded!", MOD_VERSION);
@@ -107,6 +108,12 @@ public class Traincraft {
             TCItems.ITEMS.getEntries().forEach(holder -> event.accept(holder.get()));
             TCArmor.ARMOR_ITEMS.getEntries().forEach(holder -> event.accept(holder.get()));
         }
+    }
+
+    private void registerRecipeBookCategories(net.neoforged.neoforge.client.event.RegisterRecipeBookCategoriesEvent event) {
+        event.registerRecipeCategoryFinder(traincraft.recipe.TCRecipes.DISTILLERY_TYPE.get(), h -> net.minecraft.client.RecipeBookCategories.UNKNOWN);
+        event.registerRecipeCategoryFinder(traincraft.recipe.TCRecipes.ASSEMBLY_TABLE_TYPE.get(), h -> net.minecraft.client.RecipeBookCategories.UNKNOWN);
+        event.registerRecipeCategoryFinder(traincraft.recipe.TCRecipes.TRAIN_WORKBENCH_TYPE.get(), h -> net.minecraft.client.RecipeBookCategories.UNKNOWN);
     }
 
     private void registerScreens(RegisterMenuScreensEvent event) {

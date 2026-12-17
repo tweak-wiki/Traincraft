@@ -1,5 +1,19 @@
 # Changelog
 
+
+## 5.1.6
+
+### Fixed
+- **Recipe-book warnings on world join**: registering a category finder
+  for the distillery/assembly-table/train-workbench recipe types
+  silences ~50 `Unknown recipe category: traincraft:...` warnings per join.
+
+### Added
+- `tools/client-smoke.sh` v2: headless click-through smoke test. Creates
+  a world via `runServer`, quick-plays into it with the real client under
+  Xvfb, drives it with xdotool (gamemode/give/summon/setblock, inventory,
+  creative search) and screenshots each step to `run/shots/`. Optional
+  `CLICK_X`/`CLICK_Y`/`SEARCH_QUERY` env vars click the creative search tab.
 ## 5.1.5
 
 ### Fixed
