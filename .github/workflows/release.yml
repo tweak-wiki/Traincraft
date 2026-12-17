@@ -11,12 +11,23 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       contents: write
 
     steps:
     - name: Checkout
       uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+
+    - name: Validate version input
+      run: |
+        case "${{ inputs.version }}" in
+          v[0-9]*.[0-9]*.[0-9]*) ;;
+          *) echo "::error::version must look like v5.0.0 or v5.0.0-alpha3, got '${{ inputs.version }}'" ; exit 1 ;;
+        esac
 
     - name: Setup mise
       uses: jdx/mise-action@v2
@@ -28,11 +39,14 @@ jobs:
       run: mise run check
 
     - name: Create Tag
+      env:
+        VERSION: ${{ inputs.version }}
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
-        git tag -a ${{ github.event.inputs.version }} -m "Release ${{ github.event.inputs.version }}"
-        git push origin ${{ github.event.inputs.version }}
+        test -z "$(git ls-remote --tags origin "refs/tags/$VERSION")" || { echo "::error::Tag $VERSION already exists" ; exit 1; }
+        git tag -a "$VERSION" -m "Release $VERSION"
+        git push origin "$VERSION"
 
     - name: Create Release
       uses: softprops/action-gh-release@v2
@@ -40,6 +54,7 @@ jobs:
         tag_name: ${{ github.event.inputs.version }}
         name: "Traincraft ${{ github.event.inputs.version }}"
         files: build/libs/*.jar
+        fail_on_unmatched_files: true
         draft: true
         prerelease: ${{ contains(github.event.inputs.version, 'alpha') || contains(github.event.inputs.version, 'beta') }}
         generate_release_notes: true
