@@ -367,5 +367,4 @@ test: AssetValidationTest#itemModelsExist
 
 ## Extended (release=extended) — 1.12.2 additions from `docs/LEGACY_ADDITIONS.md`
 
-- [x] `parity:behavior:world_wind` per-dimension wind, random-walked every 128 ticks, drives windmill output — test: EnergyGameTests#windmillFollowsWind
 - [x] `extended:behavior:world_wind` per-dimension wind, random-walked every 128 ticks, drives windmill output — test: EnergyGameTests#windmillFollowsWind

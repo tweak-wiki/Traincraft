@@ -3,7 +3,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:742_horn",
         "name": "traincraft:sounds/742_horn",
         "stream": true
       }
@@ -13,7 +12,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:742_motor",
         "name": "traincraft:sounds/742_motor",
         "stream": false
       }
@@ -23,7 +21,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:742_motor_fast",
         "name": "traincraft:sounds/742_motor_fast",
         "stream": false
       }
@@ -33,7 +30,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:742_motor_slow",
         "name": "traincraft:sounds/742_motor_slow",
         "stream": false
       }
@@ -43,7 +39,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:adler_run",
         "name": "traincraft:sounds/adler_run",
         "stream": false
       }
@@ -53,7 +48,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:adler_whistle",
         "name": "traincraft:sounds/adler_whistle",
         "stream": true
       }
@@ -63,7 +57,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:american_steam_horn",
         "name": "traincraft:sounds/american_steam_horn",
         "stream": true
       }
@@ -73,7 +66,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:british_two_tone",
         "name": "traincraft:sounds/british_two_tone",
         "stream": true
       }
@@ -83,7 +75,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:chme3_horn",
         "name": "traincraft:sounds/chme3_horn",
         "stream": false
       }
@@ -93,7 +84,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:chme3_idle",
         "name": "traincraft:sounds/chme3_idle",
         "stream": false
       }
@@ -103,7 +93,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:chme3_run",
         "name": "traincraft:sounds/chme3_run",
         "stream": false
       }
@@ -113,7 +102,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:class62_horn",
         "name": "traincraft:sounds/class62_horn",
         "stream": true
       }
@@ -123,7 +111,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:eu07_horn",
         "name": "traincraft:sounds/eu07_horn",
         "stream": false
       }
@@ -133,7 +120,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:german_steam_horn",
         "name": "traincraft:sounds/german_steam_horn",
         "stream": false
       }
@@ -143,7 +129,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:gp40-2_horn",
         "name": "traincraft:sounds/gp40-2_horn",
         "stream": false
       }
@@ -153,7 +138,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:gp_horn",
         "name": "traincraft:sounds/gp_horn",
         "stream": true
       }
@@ -163,7 +147,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:high_speed_horn",
         "name": "traincraft:sounds/high_speed_horn",
         "stream": false
       }
@@ -173,7 +156,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:mg_horn",
         "name": "traincraft:sounds/mg_horn",
         "stream": false
       }
@@ -183,7 +165,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:mg_idle",
         "name": "traincraft:sounds/mg_idle",
         "stream": false
       }
@@ -193,7 +174,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:mg_run",
         "name": "traincraft:sounds/mg_run",
         "stream": false
       }
@@ -203,7 +183,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:overspeed",
         "name": "traincraft:sounds/overspeed",
         "stream": false
       }
@@ -213,7 +192,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:speedchange",
         "name": "traincraft:sounds/speedchange",
         "stream": false
       }
@@ -223,7 +201,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:sd70_horn",
         "name": "traincraft:sounds/sd70_horn",
         "stream": false
       }
@@ -233,7 +210,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:shay_horn",
         "name": "traincraft:sounds/shay_horn",
         "stream": true
       }
@@ -243,7 +219,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:shunter_horn",
         "name": "traincraft:sounds/shunter_horn",
         "stream": false
       }
@@ -253,7 +228,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:steam_horn",
         "name": "traincraft:sounds/steam_horn",
         "stream": true
       }
@@ -263,7 +237,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:steam_idle",
         "name": "traincraft:sounds/steam_idle",
         "stream": false
       }
@@ -273,7 +246,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:steam_run",
         "name": "traincraft:sounds/steam_run",
         "stream": false
       }
@@ -283,7 +255,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:subway_horn",
         "name": "traincraft:sounds/subway_horn",
         "stream": false
       }
@@ -293,7 +264,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:tram_horn",
         "name": "traincraft:sounds/tram_horn",
         "stream": false
       }
@@ -303,7 +273,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:v60_horn",
         "name": "traincraft:sounds/v60_horn",
         "stream": false
       }
@@ -313,7 +282,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:vl10_horn",
         "name": "traincraft:sounds/vl10_horn",
         "stream": false
       }
@@ -323,7 +291,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:vl10_idle",
         "name": "traincraft:sounds/vl10_idle",
         "stream": false
       }
@@ -333,7 +300,6 @@
     "category": "master",
     "sounds": [
       {
-        "name": "traincraft:vl10_run",
         "name": "traincraft:sounds/vl10_run",
         "stream": false
       }
