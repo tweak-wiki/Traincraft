@@ -9,7 +9,7 @@ Blocked on `catalogue-port` task 14 (5.0.0 accepted).
 - [x] 4. Config system (modern equivalent of original config)
 - [x] 5. Recipe book + admin book items, full behavior + tests
 - [x] 6. Functional signal/switch-stand/lantern train logic + wheel behavior + tests
-- [ ] 7. tcRail switchable rail system (21 shapes) + special tracks
+- [x] 7. tcRail switchable rail system (21 shapes) + special tracks
   (energy/detector/boarding/speed/station/holding/coupler) + tests
 - [x] 8. Electric behavior: redstone/RF fueling, per-stock drain, vertical RF
   trickle (upstream overhead wires were dead code — cut, see inventory)
@@ -28,3 +28,7 @@ Blocked on `catalogue-port` task 14 (5.0.0 accepted).
 - [ ] 19. Eyeball sweep for all parity visuals
 - [ ] 20. Acceptance: full manifest (5.0.0 + parity) green, clean-checkout
   `mise run check` green → tag fully-complete release
+
+Status 2026-12-17: task 7 verified done + tested (TcRailGameTests,
+TrackGameTests). Tasks 19 (parity eyeball sweep — no `eyeball:` fields on
+parity rows) and 20 (acceptance) remain open and unrecorded.

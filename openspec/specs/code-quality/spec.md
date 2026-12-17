@@ -37,8 +37,10 @@ its tag file, and every recipe ingredient is a tag or a same-mod/vanilla id.
 
 #### Scenario: Hardcoded substitutable fails review
 
-- WHEN a recipe hardcodes `traincraft:steel_ingot` where `c:ingots/steel` fits
+- WHEN a recipe hardcodes a *third-party* id where a `c:` tag fits
 - THEN the change is rejected until it uses the tag (validator flags the file)
+- Same-mod ids (`traincraft:steel_ingot`) are permitted where tier gating is
+  intended; the `c:` tag files still expose them for other mods' recipes.
 
 ### Requirement: Capabilities-only interop
 
@@ -63,8 +65,10 @@ insert/extract items through the capability, not the internal field.
 - Hot paths (entity `tick`, coupling physics, HUD updates, curve evaluation)
   SHALL NOT allocate per tick: reuse vectors/state, update HUD at most every
   10 ticks and only on change.
-- ` BER`s are reserved for genuinely dynamic rendering (curved-rail strips);
-  everything else is baked models — never per-frame geometry.
+- BERs are reserved for genuinely dynamic per-cell geometry that baked
+  models cannot express: curved-rail Bezier strips and tc_rail
+  slope/turn/straight segments (tilted or arc-sampled per cell from tile
+  data). Everything else is baked models — never per-frame geometry.
 - NBT SHALL be minimal (ids + scalars, no redundant copies), writes batched
   behind `setChanged()`, network sync on change only (block updates or custom
   packets, never blind per-tick sync).

@@ -17,8 +17,9 @@ that validate every file-backed asset:
 - every block has a blockstate JSON; every block/item has a model JSON
 - every recipe JSON parses and references only registered items/blocks/fluids
 - every manifest-listed texture file exists on disk
-- `sounds.json` SHALL be absent (audio deferred post-5.0.0, see Requirement:
-  Sound deferral)
+- every `sounds.json` entry resolves to an existing `.ogg` by literal
+  runtime path (`assets/traincraft/<name>.ogg`), and every registered
+  sound event has an entry (see Requirement: Sound resolution)
 
 #### Scenario: Missing lang key fails the build
 
@@ -66,17 +67,21 @@ and recorded as `eyeball: PASS <date> <initials>` on its manifest row.
 - WHEN a manifest row has no test link and is not renderer-eyeball-only
 - THEN the validator fails naming the row
 
-### Requirement: Sound deferral
+### Requirement: Sound resolution
 
-For 5.0.0, audio is cut: `sounds.json`, the `TCSounds` registry, and all
-dispatch call sites SHALL be removed. Whistle/interaction *behavior* stays
-and stays tested (assert the handler runs, not that audio plays). Sound
-reintroduction is tracked as a single post-5.0.0 manifest item.
+Audio was deferred for 5.0.0 and reintroduced by full-parity task 18. Every
+`sounds.json` file entry SHALL resolve by literal runtime path
+(`assets/traincraft/<name>.ogg` — the name in the entry is the path, no
+prefix is implied by the test), every `TCSounds` registration SHALL have a
+`sounds.json` entry, and the sound table SHALL reference only registered
+events. Whistle/interaction *behavior* stays tested at the registry level
+(`AudioGameTests`); file resolution is Layer 0's job, because GameTests run
+server-side and cannot see missing client files.
 
-#### Scenario: No silent sound references
+#### Scenario: Broken path fails the build
 
-- WHEN Layer 0 validation runs
-- THEN it fails if `sounds.json` exists or any `TCSounds` reference remains
+- WHEN a `sounds.json` name does not resolve to an existing `.ogg`
+- THEN Layer 0 fails naming the event and the unresolved path
 
 ### Requirement: CI gate
 

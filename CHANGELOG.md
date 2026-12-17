@@ -1,6 +1,21 @@
 # Changelog
 
 
+## 5.1.8
+
+### Fixed
+- **All train sounds silent**: every `sounds.json` entry pointed at the
+  assets root (`traincraft:<id>`) while the 34 `.ogg` files live under
+  `sounds/`. Names now carry the `sounds/` prefix. Layer 0's sound check
+  previously resolved files itself (masking the bug); it now resolves
+  names literally as the runtime does.
+
+### Changed
+- OpenSpec synced to shipped reality: refreshed `project.md` current
+  state, amended BER/tags/sound clauses in specs, checked off completed
+  tasks, archived finished changes, completed the block manifest
+  (48 blocks), and updated `VERSIONING.md` through 5.1.8.
+
 ## 5.1.7
 
 ### Fixed

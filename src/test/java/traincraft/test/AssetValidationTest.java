@@ -466,7 +466,8 @@ public class AssetValidationTest {
                 bad.add(event + ": bad name " + name);
                 continue;
             }
-            if (!Files.exists(ASSETS.resolve("sounds/" + name.substring(11) + ".ogg"))) {
+            // Resolve exactly as the runtime does: assets/traincraft/<path>.ogg.
+            if (!Files.exists(ASSETS.resolve(name.substring(11) + ".ogg"))) {
                 bad.add(event + ": missing ogg");
             }
             if (!reg.contains("SOUNDS.register(\"" + event + "\"")) {
