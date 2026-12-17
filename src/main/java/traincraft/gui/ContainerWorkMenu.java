@@ -51,6 +51,31 @@ public class ContainerWorkMenu extends ContainerStockMenu {
         addPlayerSlots(playerInventory, 8, 84);
     }
     @Override
+    public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player player, int index) {
+        if (index < 0 || index >= this.slots.size()) {
+            return ItemStack.EMPTY;
+        }
+        net.minecraft.world.inventory.Slot slot = this.slots.get(index);
+        // Shift-clicking fuel from the player inventory must land in the fuel
+        // slot, not the input slot the generic stock routing fills first.
+        if (slot != null && slot.hasItem() && index >= stockSlotCount()
+                && slot.getItem().getBurnTime(null) > 0) {
+            ItemStack stack = slot.getItem();
+            ItemStack original = stack.copy();
+            if (!moveItemStackTo(stack, WorkCartBase.FUEL_SLOT, WorkCartBase.FUEL_SLOT + 1, false)) {
+                return ItemStack.EMPTY;
+            }
+            if (stack.isEmpty()) {
+                slot.setByPlayer(ItemStack.EMPTY);
+            } else {
+                slot.setChanged();
+            }
+            return original;
+        }
+        return super.quickMoveStack(player, index);
+    }
+
+    @Override
     public void broadcastChanges() {
         if (this.stock instanceof WorkCartBase work) {
             this.data.set(0, work.getBurnTime());

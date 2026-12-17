@@ -84,11 +84,13 @@ public class ContainerTrainWorkbench extends AbstractContainerMenu {
             int playerEnd = this.slots.size();                   // exclusive
 
              if (index == outputIdx) {
-                 // Crafted result → push to player inventory; if pushed, consume ingredients.
+                 // Crafted result → push to player inventory; any successful
+                 // transfer (even partial) consumes one recipe's ingredients.
+                 int before = stack.getCount();
                  if (!this.moveItemStackTo(stack, playerStart, playerEnd, true)) {
                      return ItemStack.EMPTY;
                  }
-                 if (stack.isEmpty()) {
+                 if (stack.getCount() < before) {
                      if (tile != null) {
                          tile.consumeIngredients();
                      }

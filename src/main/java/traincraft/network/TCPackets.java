@@ -32,6 +32,8 @@ public class TCPackets {
                 TCPackets::handleMtcInfo);
         registrar.playToServer(RecipeBookPagePayload.TYPE, RecipeBookPagePayload.STREAM_CODEC,
                 TCPackets::handleRecipeBookPage);
+        registrar.playToServer(MtcTilePayload.TYPE, MtcTilePayload.STREAM_CODEC,
+                TCPackets::handleMtcTile);
     }
 
     private static void handleRecipeBookPage(RecipeBookPagePayload payload, IPayloadContext context) {

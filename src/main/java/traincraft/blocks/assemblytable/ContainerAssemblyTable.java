@@ -95,14 +95,15 @@ public class ContainerAssemblyTable extends AbstractContainerMenu {
             ItemStack stack = slot.getItem();
             result = stack.copy();
             if (index >= 18 && index <= 25) {
+                int before = stack.getCount();
                 if (!this.moveItemStackTo(stack, 26, this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
                 slot.onQuickCraft(stack, result);
-                if (stack.isEmpty()) {
-                    // Full transfer: run the take hook so ingredients are
-                    // consumed and the preview repopulates; return before the
-                    // trailing cleanup wipes the fresh preview.
+                if (stack.getCount() < before) {
+                    // Any successful transfer (even partial) consumes one
+                    // recipe, matching take semantics; return before the
+                    // trailing cleanup wipes the repopulated preview.
                     slot.onTake(player, result);
                     return result;
                 }

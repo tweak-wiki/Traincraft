@@ -102,10 +102,13 @@ public class ContainerLiquidMenu extends ContainerStockMenu {
                 net.neoforged.neoforge.fluids.FluidStack contained =
                         cap.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
                 if (!contained.isEmpty()) {
-                    int filled = tankCap.fill(contained, IFluidHandler.FluidAction.EXECUTE);
+                    // Simulate first: executing the tank fill before validating
+                    // the container drain would duplicate fluid on partial fills.
+                    int filled = tankCap.fill(contained, IFluidHandler.FluidAction.SIMULATE);
                     if (filled > 0
                             && cap.drain(filled, IFluidHandler.FluidAction.SIMULATE).getAmount() == filled) {
-                        cap.drain(filled, IFluidHandler.FluidAction.EXECUTE);
+                        int executed = tankCap.fill(contained, IFluidHandler.FluidAction.EXECUTE);
+                        cap.drain(executed, IFluidHandler.FluidAction.EXECUTE);
                         handler.setStackInSlot(1, cap.getContainer());
                         input.shrink(1);
                         handler.setStackInSlot(0, input);
@@ -115,9 +118,11 @@ public class ContainerLiquidMenu extends ContainerStockMenu {
                 }
                 var drained = tankCap.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
                 if (!drained.isEmpty()) {
-                    int filled = cap.fill(drained, IFluidHandler.FluidAction.EXECUTE);
-                    if (filled > 0) {
-                        tankCap.drain(filled, IFluidHandler.FluidAction.EXECUTE);
+                    int filled = cap.fill(drained, IFluidHandler.FluidAction.SIMULATE);
+                    if (filled > 0
+                            && tankCap.drain(filled, IFluidHandler.FluidAction.SIMULATE).getAmount() == filled) {
+                        int executed = cap.fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                        tankCap.drain(executed, IFluidHandler.FluidAction.EXECUTE);
                         handler.setStackInSlot(1, cap.getContainer());
                         input.shrink(1);
                         handler.setStackInSlot(0, input);

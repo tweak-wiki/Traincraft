@@ -146,6 +146,33 @@ public class AssetValidationTest {
     }
 
     @Test
+    void payloadsRegistered() throws IOException {
+        // Every payload constructed for sendToServer must have a matching
+        // playToServer registration in TCPackets, or NeoForge cannot
+        // dispatch it and the feature silently does nothing in-game
+        // (direct setX calls in GameTests cannot see this).
+        Pattern sent = Pattern.compile("new (?:[a-zA-Z0-9_.]*\\.)?([A-Za-z]+Payload)\\s*\\(");
+        Pattern registered = Pattern.compile("playToServer\\(([A-Za-z]+Payload)\\.TYPE");
+        Set<String> sentPayloads = new LinkedHashSet<>();
+        try (Stream<Path> files = Files.walk(JAVA)) {
+            for (Path f : files.filter(p -> p.toString().endsWith(".java")).toList()) {
+                Matcher m = sent.matcher(Files.readString(f));
+                while (m.find()) {
+                    sentPayloads.add(m.group(1));
+                }
+            }
+        }
+        Set<String> registeredPayloads = new LinkedHashSet<>();
+        Matcher r = registered.matcher(
+                Files.readString(JAVA.resolve("network/TCPackets.java")));
+        while (r.find()) {
+            registeredPayloads.add(r.group(1));
+        }
+        sentPayloads.removeAll(registeredPayloads);
+        assertTrue(sentPayloads.isEmpty(), "unregistered payloads: " + sentPayloads);
+    }
+
+    @Test
     void itemModelsExist() throws IOException {
         Set<String> ids = new LinkedHashSet<>(blockItemIds());
         for (Reg r : registrations()) {

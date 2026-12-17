@@ -1,5 +1,22 @@
 # Changelog
 
+## 5.1.4
+
+### Fixed
+- MTC/PDM tile GUIs never reached the server: `MtcTilePayload` was not
+  registered (lost when RecipeBookPage was added). All six MTC tile
+  editors + PDM radio config writes now apply. Regression test:
+  `AssetValidationTest#payloadsRegistered`.
+- Tank-wagon fluid exchange could duplicate fluid on partial fills
+  (tank filled before container drain validated); both directions now
+  simulate before executing.
+- Partial shift-click of crafting outputs granted items without
+  consuming ingredients (assembly table + train workbench); any
+  successful transfer now consumes one recipe.
+- Work-cart shift-click sent fuel to the input slot; burnables now
+  route to the fuel slot.
+
+
 ## 5.1.3
 
 ### Fixed
