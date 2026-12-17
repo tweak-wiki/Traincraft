@@ -48,15 +48,17 @@ public class TCStockRenderer<T extends AbstractRollingStock> extends EntityRende
         try {
             pose.mulPose(Axis.YP.rotationDegrees(180.0F - entityYaw));
             pose.mulPose(Axis.ZP.rotationDegrees(net.minecraft.util.Mth.lerp(partialTicks, entity.xRotO, entity.getXRot())));
-            float[] off = entity.getModelOffset();
-            pose.translate(off[0], off[1], off[2]);
             float[] rot = entity.getModelRotation();
+            float[] scale = entity.getModelScale();
+            TMTModel model = TMTModel.get(modelPath);
+            float[] off = entity.getModelOffset();
+            // Upstream offsets assume a bogie-center origin; ours is the bbox
+            // bottom, so shift Y by the rotated model bottom to sit on the rail.
+            pose.translate(off[0], off[1] - model.rotatedMinY(rot, scale), off[2]);
             pose.mulPose(Axis.XP.rotationDegrees(rot[0]));
             pose.mulPose(Axis.YP.rotationDegrees(rot[1]));
             pose.mulPose(Axis.ZP.rotationDegrees(rot[2]));
-            float[] scale = entity.getModelScale();
             pose.scale(scale[0], scale[1], scale[2]);
-            TMTModel model = TMTModel.get(modelPath);
             ResourceLocation skinTex = getTextureLocation(entity);
             for (TMTModel.Group group : model.groups()) {
                 ResourceLocation tex = group.texture() == null ? skinTex

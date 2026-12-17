@@ -34,12 +34,30 @@ public class TileTCRailSlopeRenderer implements BlockEntityRenderer<TileTCRail> 
     @Override
     public void render(TileTCRail tile, float partialTick, PoseStack pose,
                        MultiBufferSource buffers, int packedLight, int packedOverlay) {
-        if (!tile.isSlope()) {
-            return;
+        renderStrip(tile, tile.getBlockPos(), pose, buffers, packedLight, packedOverlay);
+    }
+
+    /** Draws one cell's rail segment (slope ramp, turn arc, straight, or crossing). */
+    static void renderStrip(TileTCRail master, BlockPos cell, PoseStack pose,
+                            MultiBufferSource buffers, int packedLight, int packedOverlay) {
+        VertexConsumer buf = buffers.getBuffer(RenderType.entityCutout(TEXTURE));
+        Matrix4f m = pose.last().pose();
+        var n = pose.last();
+        if (master.isSlope()) {
+            slopeStrip(master, cell, buf, m, n, packedLight, packedOverlay);
+        } else if (master.isCrossing()) {
+            straightStrip(master, buf, m, n, packedLight, packedOverlay);
+            straightStrip(master, (master.getFacing() + 1) % 4, buf, m, n, packedLight, packedOverlay);
+        } else if (master.isTurn() && master.arcR() > 1e-6) {
+            arcStrip(master, cell, buf, m, n, packedLight, packedOverlay);
+        } else if (master.isStraight() || master.isTurn()) {
+            straightStrip(master, buf, m, n, packedLight, packedOverlay);
         }
-        TileTCRail master = tile;
+    }
+
+    private static void slopeStrip(TileTCRail master, BlockPos cell, VertexConsumer buf,
+                                   Matrix4f m, PoseStack.Pose n, int packedLight, int packedOverlay) {
         BlockPos origin = master.getBlockPos();
-        BlockPos cell = tile.getBlockPos();
         int facing = master.getFacing();
         int dist = facing == 2 || facing == 0
                 ? Math.abs(cell.getZ() - origin.getZ())
@@ -47,16 +65,55 @@ public class TileTCRailSlopeRenderer implements BlockEntityRenderer<TileTCRail> 
         double angle = master.slopeAngle();
         double h0 = 0.0625 + Math.tan(angle * dist);
         double h1 = 0.0625 + Math.tan(angle * (dist + 1));
-        // Near edge (toward master) is low, far edge is high.
         double[] quad = quadFor(facing, h0, h1);
-        VertexConsumer buf = buffers.getBuffer(RenderType.entityCutout(TEXTURE));
-        Matrix4f m = pose.last().pose();
-        var n = pose.last();
-        // quad: x0, z0, x1, z1 with heights h0 at near, h1 at far.
         emit(buf, m, n, quad[0], h0, quad[1], 0f, 0f, packedLight, packedOverlay);
         emit(buf, m, n, quad[2], h1, quad[3], 0f, 1f, packedLight, packedOverlay);
         emit(buf, m, n, quad[4], h1, quad[5], 1f, 1f, packedLight, packedOverlay);
         emit(buf, m, n, quad[6], h0, quad[7], 1f, 0f, packedLight, packedOverlay);
+    }
+
+    private static void straightStrip(TileTCRail master, VertexConsumer buf, Matrix4f m,
+                                      PoseStack.Pose n, int packedLight, int packedOverlay) {
+        straightStrip(master, master.getFacing(), buf, m, n, packedLight, packedOverlay);
+    }
+
+    private static void straightStrip(TileTCRail master, int facing, VertexConsumer buf, Matrix4f m,
+                                      PoseStack.Pose n, int packedLight, int packedOverlay) {
+        double[] quad = quadFor(facing, 0.0625, 0.0625);
+        emit(buf, m, n, quad[0], 0.0625, quad[1], 0f, 0f, packedLight, packedOverlay);
+        emit(buf, m, n, quad[2], 0.0625, quad[3], 0f, 1f, packedLight, packedOverlay);
+        emit(buf, m, n, quad[4], 0.0625, quad[5], 1f, 1f, packedLight, packedOverlay);
+        emit(buf, m, n, quad[6], 0.0625, quad[7], 1f, 0f, packedLight, packedOverlay);
+    }
+
+    /** Arc segment for this cell: samples the master's turn circle across the cell. */
+    private static void arcStrip(TileTCRail master, BlockPos cell, VertexConsumer buf,
+                                 Matrix4f m, PoseStack.Pose n, int packedLight, int packedOverlay) {
+        double r = master.arcR();
+        double cx = master.arcCx();
+        double cz = master.arcCz();
+        double a0 = Math.atan2(cell.getZ() + 0.5 - cz, cell.getX() + 0.5 - cx);
+        double half = 0.75 / r;
+        int seg = 4;
+        for (int s = 0; s < seg; s++) {
+            double t0 = a0 - half + 2 * half * s / seg;
+            double t1 = a0 - half + 2 * half * (s + 1) / seg;
+            arcQuad(buf, m, n, cell, cx, cz, r, t0, (float) s / seg, packedLight, packedOverlay);
+            arcQuad(buf, m, n, cell, cx, cz, r, t1, (float) (s + 1) / seg, packedLight, packedOverlay);
+        }
+    }
+
+    private static void arcQuad(VertexConsumer buf, Matrix4f m, PoseStack.Pose n, BlockPos cell,
+                                double cx, double cz, double r, double t, float v,
+                                int packedLight, int packedOverlay) {
+        // Emits outer/inner edge verts at angle t; paired calls form one quad.
+        double cos = Math.cos(t), sin = Math.sin(t);
+        double ox = cx + (r + 0.45) * cos - cell.getX();
+        double oz = cz + (r + 0.45) * sin - cell.getZ();
+        double ix = cx + (r - 0.45) * cos - cell.getX();
+        double iz = cz + (r - 0.45) * sin - cell.getZ();
+        emit(buf, m, n, ox, 0.0625, oz, 0f, v, packedLight, packedOverlay);
+        emit(buf, m, n, ix, 0.0625, iz, 1f, v, packedLight, packedOverlay);
     }
 
     static TileTCRail masterOf(TileTCRail tile) {
@@ -65,8 +122,7 @@ public class TileTCRailSlopeRenderer implements BlockEntityRenderer<TileTCRail> 
 
     static TileTCRail masterOfGag(TileTCRailGag tile) {
         if (tile.getLevel() != null
-                && tile.getLevel().getBlockEntity(tile.origin()) instanceof TileTCRail master
-                && TrackType.byLabel(tile.railType()).kind() == TrackType.Kind.SLOPE) {
+                && tile.getLevel().getBlockEntity(tile.origin()) instanceof TileTCRail master) {
             return master;
         }
         return null;

@@ -13,7 +13,7 @@ set -u
 cd "$(dirname "$0")/.."
 
 docker run --rm -i -e HOME=/root \
-  -e CLICK_X="${CLICK_X:-}" -e CLICK_Y="${CLICK_Y:-}" -e SEARCH_QUERY="${SEARCH_QUERY:-steel}" \
+  -e CLICK_X="${CLICK_X:-}" -e CLICK_Y="${CLICK_Y:-}" -e SEARCH_QUERY="${SEARCH_QUERY:-steel}" -e SUMMON_ID="${SUMMON_ID:-}" \
   -v "$PWD:/work" -w /work eclipse-temurin:21-jdk bash -s <<'INNER_EOF'
 set -u
 apt-get update -qq >/dev/null 2>&1
@@ -72,11 +72,14 @@ done
 echo "client joined=$joined"
 
 shot(){
-  local f="/work/run/shots/$1.png" n=0 cols=0
-  while [ $n -lt 4 ]; do
+  local f="/work/run/shots/$1.png" n=0 cols=0 wid=""
+  wid=$(xdotool search --name "Minecraft" 2>/dev/null | head -1)
+  [ -n "$wid" ] && xdotool windowactivate --sync "$wid" 2>/dev/null
+  while [ $n -lt 8 ]; do
     import -window root "$f" 2>/dev/null
     cols=$(identify -format "%k" "$f" 2>/dev/null || echo 0)
     [ "$cols" -gt 50 ] 2>/dev/null && break
+    xdotool mousemove --sync 640 360 2>/dev/null
     sleep 2; n=$((n+1))
   done
   echo "shot $1 colors=$cols"
@@ -93,9 +96,19 @@ if [ "$joined" = 1 ]; then
   chat "/give @s traincraft:steel_ingot 1"
   shot 02-after-give
   chat "/setblock ~ ~ ~2 traincraft:distillery"
-  chat "/summon traincraft:locomotive_diesel_44ton ~2 ~ ~3"
+  chat "/summon traincraft:${SUMMON_ID:-locomotive_diesel_44ton} ~2 ~ ~3"
   sleep 3
   shot 03-loco-and-distillery
+  chat "/fill ~-5 ~-1 ~-2 ~5 ~-1 ~7 minecraft:stone"
+  chat "/setblock ~-3 ~ ~2 traincraft:tc_rail[type=small_straight,facing=2]"
+  chat "/setblock ~4 ~ ~4 traincraft:tc_rail[type=medium_turn,facing=0]"
+  chat "/summon minecraft:marker ~-1 ~ ~4"
+  chat '/data modify block ~4 ~ ~4 cx set from entity @e[type=minecraft:marker,limit=1,sort=nearest] Pos[0]'
+  chat '/data modify block ~4 ~ ~4 cz set from entity @e[type=minecraft:marker,limit=1,sort=nearest] Pos[2]'
+  chat '/data merge block ~4 ~ ~4 {tcType:"medium_turn",tcFacing:0,r:5.0}'
+  chat "/kill @e[type=minecraft:marker]"
+  sleep 2
+  shot 03b-tcrail
   xdotool key e; sleep 2
   shot 04-inventory
   if [ -n "${CLICK_X:-}" ]; then

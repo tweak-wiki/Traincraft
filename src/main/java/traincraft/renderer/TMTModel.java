@@ -42,6 +42,7 @@ public class TMTModel {
     }
 
     private final List<Group> groups = new ArrayList<>();
+    private float[] bounds;
 
     private TMTModel(JsonObject root) {
         for (var groupEl : root.getAsJsonArray("groups")) {
@@ -76,6 +77,38 @@ public class TMTModel {
             }
             groups.add(new Group(texture, parts));
         }
+        // Model-space AABB over all verts (animated parts at rest pose; pivots ignored).
+        float minX = Float.POSITIVE_INFINITY, maxX = Float.NEGATIVE_INFINITY;
+        float minY = Float.POSITIVE_INFINITY, maxY = Float.NEGATIVE_INFINITY;
+        float minZ = Float.POSITIVE_INFINITY, maxZ = Float.NEGATIVE_INFINITY;
+        for (Group group : groups) {
+            for (Part part : group.parts()) {
+                for (float[] v : part.verts()) {
+                    minX = Math.min(minX, v[0]); maxX = Math.max(maxX, v[0]);
+                    minY = Math.min(minY, v[1]); maxY = Math.max(maxY, v[1]);
+                    minZ = Math.min(minZ, v[2]); maxZ = Math.max(maxZ, v[2]);
+                }
+            }
+        }
+        this.bounds = new float[] {minX, maxX, minY, maxY, minZ, maxZ};
+    }
+
+    /** Lowest Y of the model AABB after scale then entity rotation (degrees {x,y,z}). */
+    public float rotatedMinY(float[] rotDegrees, float[] scale) {
+        var m = new org.joml.Matrix4f()
+                .rotateX((float) Math.toRadians(rotDegrees[0]))
+                .rotateY((float) Math.toRadians(rotDegrees[1]))
+                .rotateZ((float) Math.toRadians(rotDegrees[2]));
+        var v = new org.joml.Vector3f();
+        float min = Float.POSITIVE_INFINITY;
+        for (int i = 0; i < 8; i++) {
+            v.set(((i & 1) == 0 ? bounds[0] : bounds[1]) * scale[0],
+                    ((i & 2) == 0 ? bounds[2] : bounds[3]) * scale[1],
+                    ((i & 4) == 0 ? bounds[4] : bounds[5]) * scale[2]);
+            m.transformPosition(v);
+            min = Math.min(min, v.y);
+        }
+        return min;
     }
 
     private static float[] toFloats(JsonArray arr, int n) {

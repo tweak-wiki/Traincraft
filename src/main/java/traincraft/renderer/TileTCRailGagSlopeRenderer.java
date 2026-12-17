@@ -33,26 +33,7 @@ public class TileTCRailGagSlopeRenderer implements BlockEntityRenderer<TileTCRai
         if (master == null) {
             return;
         }
-        BlockPos origin = master.getBlockPos();
-        BlockPos cell = tile.getBlockPos();
-        int facing = master.getFacing();
-        int dist = facing == 2 || facing == 0
-                ? Math.abs(cell.getZ() - origin.getZ())
-                : Math.abs(cell.getX() - origin.getX());
-        double angle = master.slopeAngle();
-        double h0 = 0.0625 + Math.tan(angle * dist);
-        double h1 = 0.0625 + Math.tan(angle * (dist + 1));
-        double[] quad = TileTCRailSlopeRenderer.quadFor(facing, h0, h1);
-        VertexConsumer buf = buffers.getBuffer(RenderType.entityCutout(TEXTURE));
-        Matrix4f m = pose.last().pose();
-        var n = pose.last();
-        TileTCRailSlopeRenderer.emit(buf, m, n, quad[0], h0, quad[1], 0f, 0f,
-                packedLight, packedOverlay);
-        TileTCRailSlopeRenderer.emit(buf, m, n, quad[2], h1, quad[3], 0f, 1f,
-                packedLight, packedOverlay);
-        TileTCRailSlopeRenderer.emit(buf, m, n, quad[4], h1, quad[5], 1f, 1f,
-                packedLight, packedOverlay);
-        TileTCRailSlopeRenderer.emit(buf, m, n, quad[6], h0, quad[7], 1f, 0f,
+        TileTCRailSlopeRenderer.renderStrip(master, tile.getBlockPos(), pose, buffers,
                 packedLight, packedOverlay);
     }
 

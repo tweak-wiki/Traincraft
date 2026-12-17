@@ -1,6 +1,31 @@
 # Changelog
 
 
+## 5.1.7
+
+### Fixed
+- **Some trains spawned/sat inside the ground**: upstream model Y offsets
+  assume a bogie-center entity origin; the port's origin is the bounding
+  box bottom, so trains with large negative Y offsets (e.g. Deltic,
+  CD742) rendered up to ~2.5 blocks sunk. The stock renderer now shifts
+  Y by the rotated/scaled model AABB bottom so every train sits on the
+  rail/ground surface.
+- **Black plate under tc_rail track**: tc_rail/tc_rail_gag turn and
+  straight models were full-block textured quads whose transparent
+  texels rendered opaque black. Block models are now empty and a
+  block-entity renderer draws per-cell rail strips (straight, crossing,
+  slope, and turn arcs sampled from the master's arc circle), so
+  template turns render as actual curves instead of corner-texture
+  quads. Obsolete quad models deleted.
+- **Carts did not steer on plain medium/large/very-large turns** (or
+  switch-branch cells retyped to them): `TileTCRail#isTurn` excluded
+  those types outright. They now curve unless they are a switchable
+  base in the unthrown state, matching the straight predicate.
+
+### Added
+- Client smoke now also fills a stone platform and places tc_rail
+  straight/turn cells (`run/shots/03b-tcrail.png`).
+
 ## 5.1.6
 
 ### Fixed

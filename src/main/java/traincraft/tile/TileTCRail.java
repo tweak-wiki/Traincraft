@@ -112,10 +112,12 @@ public class TileTCRail extends MtcTile {
     /** Turn-arc steering when a plain turn, or a thrown switch. */
     public boolean isTurn() {
         TrackType self = TrackType.byLabel(this.type);
-        if (self.kind() == TrackType.Kind.TURN
-                && self != TrackType.MEDIUM_TURN && self != TrackType.LARGE_TURN
-                && self != TrackType.VERY_LARGE_TURN) {
-            return true;
+        if (self.kind() == TrackType.Kind.TURN) {
+            // Plain medium/large/very-large turns double as switch bases: they
+            // curve only when fixed, or when their switch is thrown.
+            boolean plainBase = self == TrackType.MEDIUM_TURN || self == TrackType.LARGE_TURN
+                    || self == TrackType.VERY_LARGE_TURN;
+            return !plainBase || !this.canTypeBeModifiedBySwitch || this.switchActive;
         }
         return self.isSwitch() && this.switchActive;
     }
@@ -126,7 +128,10 @@ public class TileTCRail extends MtcTile {
         if (self.kind() == TrackType.Kind.STRAIGHT) {
             return true;
         }
-        return self.isSwitch() && !this.switchActive;
+        boolean plainBase = self == TrackType.MEDIUM_TURN || self == TrackType.LARGE_TURN
+                || self == TrackType.VERY_LARGE_TURN;
+        return !this.switchActive
+                && (self.isSwitch() || (plainBase && this.canTypeBeModifiedBySwitch));
     }
 
     public boolean isSlope() {
