@@ -1,6 +1,14 @@
 # Changelog
 
 
+## 5.2.1
+
+### Fixed
+- Diesel locomotive click-refuel could void canister fuel: it drained the
+  full requested transfer regardless of how much the tank accepted. It now
+  drains only the accepted amount (same as the auto-drain tick path and
+  the steam locomotive's water refill).
+
 ## 5.2.0 — Final release
 
 ### Fixed

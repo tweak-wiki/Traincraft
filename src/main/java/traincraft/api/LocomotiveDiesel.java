@@ -154,9 +154,11 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
                 }
                 int transfer = Math.min(stored.getAmount(), space);
                 if (transfer > 0) {
-                    this.fuelTank.fill(new FluidStack(stored.getFluid(), transfer), IFluidHandler.FluidAction.EXECUTE);
-                    traincraft.items.ItemCanister.drain(stack, transfer);
-                    return true;
+                    int filled = this.fuelTank.fill(new FluidStack(stored.getFluid(), transfer), IFluidHandler.FluidAction.EXECUTE);
+                    if (filled > 0) {
+                        traincraft.items.ItemCanister.drain(stack, filled);
+                        return true;
+                    }
                 }
             }
         }

@@ -19,7 +19,8 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | 5.1.6 | 1.21.1 | 21.1.2 | Stable | Recipe-book category warnings silenced; client smoke v2 |
 | 5.1.7 | 1.21.1 | 21.1.2 | Stable | Sunk-train renderer fix; tc_rail BER strips (no black plate); turn steering |
 | 5.1.8 | 1.21.1 | 21.1.2 | Stable | Sound paths fixed (34 events); OpenSpec synced to reality |
-| **5.2.0** | **1.21.1** | **21.1.2** | **Stable (final)** | Rail cutout + textures, tc_rail winding/NoCull, dead bogie removed, deprecated API migrated |
+| 5.2.0 | **1.21.1** | **21.1.2** | **Stable (final)** | Rail cutout + textures, tc_rail winding/NoCull, dead bogie removed, deprecated API migrated |
+| **5.2.1** | **1.21.1** | **21.1.2** | **Stable (final)** | Click-refuel voiding fix |
 
 ## Release Plan (see `openspec/`)
 
@@ -50,5 +51,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.0.jar
+Traincraft-5.2.1.jar
 ```
