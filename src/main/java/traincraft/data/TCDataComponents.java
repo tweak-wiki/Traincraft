@@ -56,6 +56,15 @@ public class TCDataComponents {
             .networkSynchronized(ByteBufCodecs.INT)
             .build());
 
+    /** Connector's saved rolling-stock UUID (stable across sessions; legacy int id kept as fallback). */
+    public static final Supplier<DataComponentType<java.util.UUID>> CONNECTOR_ENTITY_UUID = TYPES.register("connector_entity_uuid",
+        () -> DataComponentType.<java.util.UUID>builder()
+            .persistent(net.minecraft.core.UUIDUtil.CODEC)
+            .networkSynchronized(StreamCodec.of(
+                (buf, uuid) -> buf.writeUUID(uuid),
+                buf -> buf.readUUID()))
+            .build());
+
     /** Recipe book's last-viewed page. */
     public static final Supplier<DataComponentType<Integer>> BOOK_PAGE = TYPES.register("book_page",
         () -> DataComponentType.<Integer>builder()

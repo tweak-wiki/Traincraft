@@ -177,19 +177,22 @@ public class ItemTrackLayer extends Item {
             });
         }
 
-        // Bail if the path crosses solid blocks the player can't replace, except for vanilla rails
-        // (which we'll overwrite) and air.
-        int placedCount = 0;
+        // Validate the whole path first: a mid-path obstruction must not
+        // leave a half-laid orphan curve behind.
         for (var entry : ranges.entrySet()) {
             BlockPos bp = entry.getKey();
             BlockState existing = level.getBlockState(bp);
             if (!existing.canBeReplaced() && !(existing.getBlock() instanceof RailBlock)) {
                 if (!level.isClientSide) {
                     player.displayClientMessage(Component.literal(
-                        "Path obstructed at " + bp.toShortString() + "; aborting (" + placedCount + " segments laid)."), true);
+                        "Path obstructed at " + bp.toShortString() + "; curve not laid."), true);
                 }
-                return placedCount;
+                return 0;
             }
+        }
+        int placedCount = 0;
+        for (var entry : ranges.entrySet()) {
+            BlockPos bp = entry.getKey();
             BlockState rail = TCBlocks.CURVED_RAIL.get().defaultBlockState();
             level.setBlock(bp, rail, 3);
             if (level.getBlockEntity(bp) instanceof TileTCCurvedRail tile) {

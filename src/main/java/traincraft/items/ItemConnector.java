@@ -78,20 +78,33 @@ public class ItemConnector extends Item {
     }
 
     public static boolean hasRollingStockOnStack(ItemStack stack) {
-        return readLink(stack) != null;
+        return stack.get(traincraft.data.TCDataComponents.CONNECTOR_ENTITY_UUID.get()) != null
+                || readLink(stack) != null;
     }
 
     public static void putRollingStockOnStack(ItemStack stack, AbstractRollingStock<?> rollingStock) {
-        stack.set(traincraft.data.TCDataComponents.CONNECTOR_ENTITY.get(), rollingStock.getId());
+        stack.set(traincraft.data.TCDataComponents.CONNECTOR_ENTITY_UUID.get(), rollingStock.getUUID());
+        stack.remove(traincraft.data.TCDataComponents.CONNECTOR_ENTITY.get());
         stripLegacy(stack);
     }
 
     public static void removeRollingStockFromStack(ItemStack stack) {
+        stack.remove(traincraft.data.TCDataComponents.CONNECTOR_ENTITY_UUID.get());
         stack.remove(traincraft.data.TCDataComponents.CONNECTOR_ENTITY.get());
         stripLegacy(stack);
     }
 
     public static AbstractRollingStock<?> getRollingStockFromStack(ItemStack stack, Level level) {
+        java.util.UUID uuid = stack.get(traincraft.data.TCDataComponents.CONNECTOR_ENTITY_UUID.get());
+        if (uuid != null) {
+            if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                Entity entity = serverLevel.getEntity(uuid);
+                if (entity instanceof AbstractRollingStock<?> rollingStock) {
+                    return rollingStock;
+                }
+            }
+            return null;
+        }
         Integer entityId = readLink(stack);
         if (entityId != null) {
             Entity entity = level.getEntity(entityId);
@@ -103,11 +116,15 @@ public class ItemConnector extends Item {
     }
 
     public static void handleEntityClick(AbstractRollingStock<?> rollingStock, Player player, InteractionHand hand, ItemStack connectorStack) {
+        // UUID resolution is server-side only; the client copy syncs from the server result.
+        if (!(player.level() instanceof net.minecraft.server.level.ServerLevel)) return;
         if (hasRollingStockOnStack(connectorStack)) {
             AbstractRollingStock<?> other = getRollingStockFromStack(connectorStack, player.level());
             if (other != null && other != rollingStock) {
-                if (other.canLinkToAnotherRollingStock(rollingStock, player) &&
-                    rollingStock.canLinkToAnotherRollingStock(other, player)) {
+                if (other.distanceToSqr(rollingStock) > 36.0) {
+                    player.sendSystemMessage(Component.literal("Those rolling stocks are too far apart to connect."));
+                } else if (other.canLinkToAnotherRollingStock(rollingStock, player) &&
+                        rollingStock.canLinkToAnotherRollingStock(other, player)) {
                     // Single call: implementations set both directions
                     // (other.next + rollingStock.previous), so a second call
                     // would create a 2-cycle instead of one chain link.

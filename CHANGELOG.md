@@ -1,6 +1,21 @@
 # Changelog
 
 
+## 5.2.2
+
+### Fixed
+- **Couplings never broke**: past 6 blocks the spring simply skipped, so a
+  stale far link stayed armed forever (and could spring back to life if
+  the trains later re-approached). Links now break both sides past
+  6 blocks, per spec.
+- **Connector could link trains across the world**: saved stock is now
+  stored as a UUID (was a session-scoped entity id that could resolve to
+  the wrong entity after restart), and linking is rejected when the two
+  stocks are more than 6 blocks apart.
+- **Track Layer left half-laid orphan curves** when the path hit an
+  obstruction midway: placement now validates the whole path first and
+  lays nothing if blocked.
+
 ## 5.2.1
 
 ### Fixed

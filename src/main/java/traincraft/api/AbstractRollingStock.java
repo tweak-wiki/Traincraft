@@ -408,12 +408,18 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         AbstractRollingStock<?> leader = this.previous;
         if (leader == null || leader.isRemoved() || !leader.isAlive() || leader.level() != this.level()) return;
 
-        // Don't couple if the leader is more than a few blocks away — the link is broken in practice.
+        // Links break past 6 blocks (spec): unlink both sides instead of
+        // letting a stale far link spring back to life if trains re-approach.
         double dx = leader.getX() - this.getX();
         double dy = leader.getY() - this.getY();
         double dz = leader.getZ() - this.getZ();
         double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        if (dist < 1e-3 || dist > 6.0) return;
+        if (dist < 1e-3) return;
+        if (dist > 6.0) {
+            this.setPreviousRollingStock(null);
+            if (leader.getNext() == this) leader.setNextRollingStock(null);
+            return;
+        }
 
         // Spring correction: positive error pulls follower toward leader; negative pushes apart.
         // Horizontal plane only to preserve gravity behaviour.
