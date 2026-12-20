@@ -18,8 +18,10 @@ public class LocomotiveDiesel44Ton extends LocomotiveDiesel<LocomotiveDiesel44To
     public LocomotiveDiesel44Ton(EntityType<?> type, Level level) {
         super(type, level);
         registerSeats(java.util.List.of(new traincraft.api.PassengerSeat(0, 0, 0, 1, 1, 1, true)));
-        registerSkins(new java.util.LinkedHashMap<>(java.util.Map.of(
-            "Black", skin("loco_44tonswitcher_black.png"), "Cyan", skin("loco_44tonswitcher_cyan.png"))));
+        java.util.LinkedHashMap<String, ResourceLocation> skins = new java.util.LinkedHashMap<>();
+        skins.put("Black", skin("loco_44tonswitcher_black.png"));
+        skins.put("Cyan", skin("loco_44tonswitcher_cyan.png"));
+        registerSkins(skins);
     }
 
     @Override

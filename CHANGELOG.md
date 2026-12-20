@@ -9,6 +9,16 @@
 
 
 
+
+## 5.2.18
+
+### Fixed
+- The 44-ton switcher's default skin flipped randomly between Black
+  and Cyan across game launches: its two skins were registered via
+  `Map.of(...)`, whose iteration order is unspecified (and
+  randomized per JVM), copied into a LinkedHashMap. Skins are now
+  inserted in explicit order (Black first), matching
+  `LocomotiveSteamSmall`.
 ## 5.2.17
 
 ### Fixed
