@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "traincraft:oil_sand",
+    "traincraft:ballast"
+  ]
+}
