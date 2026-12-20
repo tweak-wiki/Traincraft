@@ -647,6 +647,15 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         return this.seats.stream().anyMatch(PassengerSeat::isFree);
     }
 
+    @Override
+    protected void addPassenger(Entity passenger) {
+        super.addPassenger(passenger);
+        if (passenger instanceof Player player) {
+            this.seats.stream().filter(PassengerSeat::isFree).findFirst()
+                .ifPresent(seat -> seat.setCurrentUser(player));
+        }
+    }
+
     public void ejectPassengers() {
         super.ejectPassengers();
         this.seats.forEach(seat -> seat.setCurrentUser(null));

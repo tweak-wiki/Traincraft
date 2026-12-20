@@ -14,6 +14,17 @@
 
 
 
+## 5.2.28
+
+### Fixed
+- Canisters now expose an `IFluidHandlerItem` capability (new
+  `CanisterFluidHandler`): tank menus, pipes, and other mods can fill/drain
+  them through `FluidUtil` instead of the transfer being silently skipped.
+  SIMULATE never mutates; EXECUTE delegates to the existing component-backed
+  store. Covered by a new GameTest.
+- Rolling stock now claims a seat in `addPassenger`, so vanilla/other-code
+  mount paths (commands, remount) no longer leave every seat free.
+
 ## 5.2.27
 
 ### Fixed
