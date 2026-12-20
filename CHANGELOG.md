@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 5.2.6
+
+### Fixed
+- Electric locomotives rebuilt their registry-name string and re-looked-up
+  the drain table every moving tick; the drain value is now cached per
+  entity (same pattern as the sound-set cache).
+
 ## 5.2.5
 
 ### Fixed

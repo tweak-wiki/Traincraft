@@ -46,6 +46,7 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
             java.util.Map.entry("locomotive_electric_bp_4", 60));
 
     private final EnergyStorage energy = new EnergyStorage(MAX_ENERGY, MAX_ENERGY, 80);
+    private int cachedDrain = -1;
 
     private final net.neoforged.neoforge.items.ItemStackHandler inventory =
             new net.neoforged.neoforge.items.ItemStackHandler(11);
@@ -98,10 +99,13 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
 
     /** Fuel drained per tick while moving; per-stock upstream values. */
     public int getDrainPerTick() {
-        return DRAIN.getOrDefault(
-                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType())
-                        .getPath(),
-                8);
+        if (this.cachedDrain < 0) {
+            this.cachedDrain = DRAIN.getOrDefault(
+                    net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType())
+                            .getPath(),
+                    8);
+        }
+        return this.cachedDrain;
     }
 
     /** Internal battery; also exposed as the entity FE capability, so external FE networks can drain/charge it. */
