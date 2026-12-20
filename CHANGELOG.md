@@ -4,6 +4,17 @@
 
 
 
+
+## 5.2.13
+
+### Fixed
+- A curved rail whose saved curve NBT is partial or corrupt (e.g. a
+  curve built incrementally with `/data modify`, or damaged world
+  data) threw `IllegalArgumentException` out of block-entity loading.
+  The tile now keeps the raw curve tag verbatim, stays inert (no
+  curve following/rendering) until the data parses, and preserves the
+  tag on save — so incrementally-built curves accumulate correctly
+  instead of failing on the first coordinate.
 ## 5.2.12
 
 ### Fixed

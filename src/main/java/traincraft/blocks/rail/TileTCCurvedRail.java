@@ -31,6 +31,9 @@ public class TileTCCurvedRail extends BlockEntity {
     @Nullable
     private UUID curveId;
     private double @Nullable [] stripCache = null;
+    /** Curve NBT that failed to parse (partial/corrupt); kept verbatim so saves preserve it and incremental edits can complete it. */
+    @Nullable
+    private CompoundTag rawCurve;
 
     public TileTCCurvedRail(BlockPos pos, BlockState state) {
         super(traincraft.tile.TCTiles.CURVED_RAIL.get(), pos, state);
@@ -42,6 +45,7 @@ public class TileTCCurvedRail extends BlockEntity {
         this.tEnd = tEnd;
         this.curveId = curveId;
         this.stripCache = null;
+        this.rawCurve = null;
         setChanged();
     }
 
@@ -92,6 +96,8 @@ public class TileTCCurvedRail extends BlockEntity {
             tag.putDouble("t_start", tStart);
             tag.putDouble("t_end", tEnd);
             if (curveId != null) tag.putUUID("curve_id", curveId);
+        } else if (rawCurve != null) {
+            tag.put("curve", rawCurve.copy());
         }
     }
 
@@ -99,11 +105,18 @@ public class TileTCCurvedRail extends BlockEntity {
      protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
          super.loadAdditional(tag, registries);
          this.stripCache = null;
-         if (tag.contains("curve", 10)) {
-             this.curve = CurveData.fromNbt(tag.getCompound("curve"));
-             this.tStart = tag.getDouble("t_start");
-             this.tEnd = tag.getDouble("t_end");
-             this.curveId = tag.hasUUID("curve_id") ? tag.getUUID("curve_id") : null;
+        if (tag.contains("curve", 10)) {
+            try {
+                this.curve = CurveData.fromNbt(tag.getCompound("curve"));
+                this.rawCurve = null;
+            } catch (IllegalArgumentException e) {
+                // Partial/corrupt curve data (e.g. built incrementally via /data): stay inert instead of throwing through chunk/BE load.
+                this.curve = null;
+                this.rawCurve = tag.getCompound("curve");
+            }
+            this.tStart = tag.getDouble("t_start");
+            this.tEnd = tag.getDouble("t_end");
+            this.curveId = tag.hasUUID("curve_id") ? tag.getUUID("curve_id") : null;
          } else {
              this.curve = null;
              this.curveId = null;
