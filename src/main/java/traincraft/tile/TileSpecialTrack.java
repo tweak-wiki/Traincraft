@@ -84,6 +84,7 @@ public class TileSpecialTrack extends MtcTile {
             tile.energy++;
             tile.setChanged();
         }
+        if (tile.energy <= 0) return;
         var cart = cartAt(level, pos);
         if (cart instanceof traincraft.api.LocomotiveElectric<?> electric && tile.energy > 0) {
             var storage = electric.getEnergyStorage();
@@ -104,14 +105,16 @@ public class TileSpecialTrack extends MtcTile {
         }
         boolean powered = level.getBestNeighborSignal(pos) > 0;
         if (!powered) {
-            if (!cart.getUUID().equals(tile.lockedCart)) {
+            if (tile.lockedCart == null) {
                 tile.lockedCart = cart.getUUID();
                 tile.lockedSpeedX = cart.getDeltaMovement().x;
                 tile.lockedSpeedZ = cart.getDeltaMovement().z;
                 tile.setChanged();
             }
-            var motion = cart.getDeltaMovement();
-            cart.setDeltaMovement(0, motion.y, 0);
+            if (cart.getUUID().equals(tile.lockedCart)) {
+                var motion = cart.getDeltaMovement();
+                cart.setDeltaMovement(0, motion.y, 0);
+            }
         } else if (cart.getUUID().equals(tile.lockedCart)) {
             var motion = cart.getDeltaMovement();
             cart.setDeltaMovement(tile.lockedSpeedX, motion.y, tile.lockedSpeedZ);
@@ -142,15 +145,17 @@ public class TileSpecialTrack extends MtcTile {
                 tile.setChanged();
             }
         } else {
-            if (!cart.getUUID().equals(tile.lockedCart)) {
+            if (tile.lockedCart == null) {
                 tile.lockedCart = cart.getUUID();
                 tile.lockedSpeedX = cart.getDeltaMovement().x;
                 tile.lockedSpeedZ = cart.getDeltaMovement().z;
                 tile.setChanged();
             }
-            var motion = cart.getDeltaMovement();
-            cart.setDeltaMovement(0, motion.y, 0);
-            cart.setPos(Math.floor(cart.getX()) + 0.5, cart.getY(), Math.floor(cart.getZ()) + 0.5);
+            if (cart.getUUID().equals(tile.lockedCart)) {
+                var motion = cart.getDeltaMovement();
+                cart.setDeltaMovement(0, motion.y, 0);
+                cart.setPos(Math.floor(cart.getX()) + 0.5, cart.getY(), Math.floor(cart.getZ()) + 0.5);
+            }
         }
     }
 

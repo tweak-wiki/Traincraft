@@ -149,7 +149,7 @@ public class ItemCanister extends Item {
                 FluidStack picked = new FluidStack(fs.getType(), FILL_PER_USE);
                 int filled = fill(stack, picked, FILL_PER_USE);
                 if (filled == FILL_PER_USE) {
-                    if (!level.isClientSide) {
+                    if (!level.isClientSide && !player.getAbilities().instabuild) {
                         // Consume the source block (mirroring vanilla bucket behaviour).
                         level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 11);
                     }

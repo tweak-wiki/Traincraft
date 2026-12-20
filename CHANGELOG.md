@@ -1,6 +1,22 @@
 # Changelog
 
 
+## 5.2.4
+
+### Fixed
+- **Zeppelins flew free on empty tanks**: altitude/thrust checked fuel only
+  at key-press time, so once fuel hit zero mid-climb the altitude machine
+  kept climbing (and hover held position) forever. Thrust and climb now
+  require fuel every tick; at zero fuel the zeppelin sinks.
+- **Holding/station tracks could permanently freeze the wrong cart**: a
+  second cart entering the box overwrote the lock (and its saved speed),
+  leaving the first cart at zero velocity forever. Locks now stick to
+  the first cart; only the locked cart is held/released.
+- **Canister pickup consumed fluid sources in Creative** (vanilla buckets
+  don't). Sources are now preserved in Creative mode.
+- Energy tracks queried entities every tick even when empty; scan is now
+  skipped while charge is zero.
+
 ## 5.2.3
 
 ### Fixed

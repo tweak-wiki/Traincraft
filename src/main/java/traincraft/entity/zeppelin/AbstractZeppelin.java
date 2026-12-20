@@ -192,7 +192,7 @@ public abstract class AbstractZeppelin extends Entity implements traincraft.gui.
                     getX(), getY() - 0.125, getZ(), 1, 0.8, 0.1, 0.8, 0.0);
         }
         // Rider-look thrust.
-        if (getFirstPassenger() instanceof LivingEntity rider && rider.zza > 0) {
+        if (getFirstPassenger() instanceof LivingEntity rider && rider.zza > 0 && getFuel() > 0) {
             double yaw = Math.toRadians(rider.getYRot());
             Vec3 motion = getDeltaMovement();
             setDeltaMovement(motion.x - Math.sin(yaw) * 0.0035,
@@ -201,12 +201,16 @@ public abstract class AbstractZeppelin extends Entity implements traincraft.gui.
         if (this.random.nextInt(4) == 0 && getFuel() > 0) {
             setFuel(getFuel() - 1);
         }
-        // Altitude machine.
+        // Altitude machine. No fuel: no climb, no free hover — sink.
+        if (getFuel() <= 0) {
+            this.altitude = false;
+        }
         Vec3 motion = getDeltaMovement();
         double motionY;
         if (this.altitude && getY() < this.level().getMaxBuildHeight()) {
             motionY = 0.051;
         } else if ((!this.idle && !this.altitude)
+                || getFuel() <= 0
                 || (getY() > this.level().getMaxBuildHeight() && !this.idle)) {
             motionY = -0.021;
         } else {
