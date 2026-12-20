@@ -14,6 +14,17 @@
 
 
 
+## 5.2.27
+
+### Fixed
+- `tools/gen_stock.py`: unknown superclass in `stock_data.json` now fails
+  generation loudly instead of silently generating a cart-package entity;
+  `rows` is int-cast before interpolation into generated Java; dead
+  `insert_method_level` helper removed. Tooling only.
+- `tools/convert_model.py`: `strip_ifs` now also strips flat `else` blocks
+  (previously scanned as unconditional code); unrecognized `gl*` calls in
+  render bodies warn instead of being silently skipped. Tooling only.
+
 ## 5.2.26
 
 ### Fixed

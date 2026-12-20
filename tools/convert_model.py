@@ -341,7 +341,8 @@ def render_body(src):
 def strip_ifs(body):
     for _ in range(5):
         nxt, n = re.subn(r'if\s*\([^;{}]*\)\s*\{[^{}]*\}', '', body)
-        body = nxt
+        nxt, n2 = re.subn(r'else\s*\{[^{}]*\}', '', nxt)
+        body, n = nxt, n + n2
         if not n:
             break
     if re.search(r'\bif\s*\(', body):
@@ -357,6 +358,10 @@ def scan_render(body, fields):
     glow_parts holds part keys rendered with the lightmap disabled (fireboxes).
     """
     body = strip_ifs(re.sub(r'//.*', '', body))
+    for gm in sorted(set(re.findall(r'\b(gl[A-Z]\w*)\s*\(', body))):
+        if gm not in ('glTranslatef', 'glTranslated', 'glScalef', 'glScaled',
+                      'glRotatef', 'glRotated', 'glPushMatrix', 'glPopMatrix'):
+            print(f'WARN: unrecognized GL call skipped: {gm}', file=sys.stderr)
     tex, mat, stack = None, [row[:] for row in IDENT], []
     part_tex, subcalls, glow = {}, [], set()
     lighting = True

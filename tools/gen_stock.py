@@ -180,7 +180,7 @@ def entity_source(cls, rec, ident, eid, fam):
               '    }', '']
     if base == 'CatalogueContainerCart':
         lines += ['    @Override', '    protected int getCargoRows() {',
-                  f'        return {rec["rows"] or 3};', '    }', '']
+                  f'        return {int(rec["rows"]) if rec["rows"] else 3};', '    }', '']
     if fam['base'] == 'LiquidTankBase' and 'BUnit' in cls:
         lines += ['    @Override',
                   '    protected boolean isTankFluidValid(net.neoforged.neoforge.fluids.FluidStack stack) {',
