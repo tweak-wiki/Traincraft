@@ -39,6 +39,7 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | **5.2.17** | **1.21.1** | **21.1.2** | **Stable (final)** | Coupling same-consist ring + false-success fixes |
 | **5.2.18** | **1.21.1** | **21.1.2** | **Stable (final)** | 44-ton skin order deterministic |
 | **5.2.19** | **1.21.1** | **21.1.2** | **Stable (final)** | Liquid blocks + buckets for oil/diesel/refined fuel |
+| **5.2.20** | **1.21.1** | **21.1.2** | **Stable (final)** | Signal per-cart snapshots, battery dirty, config wiring/dead-key removal |
 
 ## Release Plan (see `openspec/`)
 
@@ -69,5 +70,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.19.jar
+Traincraft-5.2.20.jar
 ```

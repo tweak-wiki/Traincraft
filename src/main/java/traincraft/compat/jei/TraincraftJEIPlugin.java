@@ -46,6 +46,9 @@ public class TraincraftJEIPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         var level = Minecraft.getInstance().level;
+        if (traincraft.config.TCConfig.DISABLE_JEI_RECIPES.get()) {
+            return;
+        }
         if (level == null) {
             return;
         }

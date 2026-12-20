@@ -18,16 +18,11 @@ public class TCConfig {
     public static final ModConfigSpec SPEC;
 
     public static final ModConfigSpec.BooleanValue ENABLE_SOUNDS;
-    public static final ModConfigSpec.BooleanValue ENABLE_FUEL_ORES_SPAWN;
-    public static final ModConfigSpec.BooleanValue ENABLE_COPPER_SPAWN;
     public static final ModConfigSpec.BooleanValue ENABLE_ZEPPELIN;
     public static final ModConfigSpec.BooleanValue ENABLE_STEAM_TRAINS;
     public static final ModConfigSpec.BooleanValue ENABLE_DIESEL_TRAINS;
     public static final ModConfigSpec.BooleanValue ENABLE_ELECTRIC_TRAINS;
-    public static final ModConfigSpec.BooleanValue ENABLE_TRACKS_BUILDER;
-    public static final ModConfigSpec.BooleanValue ENABLE_TENDERS;
     public static final ModConfigSpec.BooleanValue ENABLE_CHUNK_LOADING;
-    public static final ModConfigSpec.BooleanValue SHOW_POSSIBLE_TRAINS_COLORS_IN_CHAT;
     public static final ModConfigSpec.BooleanValue REAL_TRAIN_SPEED;
     public static final ModConfigSpec.BooleanValue ENERGYTRACK_USES_RF;
     public static final ModConfigSpec.BooleanValue ENABLE_RETROGEN;
@@ -38,17 +33,11 @@ public class TCConfig {
     public static final ModConfigSpec.BooleanValue ENABLE_WAGON_REMOVAL_NOTICES;
     public static final ModConfigSpec.BooleanValue ENABLE_TRANSPORT_LOGGING;
     public static final ModConfigSpec.BooleanValue ALLOW_ATO_ON_STEAMERS;
-    public static final ModConfigSpec.IntValue TRAINCRAFT_VILLAGER_ID;
-    public static final ModConfigSpec.IntValue MOVEMENT_PACKET_FREQUENCY;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         ENABLE_SOUNDS = b.comment("Master toggle for Traincraft sounds.")
                 .define("ENABLE_SOUNDS", true);
-        ENABLE_FUEL_ORES_SPAWN = b.comment("Generate petroleum ore.")
-                .define("ENABLE_FUEL_ORES_SPAWN", true);
-        ENABLE_COPPER_SPAWN = b.comment("Generate copper ore.")
-                .define("ENABLE_COPPER_SPAWN", true);
         ENABLE_ZEPPELIN = b.comment("Enable airships.")
                 .define("ENABLE_ZEPPELIN", true);
         ENABLE_STEAM_TRAINS = b.comment("Enable steam trains.")
@@ -57,15 +46,8 @@ public class TCConfig {
                 .define("ENABLE_DIESEL_TRAINS", true);
         ENABLE_ELECTRIC_TRAINS = b.comment("Enable electric trains.")
                 .define("ENABLE_ELECTRIC_TRAINS", true);
-        ENABLE_TRACKS_BUILDER = b.comment("Enable the tracks builder cart.")
-                .define("ENABLE_TRACKS_BUILDER", true);
-        ENABLE_TENDERS = b.comment("Enable tenders.")
-                .define("ENABLE_TENDERS", true);
         ENABLE_CHUNK_LOADING = b.comment("Allow trains to keep chunks loaded.")
                 .define("ENABLE_CHUNK_LOADING", true);
-        SHOW_POSSIBLE_TRAINS_COLORS_IN_CHAT = b.comment(
-                        "Chat messages listing possible colors when spawning or dyeing trains.")
-                .define("SHOW_POSSIBLE_TRAINS_COLORS_IN_CHAT", true);
         REAL_TRAIN_SPEED = b.comment("Real km/h physics (3x arcade speed). Display follows motion.")
                 .define("REAL_TRAIN_SPEED", false);
         ENERGYTRACK_USES_RF = b.comment(
@@ -89,10 +71,6 @@ public class TCConfig {
         // Upstream declared false but its getter forced true; port effective behavior.
         ALLOW_ATO_ON_STEAMERS = b.comment("Allow remote control of steam trains via MTC ATO.")
                 .define("ALLOW_ATO_ON_STEAMERS", true);
-        TRAINCRAFT_VILLAGER_ID = b.comment("Numeric id of the Traincraft villager.")
-                .defineInRange("TRAINCRAFT_VILLAGER_ID", 86, 0, Integer.MAX_VALUE);
-        MOVEMENT_PACKET_FREQUENCY = b.comment("Movement packet rate in ticks (1-20).")
-                .defineInRange("MOVEMENT_PACKET_FREQUENCY", 3, 1, 20);
         SPEC = b.build();
     }
 }

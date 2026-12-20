@@ -20,9 +20,8 @@ public class TileSignal extends BaseTile {
     
     /** Aspect: 0 = red (brake), 1 = green (restore). Mirrors POWERED. */
     private int state = 0;
-    private double tempSpeedX = 0;
-    private double tempSpeedZ = 0;
-    private int fu = 0;
+    /** Per-cart pre-brake velocity snapshot {x,z} by cart UUID; persisted so a held cart survives reload. */
+    private final java.util.Map<java.util.UUID, double[]> snapshots = new java.util.HashMap<>();
 
     public TileSignal(BlockPos pos, BlockState state) {
         super(TCTiles.SIGNAL.get(), pos, state);
@@ -51,21 +50,25 @@ public class TileSignal extends BaseTile {
         if ((level.getGameTime() + pos.asLong()) % 10 != 0) {
             return;
         }
-        // Upstream scans every tick; the remembered speed is a single tile-wide
-        // slot (a second cart in the box shares the first cart's snapshot).
+        // Per-cart velocity snapshots: each held cart restores its own speed on green.
+        java.util.Set<java.util.UUID> seen = new java.util.HashSet<>();
         for (AbstractRollingStock<?> cart : level.getEntitiesOfClass(AbstractRollingStock.class,
                 brakeBox(pos, state))) {
+            seen.add(cart.getUUID());
             if (tile.state == 0) {
-                if (tile.fu == 0) {
-                    tile.tempSpeedX = cart.getDeltaMovement().x;
-                    tile.tempSpeedZ = cart.getDeltaMovement().z;
-                }
+                tile.snapshots.putIfAbsent(cart.getUUID(),
+                        new double[] {cart.getDeltaMovement().x, cart.getDeltaMovement().z});
                 cart.setDeltaMovement(cart.getDeltaMovement().multiply(0.1969D, 1.0D, 0.1969D));
-                tile.fu++;
-            } else if (tile.fu > 0) {
-                cart.setDeltaMovement(tile.tempSpeedX, cart.getDeltaMovement().y, tile.tempSpeedZ);
-                tile.fu = 0;
+            } else {
+                double[] snap = tile.snapshots.remove(cart.getUUID());
+                if (snap != null) {
+                    cart.setDeltaMovement(snap[0], cart.getDeltaMovement().y, snap[1]);
+                }
             }
+        }
+        // Drop snapshots for carts no longer in the box (departed/despawned while held).
+        if (tile.snapshots.keySet().removeIf(id -> !seen.contains(id))) {
+            tile.setChanged();
         }
     }
 
@@ -92,12 +95,35 @@ public class TileSignal extends BaseTile {
     protected void save(net.minecraft.nbt.CompoundTag tag) {
         super.save(tag);
         tag.putInt("state", this.state);
+        net.minecraft.nbt.CompoundTag snaps = new net.minecraft.nbt.CompoundTag();
+        this.snapshots.forEach((id, v) -> {
+            net.minecraft.nbt.CompoundTag entry = new net.minecraft.nbt.CompoundTag();
+            entry.putDouble("x", v[0]);
+            entry.putDouble("z", v[1]);
+            snaps.put(id.toString(), entry);
+        });
+        tag.put("snapshots", snaps);
     }
 
     @Override
     protected void load(net.minecraft.nbt.CompoundTag tag) {
         super.load(tag);
         this.state = tag.contains("state") ? tag.getInt("state") : 0;
+        this.snapshots.clear();
+        if (tag.contains("snapshots", 10)) {
+            net.minecraft.nbt.CompoundTag snaps = tag.getCompound("snapshots");
+            for (String key : snaps.getAllKeys()) {
+                try {
+                    var entry = snaps.getCompound(key);
+                    double x = entry.getDouble("x"), z = entry.getDouble("z");
+                    if (Double.isFinite(x) && Double.isFinite(z)) {
+                        this.snapshots.put(java.util.UUID.fromString(key), new double[] {x, z});
+                    }
+                } catch (IllegalArgumentException ignored) {
+                    // Malformed snapshot key: skip that entry.
+                }
+            }
+        }
     }
 
     @Nullable

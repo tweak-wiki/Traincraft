@@ -761,6 +761,7 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
         // ATO card / wireless transmitter install (upstream: loco inventory slots;
         // no loco GUI yet, so click-to-install with the same flags).
         if (stack.getItem() instanceof traincraft.items.ItemATOCard && !trainIsATOSupported()
+                && (traincraft.config.TCConfig.ALLOW_ATO_ON_STEAMERS.get() || !(this instanceof LocomotiveSteam))
                 && passesRestriction(player)) {
             this.atoInstalled = true;
             if (!player.getAbilities().instabuild) stack.shrink(1);

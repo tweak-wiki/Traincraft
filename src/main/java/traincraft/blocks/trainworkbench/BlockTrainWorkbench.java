@@ -59,6 +59,10 @@ public class BlockTrainWorkbench extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide) {
+            if (traincraft.config.TCConfig.DISABLE_TRAIN_WORKBENCH.get()) {
+                player.displayClientMessage(net.minecraft.network.chat.Component.literal("The train workbench is disabled in the config."), true);
+                return InteractionResult.SUCCESS;
+            }
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof TileTrainWorkbench tile) {
                 player.openMenu(tile);

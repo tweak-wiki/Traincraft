@@ -50,6 +50,10 @@ public class ItemChunkLoaderActivator extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide && level instanceof net.minecraft.server.level.ServerLevel server) {
+            if (!traincraft.config.TCConfig.ENABLE_CHUNK_LOADING.get()) {
+                player.sendSystemMessage(Component.literal("§cChunk loading is disabled in the config."));
+                return InteractionResultHolder.success(player.getItemInHand(hand));
+            }
             ChunkPos chunkPos = new ChunkPos(player.blockPosition());
             TrackedChunk key = new TrackedChunk(level.dimension(), chunkPos, player.getUUID());
             if (forcedChunks.contains(key)) {

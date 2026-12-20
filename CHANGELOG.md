@@ -11,6 +11,27 @@
 
 
 
+
+## 5.2.20
+
+### Fixed
+- Signal brake box shared one velocity snapshot across all carts:
+  only the first cart scanned while red was remembered, and on green
+  only one cart got its speed back (with a stale snapshot possibly
+  applied to a different cart). Signals now snapshot per cart
+  (persisted across reload) and restore each held cart's own speed.
+- Battery energy changes via the capability never marked the tile
+  dirty, so accepted/extracted energy could be lost on chunk unload.
+  Transfers now mark the battery changed.
+- Dead config toggles: `ENABLE_CHUNK_LOADING`, `DISABLE_JEI_RECIPES`,
+  `ALLOW_ATO_ON_STEAMERS`, and `DISABLE_TRAIN_WORKBENCH` are now
+  actually read (chunk activator, JEI recipe registration, ATO card
+  install on steamers, workbench use). Seven keys that did nothing
+  and cannot be honored (`ENABLE_COPPER_SPAWN`,
+  `ENABLE_FUEL_ORES_SPAWN` — biome modifiers have no config
+  condition; `ENABLE_TENDERS`, `ENABLE_TRACKS_BUILDER`,
+  `SHOW_POSSIBLE_TRAINS_COLORS_IN_CHAT`, `TRAINCRAFT_VILLAGER_ID`,
+  `MOVEMENT_PACKET_FREQUENCY`) were removed from the config.
 ## 5.2.19
 
 ### Fixed

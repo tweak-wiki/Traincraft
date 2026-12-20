@@ -15,7 +15,21 @@ import net.neoforged.neoforge.energy.EnergyStorage;
 public class TileBattery extends BlockEntity {
 
     private final ModifiableEnergyStorage energyStorage =
-            new ModifiableEnergyStorage(100000, 1000, 1000, 0);
+            new ModifiableEnergyStorage(100000, 1000, 1000, 0) {
+                @Override
+                public int receiveEnergy(int maxReceive, boolean simulate) {
+                    int received = super.receiveEnergy(maxReceive, simulate);
+                    if (received > 0 && !simulate) TileBattery.this.setChanged();
+                    return received;
+                }
+
+                @Override
+                public int extractEnergy(int maxExtract, boolean simulate) {
+                    int extracted = super.extractEnergy(maxExtract, simulate);
+                    if (extracted > 0 && !simulate) TileBattery.this.setChanged();
+                    return extracted;
+                }
+            };
 
     public TileBattery(BlockPos pos, BlockState state) {
         super(TCTiles.BATTERY.get(), pos, state);
