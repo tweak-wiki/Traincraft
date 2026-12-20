@@ -41,13 +41,13 @@ public class FlatCartSU extends AbstractRollingStock<FlatCartSU> implements trai
     private static final float[] OFFSET = {0F, -0.03F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     @Override

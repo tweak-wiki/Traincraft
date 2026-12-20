@@ -202,16 +202,16 @@ def entity_source(cls, rec, ident, eid, fam):
     rot = floats(rec['rotations'] or '')
     if len(off) >= 3:
         lines += [f'    private static final float[] OFFSET = {{{fmt(off[0])}F, {fmt(off[1])}F, {fmt(off[2])}F}};',
-                  '    @Override', '    public float[] getModelOffset() {', '        return OFFSET;', '    }', '']
+                  '    @Override', '    public float[] getModelOffset() {', '        return OFFSET.clone();', '    }', '']
     if len(rot) >= 3:
         lines += [f'    private static final float[] ROTATION = {{{fmt(rot[0])}F, {fmt(rot[1])}F, {fmt(rot[2])}F}};',
-                  '    @Override', '    public float[] getModelRotation() {', '        return ROTATION;', '    }', '']
+                  '    @Override', '    public float[] getModelRotation() {', '        return ROTATION.clone();', '    }', '']
     sc = rec['scale'] or ''
     if sc and sc != 'null':
         v = floats(sc)
         if len(v) >= 3 and v != [1.0, 1.0, 1.0]:
             lines += [f'    private static final float[] SCALE = {{{fmt(v[0])}F, {fmt(v[1])}F, {fmt(v[2])}F}};',
-                      '    @Override', '    public float[] getModelScale() {', '        return SCALE;', '    }', '']
+                      '    @Override', '    public float[] getModelScale() {', '        return SCALE.clone();', '    }', '']
     top = float(rec['topspeed']) if rec['topspeed'] else 0.0
     if fam['loco']:
         fwd, rev = top / 3.6, (top / 3.6) * (0.5 if fam['pkg'] == 'diesel' else 0.75)

@@ -16,6 +16,19 @@
 
 
 
+## 5.2.25
+
+### Fixed
+- `TCSoundTable` resolved every sound holder eagerly in its static
+  initializer; touching the class before registry bake would throw
+  and permanently poison it. The table now initializes lazily via a
+  holder class on first lookup.
+- Generated (and hand-written) rolling-stock classes returned their
+  shared static `OFFSET`/`ROTATION`/`SCALE` arrays directly, so any
+  caller mutating the result would corrupt the pose of every
+  instance. Getters now return clones (generator template +
+  regeneration + the four hand-written classes).
+
 ## 5.2.24
 
 ### Fixed

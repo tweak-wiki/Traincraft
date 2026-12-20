@@ -42,13 +42,13 @@ public class LocomotiveElectricHighSpeedZeroED extends LocomotiveElectric<Locomo
     private static final float[] OFFSET = {-1.7F, -0.06F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     // 1.7.10: top 240 km/h, accel 1.4, brake 0.98.

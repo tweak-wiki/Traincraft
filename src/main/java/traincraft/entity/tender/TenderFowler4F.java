@@ -42,13 +42,13 @@ public class TenderFowler4F extends TenderBase<TenderFowler4F> {
     private static final float[] OFFSET = {-5.25F, 0.0159F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     @Override

@@ -51,19 +51,19 @@ public class GS4_Tail extends AbstractRollingStock<GS4_Tail> implements traincra
     private static final float[] OFFSET = {-0.2F, -0.525F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     private static final float[] SCALE = {0.8F, 1F, 0.8F};
     @Override
     public float[] getModelScale() {
-        return SCALE;
+        return SCALE.clone();
     }
 
     @Override

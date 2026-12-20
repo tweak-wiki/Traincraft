@@ -48,13 +48,13 @@ public class FreightKClassRailBox extends CatalogueContainerCart<FreightKClassRa
     private static final float[] OFFSET = {-1.5F, -0.6F, 0.125F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     @Override

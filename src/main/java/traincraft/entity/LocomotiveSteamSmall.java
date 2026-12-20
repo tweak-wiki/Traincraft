@@ -91,16 +91,16 @@ public class LocomotiveSteamSmall extends LocomotiveSteam<LocomotiveSteamSmall> 
 
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     @Override
     public float[] getModelScale() {
-        return SCALE;
+        return SCALE.clone();
     }
 }

@@ -48,13 +48,13 @@ public class LocomotiveDieselSD70 extends LocomotiveDiesel<LocomotiveDieselSD70>
     private static final float[] OFFSET = {-1.2F, -0.06F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, -90F, 0F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     // 1.7.10: top 120 km/h, accel 0.8, brake 0.97.

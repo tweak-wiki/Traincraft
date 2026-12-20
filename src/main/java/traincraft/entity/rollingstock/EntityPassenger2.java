@@ -86,11 +86,11 @@ public class EntityPassenger2 extends AbstractRollingStock<EntityPassenger2> {
 
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 }

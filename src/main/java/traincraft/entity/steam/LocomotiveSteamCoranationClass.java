@@ -42,13 +42,13 @@ public class LocomotiveSteamCoranationClass extends LocomotiveSteam<LocomotiveSt
     private static final float[] OFFSET = {-3.8F, -0.7F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     // 1.7.10: top 183 km/h, accel 0.6, brake 0.97.

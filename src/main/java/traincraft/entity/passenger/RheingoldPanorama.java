@@ -42,19 +42,19 @@ public class RheingoldPanorama extends AbstractRollingStock<RheingoldPanorama> i
     private static final float[] OFFSET = {-0.1F, -0.65F, 0.1F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     private static final float[] SCALE = {0.9F, 1F, 0.9F};
     @Override
     public float[] getModelScale() {
-        return SCALE;
+        return SCALE.clone();
     }
 
     @Override

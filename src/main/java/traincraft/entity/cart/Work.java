@@ -42,13 +42,13 @@ public class Work extends WorkCartBase<Work> {
     private static final float[] OFFSET = {0F, -0.08F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     @Override

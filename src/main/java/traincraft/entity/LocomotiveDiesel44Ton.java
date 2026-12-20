@@ -87,11 +87,11 @@ public class LocomotiveDiesel44Ton extends LocomotiveDiesel<LocomotiveDiesel44To
 
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 }

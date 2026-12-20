@@ -41,7 +41,7 @@ public class Caboose extends AbstractRollingStock<Caboose> implements traincraft
     private static final float[] OFFSET = {0F, -0.18F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     @Override

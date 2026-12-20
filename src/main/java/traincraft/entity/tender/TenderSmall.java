@@ -46,19 +46,19 @@ public class TenderSmall extends TenderBase<TenderSmall> {
     private static final float[] OFFSET = {0F, 0F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, -90F, 0F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     private static final float[] SCALE = {0.75F, 0.75F, 0.75F};
     @Override
     public float[] getModelScale() {
-        return SCALE;
+        return SCALE.clone();
     }
 
     @Override

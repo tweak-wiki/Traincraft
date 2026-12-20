@@ -57,13 +57,13 @@ public class LocomotiveDieselBamboo extends LocomotiveDiesel<LocomotiveDieselBam
     private static final float[] OFFSET = {-1F, -0.5F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {180F, 180F, 0F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     // 1.7.10: top 20 km/h, accel 0.7, brake 0.965.

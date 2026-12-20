@@ -41,13 +41,13 @@ public class Adler extends AbstractRollingStock<Adler> implements traincraft.api
     private static final float[] OFFSET = {0F, -1.54F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {180F, -90F, 0F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     @Override

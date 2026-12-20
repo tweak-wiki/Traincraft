@@ -25,7 +25,10 @@ public class TCSoundTable {
                 idleLength, speedTiers);
     }
 
-    private static final Map<String, SoundSet> BY_ENTITY = Map.ofEntries(
+    // Holder class: entries resolve sound holders, which must not run during
+    // TCSoundTable class initialization (holders are unbound before registry bake).
+    private static final class Holder {
+        static final Map<String, SoundSet> BY_ENTITY = Map.ofEntries(
             // loco44tonSwitcher
             Map.entry("locomotive_diesel_44ton", set(V60_HORN.get(), 0.8F, CHME3_IDLE.get(), 0.65F, 40, CHME3_IDLE.get(), 0.65F, 40, false)),
             // locoBamboo
@@ -171,10 +174,11 @@ public class TCSoundTable {
             // locosvbShay
             Map.entry("locomotive_steam_vb_shay", set(SHAY_HORN.get(), 0.8F, STEAM_RUN.get(), 0.2F, 20, STEAM_RUN.get(), 0.2F, 20, true))
     );
+    }
 
     /** Sound set for an entity id, or null when the stock is silent upstream. */
     @org.jetbrains.annotations.Nullable
     public static SoundSet forEntity(String entityId) {
-        return entityId == null ? null : BY_ENTITY.get(entityId);
+        return entityId == null ? null : Holder.BY_ENTITY.get(entityId);
     }
 }

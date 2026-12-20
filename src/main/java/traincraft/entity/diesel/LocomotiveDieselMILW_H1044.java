@@ -49,19 +49,19 @@ public class LocomotiveDieselMILW_H1044 extends LocomotiveDiesel<LocomotiveDiese
     private static final float[] OFFSET = {0F, -0.56F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     private static final float[] SCALE = {0.9F, 1F, 0.9F};
     @Override
     public float[] getModelScale() {
-        return SCALE;
+        return SCALE.clone();
     }
 
     // 1.7.10: top 97 km/h, accel 0.66, brake 0.96.

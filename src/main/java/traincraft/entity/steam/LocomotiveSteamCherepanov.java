@@ -42,13 +42,13 @@ public class LocomotiveSteamCherepanov extends LocomotiveSteam<LocomotiveSteamCh
     private static final float[] OFFSET = {-0.875F, -0.03F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 0F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     // 1.7.10: top 30 km/h, accel 0.3, brake 0.98.

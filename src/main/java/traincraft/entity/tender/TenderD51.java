@@ -42,13 +42,13 @@ public class TenderD51 extends TenderBase<TenderD51> {
     private static final float[] OFFSET = {-3F, -0.85F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     @Override

@@ -42,13 +42,13 @@ public class LocomotiveElectricTramWood extends LocomotiveElectric<LocomotiveEle
     private static final float[] OFFSET = {-0.8F, -0.06F, 0F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 0F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     // 1.7.10: top 55 km/h, accel 0.5, brake 0.965.

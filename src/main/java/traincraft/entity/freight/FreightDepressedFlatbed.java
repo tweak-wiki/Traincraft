@@ -50,13 +50,13 @@ public class FreightDepressedFlatbed extends CatalogueContainerCart<FreightDepre
     private static final float[] OFFSET = {-0.1F, -0.65F, -0.075F};
     @Override
     public float[] getModelOffset() {
-        return OFFSET;
+        return OFFSET.clone();
     }
 
     private static final float[] ROTATION = {0F, 180F, 180F};
     @Override
     public float[] getModelRotation() {
-        return ROTATION;
+        return ROTATION.clone();
     }
 
     @Override
