@@ -1,6 +1,12 @@
 {
   "variants": {
-    "active=false": { "model": "traincraft:block/distillery" },
-    "active=true": { "model": "traincraft:block/distillery_on" }
+    "active=false,facing=north": { "model": "traincraft:block/distillery", "y": 180 },
+    "active=false,facing=south": { "model": "traincraft:block/distillery" },
+    "active=false,facing=west": { "model": "traincraft:block/distillery", "y": 90 },
+    "active=false,facing=east": { "model": "traincraft:block/distillery", "y": 270 },
+    "active=true,facing=north": { "model": "traincraft:block/distillery_on", "y": 180 },
+    "active=true,facing=south": { "model": "traincraft:block/distillery_on" },
+    "active=true,facing=west": { "model": "traincraft:block/distillery_on", "y": 90 },
+    "active=true,facing=east": { "model": "traincraft:block/distillery_on", "y": 270 }
   }
 }

@@ -12,6 +12,16 @@
 
 
 
+
+## 5.2.21
+
+### Fixed
+- The distillery's orientable model (distinct front face) had no
+  facing property, placement facing, or blockstate variants, so its
+  front always faced the same world direction. It now has
+  `HORIZONTAL_FACING` with placement/rotation/mirror support and
+  per-facing blockstate variants (existing placed distilleries keep
+  their tile contents; their orientation resets to north).
 ## 5.2.20
 
 ### Fixed
