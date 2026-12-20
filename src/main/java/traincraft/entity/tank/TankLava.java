@@ -31,6 +31,12 @@ public class TankLava extends LiquidTankBase<TankLava> {
                 registerSkins(skins);
     }
 
+    @Override
+    protected boolean isTankFluidValid(net.neoforged.neoforge.fluids.FluidStack stack) {
+        return stack.getFluid().getFluidType()
+                == net.minecraft.world.level.material.Fluids.LAVA.getFluidType();
+    }
+
     private static ResourceLocation skin(String file) {
         return ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, ("textures/trains/" + file).toLowerCase(java.util.Locale.ROOT));
     }
@@ -80,12 +86,6 @@ public class TankLava extends LiquidTankBase<TankLava> {
     @Override
     public int getFluidCapacity() {
         return 30000;
-    }
-
-    @Override
-    protected boolean isTankFluidValid(net.neoforged.neoforge.fluids.FluidStack stack) {
-        return stack.getFluid().getFluidType()
-                == net.minecraft.world.level.material.Fluids.LAVA.getFluidType();
     }
 
 

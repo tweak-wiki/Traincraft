@@ -14,6 +14,17 @@
 
 
 
+
+## 5.2.23
+
+### Fixed
+- `tools/gen_stock.py` regeneration drift (tooling only, no runtime
+  change): the generator now emits `implements IPassenger` for the
+  passenger family plus the eight legacy cart classes that carried
+  it upstream (previously dropped on regen, breaking the passenger
+  detector), emits the lava tank's fluid validator, and no longer
+  rewrites `TCapabilities.java` (capabilities register via the
+  committed loop). Regeneration is now idempotent.
 ## 5.2.22
 
 ### Fixed
