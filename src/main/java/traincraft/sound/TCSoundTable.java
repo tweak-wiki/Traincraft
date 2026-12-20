@@ -46,6 +46,8 @@ public class TCSoundTable {
             Map.entry("locomotive_diesel_emdf_7", set(SD70_HORN.get(), 0.8F, CHME3_IDLE.get(), 0.65F, 40, CHME3_IDLE.get(), 0.65F, 40, false)),
             // locoFOLM1
             Map.entry("locomotive_diesel_folm_1", set(GP40_2_HORN.get(), 0.8F, CHME3_IDLE.get(), 0.65F, 40, CHME3_IDLE.get(), 0.65F, 40, false)),
+            // locoFOLM1B — variant with no upstream entry (was silent); same set as FOLM1. Hand-added: regen drops it again.
+            Map.entry("locomotive_diesel_folm_1_b", set(GP40_2_HORN.get(), 0.8F, CHME3_IDLE.get(), 0.65F, 40, CHME3_IDLE.get(), 0.65F, 40, false)),
             // locoGP7Red
             Map.entry("locomotive_diesel_gp_7_red", set(GP_HORN.get(), 0.8F, CHME3_IDLE.get(), 0.65F, 40, CHME3_IDLE.get(), 0.65F, 40, false)),
             // locoIC4_DSB_MG

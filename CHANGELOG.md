@@ -3,6 +3,14 @@
 
 
 
+
+## 5.2.12
+
+### Fixed
+- `locomotive_diesel_folm_1_b` was completely silent (no horn, engine,
+  or run sounds): the generated sound table had no entry for the
+  variant, and stock without an entry is silent by design. It now
+  uses the same sound set as `locomotive_diesel_folm_1`.
 ## 5.2.11
 
 ### Fixed
