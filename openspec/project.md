@@ -12,7 +12,6 @@ Legacy 1.12.2 code lives on the `legacy` branch. The 1.7.10 catalogue
 - Toolchain manager: mise (`mise.toml` pins `java = "21"`)
 - Tests: vanilla GameTest (in-game) + plain JUnit (asset/data validation)
 
-## Current state (5.2.26; local commits ahead of origin — push pending workflow-scope token)
 ## Current state (5.2.27; local commits ahead of origin — push pending workflow-scope token)
 
 - 406 Java files in `src/main/java`, packages under `traincraft.*`
@@ -27,7 +26,6 @@ Legacy 1.12.2 code lives on the `legacy` branch. The 1.7.10 catalogue
 - Tests: Layer 0 JUnit (`AssetValidationTest` + 2 more) + 120 GameTests
   (42 files), all green via `mise run check`; headless client click-through in
   `tools/client-smoke.sh`. 34 `.ogg` sound files under `assets/traincraft/sounds/`.
-- `gradle.properties` `modVersion` is the single version source (5.2.26); releases
 - `gradle.properties` `modVersion` is the single version source (5.2.27); releases
   ship as a 5.1.x patch train (no `v5.0.0` tag was ever cut — see VERSIONING.md).
 - `models/`: 219 legacy `Model*.java` (TurboModelThingy) + `blocks/` subdir.

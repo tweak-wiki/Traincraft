@@ -77,6 +77,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.26.jar
 Traincraft-5.2.27.jar
 ```
