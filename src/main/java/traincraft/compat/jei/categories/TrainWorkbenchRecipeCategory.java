@@ -22,7 +22,7 @@ import traincraft.blocks.TCBlocks;
 public class TrainWorkbenchRecipeCategory implements IRecipeCategory<TrainWorkbenchRecipe> {
     
     public static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "train_workbench");
-    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "textures/gui/train_workbench_jei.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "textures/gui/gui_builder.png");
     public static final RecipeType<TrainWorkbenchRecipe> TYPE = new RecipeType<>(UID, TrainWorkbenchRecipe.class);
     
     private final IDrawable background;

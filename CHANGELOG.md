@@ -1,6 +1,16 @@
 # Changelog
 
 
+
+## 5.2.10
+
+### Fixed
+- JEI recipe category pages for the assembly table, distillery, and
+  train workbench drew their backgrounds from three GUI texture files
+  that do not exist (`assembly_table_jei.png`, `distillery_jei.png`,
+  `train_workbench_jei.png`) — with JEI installed the category
+  backgrounds rendered as missing textures. The categories now use
+  the blocks' actual screen textures.
 ## 5.2.9
 
 ### Fixed

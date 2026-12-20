@@ -23,7 +23,7 @@ import traincraft.recipe.NumberedIngredient;
 public class AssemblyTableRecipeCategory implements IRecipeCategory<AssemblyTableRecipe> {
     
     public static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "assembly_table");
-    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "textures/gui/assembly_table_jei.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, "textures/gui/gui_assemblytable_tier1.png");
     public static final RecipeType<AssemblyTableRecipe> TYPE = new RecipeType<>(UID, AssemblyTableRecipe.class);
     
     private final IDrawable background;
