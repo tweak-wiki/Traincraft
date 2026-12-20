@@ -13,6 +13,19 @@
 
 
 
+
+## 5.2.22
+
+### Fixed
+- Coupling setters left stale back-references when re-linking
+  (A→B then A→C left B.previous pointing at A, corrupting later
+  unlink/coupling physics). `setNextRollingStock` /
+  `setPreviousRollingStock` now detach the old partner's
+  back-reference, without disturbing a just-established reciprocal
+  pair.
+- Rolling stock placed from a spawn egg now records the placing
+  player as owner (previously owner was never set for egg-placed
+  stock, so admin attribution always reported unknown).
 ## 5.2.21
 
 ### Fixed

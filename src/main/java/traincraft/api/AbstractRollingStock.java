@@ -1597,11 +1597,17 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     }
 
     public void setNextRollingStock(@Nullable AbstractRollingStock<?> next) {
+        if (this.next == next) return;
+        if (this.next != null && this.next.previous == this) this.next.previous = null;
         this.next = next;
+        if (next != null && next.previous != null && next.previous != this && next.previous.next == next) next.previous.next = null;
     }
 
     public void setPreviousRollingStock(@Nullable AbstractRollingStock<?> previous) {
+        if (this.previous == previous) return;
+        if (this.previous != null && this.previous.next == this) this.previous.next = null;
         this.previous = previous;
+        if (previous != null && previous.next != null && previous.next != this && previous.next.previous == previous) previous.next.previous = null;
     }
 
     public List<Vec3> getAxes() {

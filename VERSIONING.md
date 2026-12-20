@@ -41,6 +41,7 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | **5.2.19** | **1.21.1** | **21.1.2** | **Stable (final)** | Liquid blocks + buckets for oil/diesel/refined fuel |
 | **5.2.20** | **1.21.1** | **21.1.2** | **Stable (final)** | Signal per-cart snapshots, battery dirty, config wiring/dead-key removal |
 | **5.2.21** | **1.21.1** | **21.1.2** | **Stable (final)** | Distillery facing property + blockstate variants |
+| **5.2.22** | **1.21.1** | **21.1.2** | **Stable (final)** | Coupling setter detach + spawn-egg owner |
 
 ## Release Plan (see `openspec/`)
 
@@ -71,5 +72,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.21.jar
+Traincraft-5.2.22.jar
 ```

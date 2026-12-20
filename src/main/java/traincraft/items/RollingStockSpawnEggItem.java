@@ -13,6 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import traincraft.api.AbstractRollingStock;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -59,6 +60,9 @@ public class RollingStockSpawnEggItem extends Item {
         float yaw = player != null ? player.getYRot() : 0.0F;
         entity.moveTo(spawnPos.getX() + 0.5, spawnPos.getY() + 0.5, spawnPos.getZ() + 0.5, yaw, 0.0F);
         level.addFreshEntity(entity);
+        if (entity instanceof AbstractRollingStock<?> stock && player != null) {
+            stock.setOwner(player.getUUID());
+        }
         level.gameEvent(player, GameEvent.ENTITY_PLACE, spawnPos);
         if (player == null || !player.getAbilities().instabuild) {
             itemstack.shrink(1);
