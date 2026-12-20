@@ -266,8 +266,10 @@ def main():
         plan.append((cls, rec, ident, eid, fam))
     idents = [p[2] for p in plan]
     eids = [p[3] for p in plan]
-    assert len(set(idents)) == len(idents), 'class collision'
-    assert len(set(eids)) == len(eids), 'id collision'
+    if len(set(idents)) != len(idents):
+        raise SystemExit('class collision in generated idents')
+    if len(set(eids)) != len(eids):
+        raise SystemExit('id collision in generated eids')
     for cls, rec, ident, eid, fam in plan:
         dest = os.path.join(JAVA, 'entity', fam['pkg'], f'{ident}.java')
         os.makedirs(os.path.dirname(dest), exist_ok=True)

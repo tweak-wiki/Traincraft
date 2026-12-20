@@ -45,6 +45,7 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | **5.2.23** | **1.21.1** | **21.1.2** | **Stable (final)** | gen_stock.py regen drift fixed (tooling) |
 | **5.2.24** | **1.21.1** | **21.1.2** | **Stable (final)** | MTC grabbers see override trains; sync only on change |
 | **5.2.25** | **1.21.1** | **21.1.2** | **Stable (final)** | Lazy sound table; cloned model pose arrays |
+| **5.2.26** | **1.21.1** | **21.1.2** | **Stable (final)** | gen_stock collision guards unconditional (tooling) |
 
 ## Release Plan (see `openspec/`)
 
@@ -75,5 +76,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.25.jar
+Traincraft-5.2.26.jar
 ```

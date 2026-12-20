@@ -14,6 +14,13 @@
 
 
 
+## 5.2.26
+
+### Fixed
+- `tools/gen_stock.py` collision guards were bare `assert`s (stripped
+  under `python -O`, silently overwriting classes on idents/eids
+  collisions). They now raise unconditionally. Tooling only.
+
 
 
 ## 5.2.25
