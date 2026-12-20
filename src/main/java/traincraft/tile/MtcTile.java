@@ -36,12 +36,21 @@ public abstract class MtcTile extends BaseTile {
                 pos.getX() + 2, pos.getY() + 2, pos.getZ() + 2);
     }
 
-    /** MTC-capable stock in the scan box, minus override-pressed trains. */
+    /**
+     * MTC-capable stock in the scan box. Writer tiles exclude override-pressed
+     * trains (they must not be commanded); read-only grabbers include them so a
+     * train under override still reports presence/redstone truthfully.
+     */
     public static List<AbstractRollingStock<?>> locosIn(Level level, BlockPos pos) {
+        return locosIn(level, pos, false);
+    }
+
+    /** As {@link #locosIn(Level, BlockPos)}; includeOverride=true keeps override-pressed trains. */
+    public static List<AbstractRollingStock<?>> locosIn(Level level, BlockPos pos, boolean includeOverride) {
         List<AbstractRollingStock<?>> out = new ArrayList<>();
         for (AbstractRollingStock stock
                 : level.getEntitiesOfClass(AbstractRollingStock.class, scanBox(pos))) {
-            if (stock.isMtcCapable() && !stock.isMtcOverride()) {
+            if (stock.isMtcCapable() && (includeOverride || !stock.isMtcOverride())) {
                 out.add(stock);
             }
         }

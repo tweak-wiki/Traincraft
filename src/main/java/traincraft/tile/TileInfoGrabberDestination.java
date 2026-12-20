@@ -43,7 +43,7 @@ public class TileInfoGrabberDestination extends MtcTile {
              tile.setThere(level, pos, state, false);
              return;
          }
-         var locos = locosIn(level, pos);
+         var locos = locosIn(level, pos, true);
          if (locos.isEmpty()) {
              tile.trainDestination = "";
              tile.setThere(level, pos, state, false);

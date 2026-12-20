@@ -58,19 +58,24 @@ public class TileInfoGrabberMTC extends MtcTile {
              tile.setOverSensor(level, pos, state, false);
              return;
          }
-         var locos = locosIn(level, pos);
+         var locos = locosIn(level, pos, true);
          if (locos.isEmpty()) {
              tile.clearTrainData();
              tile.setOverSensor(level, pos, state, false);
              return;
          }
-         var loco = locos.get(0);
-         tile.trainLevel = loco.getTrainLevel();
-         tile.trainID = loco.getTrainID().isEmpty() ? loco.getUUID().toString() : loco.getTrainID();
-         tile.trainName = loco.getDisplayName().getString();
-         var typeKey = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(loco.getType());
-         tile.trainType = typeKey == null ? "" : typeKey.getPath();
-         tile.setOverSensor(level, pos, state, true);
+        var loco = locos.get(0);
+        String prevLevel = tile.trainLevel, prevId = tile.trainID, prevName = tile.trainName, prevType = tile.trainType;
+        tile.trainLevel = loco.getTrainLevel();
+        tile.trainID = loco.getTrainID().isEmpty() ? loco.getUUID().toString() : loco.getTrainID();
+        tile.trainName = loco.getDisplayName().getString();
+        var typeKey = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(loco.getType());
+        tile.trainType = typeKey == null ? "" : typeKey.getPath();
+        boolean changed = !java.util.Objects.equals(prevLevel, tile.trainLevel)
+                || !java.util.Objects.equals(prevId, tile.trainID)
+                || !java.util.Objects.equals(prevName, tile.trainName)
+                || !java.util.Objects.equals(prevType, tile.trainType);
+        tile.setOverSensor(level, pos, state, true, changed);
      }
 
      private void clearTrainData() {
@@ -80,17 +85,21 @@ public class TileInfoGrabberMTC extends MtcTile {
          this.trainType = "";
      }
 
-     private void setOverSensor(Level level, BlockPos pos, BlockState state, boolean over) {
-         boolean transitioned = this.trainOverSensor != over;
-         if (transitioned) {
-             this.trainOverSensor = over;
-             setChanged();
-             level.updateNeighborsAt(pos, state.getBlock());
-         }
-         if (over || transitioned) {
-             level.sendBlockUpdated(pos, state, state, 3);
-         }
-     }
+    private void setOverSensor(Level level, BlockPos pos, BlockState state, boolean over) {
+        setOverSensor(level, pos, state, over, false);
+    }
+
+    private void setOverSensor(Level level, BlockPos pos, BlockState state, boolean over, boolean changed) {
+        boolean transitioned = this.trainOverSensor != over;
+        if (transitioned) {
+            this.trainOverSensor = over;
+            setChanged();
+            level.updateNeighborsAt(pos, state.getBlock());
+        }
+        if (changed || transitioned) {
+            level.sendBlockUpdated(pos, state, state, 3);
+        }
+    }
 
     @Override
     public boolean applyConfig(CompoundTag tag) {

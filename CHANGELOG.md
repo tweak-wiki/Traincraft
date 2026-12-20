@@ -15,6 +15,21 @@
 
 
 
+
+## 5.2.24
+
+### Fixed
+- Read-only MTC grabbers (destination/MTC info sensors) treated a
+  train under MTC override as absent — the shared `locosIn` helper
+  filtered override trains for every caller, so sensor presence and
+  redstone dropped while the train was physically on the sensor.
+  Grabbers now include override trains; writer tiles still exclude
+  them.
+- The MTC info grabber re-synced its full block-entity data to all
+  tracking clients every tick while a train was parked on it. It now
+  syncs only on presence transitions or when the reported
+  level/ID/name/type actually change, matching the destination
+  grabber.
 ## 5.2.23
 
 ### Fixed
