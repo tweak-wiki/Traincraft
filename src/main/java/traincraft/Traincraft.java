@@ -91,6 +91,7 @@ public class Traincraft {
             modEventBus.addListener(this::registerScreens);
             modEventBus.addListener(this::registerColors);
             modEventBus.addListener(this::registerItemColors);
+            modEventBus.addListener(this::registerFluidExtensions);
             modEventBus.addListener(traincraft.client.TCClient::registerKeys);
             NeoForge.EVENT_BUS.addListener(traincraft.client.TCClient::clientTick);
             modEventBus.addListener(this::registerEntityRenderers);
@@ -153,6 +154,25 @@ public class Traincraft {
             traincraft.items.armor.TCArmor.DRIVER_JACKET.get(),
             traincraft.items.armor.TCArmor.DRIVER_PANTS.get(),
             traincraft.items.armor.TCArmor.DRIVER_HAT.get());
+    }
+
+    private void registerFluidExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+        // Textures carry their own color (oil near-black, refined olive, diesel brown),
+        // so tint stays white; without this the fluids render with vanilla water textures.
+        registerFluidExtension(event, traincraft.liquids.TCLiquids.OIL_TYPE.get(), "oil");
+        registerFluidExtension(event, traincraft.liquids.TCLiquids.REFINED_FUEL_TYPE.get(), "refined_fuel");
+        registerFluidExtension(event, traincraft.liquids.TCLiquids.DIESEL_TYPE.get(), "diesel");
+    }
+
+    private static void registerFluidExtension(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event,
+                                                 net.neoforged.neoforge.fluids.FluidType type, String name) {
+        var still = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "textures/fluid/" + name + "_still.png");
+        var flowing = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "textures/fluid/" + name + "_flowing.png");
+        event.registerFluidType(new net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions() {
+            @Override public int getTintColor() { return 0xFFFFFFFF; }
+            @Override public net.minecraft.resources.ResourceLocation getStillTexture() { return still; }
+            @Override public net.minecraft.resources.ResourceLocation getFlowingTexture() { return flowing; }
+        }, type);
     }
 
     private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {

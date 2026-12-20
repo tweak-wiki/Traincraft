@@ -125,6 +125,15 @@ public class TCItems {
     public static final DeferredHolder<Item, Item> WATER_TANK_BUCKETS = ITEMS.register("water_tank_buckets",
         () -> new net.minecraft.world.item.BucketItem(net.minecraft.world.level.material.Fluids.WATER,
             new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> OIL_BUCKET = ITEMS.register("oil_bucket",
+        () -> new net.minecraft.world.item.BucketItem(traincraft.liquids.TCLiquids.OIL.get(),
+            new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+    public static final DeferredHolder<Item, Item> REFINED_FUEL_BUCKET = ITEMS.register("refined_fuel_bucket",
+        () -> new net.minecraft.world.item.BucketItem(traincraft.liquids.TCLiquids.REFINED_FUEL.get(),
+            new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+    public static final DeferredHolder<Item, Item> DIESEL_BUCKET = ITEMS.register("diesel_bucket",
+        () -> new net.minecraft.world.item.BucketItem(traincraft.liquids.TCLiquids.DIESEL.get(),
+            new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
     public static final DeferredHolder<Item, Item> ZEPPELIN = ITEMS.register("zeppelin",
         () -> new ItemZeppelin(1));
     public static final DeferredHolder<Item, Item> AIRSHIP = ITEMS.register("airship",

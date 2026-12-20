@@ -10,6 +10,20 @@
 
 
 
+
+## 5.2.19
+
+### Fixed
+- Oil, refined fuel, and diesel could never exist as placed fluids:
+  no `LiquidBlock` was registered for any of them and the fluid
+  properties were never linked to a block, so the flowing variants,
+  flow settings, and still/flowing textures were unreachable and the
+  canister's liquid-scoop path could never succeed for Traincraft
+  fluids. The three fluids now have liquid blocks (no BlockItem,
+  vanilla pattern), `.block()` linkage, client fluid extensions
+  using the bundled still/flowing textures, and bucket items — so
+  fluids can be placed, flow, be scooped with buckets, and be picked
+  up with canisters like vanilla liquids.
 ## 5.2.18
 
 ### Fixed

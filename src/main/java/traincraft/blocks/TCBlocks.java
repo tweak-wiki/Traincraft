@@ -7,6 +7,7 @@ package traincraft.blocks;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -35,6 +36,16 @@ public class TCBlocks {
 
     public static final DeferredHolder<Block, Block> COPPER_ORE = BLOCKS.register("copper_ore",
         () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(3.0f, 3.0f)));
+
+    // Liquid blocks have no BlockItem (vanilla pattern): place/scoop via buckets.
+    public static final DeferredHolder<Block, LiquidBlock> OIL = BLOCKS.register("oil",
+        () -> new LiquidBlock(traincraft.liquids.TCLiquids.OIL.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
+
+    public static final DeferredHolder<Block, LiquidBlock> REFINED_FUEL = BLOCKS.register("refined_fuel",
+        () -> new LiquidBlock(traincraft.liquids.TCLiquids.REFINED_FUEL.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
+
+    public static final DeferredHolder<Block, LiquidBlock> DIESEL = BLOCKS.register("diesel",
+        () -> new LiquidBlock(traincraft.liquids.TCLiquids.DIESEL.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
 
     public static final DeferredHolder<Block, Block> BALLAST = BLOCKS.register("ballast",
         () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL)));

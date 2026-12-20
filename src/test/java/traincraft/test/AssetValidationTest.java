@@ -280,8 +280,9 @@ public class AssetValidationTest {
 
     @Test
     void lootTablesExist() throws IOException {
-        // Curved rail is tool-placed and tool-removed by design; everything else must drop.
-        Set<String> noLoot = Set.of("curved_rail");
+        // Curved rail is tool-placed/removed by design; liquids are retrieved by bucket/canister
+        // (vanilla fluid pattern) — everything else must drop.
+        Set<String> noLoot = Set.of("curved_rail", "oil", "refined_fuel", "diesel");
         List<String> missing = new ArrayList<>();
         for (Reg r : registrations()) {
             if (r.type().equals("block") && !noLoot.contains(r.id())

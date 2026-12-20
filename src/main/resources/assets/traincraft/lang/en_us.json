@@ -628,5 +628,11 @@
   "block.traincraft.tc_rail": "TC Rail",
   "block.traincraft.tc_rail_gag": "TC Rail Gag",
   "gui.traincraft.assembly_table.storage": "Storage",
-  "gui.traincraft.assembly_table.output": "Output"
+  "gui.traincraft.assembly_table.output": "Output",
+  "block.traincraft.oil": "Oil",
+  "block.traincraft.diesel": "Diesel",
+  "block.traincraft.refined_fuel": "Refined Fuel",
+  "item.traincraft.oil_bucket": "Oil Bucket",
+  "item.traincraft.diesel_bucket": "Diesel Bucket",
+  "item.traincraft.refined_fuel_bucket": "Refined Fuel Bucket"
 }

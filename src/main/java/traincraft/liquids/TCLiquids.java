@@ -49,32 +49,33 @@ public class TCLiquids {
     private static BaseFlowingFluid.Properties fluidProperties(
             java.util.function.Supplier<? extends FluidType> type,
             java.util.function.Supplier<? extends Fluid> still,
-            java.util.function.Supplier<? extends Fluid> flowing) {
+            java.util.function.Supplier<? extends Fluid> flowing,
+            java.util.function.Supplier<? extends net.minecraft.world.level.block.LiquidBlock> block) {
         return new BaseFlowingFluid.Properties(type, still, flowing)
-            .slopeFindDistance(4).levelDecreasePerBlock(2);
+            .block(block).slopeFindDistance(4).levelDecreasePerBlock(2);
     }
 
     private static BaseFlowingFluid.Properties oilProperties() {
-        return fluidProperties(OIL_TYPE, OIL, OIL_FLOWING);
+        return fluidProperties(OIL_TYPE, OIL, OIL_FLOWING, traincraft.blocks.TCBlocks.OIL);
     }
 
     private static BaseFlowingFluid.Properties oilFlowingProperties() {
-        return fluidProperties(OIL_TYPE, OIL, OIL_FLOWING);
+        return fluidProperties(OIL_TYPE, OIL, OIL_FLOWING, traincraft.blocks.TCBlocks.OIL);
     }
 
     private static BaseFlowingFluid.Properties refinedFuelProperties() {
-        return fluidProperties(REFINED_FUEL_TYPE, REFINED_FUEL, REFINED_FUEL_FLOWING);
+        return fluidProperties(REFINED_FUEL_TYPE, REFINED_FUEL, REFINED_FUEL_FLOWING, traincraft.blocks.TCBlocks.REFINED_FUEL);
     }
 
     private static BaseFlowingFluid.Properties refinedFuelFlowingProperties() {
-        return fluidProperties(REFINED_FUEL_TYPE, REFINED_FUEL, REFINED_FUEL_FLOWING);
+        return fluidProperties(REFINED_FUEL_TYPE, REFINED_FUEL, REFINED_FUEL_FLOWING, traincraft.blocks.TCBlocks.REFINED_FUEL);
     }
 
     private static BaseFlowingFluid.Properties dieselProperties() {
-        return fluidProperties(DIESEL_TYPE, DIESEL, DIESEL_FLOWING);
+        return fluidProperties(DIESEL_TYPE, DIESEL, DIESEL_FLOWING, traincraft.blocks.TCBlocks.DIESEL);
     }
 
     private static BaseFlowingFluid.Properties dieselFlowingProperties() {
-        return fluidProperties(DIESEL_TYPE, DIESEL, DIESEL_FLOWING);
+        return fluidProperties(DIESEL_TYPE, DIESEL, DIESEL_FLOWING, traincraft.blocks.TCBlocks.DIESEL);
     }
 }
