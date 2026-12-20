@@ -73,6 +73,8 @@ def family_of(cls, rec):
     if cls == 'EntityJukeBoxCart':
         return dict(pkg='cart', base='JukeBoxBase', base_import='traincraft.entity.stock.JukeBoxBase',
                     prefix='cart_', cls_prefix='', loco=False, mass=5000)
+    if sup != 'EntityRollingStock':
+        raise SystemExit(f'family_of: unknown superclass {sup!r} for {cls}; add a mapping or fix stock_data.json')
     return dict(pkg='cart', base='AbstractRollingStock', base_import='traincraft.api.AbstractRollingStock',
                 prefix='cart_', cls_prefix='', loco=False, mass=5000)
 
@@ -292,14 +294,6 @@ def hitbox_size(rec):
         return fmt(v[2]), fmt(v[1])
     return '0.98', '0.98'
 
-
-def insert_method_level(src, block):
-    """Insert a statement block before a method's closing brace (file ends `    }\\n}`)."""
-    src = src.rstrip()
-    assert src.endswith('}'), src[-20:]
-    src = src[:-1].rstrip()
-    assert src.endswith('}'), src[-20:]
-    return src[:-1].rstrip() + '\n' + block + '    }\n}\n'
 
 
 def merge(plan, stock, names, want):
