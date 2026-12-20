@@ -22,6 +22,7 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | 5.2.0 | **1.21.1** | **21.1.2** | **Stable (final)** | Rail cutout + textures, tc_rail winding/NoCull, dead bogie removed, deprecated API migrated |
 | **5.2.1** | **1.21.1** | **21.1.2** | **Stable (final)** | Click-refuel voiding fix |
 | **5.2.2** | **1.21.1** | **21.1.2** | **Stable (final)** | Coupling break + connector UUID/distance; atomic curve placement |
+| **5.2.3** | **1.21.1** | **21.1.2** | **Stable (final)** | Signal scan staggered per perf spec |
 
 ## Release Plan (see `openspec/`)
 
@@ -52,5 +53,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.2.jar
+Traincraft-5.2.3.jar
 ```

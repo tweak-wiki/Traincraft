@@ -45,6 +45,12 @@ public class TileSignal extends BaseTile {
         if (level.isClientSide) {
             return;
         }
+        // Staggered area scan (spec: perf budgets): each signal scans every
+        // 10th tick (offset by position), with the brake factor compounded
+        // (0.85^10) so per-second braking matches the upstream per-tick scan.
+        if ((level.getGameTime() + pos.asLong()) % 10 != 0) {
+            return;
+        }
         // Upstream scans every tick; the remembered speed is a single tile-wide
         // slot (a second cart in the box shares the first cart's snapshot).
         for (AbstractRollingStock<?> cart : level.getEntitiesOfClass(AbstractRollingStock.class,
@@ -54,7 +60,7 @@ public class TileSignal extends BaseTile {
                     tile.tempSpeedX = cart.getDeltaMovement().x;
                     tile.tempSpeedZ = cart.getDeltaMovement().z;
                 }
-                cart.setDeltaMovement(cart.getDeltaMovement().multiply(0.85D, 1.0D, 0.85D));
+                cart.setDeltaMovement(cart.getDeltaMovement().multiply(0.1969D, 1.0D, 0.1969D));
                 tile.fu++;
             } else if (tile.fu > 0) {
                 cart.setDeltaMovement(tile.tempSpeedX, cart.getDeltaMovement().y, tile.tempSpeedZ);

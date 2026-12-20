@@ -1,6 +1,14 @@
 # Changelog
 
 
+## 5.2.3
+
+### Fixed
+- Signal brake scan ran an entity query every tick per signal (perf-pass
+  had claimed staggering but the code still scanned per-tick). Scans now
+  run every 10th tick (position-offset) with the brake factor compounded
+  (0.85^10) so braking strength is unchanged.
+
 ## 5.2.2
 
 ### Fixed
