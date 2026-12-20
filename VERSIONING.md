@@ -48,6 +48,7 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | **5.2.26** | **1.21.1** | **21.1.2** | **Stable (final)** | gen_stock collision guards unconditional (tooling) |
 | **5.2.27** | **1.21.1** | **21.1.2** | **Stable (final)** | Generator/converter guards: unknown-superclass raise, int(rows), else-strip, GL catch-all (tooling) |
 | **5.2.28** | **1.21.1** | **21.1.2** | **Stable (final)** | Canister IFluidHandlerItem capability; seat claim on addPassenger |
+| **5.2.29** | **1.21.1** | **21.1.2** | **Stable (final)** | TMT asset cleanup: UV clamp + duplicate-quad removal (29 models) |
 
 ## Release Plan (see `openspec/`)
 
@@ -78,5 +79,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.28.jar
+Traincraft-5.2.29.jar
 ```
