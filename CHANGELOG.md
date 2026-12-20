@@ -1,6 +1,14 @@
 # Changelog
 
 
+## 5.2.8
+
+### Fixed
+- PRIVATE/SEATS_ONLY rolling stock could be mounted by non-owners via
+  `/ride`, other mods, or any path that calls `startRiding` directly:
+  the restriction was only checked in the right-click interact path.
+  `canAddPassenger` now enforces it for players on every mount path.
+
 ## 5.2.7
 
 ### Fixed

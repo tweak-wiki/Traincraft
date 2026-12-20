@@ -641,6 +641,9 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
 
     @Override
     protected boolean canAddPassenger(@NotNull Entity passenger) {
+        if (passenger instanceof Player player && !passesRestriction(player)) {
+            return false;
+        }
         return this.seats.stream().anyMatch(PassengerSeat::isFree);
     }
 
