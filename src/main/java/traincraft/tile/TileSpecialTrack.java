@@ -129,6 +129,7 @@ public class TileSpecialTrack extends MtcTile {
                                     TileSpecialTrack tile) {
         var cart = cartAt(level, pos);
         if (cart == null) {
+            tile.lockedCart = null;
             return;
         }
         int mode = state.getValue(traincraft.blocks.rail.BlockSpecialTrack.MODE) % 4;

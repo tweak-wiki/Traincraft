@@ -6,6 +6,15 @@
 
 
 
+
+## 5.2.15
+
+### Fixed
+- Station track (`track_station`) stopped holding carts after the
+  first one left without a release: `tickStation` returned early
+  when no cart was present without clearing `lockedCart`, so the
+  stale UUID blocked locking every later cart. It now clears the
+  lock when the tile is empty, matching the holding track.
 ## 5.2.14
 
 ### Fixed
