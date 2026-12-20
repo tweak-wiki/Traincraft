@@ -26,6 +26,7 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | **5.2.4** | **1.21.1** | **21.1.2** | **Stable (final)** | Zeppelin fuel gates; track lock-steal; canister creative guard; energy scan skip |
 | **5.2.5** | **1.21.1** | **21.1.2** | **Stable (final)** | Retrogen double-ore + lost-flag fixes |
 | **5.2.6** | **1.21.1** | **21.1.2** | **Stable (final)** | Electric drain lookup cached |
+| **5.2.7** | **1.21.1** | **21.1.2** | **Stable (final)** | Assembly Table title translation key |
 
 ## Release Plan (see `openspec/`)
 
@@ -56,5 +57,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.6.jar
+Traincraft-5.2.7.jar
 ```

@@ -140,6 +140,15 @@ if [ "$joined" = 1 ]; then
   chat "/kill @e[type=minecraft:marker]"
   sleep 2
   shot 03b-tcrail
+  chat "/setblock ~-2 ~ ~2 traincraft:assembly_table_i"
+  chat "/setblock ~-4 ~ ~2 traincraft:train_workbench"
+  chat "/setblock ~4 ~ ~2 traincraft:open_hearth_furnace"
+  chat "/tp @s ~ ~ ~1 0 45"; xdotool click 3; sleep 2; shot 06-gui-distillery; xdotool key Escape; sleep 1
+  chat "/tp @s ~-2 ~ ~ 0 45"; xdotool click 3; sleep 2; shot 07-gui-assembly; xdotool key Escape; sleep 1
+  chat "/tp @s ~-2 ~ ~ 0 45"; xdotool click 3; sleep 2; shot 08-gui-workbench; xdotool key Escape; sleep 1
+  chat "/tp @s ~8 ~ ~ 0 45"; xdotool click 3; sleep 2; shot 09-gui-furnace; xdotool key Escape; sleep 1
+  chat "/tp @s ~ ~ ~ 45 15"; xdotool click 3; sleep 2; xdotool key r; sleep 2; shot 10-gui-loco; xdotool key Escape; sleep 1; xdotool key shift; sleep 1
+  chat "/tp @s ~ ~ ~ 0 10"
   xdotool key e; sleep 2
   shot 04-inventory
   if [ -n "${CLICK_X:-}" ]; then

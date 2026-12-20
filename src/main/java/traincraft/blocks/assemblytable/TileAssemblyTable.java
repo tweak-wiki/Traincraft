@@ -187,7 +187,8 @@ public class TileAssemblyTable extends BlockEntity implements MenuProvider {
     }
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.traincraft.assembly_table_" + getTier());
+        return Component.translatable("block.traincraft.assembly_table_"
+                + new String[] {"", "i", "ii", "iii"}[Math.max(1, Math.min(3, getTier()))]);
     }
 
     @Nullable

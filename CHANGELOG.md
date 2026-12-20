@@ -1,6 +1,14 @@
 # Changelog
 
 
+## 5.2.7
+
+### Fixed
+- Assembly Table window title showed the raw translation key
+  (`block.traincraft.assembly_table_1`): the display name built the key
+  with a numeric tier suffix while the lang file uses roman numerals
+  (`assembly_table_i`). Tier suffix mapping corrected.
+
 ## 5.2.6
 
 ### Fixed
