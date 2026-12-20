@@ -5,6 +5,15 @@
 
 
 
+
+## 5.2.14
+
+### Fixed
+- The Track Layer had no maximum curve length: selecting endpoints
+  far apart (the start anchor persists on the item, so teleporting
+  between clicks works) force-generated every chunk along the curve
+  corridor in a single click. Curves are now capped at 256 blocks
+  between endpoints, with a message when exceeded.
 ## 5.2.13
 
 ### Fixed

@@ -33,6 +33,7 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | **5.2.11** | **1.21.1** | **21.1.2** | **Stable (final)** | Armor layer textures + dyeable wiring + mineable tags |
 | **5.2.12** | **1.21.1** | **21.1.2** | **Stable (final)** | FOLM1B sound entry (was silent) |
 | **5.2.13** | **1.21.1** | **21.1.2** | **Stable (final)** | Partial curve NBT no longer throws on tile load |
+| **5.2.14** | **1.21.1** | **21.1.2** | **Stable (final)** | Track Layer curve length capped at 256 blocks |
 
 ## Release Plan (see `openspec/`)
 
@@ -63,5 +64,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.13.jar
+Traincraft-5.2.14.jar
 ```

@@ -145,6 +145,11 @@ public class ItemTrackLayer extends Item {
                 "Endpoints are too close (need at least 3 blocks apart). Place rails further out and try again."), true);
             return 0;
         }
+        if (chord > 256.0) {
+            player.displayClientMessage(Component.literal(
+                "Endpoints are too far apart (max 256 blocks). Lay the curve in shorter sections instead."), true);
+            return 0;
+        }
         double handle = Math.max(2.0, chord / 3.0);
 
         Vec3 d0 = direction(startDir);
