@@ -14,6 +14,15 @@
 
 
 
+## 5.2.29
+
+### Fixed
+- Shipped TMT model assets: clamped 338 out-of-range UV vertices to [0,1]
+  (atlas-overflow sampling on 29 models) and dropped 207 exact-duplicate
+  quads (coincident-face z-fighting, worst: MILW H1044 body shell).
+  Legacy converter inputs unchanged; re-audit of all 192 shipped models
+  now reports zero UV-overflow and zero duplicate quads.
+
 ## 5.2.28
 
 ### Fixed
