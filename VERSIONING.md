@@ -28,6 +28,7 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | **5.2.6** | **1.21.1** | **21.1.2** | **Stable (final)** | Electric drain lookup cached |
 | **5.2.7** | **1.21.1** | **21.1.2** | **Stable (final)** | Assembly Table title translation key |
 | **5.2.8** | **1.21.1** | **21.1.2** | **Stable (final)** | Mount restriction enforced on all paths |
+| **5.2.9** | **1.21.1** | **21.1.2** | **Stable (final)** | Entity capabilities cover all 188 stock types |
 
 ## Release Plan (see `openspec/`)
 
@@ -58,5 +59,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.8.jar
+Traincraft-5.2.9.jar
 ```
