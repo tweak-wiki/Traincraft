@@ -79,12 +79,4 @@ public class ItemChunkLoaderActivator extends Item {
         tooltip.add(Component.literal("§7Right-click to toggle chunk force loading."));
     }
 
-    /** Chunks currently forced by this item (all dimensions). */
-    public static Set<ChunkPos> getLoadedChunks() {
-        Set<ChunkPos> out = new HashSet<>();
-        for (TrackedChunk t : forcedChunks) {
-            out.add(t.pos());
-        }
-        return out;
-    }
 }

@@ -1,6 +1,22 @@
 # Changelog
 
 
+## 5.2.5
+
+### Fixed
+- **Retrogen doubled ore in newly generated chunks**: freshly generated
+  chunks already carry placed-feature veins, but the retrogen queue also
+  backfilled them. Only pre-existing chunks (loaded with saved data) are
+  now queued.
+- **Retrogen flag lost queued chunks**: the done-flag was written on every
+  chunk save, so a restart during the 4-chunks/tick backlog permanently
+  skipped unprocessed chunks. Chunks still in the queue are no longer
+  flagged, and queue entries are deduplicated.
+- Retrogen veins no longer force-load neighboring chunks while wandering.
+
+### Removed
+- Dead `ItemChunkLoaderActivator.getLoadedChunks()` API (no callers).
+
 ## 5.2.4
 
 ### Fixed

@@ -44,13 +44,27 @@ public class TCRetrogen {
             return;
         }
         CompoundTag data = event.getData();
-        if (TCConfig.ENABLE_RETROGEN.get() && data.getByte(FLAG) < VERSION) {
-            QUEUE.add(new Target(level.dimension(), event.getChunk().getPos()));
+        // Only pre-existing chunks (loaded from disk have data; freshly
+        // generated ones arrive with an empty tag and already got veins
+        // from the placed features — retrofitting them would double ore).
+        if (TCConfig.ENABLE_RETROGEN.get() && !data.isEmpty() && data.getByte(FLAG) < VERSION) {
+            Target target = new Target(level.dimension(), event.getChunk().getPos());
+            if (!QUEUE.contains(target)) {
+                QUEUE.add(target);
+            }
         }
     }
 
     @SubscribeEvent
     public static void onChunkSave(ChunkDataEvent.Save event) {
+        // Don't flag chunks still awaiting retrofit, or a restart during
+        // backlog would silently skip them forever.
+        if (event.getLevel() instanceof ServerLevel level) {
+            Target target = new Target(level.dimension(), event.getChunk().getPos());
+            if (QUEUE.contains(target)) {
+                return;
+            }
+        }
         event.getData().putByte(FLAG, VERSION);
     }
 
@@ -91,7 +105,7 @@ public class TCRetrogen {
                     minY + random.nextInt(maxY - minY + 1),
                     chunkPos.getMinBlockZ() + random.nextInt(16));
             for (int i = 0; i < size; i++) {
-                if (level.getBlockState(at).is(replace)) {
+                if (level.isLoaded(at) && level.getBlockState(at).is(replace)) {
                     level.setBlock(at, ore.defaultBlockState(), 2);
                 }
                 at = at.offset(random.nextInt(3) - 1, random.nextInt(3) - 1, random.nextInt(3) - 1);

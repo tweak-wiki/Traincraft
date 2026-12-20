@@ -24,6 +24,7 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | **5.2.2** | **1.21.1** | **21.1.2** | **Stable (final)** | Coupling break + connector UUID/distance; atomic curve placement |
 | **5.2.3** | **1.21.1** | **21.1.2** | **Stable (final)** | Signal scan staggered per perf spec |
 | **5.2.4** | **1.21.1** | **21.1.2** | **Stable (final)** | Zeppelin fuel gates; track lock-steal; canister creative guard; energy scan skip |
+| **5.2.5** | **1.21.1** | **21.1.2** | **Stable (final)** | Retrogen double-ore + lost-flag fixes |
 
 ## Release Plan (see `openspec/`)
 
@@ -54,5 +55,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.4.jar
+Traincraft-5.2.5.jar
 ```
