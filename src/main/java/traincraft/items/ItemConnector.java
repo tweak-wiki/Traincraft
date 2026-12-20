@@ -124,18 +124,21 @@ public class ItemConnector extends Item {
                 if (other.distanceToSqr(rollingStock) > 36.0) {
                     player.sendSystemMessage(Component.literal("Those rolling stocks are too far apart to connect."));
                 } else if (other.passesRestriction(player) && rollingStock.passesRestriction(player) &&
-                        other.canLinkToAnotherRollingStock(rollingStock, player) &&
-                        rollingStock.canLinkToAnotherRollingStock(other, player)) {
+                        other.canLinkToAnotherRollingStock(rollingStock, player)) {
                     // Single call: implementations set both directions
                     // (other.next + rollingStock.previous), so a second call
                     // would create a 2-cycle instead of one chain link.
                     other.linkToAnotherRollingStock(rollingStock, player);
-                    removeRollingStockFromStack(connectorStack);
-                    if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer
-                        && player.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
-                        connectorStack.hurtAndBreak(1, serverLevel, serverPlayer, item -> {});
+                    if (other.getNext() == rollingStock && rollingStock.getPrevious() == other) {
+                        removeRollingStockFromStack(connectorStack);
+                        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer
+                            && player.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                            connectorStack.hurtAndBreak(1, serverLevel, serverPlayer, item -> {});
+                        }
+                        player.sendSystemMessage(Component.literal("Connection established."));
+                    } else {
+                        player.sendSystemMessage(Component.literal("These rolling stocks can't be connected."));
                     }
-                    player.sendSystemMessage(Component.literal("Connection established."));
                 } else {
                     player.sendSystemMessage(Component.literal("These rolling stocks can't be connected."));
                 }

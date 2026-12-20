@@ -722,6 +722,19 @@ public abstract class AbstractRollingStock<A extends AbstractRollingStock<A>> ex
     public void linkToAnotherRollingStock(AbstractRollingStock<?> other, @Nullable Player linker) {
     }
 
+    /**
+     * True when {@code other} is an ancestor of this stock via the previous-chain,
+     * i.e. linking this -&gt; other would close a ring in the same consist.
+     * Bounded walk: a pre-existing ring (corrupt saves) terminates the scan.
+     */
+    protected final boolean inSameConsist(AbstractRollingStock<?> other) {
+        var seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        for (var cur = this.getPrevious(); cur != null && seen.add(cur); cur = cur.getPrevious()) {
+            if (cur == other) return true;
+        }
+        return false;
+    }
+
     @Override
     public boolean canPlayerOpenGuiOrContainer(Player player) {
         return passesRestriction(player) && this.distanceToSqr(player) <= 64.0;

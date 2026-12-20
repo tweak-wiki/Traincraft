@@ -86,15 +86,16 @@ public class LocomotiveDieselFOLM1 extends LocomotiveDiesel<LocomotiveDieselFOLM
 
     @Override
     public boolean canLinkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        return true;
+        return other != null && other != this && this.next == null && other.getPrevious() == null && !inSameConsist(other);
     }
 
     @Override
     public void linkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        if (this.next == null && other != this && other.getPrevious() == null) {
-            this.setNextRollingStock(other);
-            other.setPreviousRollingStock(this);
+        if (!canLinkToAnotherRollingStock(other, linker)) {
+            return;
         }
+        this.setNextRollingStock(other);
+        other.setPreviousRollingStock(this);
     }
 
     @Override

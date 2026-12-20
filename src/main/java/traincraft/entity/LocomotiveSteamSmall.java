@@ -64,7 +64,7 @@ public class LocomotiveSteamSmall extends LocomotiveSteam<LocomotiveSteamSmall> 
 
     @Override
     public boolean canLinkToAnotherRollingStock(traincraft.api.AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        return other != null && other != this && this.next == null && other.getPrevious() == null;
+        return other != null && other != this && this.next == null && other.getPrevious() == null && !inSameConsist(other);
     }
 
     @Override

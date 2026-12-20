@@ -8,6 +8,32 @@
 
 
 
+
+## 5.2.17
+
+### Fixed
+- Coupling could close a ring in the same consist: linking a train's
+  tail back to its head passed the immediate-neighbour guards and
+  persisted a next/previous cycle. `canLinkToAnotherRollingStock`
+  now also rejects same-consist links (bounded previous-chain walk
+  in `AbstractRollingStock.inSameConsist`), in the generator template
+  (`tools/gen_stock.py`), all 182 generated classes, and the
+  hand-written overrides (tender, liquid tank, catalogue cart,
+  44-ton, steam small).
+- Generated `canLinkToAnotherRollingStock` unconditionally returned
+  true while `linkTo...` silently no-opped on occupied couplers, so
+  the connector burned durability and reported success without
+  linking. Generated `canLink` now mirrors the link guards (null /
+  self / occupied / same-consist), `linkTo...` delegates to it, and
+  the connector verifies the link actually took effect before
+  consuming the item or reporting success. The connector also no
+  longer demands the reverse couplers be free, so extending a train
+  at its tail works.
+- Note: `tools/gen_stock.py` regeneration currently drifts in two
+  unrelated places (it drops `implements IPassenger`, which the
+  passenger detector needs, and rewrites the capability loop to an
+  explicit list); this change was applied surgically instead. Fix
+  the generator before the next full regen.
 ## 5.2.16
 
 ### Fixed

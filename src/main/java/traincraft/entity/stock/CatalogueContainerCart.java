@@ -112,7 +112,7 @@ public abstract class CatalogueContainerCart<A extends CatalogueContainerCart<A>
 
     @Override
     public boolean canLinkToAnotherRollingStock(AbstractRollingStock<?> other, net.minecraft.world.entity.player.Player linker) {
-        return other != null && other != this && this.next == null && other.getPrevious() == null;
+        return other != null && other != this && this.next == null && other.getPrevious() == null && !inSameConsist(other);
     }
 
     @Override
