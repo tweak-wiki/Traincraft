@@ -123,7 +123,8 @@ public class ItemConnector extends Item {
             if (other != null && other != rollingStock) {
                 if (other.distanceToSqr(rollingStock) > 36.0) {
                     player.sendSystemMessage(Component.literal("Those rolling stocks are too far apart to connect."));
-                } else if (other.canLinkToAnotherRollingStock(rollingStock, player) &&
+                } else if (other.passesRestriction(player) && rollingStock.passesRestriction(player) &&
+                        other.canLinkToAnotherRollingStock(rollingStock, player) &&
                         rollingStock.canLinkToAnotherRollingStock(other, player)) {
                     // Single call: implementations set both directions
                     // (other.next + rollingStock.previous), so a second call
@@ -142,6 +143,8 @@ public class ItemConnector extends Item {
                 removeRollingStockFromStack(connectorStack);
                 player.sendSystemMessage(Component.literal("The saved rolling stock was invalid."));
             }
+        } else if (!rollingStock.passesRestriction(player)) {
+            player.sendSystemMessage(Component.literal("That rolling stock is restricted to its owner."));
         } else {
             putRollingStockOnStack(connectorStack, rollingStock);
             player.sendSystemMessage(Component.literal("Rolling stock saved. Click another to link."));

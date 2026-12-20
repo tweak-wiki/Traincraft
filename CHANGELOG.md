@@ -7,6 +7,17 @@
 
 
 
+
+## 5.2.16
+
+### Fixed
+- PRIVATE/SEATS_ONLY rolling stock could be click-fuelled and
+  relinked by non-owners: mounting, GUI access, and ATO/wireless
+  installs checked the restriction, but the steam/diesel/electric
+  fuel handlers, tender water refill, and the connector item did
+  not. All click handlers now delegate past the restriction check,
+  and the connector requires ownership rights on both stocks being
+  linked (and refuses to save a restricted stock).
 ## 5.2.15
 
 ### Fixed

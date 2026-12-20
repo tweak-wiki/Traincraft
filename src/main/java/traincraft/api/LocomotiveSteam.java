@@ -232,6 +232,7 @@ public abstract class LocomotiveSteam<A extends LocomotiveSteam<A>> extends Abst
     
     @Override
     public boolean handlePlayerClickWithItem(Player player, InteractionHand hand, ItemStack stack, Vec3 hitVector) {
+        if (!passesRestriction(player)) return super.handlePlayerClickWithItem(player, hand, stack, hitVector);
         // 1) Refill the water tank from any fluid container holding water (buckets, tanks, ...).
         java.util.Optional<net.neoforged.neoforge.fluids.capability.IFluidHandlerItem> container =
             net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack);

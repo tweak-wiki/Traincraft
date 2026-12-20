@@ -141,6 +141,7 @@ public abstract class LocomotiveElectric<A extends LocomotiveElectric<A>> extend
                                              net.minecraft.world.InteractionHand hand,
                                              net.minecraft.world.item.ItemStack stack,
                                              net.minecraft.world.phys.Vec3 hitVector) {
+        if (!passesRestriction(player)) return super.handlePlayerClickWithItem(player, hand, stack, hitVector);
         // Slot-0 fueling without the GUI: redstone, redstone blocks, FE items.
         if (!this.level().isClientSide && fuelFromHand(player, stack)) {
             return true;

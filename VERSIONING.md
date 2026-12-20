@@ -35,6 +35,7 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 | **5.2.13** | **1.21.1** | **21.1.2** | **Stable (final)** | Partial curve NBT no longer throws on tile load |
 | **5.2.14** | **1.21.1** | **21.1.2** | **Stable (final)** | Track Layer curve length capped at 256 blocks |
 | **5.2.15** | **1.21.1** | **21.1.2** | **Stable (final)** | Station track clears stale cart lock |
+| **5.2.16** | **1.21.1** | **21.1.2** | **Stable (final)** | Restriction gates fuel+connector clicks |
 
 ## Release Plan (see `openspec/`)
 
@@ -65,5 +66,5 @@ Using **SemVer** with pre-release versioning: `MAJOR.MINOR.PATCH[-PRERELEASE]`
 
 ## Build Artifacts
 ```
-Traincraft-5.2.15.jar
+Traincraft-5.2.16.jar
 ```

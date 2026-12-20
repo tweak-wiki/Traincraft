@@ -143,6 +143,7 @@ public abstract class LocomotiveDiesel<A extends LocomotiveDiesel<A>> extends Ab
                                              net.minecraft.world.InteractionHand hand,
                                              net.minecraft.world.item.ItemStack stack,
                                              net.minecraft.world.phys.Vec3 hitVector) {
+        if (!passesRestriction(player)) return super.handlePlayerClickWithItem(player, hand, stack, hitVector);
         // Refuel the locomotive from a Traincraft canister holding diesel or refined fuel.
         if (stack.getItem() instanceof traincraft.items.ItemCanister) {
             FluidStack stored = traincraft.items.ItemCanister.getStored(stack);

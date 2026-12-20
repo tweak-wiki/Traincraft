@@ -61,6 +61,7 @@ public abstract class TenderBase<A extends TenderBase<A>> extends AbstractRollin
     public boolean handlePlayerClickWithItem(net.minecraft.world.entity.player.Player player,
             net.minecraft.world.InteractionHand hand, net.minecraft.world.item.ItemStack stack,
             net.minecraft.world.phys.Vec3 hitVector) {
+        if (!passesRestriction(player)) return super.handlePlayerClickWithItem(player, hand, stack, hitVector);
         // Refill from any fluid container holding water (buckets, tanks, ...).
         var container = net.neoforged.neoforge.fluids.FluidUtil.getFluidHandler(stack);
         if (container.isPresent()) {
