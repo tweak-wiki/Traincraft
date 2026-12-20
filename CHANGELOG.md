@@ -2,6 +2,24 @@
 
 
 
+
+## 5.2.11
+
+### Fixed
+- Worn armor rendered with missing textures for all four sets: the
+  materials look up `textures/models/armor/<set>_layer_1.png` (and
+  `_layer_2`/`_overlay` variants), but only legacy per-piece files
+  existed. Layer atlases are now composited from the legacy art
+  (general = hat + jacket union for layer 1, overalls as layer 2).
+- Driver/ticketman armor could not be dyed: the materials were not
+  dyeable layers, the pieces were absent from the `minecraft:dyeable`
+  item tag (so vanilla's armordye recipe and renderer tint ignored
+  them), and no inventory `ItemColor` was registered. The grayscale
+  base textures are designed for tinting; dyeing now works worn and
+  in inventory, with the legacy overlay detail drawn untinted.
+- No block had a mineable tag, so correct tools (pickaxe/axe/shovel)
+  gave no mining-speed bonus on any Traincraft block. All 48 blocks
+  are now tagged by their template material.
 ## 5.2.10
 
 ### Fixed

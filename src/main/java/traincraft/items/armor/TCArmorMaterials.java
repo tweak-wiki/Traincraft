@@ -36,7 +36,7 @@ public class TCArmorMaterials {
         SoundEvents.ARMOR_EQUIP_LEATHER,
         0.0f,
         0.0f,
-        () -> Ingredient.of(net.minecraft.world.item.Items.LEATHER));
+        () -> Ingredient.of(net.minecraft.world.item.Items.LEATHER), false, false);
 
     public static final Holder<ArmorMaterial> TICKETMAN = register("ticketman",
         Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
@@ -50,7 +50,7 @@ public class TCArmorMaterials {
         SoundEvents.ARMOR_EQUIP_LEATHER,
         0.0f,
         0.0f,
-        () -> Ingredient.of(net.minecraft.world.item.Items.LEATHER));
+        () -> Ingredient.of(net.minecraft.world.item.Items.LEATHER), true, true);
 
     public static final Holder<ArmorMaterial> DRIVER = register("driver",
         Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
@@ -64,7 +64,7 @@ public class TCArmorMaterials {
         SoundEvents.ARMOR_EQUIP_LEATHER,
         0.0f,
         0.0f,
-        () -> Ingredient.of(net.minecraft.world.item.Items.LEATHER));
+        () -> Ingredient.of(net.minecraft.world.item.Items.LEATHER), true, true);
 
     public static final Holder<ArmorMaterial> COMPOSITE = register("composite",
         Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
@@ -78,11 +78,16 @@ public class TCArmorMaterials {
         SoundEvents.ARMOR_EQUIP_IRON,
         2.0f,
         0.0f,
-        () -> Ingredient.of(TCItems.REINFORCED_PLATE.get()));
+        () -> Ingredient.of(TCItems.REINFORCED_PLATE.get()), false, true);
 
-    private static Holder<ArmorMaterial> register(String name, EnumMap<ArmorItem.Type, Integer> defense, int enchantmentValue, Holder<net.minecraft.sounds.SoundEvent> equipSound, float toughness, float knockbackResistance, Supplier<Ingredient> repairIngredient) {
-        List<ArmorMaterial.Layer> layers = List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, name)));
+    private static Holder<ArmorMaterial> register(String name, EnumMap<ArmorItem.Type, Integer> defense, int enchantmentValue, Holder<net.minecraft.sounds.SoundEvent> equipSound, float toughness, float knockbackResistance, Supplier<Ingredient> repairIngredient, boolean dyeable, boolean overlay) {
+        ResourceLocation asset = ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, name);
+        java.util.List<ArmorMaterial.Layer> layers = new java.util.ArrayList<>();
+        layers.add(new ArmorMaterial.Layer(asset, "", dyeable));
+        if (overlay) {
+            layers.add(new ArmorMaterial.Layer(asset, "_overlay", false));
+        }
         ArmorMaterial material = new ArmorMaterial(defense, enchantmentValue, equipSound, repairIngredient, layers, toughness, knockbackResistance);
-        return Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, ResourceLocation.fromNamespaceAndPath(Traincraft.MOD_ID, name), material);
+        return Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, asset, material);
     }
 }

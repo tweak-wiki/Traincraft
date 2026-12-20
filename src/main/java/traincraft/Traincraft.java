@@ -90,6 +90,7 @@ public class Traincraft {
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             modEventBus.addListener(this::registerScreens);
             modEventBus.addListener(this::registerColors);
+            modEventBus.addListener(this::registerItemColors);
             modEventBus.addListener(traincraft.client.TCClient::registerKeys);
             NeoForge.EVENT_BUS.addListener(traincraft.client.TCClient::clientTick);
             modEventBus.addListener(this::registerEntityRenderers);
@@ -141,6 +142,17 @@ public class Traincraft {
             }
             return 0xFFFFFF;
         }, TCBlocks.LANTERN.get());
+    }
+
+    private void registerItemColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tintIndex) -> tintIndex == 0
+            ? net.minecraft.world.item.component.DyedItemColor.getOrDefault(stack, -6265536) : -1,
+            traincraft.items.armor.TCArmor.TICKETMAN_JACKET.get(),
+            traincraft.items.armor.TCArmor.TICKETMAN_PANTS.get(),
+            traincraft.items.armor.TCArmor.TICKETMAN_HAT.get(),
+            traincraft.items.armor.TCArmor.DRIVER_JACKET.get(),
+            traincraft.items.armor.TCArmor.DRIVER_PANTS.get(),
+            traincraft.items.armor.TCArmor.DRIVER_HAT.get());
     }
 
     private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
